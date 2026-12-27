@@ -1,0 +1,11 @@
+# Forma Lua SDK
+
+Contract 0.1.0 targets Lua 5.4. Start with [hello](lua/examples/hello.lua), [lifecycle](lua/examples/lifecycle.lua) and [commands](lua/examples/commands.lua). See the [runtime agreement](specs/runtime.md) and [generated reference](specs/api.md). Native execution awaits Windows integration.
+
+In VS Code install Lua Language Server, or use another LuaLS editor. Register this checkout with `forma sdk install --path ../forma-sdk`. From a generated resource run `forma sdk link` to copy declarations to its ignored .forma directory. Repeat after switching versions. For a manual .luarc.json merge the following settings and preserve existing libraries.
+
+```json
+{"runtime.version":"Lua 5.4","workspace.library":["../forma-sdk/lua/library"]}
+```
+
+Use the path relative to the workspace root or a local absolute path such as C:/Dev/forma-sdk/lua/library, /Users/me/forma-sdk/lua/library or /home/me/forma-sdk/lua/library. Keep machine-specific settings local. Never include editor declarations in scripts. No runtime or engine install is needed for editing.

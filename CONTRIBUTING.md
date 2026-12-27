@@ -1,0 +1,1 @@
+Edit schemas/api.json first. Coordinate breaking changes with the native team. Run `python3 scripts/generate.py` then `python3 scripts/generate.py --check --luac luac5.4`. The checks compile Lua without executing examples. Licensing remains undecided.
