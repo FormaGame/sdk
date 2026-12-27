@@ -1,0 +1,746 @@
+[
+  {
+    "id": "core-01",
+    "api": "Events.On",
+    "setup": "on A then B",
+    "input": "emit event x with {score=1}, A changes score to 9",
+    "expected": "A then B, B receives score 1",
+    "environment": "standalone",
+    "capabilities": [
+      "events.emit",
+      "events.subscribe"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references"
+  },
+  {
+    "id": "core-02",
+    "api": "Events.Once",
+    "setup": "once A emits x recursively",
+    "input": "emit x",
+    "expected": "A runs once",
+    "environment": "standalone",
+    "capabilities": [
+      "events.emit",
+      "events.subscribe"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references"
+  },
+  {
+    "id": "core-03",
+    "api": "Events.Off",
+    "setup": "A then B, A removes B and registers C once",
+    "input": "emit twice",
+    "expected": "A,A,C",
+    "environment": "standalone",
+    "capabilities": [
+      "events.emit",
+      "events.subscribe"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references"
+  },
+  {
+    "id": "core-04",
+    "api": "Events.Emit",
+    "setup": "listener throws then listener succeeds",
+    "input": "emit x with false",
+    "expected": "success, delivered 1 failed 1",
+    "environment": "standalone",
+    "capabilities": [
+      "events.emit",
+      "events.subscribe"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references"
+  },
+  {
+    "id": "core-05",
+    "api": "Events.Emit",
+    "setup": "listener emits x again",
+    "input": "emit x at active depth 16",
+    "expected": "no further dispatch",
+    "environment": "standalone",
+    "capabilities": [
+      "events.emit",
+      "events.subscribe"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references",
+    "error": "recursion_limit"
+  },
+  {
+    "id": "core-06",
+    "api": "Events.Emit",
+    "setup": "cycle t.self=t",
+    "input": "emit x with t",
+    "expected": "zero callbacks",
+    "environment": "standalone",
+    "capabilities": [
+      "events.emit"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references",
+    "error": "invalid_payload"
+  },
+  {
+    "id": "core-07",
+    "api": "Exports.Register",
+    "setup": "running provider with quote registered",
+    "input": "register quote again",
+    "expected": "first handler remains",
+    "environment": "standalone",
+    "capabilities": [
+      "exports.register"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references",
+    "error": "duplicate_registration"
+  },
+  {
+    "id": "core-08",
+    "api": "Exports.Unregister",
+    "setup": "owned quote registered",
+    "input": "unregister quote",
+    "expected": "future calls fail missing_export",
+    "environment": "standalone",
+    "capabilities": [
+      "exports.register"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references"
+  },
+  {
+    "id": "core-09",
+    "api": "Exports.Call",
+    "setup": "running declared dependency demo.shop",
+    "input": "call quote with sku hat",
+    "expected": "provider sees exact consumer ID and returns copied result",
+    "environment": "standalone",
+    "capabilities": [
+      "exports.call"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references"
+  },
+  {
+    "id": "core-10",
+    "api": "Exports.Call",
+    "setup": "dependency is stopping",
+    "input": "call quote",
+    "expected": "no invocation",
+    "environment": "standalone",
+    "capabilities": [
+      "exports.call"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references",
+    "error": "provider_stopped"
+  },
+  {
+    "id": "core-11",
+    "api": "Exports.Call",
+    "setup": "provider exists without direct edge",
+    "input": "call quote",
+    "expected": "no invocation",
+    "environment": "standalone",
+    "capabilities": [
+      "exports.call"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references",
+    "error": "dependency_failed"
+  },
+  {
+    "id": "core-12",
+    "api": "Exports.Has",
+    "setup": "provider restarted without registering",
+    "input": "query quote",
+    "expected": "success data false",
+    "environment": "standalone",
+    "capabilities": [
+      "exports.call"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references"
+  },
+  {
+    "id": "core-13",
+    "api": "Timers.SetTimeout",
+    "setup": "clock at 0",
+    "input": "delay 1 ms, tick at 4 ms then 5 ms",
+    "expected": "one call at 4 inactive inside",
+    "environment": "standalone",
+    "capabilities": [
+      "timers"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references"
+  },
+  {
+    "id": "core-14",
+    "api": "Timers.SetInterval",
+    "setup": "clock 0 interval 10",
+    "input": "tick 35 then 39 then 40",
+    "expected": "two calls at 35 and 40",
+    "environment": "standalone",
+    "capabilities": [
+      "timers"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references"
+  },
+  {
+    "id": "core-15",
+    "api": "Timers.Clear",
+    "setup": "active interval",
+    "input": "clear twice",
+    "expected": "first succeeds second fails",
+    "environment": "standalone",
+    "capabilities": [
+      "timers"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references",
+    "error": "invalid_handle"
+  },
+  {
+    "id": "core-16",
+    "api": "Timers.IsActive",
+    "setup": "expired timer",
+    "input": "query token",
+    "expected": "success data false",
+    "environment": "standalone",
+    "capabilities": [
+      "timers"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references"
+  },
+  {
+    "id": "core-17",
+    "api": "Config.Get",
+    "setup": "no game.limit",
+    "input": "read game.limit fallback 5",
+    "expected": "success data 5",
+    "environment": "standalone",
+    "capabilities": [
+      "config.read"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references"
+  },
+  {
+    "id": "core-18",
+    "api": "Config.Has",
+    "setup": "game.enabled false",
+    "input": "query game.enabled",
+    "expected": "success data true",
+    "environment": "standalone",
+    "capabilities": [
+      "config.read"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references"
+  },
+  {
+    "id": "core-19",
+    "api": "Permissions.Has",
+    "setup": "no provider",
+    "input": "check world.build",
+    "expected": "success data false",
+    "environment": "standalone",
+    "capabilities": [
+      "permissions.check"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references"
+  },
+  {
+    "id": "core-20",
+    "api": "Events.Emit",
+    "setup": "grant revoked after startup",
+    "input": "emit x with 1",
+    "expected": "no callbacks",
+    "environment": "standalone",
+    "capabilities": [
+      "events.emit"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references",
+    "error": "permission_denied"
+  },
+  {
+    "id": "core-21",
+    "api": "Timers.SetInterval",
+    "setup": "fresh state",
+    "input": "schedule 9 ms",
+    "expected": "no timer",
+    "environment": "standalone",
+    "capabilities": [
+      "timers"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references",
+    "error": "invalid_arguments"
+  },
+  {
+    "id": "core-22",
+    "api": "Exports.Call",
+    "setup": "provider throws",
+    "input": "call quote",
+    "expected": "sanitized failure",
+    "environment": "standalone",
+    "capabilities": [
+      "exports.call"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references",
+    "error": "callback_error"
+  },
+  {
+    "id": "core-23",
+    "api": "Config.Get",
+    "setup": "schema requires integer",
+    "input": "fallback string for absent count",
+    "expected": "no conversion",
+    "environment": "standalone",
+    "capabilities": [
+      "config.read"
+    ],
+    "cleanup": "Stop both states, zero callbacks, tokens and registry references",
+    "error": "type_mismatch"
+  },
+  {
+    "id": "core-24",
+    "api": "Runtime.GetInfo",
+    "setup": "offline host",
+    "input": "no arguments",
+    "expected": "mode standalone and installed feature versions",
+    "environment": "standalone",
+    "capabilities": [
+      "runtime.read"
+    ],
+    "cleanup": "Stop state and check zero pending work and registry references"
+  },
+  {
+    "id": "core-25",
+    "api": "Runtime.HasCapability",
+    "setup": "events.emit requested but denied",
+    "input": "events.emit",
+    "expected": "success data false",
+    "environment": "standalone",
+    "capabilities": [
+      "runtime.read"
+    ],
+    "cleanup": "Stop state and check zero pending work and registry references"
+  },
+  {
+    "id": "core-26",
+    "api": "Resources.GetDependencies",
+    "setup": "direct b.two and a.one with transitive c.three",
+    "input": "no arguments",
+    "expected": "ordered a.one then b.two only",
+    "environment": "standalone",
+    "capabilities": [
+      "resources"
+    ],
+    "cleanup": "Stop state and check zero pending work and registry references"
+  },
+  {
+    "id": "core-27",
+    "api": "Commands.Suggest",
+    "setup": "shop buy permitted and shop sell denied",
+    "input": "shop followed by a space",
+    "expected": "only shop buy",
+    "environment": "standalone",
+    "capabilities": [
+      "commands"
+    ],
+    "cleanup": "Stop state and check zero pending work and registry references"
+  },
+  {
+    "id": "core-28",
+    "api": "Log.Write",
+    "setup": "capturing info sink",
+    "input": "Joined with count 2",
+    "expected": "one structured record scoped to caller",
+    "environment": "standalone",
+    "capabilities": [
+      "log"
+    ],
+    "cleanup": "Stop state and check zero pending work and registry references"
+  },
+  {
+    "id": "core-29",
+    "api": "Tasks.Cancel",
+    "setup": "uncommitted native test job",
+    "input": "cancel owned task",
+    "expected": "one cancelled completion on next tick",
+    "environment": "standalone",
+    "capabilities": [
+      "tasks"
+    ],
+    "cleanup": "Stop state and check zero pending work and registry references"
+  },
+  {
+    "id": "core-30",
+    "api": "Localization.Get",
+    "setup": "active locale missing menu.start and English has Start",
+    "input": "menu.start",
+    "expected": "success data Start",
+    "environment": "standalone",
+    "capabilities": [
+      "localization.read"
+    ],
+    "cleanup": "Stop state and check zero pending work and registry references"
+  },
+  {
+    "id": "core-31",
+    "api": "Debug.Trace",
+    "setup": "production host",
+    "input": "round.score and 42",
+    "expected": "no record retained",
+    "environment": "standalone",
+    "capabilities": [
+      "debug.trace"
+    ],
+    "cleanup": "Stop state and check zero pending work and registry references",
+    "error": "unavailable"
+  },
+  {
+    "id": "core-32",
+    "api": "Exports.Call",
+    "setup": "direct dependency returns cyclic data",
+    "input": "call quote",
+    "expected": "no value crosses state",
+    "environment": "standalone",
+    "capabilities": [
+      "exports.call"
+    ],
+    "cleanup": "Stop state and check zero pending work and registry references",
+    "error": "invalid_payload"
+  },
+  {
+    "id": "core-33",
+    "api": "Exports.Call",
+    "setup": "handler mutates payload then returns",
+    "input": "call quote with nested table",
+    "expected": "consumer original unchanged",
+    "environment": "standalone",
+    "capabilities": [
+      "exports.call"
+    ],
+    "cleanup": "Stop state and check zero pending work and registry references"
+  },
+  {
+    "id": "core-34",
+    "api": "Events.Off",
+    "setup": "expired subscription",
+    "input": "remove again",
+    "expected": "no mutation",
+    "environment": "standalone",
+    "capabilities": [
+      "events.subscribe"
+    ],
+    "cleanup": "Stop state and check zero pending work and registry references",
+    "error": "invalid_handle"
+  },
+  {
+    "id": "core-35",
+    "api": "Config.Get",
+    "setup": "only server rule exists",
+    "input": "read hidden leaf without fallback",
+    "expected": "no disclosure",
+    "environment": "standalone",
+    "capabilities": [
+      "config.read"
+    ],
+    "cleanup": "Stop state and check zero pending work and registry references",
+    "error": "missing_key"
+  },
+  {
+    "id": "core-36",
+    "api": "Permissions.Has",
+    "setup": "provider grants then revokes",
+    "input": "check before and after policy tick",
+    "expected": "true then false",
+    "environment": "standalone",
+    "capabilities": [
+      "permissions.check"
+    ],
+    "cleanup": "Stop state and check zero pending work and registry references"
+  },
+  {
+    "id": "core-37",
+    "api": "Timers.SetTimeout",
+    "setup": "fresh scheduler",
+    "input": "delay 86400001",
+    "expected": "no allocation",
+    "environment": "standalone",
+    "capabilities": [
+      "timers"
+    ],
+    "cleanup": "Stop state and check zero pending work and registry references",
+    "error": "invalid_arguments"
+  },
+  {
+    "id": "core-38",
+    "api": "Commands.Register",
+    "setup": "owned hello registered",
+    "input": "register hello again",
+    "expected": "first handler remains",
+    "environment": "standalone",
+    "capabilities": [
+      "commands"
+    ],
+    "cleanup": "Stop state and check zero pending work and registry references",
+    "error": "duplicate_command"
+  },
+  {
+    "id": "core-39",
+    "api": "Commands.Execute",
+    "setup": "add requires two integers",
+    "input": "invoke with string argument",
+    "expected": "no handler entered",
+    "environment": "standalone",
+    "capabilities": [
+      "commands"
+    ],
+    "cleanup": "Stop state and check zero pending work and registry references",
+    "error": "invalid_arguments"
+  },
+  {
+    "id": "core-40",
+    "api": "Resources.GetState",
+    "setup": "missing ID",
+    "input": "demo.absent",
+    "expected": "nil",
+    "environment": "standalone",
+    "capabilities": [
+      "resources"
+    ],
+    "cleanup": "Stop state and check zero pending work and registry references"
+  },
+  {
+    "id": "core-41",
+    "api": "Resources.OnStop",
+    "setup": "running with two listeners",
+    "input": "stop then restart",
+    "expected": "reverse order exactly once and no leaked references",
+    "environment": "standalone",
+    "capabilities": [
+      "resources"
+    ],
+    "cleanup": "Stop state and check zero pending work and registry references"
+  },
+  {
+    "id": "audit-42",
+    "api": "Player.RequestTeleport",
+    "setup": "remote peer with player.control",
+    "input": "request move of local pawn",
+    "expected": "authoritative pose unchanged",
+    "environment": "client",
+    "capabilities": [
+      "player.control"
+    ],
+    "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work",
+    "error": "unsupported_environment"
+  },
+  {
+    "id": "audit-43",
+    "api": "Entities.GetInfo",
+    "setup": "visible entity just streamed out",
+    "input": "query old token",
+    "expected": "no stale snapshot",
+    "environment": "client",
+    "capabilities": [
+      "entities.read"
+    ],
+    "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work",
+    "error": "streamed_out"
+  },
+  {
+    "id": "audit-44",
+    "api": "Interactions.Complete",
+    "setup": "player left range and reservation expired",
+    "input": "complete expired action",
+    "expected": "no reward and no new slot",
+    "environment": "server",
+    "capabilities": [
+      "interactions.register"
+    ],
+    "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work",
+    "error": "conflict"
+  },
+  {
+    "id": "audit-45",
+    "api": "WebUI.Request",
+    "setup": "page handler does not reply",
+    "input": "advance 5000 ms then deliver response",
+    "expected": "single failure and late response discarded",
+    "environment": "client",
+    "capabilities": [
+      "webui.message"
+    ],
+    "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work",
+    "error": "timeout"
+  },
+  {
+    "id": "audit-46",
+    "api": "Storage.Transaction",
+    "setup": "two writes, second revision stale",
+    "input": "attempt conditional batch",
+    "expected": "neither key changes",
+    "environment": "server",
+    "capabilities": [
+      "storage.write"
+    ],
+    "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work",
+    "error": "conflict"
+  },
+  {
+    "id": "audit-47",
+    "api": "Network.Send",
+    "setup": "route schema allows only sku",
+    "input": "supply extra sender field",
+    "expected": "nothing enqueued",
+    "environment": "client",
+    "capabilities": [
+      "network.client"
+    ],
+    "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work",
+    "error": "invalid_payload"
+  },
+  {
+    "id": "audit-48",
+    "api": "Network.Request",
+    "setup": "RPC in flight",
+    "input": "terminate transport",
+    "expected": "one failure and queued work discarded",
+    "environment": "client",
+    "capabilities": [
+      "network.client"
+    ],
+    "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work",
+    "error": "disconnected"
+  },
+  {
+    "id": "audit-49",
+    "api": "Vehicles.Enter",
+    "setup": "two nearby players contend for seat 1",
+    "input": "accept first then process second",
+    "expected": "only first seated",
+    "environment": "server",
+    "capabilities": [
+      "vehicles.control"
+    ],
+    "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work",
+    "error": "conflict"
+  },
+  {
+    "id": "audit-50",
+    "api": "Assets.Load",
+    "setup": "catalog contains incompatible cook ABI",
+    "input": "load wearable",
+    "expected": "no pin or mounted bytes",
+    "environment": "standalone",
+    "capabilities": [
+      "assets.load"
+    ],
+    "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work",
+    "error": "incompatible"
+  },
+  {
+    "id": "audit-51",
+    "api": "Travel.Transfer",
+    "setup": "approved token and missing arrival",
+    "input": "commit transfer",
+    "expected": "source unfrozen and no destination writer",
+    "environment": "server",
+    "capabilities": [
+      "travel.transfer"
+    ],
+    "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work",
+    "error": "blocked"
+  },
+  {
+    "id": "audit-52",
+    "api": "Events.Emit",
+    "setup": "no subscribers",
+    "input": "send 65531 UTF-8 ASCII bytes",
+    "expected": "success with zero deliveries",
+    "environment": "standalone",
+    "capabilities": [
+      "events.emit"
+    ],
+    "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work"
+  },
+  {
+    "id": "audit-53",
+    "api": "Events.Emit",
+    "setup": "no subscribers",
+    "input": "send 65532 UTF-8 ASCII bytes",
+    "expected": "reject before allocating recipient",
+    "environment": "standalone",
+    "capabilities": [
+      "events.emit"
+    ],
+    "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work",
+    "error": "invalid_payload"
+  },
+  {
+    "id": "audit-54",
+    "api": "Events.Emit",
+    "setup": "one registered listener",
+    "input": "send array of 1025 booleans",
+    "expected": "listener skipped",
+    "environment": "standalone",
+    "capabilities": [
+      "events.emit"
+    ],
+    "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work",
+    "error": "invalid_payload"
+  },
+  {
+    "id": "audit-55",
+    "api": "Events.Emit",
+    "setup": "one registered listener",
+    "input": "send 17 nested nonempty containers",
+    "expected": "listener skipped",
+    "environment": "standalone",
+    "capabilities": [
+      "events.emit"
+    ],
+    "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work",
+    "error": "invalid_payload"
+  },
+  {
+    "id": "audit-56",
+    "api": "Timers.SetInterval",
+    "setup": "callback throws at first deadline",
+    "input": "advance two periods",
+    "expected": "one logged exception and no live timer",
+    "environment": "standalone",
+    "capabilities": [
+      "timers"
+    ],
+    "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work"
+  },
+  {
+    "id": "audit-57",
+    "api": "Config.Get",
+    "setup": "server-only rule with integer 3 in server.json",
+    "input": "read game.limit",
+    "expected": "success data 3",
+    "environment": "server",
+    "capabilities": [
+      "config.read"
+    ],
+    "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work"
+  },
+  {
+    "id": "audit-58",
+    "api": "Permissions.Has",
+    "setup": "grant revoked this tick",
+    "input": "check prior actor",
+    "expected": "success data false",
+    "environment": "server",
+    "capabilities": [
+      "permissions.check"
+    ],
+    "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work"
+  },
+  {
+    "id": "audit-59",
+    "api": "Exports.Call",
+    "setup": "handler returns non-result integer",
+    "input": "call quote",
+    "expected": "caller receives sanitized error",
+    "environment": "standalone",
+    "capabilities": [
+      "exports.call"
+    ],
+    "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work",
+    "error": "callback_error"
+  }
+]

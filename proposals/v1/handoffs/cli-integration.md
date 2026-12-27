@@ -1,0 +1,5 @@
+# CLI work order
+
+Retain VERSION, schemas/api.json and lua/library/forma.lua discovery, FORMA_DATA_DIR selection and .forma/forma.lua byte comparison. Preserve sdk install, list, use, info, remove and link. Keep templates on current profile until native evidence. Add an explicit future proposal selector with separate library path and clear warning. Never merge both libraries into one workspace.
+
+Consume [preflight rules](../compatibility/packages.md) in doctor/check with machine-readable diagnostics and a supplied runtime inventory. Warn on dynamic lookups and unknown coverage. Distinguish syntax, metadata, static call scan and native evidence. Update template grant lists and runtime bounds only for chosen profile. Preserve schema 1 strictness, lock reconstruction, split boundaries and frozen installs. Add fixtures for absent runtime, ^0.1 versus 0.2, stale links, unsupported server calls, omitted grants, missing optional module, catalog mismatch and side-by-side SDK selection. Compare generated archive bytes and relocated paths on all three OSes before changing defaults.

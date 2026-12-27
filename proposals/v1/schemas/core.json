@@ -1,0 +1,622 @@
+{
+  "namespaces": {
+    "Events": [
+      {
+        "name": "On",
+        "capability": "events.subscribe",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "event",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaEventCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "quota_exceeded"
+        ],
+        "description": "Listen in registration order. Each notification receives a fresh copy of the emitted value.",
+        "example": "local sub = Forma.Events.On(\"round.end\", function(score) Forma.Log.Info(tostring(score)) end)",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "cleanup": "Remove on Off or stop. Retire one-shot listeners before invocation."
+      },
+      {
+        "name": "Once",
+        "capability": "events.subscribe",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "event",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaEventCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "quota_exceeded"
+        ],
+        "description": "Consume the listener before first invocation. A nested emit cannot invoke it again.",
+        "example": "Forma.Events.Once(\"round.start\", function(_) Forma.Log.Info(\"Ready\") end)",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "cleanup": "Remove on Off or stop. Retire one-shot listeners before invocation."
+      },
+      {
+        "name": "Off",
+        "capability": "events.subscribe",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "subscription",
+            "type": "FormaSubscriptionHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "invalid_handle"
+        ],
+        "description": "Remove an owned event listener immediately. Skip its remaining snapshot entries.",
+        "example": "local sub = Forma.Events.On(\"round.end\",function(_) end) if sub.success then Forma.Events.Off(sub.data) end",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Emit",
+        "capability": "events.emit",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "event",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "payload",
+            "type": "FormaPayload",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEventReport",
+        "errors": [
+          "invalid_payload",
+          "recursion_limit"
+        ],
+        "description": "Dispatch synchronously within this resource and role. Count successful and failed listeners separately.",
+        "example": "local report = Forma.Events.Emit(\"round.end\", 42)",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Exports": [
+      {
+        "name": "Register",
+        "capability": "exports.register",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaExportCallback",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "duplicate_registration",
+          "quota_exceeded"
+        ],
+        "description": "Publish a synchronous handler to declared dependents. Native code supplies the consumer ID.",
+        "example": "Forma.Exports.Register(\"price\",function(caller,sku) if caller==\"demo.store\" and sku==\"cap\" then return {success=true,code=\"ok\",message=\"\",data={price=10}} end return {success=false,code=\"permission_denied\",message=\"No quote\"} end)",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "cleanup": "Remove handler on explicit release or owner stop. Drop queued deliveries to retired generations."
+      },
+      {
+        "name": "Unregister",
+        "capability": "exports.register",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "missing_export"
+        ],
+        "description": "Withdraw this provider's name before the next lookup. Active calls may finish.",
+        "example": "Forma.Exports.Unregister(\"price\")",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Call",
+        "capability": "exports.call",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "provider",
+            "type": "FormaResourceId",
+            "optional": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "payload",
+            "type": "FormaPayload",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "missing_resource",
+          "dependency_failed",
+          "provider_stopped",
+          "missing_export",
+          "invalid_payload",
+          "recursion_limit",
+          "callback_error"
+        ],
+        "description": "Resolve a running direct dependency and relay its validated result by value. Preserve provider failure codes.",
+        "example": "local quote = Forma.Exports.Call(\"shop.catalog\",\"price\",\"cap\")",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Has",
+        "capability": "exports.call",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "provider",
+            "type": "FormaResourceId",
+            "optional": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "boolean",
+        "errors": [],
+        "description": "Return false for missing, invisible or stopped providers. Recheck at call time.",
+        "example": "if Forma.Exports.Has(\"shop.catalog\",\"price\").data then Forma.Log.Info(\"Catalog online\") end",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Timers": [
+      {
+        "name": "SetTimeout",
+        "capability": "timers",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "delayMs",
+            "type": "integer",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaTimerCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTimerHandle",
+        "errors": [
+          "quota_exceeded"
+        ],
+        "description": "Schedule one callback on the first eligible tick. Retire the handle before invocation.",
+        "example": "local alarm = Forma.Timers.SetTimeout(500, function(_) Forma.Log.Info(\"Go\") end)",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "cleanup": "Cancel on Clear, callback failure, map transition or stop. Expire one-shots before dispatch."
+      },
+      {
+        "name": "SetInterval",
+        "capability": "timers",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "intervalMs",
+            "type": "integer",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaTimerCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTimerHandle",
+        "errors": [
+          "quota_exceeded"
+        ],
+        "description": "Repeat on fixed deadlines. Coalesce missed periods into one invocation.",
+        "example": "local clock = Forma.Timers.SetInterval(1000, function(_) Forma.Log.Info(\"Tick\") end)",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "cleanup": "Cancel on Clear, callback failure, map transition or stop. Expire one-shots before dispatch."
+      },
+      {
+        "name": "Clear",
+        "capability": "timers",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "timer",
+            "type": "FormaTimerHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "invalid_handle"
+        ],
+        "description": "Invalidate a live owned timer and suppress later firings. Allow the current frame to finish.",
+        "example": "local clock = Forma.Timers.SetInterval(1000,function(_) end) if clock.success then Forma.Timers.Clear(clock.data) end",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "IsActive",
+        "capability": "timers",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "timer",
+            "type": "FormaTimerHandle",
+            "optional": false
+          }
+        ],
+        "returns": "boolean",
+        "errors": [],
+        "description": "Report whether this state can still receive a firing. Expired or foreign timer tokens return false.",
+        "example": "local alarm = Forma.Timers.SetTimeout(100,function(_) end) if alarm.success then local live = Forma.Timers.IsActive(alarm.data) end",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Config": [
+      {
+        "name": "Get",
+        "capability": "config.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "fallback",
+            "type": "FormaPayload",
+            "optional": true,
+            "default": null
+          }
+        ],
+        "returns": "FormaPayload",
+        "errors": [
+          "missing_key",
+          "type_mismatch",
+          "invalid_payload"
+        ],
+        "description": "Read a dotted path from the immutable startup snapshot. Copy the fallback only when absent and visible.",
+        "example": "local limit = Forma.Config.Get(\"game.limit\",10)",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Has",
+        "capability": "config.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "boolean",
+        "errors": [],
+        "description": "Test visible snapshot membership. A stored false still counts as present.",
+        "example": "if Forma.Config.Has(\"game.limit\").data then Forma.Log.Info(\"Configured\") end",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Permissions": [
+      {
+        "name": "Has",
+        "capability": "permissions.check",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "permission",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": true,
+            "default": null
+          }
+        ],
+        "returns": "boolean",
+        "errors": [],
+        "description": "Evaluate gameplay permission for the current actor or an authorized subject. Deny unknown grants and missing providers.",
+        "example": "local canBuild = Forma.Permissions.Has(\"world.build\")",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Runtime": [
+      {
+        "name": "GetInfo",
+        "capability": "runtime.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [],
+        "returns": "FormaRuntimeInfo",
+        "errors": [],
+        "description": "Return host mode, effective role, runtime version and installed feature versions. Shared scripts inherit the executing role.",
+        "example": "local host = Forma.Runtime.GetInfo()",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "HasCapability",
+        "capability": "runtime.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "boolean",
+        "errors": [],
+        "description": "Check the effective grant in this state. Unknown names return false.",
+        "example": "local allowed = Forma.Runtime.HasCapability(\"events.emit\")",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Tasks": [
+      {
+        "name": "Cancel",
+        "capability": "tasks",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "task",
+            "type": "FormaTaskHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "invalid_handle",
+          "already_committed"
+        ],
+        "description": "Request cancellation before commit. Complete accepted cancellation once with cancelled.",
+        "example": "Forma.Tasks.Cancel(pending.data)",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Localization": [
+      {
+        "name": "Get",
+        "capability": "localization.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "string",
+        "errors": [
+          "missing_key"
+        ],
+        "description": "Look up a resource string in active locale then English. Return plain text without interpolation.",
+        "example": "local title = Forma.Localization.Get(\"menu.start\")",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Debug": [
+      {
+        "name": "Trace",
+        "capability": "debug.trace",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "label",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "type": "FormaPayload",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "invalid_payload"
+        ],
+        "description": "Append a copied value to the development trace ring. Disabled on production hosts.",
+        "example": "Forma.Debug.Trace(\"round.score\",42)",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ]
+  }
+}

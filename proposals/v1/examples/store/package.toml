@@ -1,0 +1,19 @@
+schema = 1
+[package]
+id = "demo.store"
+name = "Store"
+type = "resource"
+version = "1.0.0"
+runtime = "^0.7.0"
+capabilities = ["exports.call", "interactions.register", "maps.read", "network.client", "network.receive", "network.server", "notifications.show", "permissions.check", "webui.create", "webui.message"]
+
+[scripts]
+client = ["client/main.lua"]
+server = ["server/main.lua"]
+
+[dependencies]
+"demo.inventory" = "^1.0.0"
+"demo.economy" = "^1.0.0"
+
+[distribution]
+client = ["ui/shop.html", "ui/shop.js"]

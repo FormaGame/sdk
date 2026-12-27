@@ -1,0 +1,7 @@
+{
+  "instances": ["network"],
+  "admission": ["network"],
+  "identity": ["network"],
+  "travel": ["admission", "identity"],
+  "voice": ["network"]
+}

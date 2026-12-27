@@ -1,0 +1,87 @@
+{
+  "namespaces": {
+    "Log": [
+      {
+        "name": "Write",
+        "capability": "log",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "fields",
+            "type": "table<string,FormaPayload>",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "invalid_payload",
+          "quota_exceeded"
+        ],
+        "description": "Write an info record with copied object fields. Host adds resource ID and timestamp outside user fields.",
+        "example": "Forma.Log.Write(\"Joined\",{count=2})",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Resources": [
+      {
+        "name": "GetDependencies",
+        "capability": "resources",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [],
+        "returns": "FormaResourceId[]",
+        "errors": [],
+        "description": "List direct locked IDs in byte order including graph-only bundles.",
+        "example": "local needed = Forma.Resources.GetDependencies()",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Commands": [
+      {
+        "name": "Suggest",
+        "capability": "commands",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "prefix",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "string[]",
+        "errors": [],
+        "description": "Return at most twenty authorized matching paths in byte order without invoking handlers.",
+        "example": "local paths = Forma.Commands.Suggest(\"shop \")",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ]
+  }
+}

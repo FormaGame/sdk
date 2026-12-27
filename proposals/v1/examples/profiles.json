@@ -1,0 +1,12 @@
+{
+  "roles": {
+    "19-multiplayer.lua": "client",
+    "19-server.lua": "server",
+    "24-travel.lua": "server"
+  },
+  "packages": {
+    "hunt": {"client": "standalone"},
+    "store": {"client": "client", "server": "server"},
+    "airport": {"client": "client", "server": "server"}
+  }
+}

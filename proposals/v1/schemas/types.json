@@ -1,0 +1,266 @@
+{
+  "types": {
+    "FormaVector2": {
+      "x": "number",
+      "y": "number"
+    },
+    "FormaVector4": {
+      "x": "number",
+      "y": "number",
+      "z": "number",
+      "w": "number"
+    },
+    "FormaRotation": {
+      "pitch": "number",
+      "yaw": "number",
+      "roll": "number"
+    },
+    "FormaTransform": {
+      "position": "FormaVector3",
+      "rotation": "FormaRotation",
+      "scale": "FormaVector3"
+    },
+    "FormaColor": {
+      "r": "number",
+      "g": "number",
+      "b": "number",
+      "a": "number"
+    },
+    "FormaBounds": {
+      "min": "FormaVector3",
+      "max": "FormaVector3"
+    },
+    "FormaRaycastHit": {
+      "point": "FormaVector3",
+      "normal": "FormaVector3",
+      "distance": "number",
+      "entity?": "FormaEntityId"
+    },
+    "FormaError": {
+      "code": "string",
+      "message": "string"
+    },
+    "FormaPlayerInfo": {
+      "id": "FormaPlayerId",
+      "name": "string",
+      "character?": "FormaCharacterId",
+      "transform": "FormaTransform",
+      "velocity": "FormaVector3"
+    },
+    "FormaCharacterInfo": {
+      "id": "FormaCharacterId",
+      "name": "string",
+      "body": "FormaAssetId",
+      "sliders": "table<string,number>",
+      "slots": "table<string,FormaAssetId>"
+    },
+    "FormaBodySchema": {
+      "ranges": "table<string,FormaVector2>",
+      "slots": "string[]"
+    },
+    "FormaEntityInfo": {
+      "id": "FormaEntityId",
+      "asset": "FormaAssetId",
+      "owner": "FormaResourceId",
+      "transform": "FormaTransform"
+    },
+    "FormaLocation": {
+      "id": "string",
+      "semantic": "string",
+      "transform": "FormaTransform",
+      "entity?": "FormaEntityId"
+    },
+    "FormaWorldInfo": {
+      "map": "FormaMapId",
+      "epoch": "integer",
+      "time": "number",
+      "weather": "string"
+    },
+    "FormaMapInfo": {
+      "id": "FormaMapId",
+      "title": "string",
+      "tags": "string[]",
+      "revision": "string"
+    },
+    "FormaInteractionContext": {
+      "player": "FormaPlayerId",
+      "phase": "FormaPhase",
+      "target": "FormaEntityId"
+    },
+    "FormaVehicleSeat": {
+      "index": "integer",
+      "state": "FormaSeatState",
+      "player?": "FormaPlayerId"
+    },
+    "FormaVehicleState": {
+      "seats": "FormaVehicleSeat[]",
+      "speed": "number",
+      "engine": "boolean"
+    },
+    "FormaDamageInfo": {
+      "target": "FormaEntityId",
+      "amount": "number",
+      "source?": "FormaPlayerId",
+      "weapon?": "FormaAssetId"
+    },
+    "FormaScreenPoint": {
+      "pixel": "FormaVector2",
+      "visible": "boolean"
+    },
+    "FormaNetworkContext": {
+      "sender?": "FormaPlayerId",
+      "requestId": "string"
+    },
+    "FormaServerInfo": {
+      "id": "string",
+      "name": "string",
+      "capacity": "integer",
+      "online": "integer"
+    },
+    "FormaSessionInfo": {
+      "id": "string",
+      "mode": "FormaMode",
+      "active": "boolean"
+    },
+    "FormaTicket": {
+      "status": "FormaAdmission",
+      "token?": "string",
+      "position?": "integer"
+    },
+    "FormaRecord": {
+      "value": "FormaPayload",
+      "revision": "integer"
+    },
+    "FormaKey": {
+      "scope": "FormaScope",
+      "subject?": "string",
+      "name": "string"
+    },
+    "FormaWrite": {
+      "key": "FormaKey",
+      "revision": "integer",
+      "value": "FormaPayload"
+    },
+    "FormaResponse": {
+      "status": "integer",
+      "body": "string"
+    },
+    "FormaRuntimeInfo": {
+      "version": "string",
+      "mode": "FormaMode",
+      "features": "table<string,string>",
+      "role": "FormaRole"
+    },
+    "FormaConfigRule": {
+      "kind": "string",
+      "fallback?": "FormaPayload",
+      "serverOnly?": "boolean"
+    },
+    "FormaAction": {
+      "keyboard": "string",
+      "gamepad": "string"
+    },
+    "FormaSchema": {
+      "fields": "table<string,FormaFieldKind>"
+    },
+    "FormaAssetInfo": {
+      "id": "FormaAssetId",
+      "kind": "string",
+      "version": "string"
+    },
+    "FormaEventReport": {
+      "delivered": "integer",
+      "failed": "integer"
+    }
+  },
+  "aliases": {
+    "FormaPlayerId": "string",
+    "FormaCharacterId": "string",
+    "FormaEntityId": "string",
+    "FormaAssetId": "string",
+    "FormaMapId": "string",
+    "FormaResourceId": "string",
+    "FormaPayload": "string|boolean|number|table",
+    "FormaDestination": "string"
+  },
+  "enums": {
+    "FormaMode": [
+      "standalone",
+      "listen",
+      "dedicated",
+      "remote"
+    ],
+    "FormaMovementMode": [
+      "walk",
+      "swim",
+      "fly",
+      "locked"
+    ],
+    "FormaPhase": [
+      "begin",
+      "complete",
+      "cancel"
+    ],
+    "FormaScope": [
+      "resource",
+      "player",
+      "character"
+    ],
+    "FormaSeatState": [
+      "available",
+      "reserved",
+      "occupied"
+    ],
+    "FormaAdmission": [
+      "approved",
+      "queued",
+      "denied"
+    ],
+    "FormaInputPhase": [
+      "pressed",
+      "released",
+      "axis"
+    ],
+    "FormaRole": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "FormaFieldKind": [
+      "string",
+      "integer",
+      "number",
+      "boolean"
+    ]
+  },
+  "handles": [
+    "FormaSubscriptionHandle",
+    "FormaTimerHandle",
+    "FormaTaskHandle",
+    "FormaEntityHandle",
+    "FormaPlayerHandle",
+    "FormaInteractionHandle",
+    "FormaUIHandle",
+    "FormaCameraHandle",
+    "FormaAssetHandle",
+    "FormaSoundHandle",
+    "FormaTextureHandle",
+    "FormaSecretHandle",
+    "FormaInstanceHandle"
+  ],
+  "callbacks": {
+    "FormaEventCallback": "fun(payload: FormaPayload)",
+    "FormaExportCallback": "fun(consumer: FormaResourceId, payload: FormaPayload): FormaResult",
+    "FormaTimerCallback": "fun(timer: FormaTimerHandle)",
+    "FormaTaskCallback": "fun(result: FormaResult)",
+    "FormaInputCallback": "fun(phase: FormaInputPhase, value: number)",
+    "FormaInteractionCallback": "fun(context: FormaInteractionContext): FormaResult",
+    "FormaZoneCallback": "fun(player: FormaPlayerId, inside: boolean)",
+    "FormaDamageCallback": "fun(hit: FormaDamageInfo)",
+    "FormaMessageCallback": "fun(context: FormaNetworkContext, payload: FormaPayload): FormaResult",
+    "FormaUICallback": "fun(payload: FormaPayload): FormaResult",
+    "FormaConnectionCallback": "fun(player: FormaPlayerId, connected: boolean)",
+    "FormaStateCallback": "fun(key: string, value: FormaPayload)",
+    "FormaSessionCallback": "fun(session: FormaSessionInfo)"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "namespaces": {
+    "Assets": [
+      {
+        "name": "GetInfo",
+        "capability": "assets.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaAssetInfo",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Read resolved type and cooked compatibility version without loading the asset.",
+        "example": "local kind = Forma.Assets.GetInfo(\"demo.cap\")",
+        "milestone": "0.9.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Load",
+        "capability": "assets.load",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "incompatible",
+          "not_found",
+          "quota_exceeded"
+        ],
+        "description": "Resolve declared dependencies and asynchronously pin a matching cooked asset. Return one AssetHandle.",
+        "example": "Forma.Assets.Load(\"demo.cap\",\"wearable\",function(r) if r.success then Forma.Log.Info(\"Pinned\") end end)",
+        "milestone": "0.9.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaAssetHandle",
+        "cleanup": "Cancel pending load on stop. Release completed pins on Unload or stop after live dependents finish."
+      },
+      {
+        "name": "Unload",
+        "capability": "assets.load",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "asset",
+            "type": "FormaAssetHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "invalid_handle"
+        ],
+        "description": "Release one caller pin. Live instances retain internal references until destroyed.",
+        "example": "Forma.Assets.Unload(pin)",
+        "milestone": "0.9.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ]
+  }
+}

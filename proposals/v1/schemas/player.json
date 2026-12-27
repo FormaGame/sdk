@@ -1,0 +1,631 @@
+{
+  "namespaces": {
+    "Player": [
+      {
+        "name": "GetLocal",
+        "capability": "player.read",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [],
+        "returns": "FormaPlayerHandle",
+        "errors": [
+          "unavailable"
+        ],
+        "description": "Resolve the primary local participant after login. The token expires at disconnect.",
+        "example": "local me = Forma.Player.GetLocal()",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "ownership": "host owns participant, caller owns lookup token",
+        "cleanup": "Invalidate on disconnect, instance exit or stop."
+      },
+      {
+        "name": "GetInfo",
+        "capability": "player.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaPlayerInfo",
+        "errors": [
+          "invalid_handle",
+          "unavailable"
+        ],
+        "description": "Snapshot identity and current pawn pose. Fail while the pawn is absent.",
+        "example": "local info = Forma.Player.GetInfo(me.data)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "RequestTeleport",
+        "capability": "player.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false
+          },
+          {
+            "name": "target",
+            "type": "FormaTransform",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "invalid_handle",
+          "blocked"
+        ],
+        "description": "Move the authoritative pawn only to a loaded collision-free pose in this instance. Clear velocity.",
+        "example": "Forma.Player.RequestTeleport(player, spawn.transform)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Players": [
+      {
+        "name": "List",
+        "capability": "player.read",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [],
+        "returns": "FormaPlayerId[]",
+        "errors": [],
+        "description": "List connected IDs in join order for this instance. Exclude queued connections.",
+        "example": "local roster = Forma.Players.List()",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Find",
+        "capability": "player.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "FormaPlayerId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaPlayerHandle",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Resolve an online visible participant within this instance. Clients see only replicated peers.",
+        "example": "local peer = Forma.Players.Find(id)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "ownership": "host owns participant, caller owns lookup token",
+        "cleanup": "Invalidate on disconnect, instance exit or stop."
+      }
+    ],
+    "Character": [
+      {
+        "name": "Select",
+        "capability": "character.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false
+          },
+          {
+            "name": "id",
+            "type": "FormaCharacterId",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Verify roster ownership and load saved character. Commit by replacing the pawn atomically and return CharacterInfo.",
+        "example": "Forma.Character.Select(player,id,function(r) if r.success then Forma.Log.Info(\"Selected\") end end)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaCharacterInfo"
+      },
+      {
+        "name": "Get",
+        "capability": "character.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaCharacterInfo",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Copy the selected public appearance and clothing. Exclude private account fields.",
+        "example": "local avatar = Forma.Character.Get(player)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Appearance": [
+      {
+        "name": "GetSchema",
+        "capability": "appearance.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "body",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaBodySchema",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Return allowed slider names with inclusive min and max plus supported slots for this body.",
+        "example": "local limits = Forma.Appearance.GetSchema(avatar.data.body)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Set",
+        "capability": "appearance.edit",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false
+          },
+          {
+            "name": "values",
+            "type": "table<string,number>",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible"
+        ],
+        "description": "Patch named sliders together after validating all ranges. Replicate only committed appearance.",
+        "example": "Forma.Appearance.Set(player,{height=0.5})",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Clothing": [
+      {
+        "name": "IsCompatible",
+        "capability": "clothing.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "body",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "slot",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "wearable",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "boolean",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Check skeleton, rig and slot tags against cooked metadata. Ownership is checked on equip.",
+        "example": "local fits = Forma.Clothing.IsCompatible(body,\"head\",\"demo.cap\")",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Equip",
+        "capability": "clothing.edit",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false
+          },
+          {
+            "name": "slot",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "wearable",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible",
+          "not_owned"
+        ],
+        "description": "Require authoritative entitlement and compatibility. Replace one slot and replicate the resulting outfit.",
+        "example": "Forma.Clothing.Equip(player,\"head\",\"demo.cap\")",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Animation": [
+      {
+        "name": "Play",
+        "capability": "animation.play",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false
+          },
+          {
+            "name": "clip",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "incompatible"
+        ],
+        "description": "Play one compatible cosmetic clip without root motion. Restore prior pose on completion or cancellation.",
+        "example": "local dance = Forma.Animation.Play(player,\"demo.wave\",function(_) end)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "nil"
+      }
+    ],
+    "Movement": [
+      {
+        "name": "SetMode",
+        "capability": "movement.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false
+          },
+          {
+            "name": "mode",
+            "type": "FormaMovementMode",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "blocked",
+          "conflict"
+        ],
+        "description": "Set the authoritative movement constraint. Locked suppresses locomotion until changed or released.",
+        "example": "Forma.Movement.SetMode(player,\"locked\")",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Health": [
+      {
+        "name": "Get",
+        "capability": "health.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false
+          }
+        ],
+        "returns": "number",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Read latest replicated health in points from zero to one hundred.",
+        "example": "local hp = Forma.Health.Get(player)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Set",
+        "capability": "health.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false
+          },
+          {
+            "name": "points",
+            "type": "number",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "invalid_arguments"
+        ],
+        "description": "Replace health within inclusive bounds. Zero alone does not trigger respawn.",
+        "example": "Forma.Health.Set(player,100)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Input": [
+      {
+        "name": "Register",
+        "capability": "input.bind",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "defaults",
+            "type": "FormaAction",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaInputCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "duplicate_registration"
+        ],
+        "description": "Register a resource action with keyboard and controller defaults. Respect user overrides and focus.",
+        "example": "local jump = Forma.Input.Register(\"jump\",{keyboard=\"Space\",gamepad=\"South\"},function(phase,value) end)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Rebind",
+        "capability": "input.bind",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "binding",
+            "type": "FormaAction",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "conflict"
+        ],
+        "description": "Save both device mappings for this local profile after checking reserved shortcuts.",
+        "example": "Forma.Input.Rebind(\"jump\",{keyboard=\"J\",gamepad=\"South\"})",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Camera": [
+      {
+        "name": "Create",
+        "capability": "camera.control",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "pose",
+            "type": "FormaTransform",
+            "optional": false
+          },
+          {
+            "name": "fov",
+            "type": "number",
+            "optional": false
+          }
+        ],
+        "returns": "FormaCameraHandle",
+        "errors": [
+          "quota_exceeded"
+        ],
+        "description": "Allocate an inactive view with horizontal field of view strictly between 1 and 179 degrees.",
+        "example": "local view = Forma.Camera.Create(pose,70)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Blend",
+        "capability": "camera.control",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "camera",
+            "type": "FormaCameraHandle",
+            "optional": false
+          },
+          {
+            "name": "durationMs",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "conflict"
+        ],
+        "description": "Push the view above the gameplay camera and interpolate from the current pose over the duration.",
+        "example": "Forma.Camera.Blend(view.data,300)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Restore",
+        "capability": "camera.control",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "camera",
+            "type": "FormaCameraHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "invalid_handle"
+        ],
+        "description": "Release the owned view and reveal the most recent surviving view when active.",
+        "example": "Forma.Camera.Restore(view.data)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ]
+  }
+}

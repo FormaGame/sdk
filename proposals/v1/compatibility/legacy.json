@@ -1,0 +1,108 @@
+{
+  "Log.Info": {
+    "example": "Forma.Log.Info(\"Ready\")",
+    "errors": [],
+    "nativeStatus": "pending",
+    "behaviour": "Append UTF-8 plain text tagged with the owning package and info severity. Ignore formatting tokens and return nil."
+  },
+  "Log.Warn": {
+    "example": "Forma.Log.Warn(\"Missing anchor\")",
+    "errors": [],
+    "nativeStatus": "pending",
+    "behaviour": "Append plain text at warning severity without changing resource state. Never interpolate the message."
+  },
+  "Log.Error": {
+    "example": "Forma.Log.Error(\"Startup failed\")",
+    "errors": [],
+    "nativeStatus": "pending",
+    "behaviour": "Append an error diagnostic and return nil. Logging does not throw or abort startup."
+  },
+  "Commands.Register": {
+    "example": "local result = Forma.Commands.Register(\"hello\",{description=\"Greet\",execute=function(ctx) return {success=true,code=\"ok\",message=ctx.resource} end})",
+    "errors": [
+      "duplicate_command",
+      "invalid_arguments",
+      "permission_denied",
+      "unavailable",
+      "resource_stopping",
+      "budget_exceeded",
+      "unsupported_environment",
+      "quota_exceeded"
+    ],
+    "nativeStatus": "pending",
+    "behaviour": "Validate the entire command tree before publishing a unique lowercase root. Roll back the whole tree on an invalid leaf."
+  },
+  "Commands.Unregister": {
+    "example": "local result = Forma.Commands.Unregister(\"hello\")",
+    "errors": [
+      "unknown_command",
+      "permission_denied",
+      "unavailable",
+      "resource_stopping",
+      "budget_exceeded",
+      "unsupported_environment"
+    ],
+    "nativeStatus": "pending",
+    "behaviour": "Remove a caller-owned root and its subcommands. A running handler finishes. Foreign roots return permission_denied."
+  },
+  "Commands.Execute": {
+    "example": "local result = Forma.Commands.Execute(\"example add\",{5,10})",
+    "errors": [
+      "unknown_command",
+      "invalid_arguments",
+      "error",
+      "permission_denied",
+      "unavailable",
+      "resource_stopping",
+      "budget_exceeded",
+      "unsupported_environment",
+      "recursion_limit"
+    ],
+    "nativeStatus": "pending",
+    "behaviour": "Resolve the complete path, bind positional arguments and check actor permissions. Invoke the leaf under its owner and return one validated result. Exceptions become error."
+  },
+  "Resources.GetCurrent": {
+    "example": "local result = Forma.Resources.GetCurrent()",
+    "errors": [],
+    "nativeStatus": "pending",
+    "behaviour": "Copy the package ID, display name, SemVer and active script category. Callback code retains its registration category."
+  },
+  "Resources.GetState": {
+    "example": "local result = Forma.Resources.GetState(\"demo.shop\")",
+    "errors": [],
+    "nativeStatus": "pending",
+    "behaviour": "Read the last committed state by exact ID in this role. Unknown IDs yield nil without loading anything."
+  },
+  "Resources.IsRunning": {
+    "example": "local result = Forma.Resources.IsRunning(\"demo.shop\")",
+    "errors": [],
+    "nativeStatus": "pending",
+    "behaviour": "Return true only in running state. Absent, starting and stopping resources yield false."
+  },
+  "Resources.OnStart": {
+    "example": "local result = Forma.Resources.OnStart(function() Forma.Log.Info(\"Ready\") end)",
+    "errors": [
+      "permission_denied",
+      "unavailable",
+      "resource_stopping",
+      "budget_exceeded",
+      "unsupported_environment",
+      "quota_exceeded"
+    ],
+    "nativeStatus": "pending",
+    "behaviour": "Register during initialization. Notify once in registration order after scripts succeed, before queued work."
+  },
+  "Resources.OnStop": {
+    "example": "local result = Forma.Resources.OnStop(function() Forma.Log.Info(\"Stopping\") end)",
+    "errors": [
+      "permission_denied",
+      "unavailable",
+      "resource_stopping",
+      "budget_exceeded",
+      "unsupported_environment",
+      "quota_exceeded"
+    ],
+    "nativeStatus": "pending",
+    "behaviour": "Register during initialization. Notify once in reverse order before teardown only if the state reached running."
+  }
+}

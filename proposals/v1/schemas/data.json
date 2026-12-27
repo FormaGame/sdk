@@ -1,0 +1,378 @@
+{
+  "namespaces": {
+    "Storage": [
+      {
+        "name": "Read",
+        "capability": "storage.read",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "FormaKey",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "missing_key"
+        ],
+        "description": "Read a committed record and revision asynchronously. Missing keys have implicit revision zero.",
+        "example": "Forma.Storage.Read(key,function(r) if r.success then Forma.Log.Info(tostring(r.data.revision)) end end)",
+        "milestone": "0.6.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaRecord"
+      },
+      {
+        "name": "Write",
+        "capability": "storage.write",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "write",
+            "type": "FormaWrite",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "conflict"
+        ],
+        "description": "Compare the expected revision and replace the value atomically. Return the new record.",
+        "example": "Forma.Storage.Write({key=key,revision=0,value=1},function(r) if not r.success then Forma.Log.Warn(r.code) end end)",
+        "milestone": "0.6.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaRecord"
+      },
+      {
+        "name": "Transaction",
+        "capability": "storage.write",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "writes",
+            "type": "FormaWrite[]",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "conflict"
+        ],
+        "description": "Commit distinct keys in this partition together if every revision matches. Return new records in input order.",
+        "example": "Forma.Storage.Transaction(changes,function(r) if r.success then Forma.Log.Info(\"Committed\") end end)",
+        "milestone": "0.6.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaRecord[]"
+      },
+      {
+        "name": "Migrate",
+        "capability": "storage.migrate",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "version",
+            "type": "integer",
+            "optional": false
+          },
+          {
+            "name": "writes",
+            "type": "FormaWrite[]",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "conflict"
+        ],
+        "description": "Advance the partition schema by exactly one with conditional writes under an exclusive migration lock.",
+        "example": "Forma.Storage.Migrate(2,changes,function(r) if r.success then Forma.Log.Info(\"Upgraded\") end end)",
+        "milestone": "0.6.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "nil"
+      }
+    ],
+    "Database": [
+      {
+        "name": "Execute",
+        "capability": "database.execute",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "statement",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "arguments",
+            "type": "FormaPayload",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "conflict"
+        ],
+        "description": "Bind named values to an operator-approved prepared transaction. Return an array of row maps without credentials.",
+        "example": "Forma.Database.Execute(\"scores.top\",{limit=5},function(r) if r.success then Forma.Log.Info(\"Loaded\") end end)",
+        "milestone": "0.6.0",
+        "feature": "database",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "table[]"
+      }
+    ],
+    "Files": [
+      {
+        "name": "Read",
+        "capability": "files.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "path",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Read bounded UTF-8 text below private data storage for the current role.",
+        "example": "Forma.Files.Read(\"notes.txt\",function(r) if r.success then Forma.Log.Info(r.data) end end)",
+        "milestone": "0.6.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "string"
+      },
+      {
+        "name": "Write",
+        "capability": "files.write",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "path",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "quota_exceeded"
+        ],
+        "description": "Atomically replace private text via a same-directory temporary file. Retain old data on failure.",
+        "example": "Forma.Files.Write(\"notes.txt\",\"ready\",function(_) end)",
+        "milestone": "0.6.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "nil"
+      }
+    ],
+    "Secrets": [
+      {
+        "name": "Get",
+        "capability": "secrets.read",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSecretHandle",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Resolve an operator vault binding to a non-readable endpoint-scoped credential token.",
+        "example": "local auth = Forma.Secrets.Get(\"catalog\")",
+        "milestone": "0.6.0",
+        "feature": "vault",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "HTTP": [
+      {
+        "name": "Request",
+        "capability": "http.request",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "endpoint",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "body",
+            "type": "FormaPayload",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          },
+          {
+            "name": "secret",
+            "type": "FormaSecretHandle",
+            "optional": true,
+            "default": null
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "timeout",
+          "blocked"
+        ],
+        "description": "POST a JSON value to a configured HTTPS endpoint. Return status and bounded response text even for HTTP errors.",
+        "example": "Forma.HTTP.Request(\"catalog\",{sku=\"hat\"},function(r) if r.success then Forma.Log.Info(tostring(r.data.status)) end end,auth.data)",
+        "milestone": "0.6.0",
+        "feature": "http",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaResponse"
+      }
+    ],
+    "JSON": [
+      {
+        "name": "Encode",
+        "capability": "json.encode",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "value",
+            "type": "FormaPayload",
+            "optional": false
+          }
+        ],
+        "returns": "string",
+        "errors": [
+          "invalid_payload"
+        ],
+        "description": "Encode a transferable value as compact UTF-8 JSON with sorted object keys.",
+        "example": "local text = Forma.JSON.Encode({coins=3})",
+        "milestone": "0.6.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Decode",
+        "capability": "json.decode",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "text",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaPayload",
+        "errors": [
+          "invalid_payload"
+        ],
+        "description": "Parse one JSON value with duplicate-key rejection and portable value limits.",
+        "example": "local record = Forma.JSON.Decode('{\"coins\":3}')",
+        "milestone": "0.6.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "post": "(topic: string, payload: Payload): void",
+  "request": "(topic: string, payload: Payload): Promise<Result>",
+  "on": "(topic: string, listener: (payload: Payload) => void): () => void",
+  "handle": "(topic: string, listener: (payload: Payload) => Result | Promise<Result>): () => void"
+}

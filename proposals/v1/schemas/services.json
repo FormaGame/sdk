@@ -1,0 +1,266 @@
+{
+  "namespaces": {
+    "Voice": [
+      {
+        "name": "SetProximity",
+        "capability": "voice.control",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "metres",
+            "type": "number",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "invalid_arguments"
+        ],
+        "description": "Set an instance distance cap from zero to 100 metres. Zero disables proximity transmission.",
+        "example": "Forma.Voice.SetProximity(15)",
+        "milestone": "0.11.0",
+        "feature": "voice",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "SetChannel",
+        "capability": "voice.control",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "channel",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "disconnected"
+        ],
+        "description": "Move the participant to one authorized instance channel. Preserve mute, block and consent settings.",
+        "example": "Forma.Voice.SetChannel(id,\"team.blue\")",
+        "milestone": "0.11.0",
+        "feature": "voice",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Identity": [
+      {
+        "name": "Resolve",
+        "capability": "identity.read",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          }
+        ],
+        "returns": "string",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Resolve a connected participant to a publisher-scoped opaque account ID without personal profile data.",
+        "example": "local account = Forma.Identity.Resolve(id)",
+        "milestone": "0.11.0",
+        "feature": "identity",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Connections": [
+      {
+        "name": "IsAllowed",
+        "capability": "connections.admit",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "destination",
+            "type": "FormaDestination",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "timeout"
+        ],
+        "description": "Ask destination policy for a whitelist decision. Return boolean and fail closed when unavailable.",
+        "example": "Forma.Connections.IsAllowed(id,\"north\",function(r) if r.data then Forma.Log.Info(\"Allowed\") end end)",
+        "milestone": "0.11.0",
+        "feature": "admission",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "boolean"
+      },
+      {
+        "name": "Request",
+        "capability": "connections.admit",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "destination",
+            "type": "FormaDestination",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "timeout"
+        ],
+        "description": "Poll or create an admission ticket for this session and destination. Queued tickets include a positive position, approvals a single-use token and denials neither.",
+        "example": "Forma.Connections.Request(id,\"north\",function(r) if r.success then Forma.Log.Info(r.data.status) end end)",
+        "milestone": "0.11.0",
+        "feature": "admission",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaTicket"
+      },
+      {
+        "name": "Decide",
+        "capability": "connections.admit",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "allow",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "conflict"
+        ],
+        "description": "Resolve a pending inbound admission once subject to mandatory host policy and capacity.",
+        "example": "Forma.Connections.Decide(request,false)",
+        "milestone": "0.11.0",
+        "feature": "admission",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "OnRequest",
+        "capability": "connections.admit",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "callback",
+            "type": "FormaMessageCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [],
+        "description": "Deliver an authenticated inbound admission request with requestId, candidate sender and destination payload. Use Decide before deadline.",
+        "example": "local sub = Forma.Connections.OnRequest(function(ctx,p) return Forma.Connections.Decide(ctx.requestId,false) end)",
+        "milestone": "0.11.0",
+        "feature": "admission",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Travel": [
+      {
+        "name": "Transfer",
+        "capability": "travel.transfer",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "character",
+            "type": "FormaCharacterId",
+            "optional": false
+          },
+          {
+            "name": "token",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "arrival",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "timeout",
+          "conflict",
+          "blocked",
+          "disconnected"
+        ],
+        "description": "Redeem a bound ticket and transfer the active character to a destination semantic anchor. Release source authority only on durable commit.",
+        "example": "Forma.Travel.Transfer(id,character,token,\"airport.arrival\",function(r) Forma.Log.Info(r.code) end)",
+        "milestone": "0.11.0",
+        "feature": "travel",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "nil"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+# Native sequence
+
+Start with [0.2](windows-runtime-v0.2.md). Attach contract hash, commit, runtime version, active feature versions and role to each native test artifact. Return binding inventories to SDK maintainers with per-call deviations. Never derive verification from LuaLS.
+
+Before world APIs, prototype independent server states, host-authority routing, game-thread dispatch and cooked catalog mounting using throwaway test content. Gate player controls on remote denial tests. Add ID generations and streaming invalidation before interactions. Run camera, UI focus and WebUI teardown during travel. Verify durable transactions under interruption before allowing purchases. Require network schema negotiation and duplicate suppression before multi-peer play. Register optional modules only after version checks. External assets need platform ABI and integrity evidence. Benchmark release builds against the [roadmap](../ROADMAP.md) at every gate. Return failures and measurements even when implementation remains partial.

@@ -1,0 +1,4118 @@
+{
+  "counts": {
+    "namespaces": 66,
+    "types": 142,
+    "handles": 13,
+    "aliases": 9,
+    "enums": 13,
+    "callbacks": 35,
+    "capabilities": 88,
+    "functions": 148,
+    "snippets": 148,
+    "examples": 31,
+    "fixtures": 59,
+    "milestone": {
+      "0.1.0": 11,
+      "0.2.0": 23,
+      "0.9.0": 3,
+      "0.6.0": 11,
+      "0.8.0": 19,
+      "0.7.0": 14,
+      "0.3.0": 21,
+      "0.11.0": 8,
+      "0.5.0": 17,
+      "0.4.0": 21
+    },
+    "nativeStatus": {
+      "pending": 148
+    },
+    "status": {
+      "stable": 11,
+      "proposed": 137
+    },
+    "environments": {
+      "standalone": 128,
+      "client": 94,
+      "server": 114
+    },
+    "existingBindings": 0,
+    "missingEvidence": 148,
+    "mismatchCount": 0,
+    "verifiedBindings": 0,
+    "missingBindings": null,
+    "confirmedUnavailable": 0,
+    "mismatches": {}
+  },
+  "functions": {
+    "AI.Move": {
+      "milestone": "0.8.0",
+      "capability": "ai.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "ai",
+          "core"
+        ],
+        "server": [
+          "ai",
+          "core",
+          "network"
+        ]
+      }
+    },
+    "AI.SetBehaviour": {
+      "milestone": "0.8.0",
+      "capability": "ai.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "ai",
+          "core"
+        ],
+        "server": [
+          "ai",
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Animation.Play": {
+      "milestone": "0.3.0",
+      "capability": "animation.play",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Appearance.GetSchema": {
+      "milestone": "0.3.0",
+      "capability": "appearance.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Appearance.Set": {
+      "milestone": "0.3.0",
+      "capability": "appearance.edit",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Assets.GetInfo": {
+      "milestone": "0.9.0",
+      "capability": "assets.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.9.0",
+        "client": "0.9.0",
+        "server": "0.9.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Assets.Load": {
+      "milestone": "0.9.0",
+      "capability": "assets.load",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "audit-50",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.9.0",
+        "client": "0.9.0",
+        "server": "0.9.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Assets.Unload": {
+      "milestone": "0.9.0",
+      "capability": "assets.load",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.9.0",
+        "client": "0.9.0",
+        "server": "0.9.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Attachments.Attach": {
+      "milestone": "0.8.0",
+      "capability": "attachments.edit",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Attachments.Detach": {
+      "milestone": "0.8.0",
+      "capability": "attachments.edit",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Audio.Play": {
+      "milestone": "0.8.0",
+      "capability": "audio.play",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Audio.SetVolume": {
+      "milestone": "0.8.0",
+      "capability": "audio.play",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Audio.Stop": {
+      "milestone": "0.8.0",
+      "capability": "audio.play",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Camera.Blend": {
+      "milestone": "0.3.0",
+      "capability": "camera.control",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Camera.Create": {
+      "milestone": "0.3.0",
+      "capability": "camera.control",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Camera.Restore": {
+      "milestone": "0.3.0",
+      "capability": "camera.control",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Character.Get": {
+      "milestone": "0.3.0",
+      "capability": "character.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Character.Select": {
+      "milestone": "0.3.0",
+      "capability": "character.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Clothing.Equip": {
+      "milestone": "0.3.0",
+      "capability": "clothing.edit",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Clothing.IsCompatible": {
+      "milestone": "0.3.0",
+      "capability": "clothing.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Commands.Execute": {
+      "milestone": "0.1.0",
+      "capability": "commands",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "stable",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-39",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.1.0",
+        "client": "0.1.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Commands.Register": {
+      "milestone": "0.1.0",
+      "capability": "commands",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "stable",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-38",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.1.0",
+        "client": "0.1.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Commands.Suggest": {
+      "milestone": "0.2.0",
+      "capability": "commands",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-27",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Commands.Unregister": {
+      "milestone": "0.1.0",
+      "capability": "commands",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "stable",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.1.0",
+        "client": "0.1.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Config.Get": {
+      "milestone": "0.2.0",
+      "capability": "config.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-17, core-23, core-35, audit-57",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Config.Has": {
+      "milestone": "0.2.0",
+      "capability": "config.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-18",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Connections.Decide": {
+      "milestone": "0.11.0",
+      "capability": "connections.admit",
+      "environments": [
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "server": "0.11.0"
+      },
+      "requiredFeatures": {
+        "server": [
+          "admission",
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Connections.IsAllowed": {
+      "milestone": "0.11.0",
+      "capability": "connections.admit",
+      "environments": [
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "server": "0.11.0"
+      },
+      "requiredFeatures": {
+        "server": [
+          "admission",
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Connections.OnRequest": {
+      "milestone": "0.11.0",
+      "capability": "connections.admit",
+      "environments": [
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "server": "0.11.0"
+      },
+      "requiredFeatures": {
+        "server": [
+          "admission",
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Connections.Request": {
+      "milestone": "0.11.0",
+      "capability": "connections.admit",
+      "environments": [
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "server": "0.11.0"
+      },
+      "requiredFeatures": {
+        "server": [
+          "admission",
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Cursor.SetVisible": {
+      "milestone": "0.5.0",
+      "capability": "cursor.control",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Damage.OnHit": {
+      "milestone": "0.8.0",
+      "capability": "damage.read",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Database.Execute": {
+      "milestone": "0.6.0",
+      "capability": "database.execute",
+      "environments": [
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "server": [
+          "core",
+          "database",
+          "network"
+        ]
+      }
+    },
+    "Debug.Trace": {
+      "milestone": "0.2.0",
+      "capability": "debug.trace",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-31",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Effects.Play": {
+      "milestone": "0.8.0",
+      "capability": "effects.play",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Entities.Create": {
+      "milestone": "0.4.0",
+      "capability": "entities.create",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Entities.Destroy": {
+      "milestone": "0.4.0",
+      "capability": "entities.destroy",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Entities.Find": {
+      "milestone": "0.4.0",
+      "capability": "entities.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Entities.GetInfo": {
+      "milestone": "0.4.0",
+      "capability": "entities.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "audit-43",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Entities.SetTransform": {
+      "milestone": "0.4.0",
+      "capability": "entities.edit",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Environment.Set": {
+      "milestone": "0.4.0",
+      "capability": "environment.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Events.Emit": {
+      "milestone": "0.2.0",
+      "capability": "events.emit",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-04, core-05, core-06, core-20, audit-52, audit-53, audit-54, audit-55",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Events.Off": {
+      "milestone": "0.2.0",
+      "capability": "events.subscribe",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-03, core-34",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Events.On": {
+      "milestone": "0.2.0",
+      "capability": "events.subscribe",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-01",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Events.Once": {
+      "milestone": "0.2.0",
+      "capability": "events.subscribe",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-02",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Exports.Call": {
+      "milestone": "0.2.0",
+      "capability": "exports.call",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-09, core-10, core-11, core-22, core-32, core-33, audit-59",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Exports.Has": {
+      "milestone": "0.2.0",
+      "capability": "exports.call",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-12",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Exports.Register": {
+      "milestone": "0.2.0",
+      "capability": "exports.register",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-07",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Exports.Unregister": {
+      "milestone": "0.2.0",
+      "capability": "exports.register",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-08",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Files.Read": {
+      "milestone": "0.6.0",
+      "capability": "files.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.6.0",
+        "client": "0.6.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Files.Write": {
+      "milestone": "0.6.0",
+      "capability": "files.write",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.6.0",
+        "client": "0.6.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "HTTP.Request": {
+      "milestone": "0.6.0",
+      "capability": "http.request",
+      "environments": [
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "server": [
+          "core",
+          "http",
+          "network"
+        ]
+      }
+    },
+    "HUD.SetVisible": {
+      "milestone": "0.5.0",
+      "capability": "hud.control",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Health.Get": {
+      "milestone": "0.3.0",
+      "capability": "health.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Health.Set": {
+      "milestone": "0.3.0",
+      "capability": "health.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Identity.Resolve": {
+      "milestone": "0.11.0",
+      "capability": "identity.read",
+      "environments": [
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "server": "0.11.0"
+      },
+      "requiredFeatures": {
+        "server": [
+          "core",
+          "identity",
+          "network"
+        ]
+      }
+    },
+    "Input.Rebind": {
+      "milestone": "0.3.0",
+      "capability": "input.bind",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Input.Register": {
+      "milestone": "0.3.0",
+      "capability": "input.bind",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Instances.Create": {
+      "milestone": "0.7.0",
+      "capability": "instances.create",
+      "environments": [
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "server": [
+          "core",
+          "instances",
+          "network"
+        ]
+      }
+    },
+    "Instances.Move": {
+      "milestone": "0.7.0",
+      "capability": "instances.control",
+      "environments": [
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "server": [
+          "core",
+          "instances",
+          "network"
+        ]
+      }
+    },
+    "Interactions.Cancel": {
+      "milestone": "0.4.0",
+      "capability": "interactions.register",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Interactions.Complete": {
+      "milestone": "0.4.0",
+      "capability": "interactions.register",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "audit-44",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Interactions.Register": {
+      "milestone": "0.4.0",
+      "capability": "interactions.register",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Interactions.SetAvailable": {
+      "milestone": "0.4.0",
+      "capability": "interactions.register",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Interactions.Unregister": {
+      "milestone": "0.4.0",
+      "capability": "interactions.register",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "JSON.Decode": {
+      "milestone": "0.6.0",
+      "capability": "json.decode",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.6.0",
+        "client": "0.6.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "JSON.Encode": {
+      "milestone": "0.6.0",
+      "capability": "json.encode",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.6.0",
+        "client": "0.6.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Localization.Get": {
+      "milestone": "0.2.0",
+      "capability": "localization.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-30",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Log.Error": {
+      "milestone": "0.1.0",
+      "capability": "log",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "stable",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.1.0",
+        "client": "0.1.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Log.Info": {
+      "milestone": "0.1.0",
+      "capability": "log",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "stable",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.1.0",
+        "client": "0.1.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Log.Warn": {
+      "milestone": "0.1.0",
+      "capability": "log",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "stable",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.1.0",
+        "client": "0.1.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Log.Write": {
+      "milestone": "0.2.0",
+      "capability": "log",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-28",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Maps.Find": {
+      "milestone": "0.4.0",
+      "capability": "maps.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Maps.GetInfo": {
+      "milestone": "0.4.0",
+      "capability": "maps.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Markers.Create": {
+      "milestone": "0.4.0",
+      "capability": "markers.create",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Materials.SetColor": {
+      "milestone": "0.8.0",
+      "capability": "materials.edit",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Movement.SetMode": {
+      "milestone": "0.3.0",
+      "capability": "movement.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Navigation.RequestPath": {
+      "milestone": "0.4.0",
+      "capability": "navigation.read",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Network.Broadcast": {
+      "milestone": "0.7.0",
+      "capability": "network.server",
+      "environments": [
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Network.On": {
+      "milestone": "0.7.0",
+      "capability": "network.receive",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.7.0",
+        "client": "0.7.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "network"
+        ],
+        "client": [
+          "core",
+          "network"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Network.Request": {
+      "milestone": "0.7.0",
+      "capability": "network.client",
+      "environments": [
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "audit-48",
+      "evidence": [],
+      "minimumRuntime": {
+        "client": "0.7.0"
+      },
+      "requiredFeatures": {
+        "client": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Network.Send": {
+      "milestone": "0.7.0",
+      "capability": "network.client",
+      "environments": [
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "audit-47",
+      "evidence": [],
+      "minimumRuntime": {
+        "client": "0.7.0"
+      },
+      "requiredFeatures": {
+        "client": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Network.SendTo": {
+      "milestone": "0.7.0",
+      "capability": "network.server",
+      "environments": [
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Notifications.Show": {
+      "milestone": "0.5.0",
+      "capability": "notifications.show",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Permissions.Has": {
+      "milestone": "0.2.0",
+      "capability": "permissions.check",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-19, core-36, audit-58",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Physics.ApplyForce": {
+      "milestone": "0.4.0",
+      "capability": "physics.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Physics.Overlap": {
+      "milestone": "0.4.0",
+      "capability": "physics.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Physics.Raycast": {
+      "milestone": "0.4.0",
+      "capability": "physics.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Player.GetInfo": {
+      "milestone": "0.3.0",
+      "capability": "player.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Player.GetLocal": {
+      "milestone": "0.3.0",
+      "capability": "player.read",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Player.RequestTeleport": {
+      "milestone": "0.3.0",
+      "capability": "player.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "audit-42",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Players.Find": {
+      "milestone": "0.3.0",
+      "capability": "player.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Players.List": {
+      "milestone": "0.3.0",
+      "capability": "player.read",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Previews.Apply": {
+      "milestone": "0.8.0",
+      "capability": "previews.create",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "composition",
+          "core"
+        ],
+        "client": [
+          "composition",
+          "core"
+        ]
+      }
+    },
+    "Previews.Create": {
+      "milestone": "0.5.0",
+      "capability": "previews.create",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Replication.SetVisible": {
+      "milestone": "0.7.0",
+      "capability": "replication.control",
+      "environments": [
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Resources.GetCurrent": {
+      "milestone": "0.1.0",
+      "capability": "resources",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "stable",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.1.0",
+        "client": "0.1.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Resources.GetDependencies": {
+      "milestone": "0.2.0",
+      "capability": "resources",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-26",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Resources.GetState": {
+      "milestone": "0.1.0",
+      "capability": "resources",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "stable",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-40",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.1.0",
+        "client": "0.1.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Resources.IsRunning": {
+      "milestone": "0.1.0",
+      "capability": "resources",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "stable",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.1.0",
+        "client": "0.1.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Resources.OnStart": {
+      "milestone": "0.1.0",
+      "capability": "resources",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "stable",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.1.0",
+        "client": "0.1.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Resources.OnStop": {
+      "milestone": "0.1.0",
+      "capability": "resources",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "stable",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-41",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.1.0",
+        "client": "0.1.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Runtime.GetInfo": {
+      "milestone": "0.2.0",
+      "capability": "runtime.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-24",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Runtime.HasCapability": {
+      "milestone": "0.2.0",
+      "capability": "runtime.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-25",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Screen.GetSize": {
+      "milestone": "0.5.0",
+      "capability": "screen.read",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Screen.Project": {
+      "milestone": "0.5.0",
+      "capability": "screen.read",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Secrets.Get": {
+      "milestone": "0.6.0",
+      "capability": "secrets.read",
+      "environments": [
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "server": [
+          "core",
+          "network",
+          "vault"
+        ]
+      }
+    },
+    "Server.GetInfo": {
+      "milestone": "0.7.0",
+      "capability": "server.read",
+      "environments": [
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Server.OnConnection": {
+      "milestone": "0.7.0",
+      "capability": "server.read",
+      "environments": [
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Session.Get": {
+      "milestone": "0.7.0",
+      "capability": "session.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.7.0",
+        "client": "0.7.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Session.OnChange": {
+      "milestone": "0.7.0",
+      "capability": "session.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.7.0",
+        "client": "0.7.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Spawns.Find": {
+      "milestone": "0.4.0",
+      "capability": "spawns.read",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "State.Set": {
+      "milestone": "0.7.0",
+      "capability": "state.write",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.7.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "State.Subscribe": {
+      "milestone": "0.7.0",
+      "capability": "state.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.7.0",
+        "client": "0.7.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core",
+          "network"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Storage.Migrate": {
+      "milestone": "0.6.0",
+      "capability": "storage.migrate",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.6.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Storage.Read": {
+      "milestone": "0.6.0",
+      "capability": "storage.read",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.6.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Storage.Transaction": {
+      "milestone": "0.6.0",
+      "capability": "storage.write",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "audit-46",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.6.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Storage.Write": {
+      "milestone": "0.6.0",
+      "capability": "storage.write",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.6.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Subscriptions.Unsubscribe": {
+      "milestone": "0.3.0",
+      "capability": "subscriptions.remove",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Tasks.Cancel": {
+      "milestone": "0.2.0",
+      "capability": "tasks",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-29",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Textures.Compose": {
+      "milestone": "0.8.0",
+      "capability": "textures.create",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "composition",
+          "core"
+        ],
+        "client": [
+          "composition",
+          "core"
+        ]
+      }
+    },
+    "Timers.Clear": {
+      "milestone": "0.2.0",
+      "capability": "timers",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-15",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Timers.IsActive": {
+      "milestone": "0.2.0",
+      "capability": "timers",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-16",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Timers.SetInterval": {
+      "milestone": "0.2.0",
+      "capability": "timers",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-14, core-21, audit-56",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Timers.SetTimeout": {
+      "milestone": "0.2.0",
+      "capability": "timers",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "core-13, core-37",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.2.0",
+        "client": "0.2.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Travel.Transfer": {
+      "milestone": "0.11.0",
+      "capability": "travel.transfer",
+      "environments": [
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "audit-51",
+      "evidence": [],
+      "minimumRuntime": {
+        "server": "0.11.0"
+      },
+      "requiredFeatures": {
+        "server": [
+          "admission",
+          "core",
+          "identity",
+          "network",
+          "travel"
+        ]
+      }
+    },
+    "UI.Confirm": {
+      "milestone": "0.5.0",
+      "capability": "ui.create",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "UI.Destroy": {
+      "milestone": "0.5.0",
+      "capability": "ui.create",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "UI.Progress": {
+      "milestone": "0.5.0",
+      "capability": "ui.create",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "UI.Select": {
+      "milestone": "0.5.0",
+      "capability": "ui.create",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "UI.Update": {
+      "milestone": "0.5.0",
+      "capability": "ui.create",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      }
+    },
+    "Vehicles.Create": {
+      "milestone": "0.8.0",
+      "capability": "vehicles.create",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "vehicles"
+        ],
+        "server": [
+          "core",
+          "network",
+          "vehicles"
+        ]
+      }
+    },
+    "Vehicles.Enter": {
+      "milestone": "0.8.0",
+      "capability": "vehicles.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "audit-49",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "vehicles"
+        ],
+        "server": [
+          "core",
+          "network",
+          "vehicles"
+        ]
+      }
+    },
+    "Vehicles.Exit": {
+      "milestone": "0.8.0",
+      "capability": "vehicles.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "vehicles"
+        ],
+        "server": [
+          "core",
+          "network",
+          "vehicles"
+        ]
+      }
+    },
+    "Vehicles.GetState": {
+      "milestone": "0.8.0",
+      "capability": "vehicles.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0",
+        "server": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "vehicles"
+        ],
+        "client": [
+          "core",
+          "vehicles"
+        ],
+        "server": [
+          "core",
+          "network",
+          "vehicles"
+        ]
+      }
+    },
+    "Vehicles.SetEngine": {
+      "milestone": "0.8.0",
+      "capability": "vehicles.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "vehicles"
+        ],
+        "server": [
+          "core",
+          "network",
+          "vehicles"
+        ]
+      }
+    },
+    "Voice.SetChannel": {
+      "milestone": "0.11.0",
+      "capability": "voice.control",
+      "environments": [
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "server": "0.11.0"
+      },
+      "requiredFeatures": {
+        "server": [
+          "core",
+          "network",
+          "voice"
+        ]
+      }
+    },
+    "Voice.SetProximity": {
+      "milestone": "0.11.0",
+      "capability": "voice.control",
+      "environments": [
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "server": "0.11.0"
+      },
+      "requiredFeatures": {
+        "server": [
+          "core",
+          "network",
+          "voice"
+        ]
+      }
+    },
+    "Weapons.Equip": {
+      "milestone": "0.8.0",
+      "capability": "weapons.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "weapons"
+        ],
+        "server": [
+          "core",
+          "network",
+          "weapons"
+        ]
+      }
+    },
+    "Weapons.Fire": {
+      "milestone": "0.8.0",
+      "capability": "weapons.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "weapons"
+        ],
+        "server": [
+          "core",
+          "network",
+          "weapons"
+        ]
+      }
+    },
+    "WebUI.Close": {
+      "milestone": "0.5.0",
+      "capability": "webui.create",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "webui"
+        ],
+        "client": [
+          "core",
+          "webui"
+        ]
+      }
+    },
+    "WebUI.Create": {
+      "milestone": "0.5.0",
+      "capability": "webui.create",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "webui"
+        ],
+        "client": [
+          "core",
+          "webui"
+        ]
+      }
+    },
+    "WebUI.On": {
+      "milestone": "0.5.0",
+      "capability": "webui.message",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "webui"
+        ],
+        "client": [
+          "core",
+          "webui"
+        ]
+      }
+    },
+    "WebUI.Open": {
+      "milestone": "0.5.0",
+      "capability": "webui.create",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "webui"
+        ],
+        "client": [
+          "core",
+          "webui"
+        ]
+      }
+    },
+    "WebUI.Request": {
+      "milestone": "0.5.0",
+      "capability": "webui.message",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "audit-45",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "webui"
+        ],
+        "client": [
+          "core",
+          "webui"
+        ]
+      }
+    },
+    "WebUI.Send": {
+      "milestone": "0.5.0",
+      "capability": "webui.message",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "webui"
+        ],
+        "client": [
+          "core",
+          "webui"
+        ]
+      }
+    },
+    "World.GetInfo": {
+      "milestone": "0.4.0",
+      "capability": "world.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    },
+    "Zones.Register": {
+      "milestone": "0.4.0",
+      "capability": "zones.register",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "status": "proposed",
+      "nativeStatus": "pending",
+      "documentation": "generated",
+      "test": "static only",
+      "evidence": [],
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      }
+    }
+  },
+  "decisions": "../DECISIONS.md"
+}

@@ -1,0 +1,620 @@
+{
+  "01-hello.lua": {
+    "role": "standalone",
+    "calls": [
+      "Log.Info",
+      "Resources.GetCurrent"
+    ],
+    "capabilities": [
+      "log",
+      "resources"
+    ],
+    "minimumRuntime": "0.1.0",
+    "features": [
+      "core"
+    ]
+  },
+  "02-commands.lua": {
+    "role": "standalone",
+    "calls": [
+      "Commands.Register"
+    ],
+    "capabilities": [
+      "commands"
+    ],
+    "minimumRuntime": "0.1.0",
+    "features": [
+      "core"
+    ]
+  },
+  "03-lifecycle.lua": {
+    "role": "standalone",
+    "calls": [
+      "Log.Info",
+      "Resources.GetCurrent",
+      "Resources.OnStart",
+      "Resources.OnStop"
+    ],
+    "capabilities": [
+      "log",
+      "resources"
+    ],
+    "minimumRuntime": "0.1.0",
+    "features": [
+      "core"
+    ]
+  },
+  "04-events.lua": {
+    "role": "standalone",
+    "calls": [
+      "Events.Emit",
+      "Events.Once",
+      "Log.Info"
+    ],
+    "capabilities": [
+      "events.emit",
+      "events.subscribe",
+      "log"
+    ],
+    "minimumRuntime": "0.2.0",
+    "features": [
+      "core"
+    ]
+  },
+  "05-exports.lua": {
+    "role": "standalone",
+    "calls": [
+      "Exports.Register"
+    ],
+    "capabilities": [
+      "exports.register"
+    ],
+    "minimumRuntime": "0.2.0",
+    "features": [
+      "core"
+    ]
+  },
+  "06-timers.lua": {
+    "role": "standalone",
+    "calls": [
+      "Log.Info",
+      "Timers.Clear",
+      "Timers.SetInterval"
+    ],
+    "capabilities": [
+      "log",
+      "timers"
+    ],
+    "minimumRuntime": "0.2.0",
+    "features": [
+      "core"
+    ]
+  },
+  "07-config.lua": {
+    "role": "standalone",
+    "calls": [
+      "Config.Get",
+      "Log.Info"
+    ],
+    "capabilities": [
+      "config.read",
+      "log"
+    ],
+    "minimumRuntime": "0.2.0",
+    "features": [
+      "core"
+    ]
+  },
+  "08-permissions.lua": {
+    "role": "standalone",
+    "calls": [
+      "Log.Info",
+      "Permissions.Has"
+    ],
+    "capabilities": [
+      "log",
+      "permissions.check"
+    ],
+    "minimumRuntime": "0.2.0",
+    "features": [
+      "core"
+    ]
+  },
+  "09-player.lua": {
+    "role": "standalone",
+    "calls": [
+      "Log.Info",
+      "Player.GetInfo",
+      "Player.GetLocal"
+    ],
+    "capabilities": [
+      "log",
+      "player.read"
+    ],
+    "minimumRuntime": "0.3.0",
+    "features": [
+      "core"
+    ]
+  },
+  "10-keybinding.lua": {
+    "role": "standalone",
+    "calls": [
+      "Input.Register",
+      "Notifications.Show"
+    ],
+    "capabilities": [
+      "input.bind",
+      "notifications.show"
+    ],
+    "minimumRuntime": "0.5.0",
+    "features": [
+      "core"
+    ]
+  },
+  "11-spawn.lua": {
+    "role": "standalone",
+    "calls": [
+      "Entities.Create",
+      "Log.Warn",
+      "Spawns.Find"
+    ],
+    "capabilities": [
+      "entities.create",
+      "log",
+      "spawns.read"
+    ],
+    "minimumRuntime": "0.4.0",
+    "features": [
+      "core"
+    ]
+  },
+  "12-interaction.lua": {
+    "role": "standalone",
+    "calls": [
+      "Interactions.Complete",
+      "Interactions.Register",
+      "Log.Info",
+      "Maps.Find"
+    ],
+    "capabilities": [
+      "interactions.register",
+      "log",
+      "maps.read"
+    ],
+    "minimumRuntime": "0.4.0",
+    "features": [
+      "core"
+    ]
+  },
+  "13-seating.lua": {
+    "role": "standalone",
+    "calls": [
+      "Interactions.Complete",
+      "Interactions.Register",
+      "Maps.Find",
+      "Timers.Clear",
+      "Timers.SetTimeout"
+    ],
+    "capabilities": [
+      "interactions.register",
+      "maps.read",
+      "timers"
+    ],
+    "minimumRuntime": "0.4.0",
+    "features": [
+      "core"
+    ]
+  },
+  "14-atm.lua": {
+    "role": "standalone",
+    "calls": [
+      "Interactions.Complete",
+      "Interactions.Register",
+      "Maps.Find",
+      "Notifications.Show",
+      "Permissions.Has",
+      "Storage.Read"
+    ],
+    "capabilities": [
+      "interactions.register",
+      "maps.read",
+      "notifications.show",
+      "permissions.check",
+      "storage.read"
+    ],
+    "minimumRuntime": "0.6.0",
+    "features": [
+      "core"
+    ]
+  },
+  "15-zone.lua": {
+    "role": "standalone",
+    "calls": [
+      "Log.Info",
+      "Zones.Register"
+    ],
+    "capabilities": [
+      "log",
+      "zones.register"
+    ],
+    "minimumRuntime": "0.4.0",
+    "features": [
+      "core"
+    ]
+  },
+  "16-clothing.lua": {
+    "role": "standalone",
+    "calls": [
+      "Character.Get",
+      "Clothing.IsCompatible",
+      "Player.GetLocal",
+      "Previews.Create"
+    ],
+    "capabilities": [
+      "character.read",
+      "clothing.read",
+      "player.read",
+      "previews.create"
+    ],
+    "minimumRuntime": "0.5.0",
+    "features": [
+      "core"
+    ]
+  },
+  "17-design.lua": {
+    "role": "standalone",
+    "calls": [
+      "Previews.Apply",
+      "Previews.Create",
+      "Textures.Compose"
+    ],
+    "capabilities": [
+      "previews.create",
+      "textures.create"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "composition",
+      "core"
+    ]
+  },
+  "18-webui.lua": {
+    "role": "standalone",
+    "calls": [
+      "WebUI.Create",
+      "WebUI.On",
+      "WebUI.Open",
+      "WebUI.Send"
+    ],
+    "capabilities": [
+      "webui.create",
+      "webui.message"
+    ],
+    "minimumRuntime": "0.5.0",
+    "features": [
+      "core",
+      "webui"
+    ]
+  },
+  "19-multiplayer.lua": {
+    "role": "client",
+    "calls": [
+      "Log.Info",
+      "Network.Request"
+    ],
+    "capabilities": [
+      "log",
+      "network.client"
+    ],
+    "minimumRuntime": "0.7.0",
+    "features": [
+      "core",
+      "network"
+    ]
+  },
+  "19-server.lua": {
+    "role": "server",
+    "calls": [
+      "Log.Info",
+      "Network.On"
+    ],
+    "capabilities": [
+      "log",
+      "network.receive"
+    ],
+    "minimumRuntime": "0.7.0",
+    "features": [
+      "core",
+      "network"
+    ]
+  },
+  "20-persistent.lua": {
+    "role": "standalone",
+    "calls": [
+      "Log.Warn",
+      "Player.GetInfo",
+      "Player.GetLocal",
+      "Storage.Read",
+      "Storage.Write"
+    ],
+    "capabilities": [
+      "log",
+      "player.read",
+      "storage.read",
+      "storage.write"
+    ],
+    "minimumRuntime": "0.6.0",
+    "features": [
+      "core"
+    ]
+  },
+  "21-vehicle.lua": {
+    "role": "standalone",
+    "calls": [
+      "Entities.Find",
+      "Log.Warn",
+      "Maps.Find",
+      "Player.GetInfo",
+      "Player.GetLocal",
+      "Vehicles.Enter",
+      "Vehicles.GetState"
+    ],
+    "capabilities": [
+      "entities.read",
+      "log",
+      "maps.read",
+      "player.read",
+      "vehicles.control",
+      "vehicles.read"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "core",
+      "vehicles"
+    ]
+  },
+  "22-camera.lua": {
+    "role": "standalone",
+    "calls": [
+      "Camera.Blend",
+      "Camera.Create",
+      "Camera.Restore",
+      "Maps.Find",
+      "Timers.SetTimeout"
+    ],
+    "capabilities": [
+      "camera.control",
+      "maps.read",
+      "timers"
+    ],
+    "minimumRuntime": "0.4.0",
+    "features": [
+      "core"
+    ]
+  },
+  "23-cleanup.lua": {
+    "role": "standalone",
+    "calls": [
+      "Events.Off",
+      "Events.On",
+      "Log.Info",
+      "Resources.OnStop"
+    ],
+    "capabilities": [
+      "events.subscribe",
+      "log",
+      "resources"
+    ],
+    "minimumRuntime": "0.2.0",
+    "features": [
+      "core"
+    ]
+  },
+  "24-travel.lua": {
+    "role": "server",
+    "calls": [
+      "Connections.Request",
+      "Interactions.Cancel",
+      "Interactions.Complete",
+      "Interactions.Register",
+      "Log.Info",
+      "Log.Warn",
+      "Maps.Find",
+      "Player.GetInfo",
+      "Players.Find",
+      "Travel.Transfer"
+    ],
+    "capabilities": [
+      "connections.admit",
+      "interactions.register",
+      "log",
+      "maps.read",
+      "player.read",
+      "travel.transfer"
+    ],
+    "minimumRuntime": "0.11.0",
+    "features": [
+      "admission",
+      "core",
+      "identity",
+      "network",
+      "travel"
+    ]
+  },
+  "25-dependency.lua": {
+    "role": "standalone",
+    "calls": [
+      "Exports.Call",
+      "Exports.Has",
+      "Log.Info",
+      "Resources.IsRunning"
+    ],
+    "capabilities": [
+      "exports.call",
+      "log",
+      "resources"
+    ],
+    "minimumRuntime": "0.2.0",
+    "features": [
+      "core"
+    ]
+  },
+  "airport/client/main.lua": {
+    "role": "client",
+    "calls": [
+      "Network.On",
+      "Network.Send",
+      "Notifications.Show",
+      "UI.Select"
+    ],
+    "capabilities": [
+      "network.client",
+      "network.receive",
+      "notifications.show",
+      "ui.create"
+    ],
+    "minimumRuntime": "0.7.0",
+    "features": [
+      "core",
+      "network"
+    ],
+    "packageRuntime": "^0.11.0",
+    "excludedUpperBound": "0.12.0"
+  },
+  "airport/server/main.lua": {
+    "role": "server",
+    "calls": [
+      "Connections.IsAllowed",
+      "Connections.Request",
+      "Interactions.Cancel",
+      "Interactions.Complete",
+      "Interactions.Register",
+      "Maps.Find",
+      "Network.On",
+      "Network.SendTo",
+      "Player.GetInfo",
+      "Players.Find",
+      "Timers.SetTimeout",
+      "Travel.Transfer"
+    ],
+    "capabilities": [
+      "connections.admit",
+      "interactions.register",
+      "maps.read",
+      "network.receive",
+      "network.server",
+      "player.read",
+      "timers",
+      "travel.transfer"
+    ],
+    "minimumRuntime": "0.11.0",
+    "features": [
+      "admission",
+      "core",
+      "identity",
+      "network",
+      "travel"
+    ],
+    "packageRuntime": "^0.11.0",
+    "excludedUpperBound": "0.12.0"
+  },
+  "hunt/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Commands.Register",
+      "Entities.Create",
+      "Entities.Destroy",
+      "Entities.GetInfo",
+      "Interactions.Complete",
+      "Interactions.Register",
+      "Interactions.SetAvailable",
+      "Interactions.Unregister",
+      "Log.Warn",
+      "Maps.Find",
+      "Notifications.Show",
+      "Player.GetInfo",
+      "Player.GetLocal",
+      "Resources.OnStop",
+      "Storage.Read",
+      "Storage.Write",
+      "Timers.Clear",
+      "Timers.SetInterval"
+    ],
+    "capabilities": [
+      "commands",
+      "entities.create",
+      "entities.destroy",
+      "entities.read",
+      "interactions.register",
+      "log",
+      "maps.read",
+      "notifications.show",
+      "player.read",
+      "resources",
+      "storage.read",
+      "storage.write",
+      "timers"
+    ],
+    "minimumRuntime": "0.6.0",
+    "features": [
+      "core"
+    ],
+    "packageRuntime": "^0.6.0",
+    "excludedUpperBound": "0.7.0"
+  },
+  "store/client/main.lua": {
+    "role": "client",
+    "calls": [
+      "Network.On",
+      "Network.Request",
+      "Notifications.Show",
+      "WebUI.Close",
+      "WebUI.Create",
+      "WebUI.On",
+      "WebUI.Open",
+      "WebUI.Send"
+    ],
+    "capabilities": [
+      "network.client",
+      "network.receive",
+      "notifications.show",
+      "webui.create",
+      "webui.message"
+    ],
+    "minimumRuntime": "0.7.0",
+    "features": [
+      "core",
+      "network",
+      "webui"
+    ],
+    "packageRuntime": "^0.7.0",
+    "excludedUpperBound": "0.8.0"
+  },
+  "store/server/main.lua": {
+    "role": "server",
+    "calls": [
+      "Exports.Call",
+      "Interactions.Complete",
+      "Interactions.Register",
+      "Maps.Find",
+      "Network.On",
+      "Network.SendTo",
+      "Permissions.Has"
+    ],
+    "capabilities": [
+      "exports.call",
+      "interactions.register",
+      "maps.read",
+      "network.receive",
+      "network.server",
+      "permissions.check"
+    ],
+    "minimumRuntime": "0.7.0",
+    "features": [
+      "core",
+      "network"
+    ],
+    "packageRuntime": "^0.7.0",
+    "excludedUpperBound": "0.8.0"
+  }
+}

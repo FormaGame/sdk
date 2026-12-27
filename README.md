@@ -9,3 +9,7 @@ In VS Code install Lua Language Server, or use another LuaLS editor. Register th
 ```
 
 Use the path relative to the workspace root or a local absolute path such as C:/Dev/forma-sdk/lua/library, /Users/me/forma-sdk/lua/library or /home/me/forma-sdk/lua/library. Keep machine-specific settings local. Never include editor declarations in scripts. No runtime or engine install is needed for editing.
+
+## Future contract
+
+The [isolated v1 proposal](proposals/v1/README.md) contains unverified designs, examples and implementation handoffs. SDK installation and linking still select 0.1.0. Do not add the proposal library to an existing linked project.

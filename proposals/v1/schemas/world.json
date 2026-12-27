@@ -1,0 +1,683 @@
+{
+  "namespaces": {
+    "World": [
+      {
+        "name": "GetInfo",
+        "capability": "world.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [],
+        "returns": "FormaWorldInfo",
+        "errors": [
+          "unavailable"
+        ],
+        "description": "Snapshot map ID, load epoch, solar hours and active weather preset for this instance.",
+        "example": "local world = Forma.World.GetInfo()",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Maps": [
+      {
+        "name": "GetInfo",
+        "capability": "maps.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "map",
+            "type": "FormaMapId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaMapInfo",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Read title, tags and revision from an installed map catalog entry.",
+        "example": "local map = Forma.Maps.GetInfo(\"mycity.airport\")",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Find",
+        "capability": "maps.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "semantic",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaLocation[]",
+        "errors": [],
+        "description": "Return all matching loaded anchors ordered by stable anchor ID. No matches yields an empty array.",
+        "example": "local gates = Forma.Maps.Find(\"airport.arrival\")",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Entities": [
+      {
+        "name": "Create",
+        "capability": "entities.create",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "asset",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "pose",
+            "type": "FormaTransform",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityHandle",
+        "errors": [
+          "blocked",
+          "incompatible",
+          "not_found"
+        ],
+        "description": "Spawn an approved loaded prefab at a clear pose. Assign ownership to the caller and allocate a replicated ID.",
+        "example": "local box = Forma.Entities.Create(\"demo.crate\",pose)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "ownership": "spawning resource",
+        "cleanup": "Destroy on owner stop or map exit and invalidate all observing handles."
+      },
+      {
+        "name": "Find",
+        "capability": "entities.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "FormaEntityId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityHandle",
+        "errors": [
+          "not_found",
+          "streamed_out"
+        ],
+        "description": "Resolve a visible ID for this map epoch. Streaming back in requires a fresh lookup.",
+        "example": "local target = Forma.Entities.Find(id)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "ownership": "caller owns only the lookup token",
+        "cleanup": "Invalidate on stream exit, destruction or stop. Leave foreign entities intact."
+      },
+      {
+        "name": "GetInfo",
+        "capability": "entities.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityInfo",
+        "errors": [
+          "streamed_out"
+        ],
+        "description": "Read owner package, asset and current world transform in one snapshot.",
+        "example": "local snapshot = Forma.Entities.GetInfo(box.data)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "SetTransform",
+        "capability": "entities.edit",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "pose",
+            "type": "FormaTransform",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "blocked",
+          "not_owned"
+        ],
+        "description": "Move an owned root with collision sweep. Keep the original pose if blocked.",
+        "example": "Forma.Entities.SetTransform(box.data,pose)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Destroy",
+        "capability": "entities.destroy",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_owned"
+        ],
+        "description": "Remove an owned entity and detach children preserving world pose. Invalidate tokens immediately.",
+        "example": "Forma.Entities.Destroy(box.data)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Interactions": [
+      {
+        "name": "Register",
+        "capability": "interactions.register",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "target",
+            "type": "FormaEntityId",
+            "optional": false
+          },
+          {
+            "name": "action",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "radius",
+            "type": "number",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaInteractionCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaInteractionHandle",
+        "errors": [
+          "duplicate_registration",
+          "conflict",
+          "not_found"
+        ],
+        "description": "Offer a named action within a positive radius in metres. Reserve compatible smart slots before begin.",
+        "example": "local seat = Forma.Interactions.Register(id,\"interaction.seat\",2,function(ctx) return {success=true,code=\"ok\",message=\"\"} end)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "cleanup": "Withdraw the prompt and release active reservations on unregister, stream exit or stop."
+      },
+      {
+        "name": "SetAvailable",
+        "capability": "interactions.register",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "interaction",
+            "type": "FormaInteractionHandle",
+            "optional": false
+          },
+          {
+            "name": "enabled",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "invalid_handle"
+        ],
+        "description": "Toggle prompts for this registration. Disabling cancels active reservations.",
+        "example": "Forma.Interactions.SetAvailable(seat.data,false)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Complete",
+        "capability": "interactions.register",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "interaction",
+            "type": "FormaInteractionHandle",
+            "optional": false
+          },
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "conflict"
+        ],
+        "description": "Finish an active player reservation and deliver complete after final proximity validation.",
+        "example": "Forma.Interactions.Complete(seat.data,id)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Cancel",
+        "capability": "interactions.register",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "interaction",
+            "type": "FormaInteractionHandle",
+            "optional": false
+          },
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "conflict"
+        ],
+        "description": "Release a player's active slot and notify the owner with cancel once.",
+        "example": "Forma.Interactions.Cancel(seat.data,id)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Unregister",
+        "capability": "interactions.register",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "interaction",
+            "type": "FormaInteractionHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "invalid_handle"
+        ],
+        "description": "Withdraw the prompt and cancel all active reservations before releasing the registration.",
+        "example": "Forma.Interactions.Unregister(seat.data)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Zones": [
+      {
+        "name": "Register",
+        "capability": "zones.register",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "bounds",
+            "type": "FormaBounds",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaZoneCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "invalid_arguments"
+        ],
+        "description": "Track pawn origins in the inclusive box. Emit true on first inclusion and false on departure.",
+        "example": "local area = Forma.Zones.Register(bounds,function(id,inside) Forma.Log.Info(id..tostring(inside)) end)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Physics": [
+      {
+        "name": "Raycast",
+        "capability": "physics.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "origin",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "destination",
+            "type": "FormaVector3",
+            "optional": false,
+            "description": "End of the world-space segment in metres"
+          }
+        ],
+        "returns": "FormaRaycastHit",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Return the nearest blocking hit along the closed world segment against loaded collision.",
+        "example": "local hit = Forma.Physics.Raycast(eye,aim)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Overlap",
+        "capability": "physics.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "bounds",
+            "type": "FormaBounds",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityId[]",
+        "errors": [],
+        "description": "Return unique loaded colliders intersecting the box in ID order.",
+        "example": "local nearby = Forma.Physics.Overlap(bounds)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "ApplyForce",
+        "capability": "physics.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "newtons",
+            "type": "FormaVector3",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_owned",
+          "incompatible"
+        ],
+        "description": "Accumulate a world-space force at an owned dynamic body's centre for the next physics step.",
+        "example": "Forma.Physics.ApplyForce(crate,{x=0,y=0,z=50})",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Environment": [
+      {
+        "name": "Set",
+        "capability": "environment.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "hour",
+            "type": "number",
+            "optional": false
+          },
+          {
+            "name": "weather",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Set solar hour in [0,24) and a registered map weather preset together for this instance.",
+        "example": "Forma.Environment.Set(12,\"clear\")",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Spawns": [
+      {
+        "name": "Find",
+        "capability": "spawns.read",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "semantic",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaLocation[]",
+        "errors": [],
+        "description": "Filter matching loaded spawn anchors to unoccupied pawn volumes in ID order. Recheck on placement.",
+        "example": "local starts = Forma.Spawns.Find(\"spawn.default\")",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Navigation": [
+      {
+        "name": "RequestPath",
+        "capability": "navigation.read",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "origin",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "goal",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "blocked"
+        ],
+        "description": "Compute a walkable path on loaded navigation data. Return ordered Vector3 waypoints including both ends or blocked.",
+        "example": "local route = Forma.Navigation.RequestPath(a,b,function(r) if r.success then Forma.Log.Info(\"Route ready\") end end)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaVector3[]"
+      }
+    ],
+    "Markers": [
+      {
+        "name": "Create",
+        "capability": "markers.create",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "position",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "quota_exceeded"
+        ],
+        "description": "Show a local world pin with a plain text caption until unsubscribed or map exit.",
+        "example": "local pin = Forma.Markers.Create(point,\"Finish\")",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Subscriptions": [
+      {
+        "name": "Unsubscribe",
+        "capability": "subscriptions.remove",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "subscription",
+            "type": "FormaSubscriptionHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "invalid_handle"
+        ],
+        "description": "Remove an owned subscription of any kind including input, zones and message handlers before subsequent delivery.",
+        "example": "Forma.Subscriptions.Unsubscribe(pin.data)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      }
+    ]
+  }
+}
