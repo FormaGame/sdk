@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "profile": "strict",
+  "deny": [],
+  "session": {
+    "frameUs": 9000
+  },
+  "resources": {}
+}

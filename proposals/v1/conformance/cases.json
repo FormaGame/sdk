@@ -742,5 +742,53 @@
     ],
     "cleanup": "Stop all participating states and verify no callbacks, registrations, pins or pending work",
     "error": "callback_error"
+  },
+  {
+    "id": "future-60",
+    "api": "Connections.Request",
+    "setup": "Completed desk booking, queued player",
+    "input": "Poll every 3000 ms for 183000 ms",
+    "expected": "61 renewals, desk free, booking survives",
+    "environment": "server",
+    "capabilities": [
+      "connections.admit"
+    ],
+    "cleanup": "Zero reservations, timers, queued messages and callbacks after stop"
+  },
+  {
+    "id": "future-61",
+    "api": "Travel.Transfer",
+    "setup": "Approved passenger at boarding gate",
+    "input": "Recheck eligibility and proximity then replay boarding",
+    "expected": "Exactly one transfer and one destination lease",
+    "environment": "server",
+    "capabilities": [
+      "travel.transfer"
+    ],
+    "cleanup": "Zero reservations, timers, queued messages and callbacks after stop"
+  },
+  {
+    "id": "future-62",
+    "api": "Travel.Transfer",
+    "setup": "Expired approval or changed character",
+    "input": "Attempt boarding",
+    "expected": "No transfer, release boarding slot",
+    "environment": "server",
+    "capabilities": [
+      "travel.transfer"
+    ],
+    "cleanup": "Zero reservations, timers, queued messages and callbacks after stop"
+  },
+  {
+    "id": "future-63",
+    "api": "Events.Publish",
+    "setup": "One direct and one transitive consumer",
+    "input": "Publish stock.v1",
+    "expected": "Only direct subscriber gets copied event next tick",
+    "environment": "server",
+    "capabilities": [
+      "events.publish"
+    ],
+    "cleanup": "Zero reservations, timers, queued messages and callbacks after stop"
   }
 ]

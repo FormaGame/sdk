@@ -1,0 +1,5 @@
+# Future bridge lab
+
+Use main.lua as a client script. Package ui/ as local client assets. Declare resources, ui.create, webui.create, webui.message, log and previews.create as appropriate. Requires WebUI 0.5 and composition 0.8 for mannequin. Load demo.mannequin and demo.shirt first. No remote page or developer server is needed. For the optional Vue entry bundle vue/inventory.js and the runtime-only Vue 3 build as a single local IIFE named ui/inventory.js using the creator's frontend toolchain. No compiler, CDN or template evaluation at runtime.
+
+Allow only Lua posts notice {text:string}, items {items:string[]}, Lua request clock {} returning {time:string}, page requests contact {id:string} returning {extension:string} and tint {color:string} returning void. Bind these only to their respective views. Start with phone. Expect the save notice, a clock log and extension 101 on click. Swap the focused page to see two inventory items or preview red and blue without equipping anything. Close with Escape. Restart to verify focus and listeners reset.

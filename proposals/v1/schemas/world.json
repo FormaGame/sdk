@@ -75,6 +75,38 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "Check",
+        "capability": "maps.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "map",
+            "type": "FormaMapId",
+            "optional": false
+          },
+          {
+            "name": "requirements",
+            "type": "FormaMapRequirement[]",
+            "optional": false
+          }
+        ],
+        "returns": "FormaMapRequirement[]",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Return unsatisfied semantic requirements in input order from catalog metadata including unloaded cells. Empty means compatible.",
+        "example": "local missing = Forma.Maps.Check(map,{{semantic=\"race.grid\",minimum=4,kind=\"spawn\"}})",
+        "milestone": "0.9.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
       }
     ],
     "Entities": [
@@ -223,6 +255,132 @@
         ],
         "description": "Remove an owned entity and detach children preserving world pose. Invalidate tokens immediately.",
         "example": "Forma.Entities.Destroy(box.data)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "CreateLocal",
+        "capability": "entities.local",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "asset",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "pose",
+            "type": "FormaTransform",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityHandle",
+        "errors": [
+          "incompatible"
+        ],
+        "description": "Create a local noncolliding decoration. Never replicate or allow gameplay actions against it. Destroy on stream exit or stop.",
+        "example": "local ghost = Forma.Entities.CreateLocal(\"demo.ghost\",pose)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "ReleaseLocal",
+        "capability": "entities.local",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_owned"
+        ],
+        "description": "Remove only a local decoration owned by this resource. Reject authoritative entities.",
+        "example": "Forma.Entities.ReleaseLocal(ghost.data)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Query",
+        "capability": "entities.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "center",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "radius",
+            "type": "number",
+            "optional": false,
+            "description": "Search radius in metres, inclusive range 1 through 100"
+          },
+          {
+            "name": "limit",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityId[]",
+        "errors": [],
+        "description": "Search loaded visible entity origins within 1 to 100 metres. Return nearest first then ID with a limit of 1 to 128.",
+        "example": "local close = Forma.Entities.Query(origin,20,16)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Configure",
+        "capability": "entities.edit",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "patch",
+            "type": "FormaEntityPatch",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_owned",
+          "blocked",
+          "invalid_payload"
+        ],
+        "description": "Atomically replace visibility, collision and public portable metadata of an owned prop. Reject overlap when enabling collision.",
+        "example": "Forma.Entities.Configure(prop,{visible=true,collision=false,metadata={label=\"Gate\"}})",
         "milestone": "0.4.0",
         "feature": "core",
         "status": "proposed",
@@ -388,6 +546,49 @@
         ],
         "description": "Withdraw the prompt and cancel all active reservations before releasing the registration.",
         "example": "Forma.Interactions.Unregister(seat.data)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "RegisterProfile",
+        "capability": "interactions.register",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "target",
+            "type": "FormaEntityId",
+            "optional": false
+          },
+          {
+            "name": "profile",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "options",
+            "type": "FormaActionOptions",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaInteractionCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaInteractionHandle",
+        "errors": [
+          "conflict",
+          "incompatible",
+          "not_found"
+        ],
+        "description": "Attach an authored action to a compatible model. Reserve declared participant slots on authority and expose a native hold prompt.",
+        "example": "local action = Forma.Interactions.RegisterProfile(id,\"demo.duet\",options,handler)",
         "milestone": "0.4.0",
         "feature": "core",
         "status": "proposed",

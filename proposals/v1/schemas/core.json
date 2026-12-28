@@ -126,6 +126,82 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "Publish",
+        "capability": "events.publish",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "event",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "payload",
+            "type": "FormaPayload",
+            "optional": false
+          }
+        ],
+        "returns": "integer",
+        "errors": [
+          "invalid_payload"
+        ],
+        "description": "Queue copied notifications for authorized direct dependents in this role. Return recipient count after atomic queue admission.",
+        "example": "local sent = Forma.Events.Publish(\"stock.v1\",{count=2})",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Subscribe",
+        "capability": "events.receive",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "provider",
+            "type": "FormaResourceId",
+            "optional": false
+          },
+          {
+            "name": "event",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaPublishedCallback",
+            "optional": false
+          },
+          {
+            "name": "once",
+            "type": "boolean",
+            "optional": true,
+            "default": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "dependency_failed",
+          "provider_stopped"
+        ],
+        "description": "Subscribe to explicit publication by a running direct dependency. Native identity accompanies every delivery. Omitted once means false.",
+        "example": "local stock = Forma.Events.Subscribe(\"demo.catalog\",\"stock.v1\",function(id,p) Forma.Log.Info(id) end)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
       }
     ],
     "Exports": [
@@ -262,6 +338,85 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "RegisterAsync",
+        "capability": "exports.register",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaAsyncExport",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "duplicate_registration"
+        ],
+        "description": "Register one deferred responder sharing the provider name registry. Reply may be called once on the provider thread until timeout.",
+        "example": "Forma.Exports.RegisterAsync(\"lookup\",function(id,p,reply) reply({success=true,code=\"ok\",message=id}) end)",
+        "milestone": "0.6.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Request",
+        "capability": "exports.call",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "provider",
+            "type": "FormaResourceId",
+            "optional": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "payload",
+            "type": "FormaPayload",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "dependency_failed",
+          "provider_stopped",
+          "missing_export",
+          "invalid_payload",
+          "callback_error"
+        ],
+        "description": "Queue an asynchronous dependency request for next tick. Relay a copied result within five seconds. Cancellation invalidates the reply closure.",
+        "example": "local task = Forma.Exports.Request(\"demo.catalog\",\"lookup\",\"cap\",function(r) Forma.Log.Info(r.code) end)",
+        "milestone": "0.6.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "table|nil"
       }
     ],
     "Timers": [
@@ -520,6 +675,30 @@
         "description": "Check the effective grant in this state. Unknown names return false.",
         "example": "local allowed = Forma.Runtime.HasCapability(\"events.emit\")",
         "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "OnReadiness",
+        "capability": "runtime.read",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "callback",
+            "type": "FormaReadyCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [],
+        "description": "Subscribe atomically and queue an initial snapshot then ordered readiness edges. Never deliver a stale true across epochs.",
+        "example": "local hook = Forma.Runtime.OnReadiness(function(s) if s.character then Forma.Log.Info(\"Spawned\") end end)",
+        "milestone": "0.3.0",
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"

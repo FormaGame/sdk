@@ -23,7 +23,7 @@
 
 ---@alias FormaArgumentType "string"|"integer"|"float"|"boolean"|"enum"|"vector3"|"text"
 
----@alias FormaResultCode "already_committed"|"blocked"|"budget_exceeded"|"callback_error"|"cancelled"|"conflict"|"dependency_failed"|"disconnected"|"duplicate_command"|"duplicate_registration"|"error"|"incompatible"|"invalid_arguments"|"invalid_handle"|"invalid_payload"|"missing_export"|"missing_key"|"missing_resource"|"not_found"|"not_owned"|"permission_denied"|"provider_stopped"|"quota_exceeded"|"recursion_limit"|"resource_stopping"|"streamed_out"|"timeout"|"type_mismatch"|"unavailable"|"unknown_command"|"unsupported_environment"|"ok"
+---@alias FormaResultCode "already_committed"|"blocked"|"budget_exceeded"|"callback_error"|"cancelled"|"conflict"|"dependency_failed"|"disconnected"|"duplicate_command"|"duplicate_registration"|"error"|"incompatible"|"invalid_arguments"|"invalid_handle"|"invalid_payload"|"missing_export"|"missing_key"|"missing_resource"|"not_found"|"not_owned"|"permission_denied"|"provider_stopped"|"quota_exceeded"|"recursion_limit"|"resource_stopping"|"streamed_out"|"timeout"|"type_mismatch"|"unavailable"|"unknown_command"|"unsupported_environment"|"invalid_name"|"invalid_definition"|"reserved"|"not_shared"|"unknown_parent"|"limit_reached"|"not_owner"|"not_registered"|"invalid_result"|"ok"
 
 ---@alias FormaEnvironment "shared"|"client"|"server"
 
@@ -33,7 +33,7 @@
 
 ---@alias FormaPhase "begin"|"complete"|"cancel"
 
----@alias FormaScope "resource"|"player"|"character"
+---@alias FormaScope "resource"|"player"|"character"|"experience"|"server"|"network"
 
 ---@alias FormaSeatState "available"|"reserved"|"occupied"
 
@@ -75,7 +75,21 @@
 
 ---@alias FormaSessionCallback fun(session: FormaSessionInfo)
 
+---@alias FormaReadyCallback fun(snapshot: FormaReadiness)
+
+---@alias FormaPublishedCallback fun(provider: FormaResourceId, payload: FormaPayload)
+
+---@alias FormaAsyncExport fun(consumer: FormaResourceId, payload: FormaPayload, reply: FormaReplyCallback)
+
+---@alias FormaReplyCallback fun(result: FormaResult)
+
+---@alias FormaCueCallback fun(name: string)
+
+---@alias FormaDependencyCallback fun(resource: FormaResourceSummary)
+
 ---@alias FormaAssetsLoadCallback fun(result: FormaAssetsLoadCompletion)
+
+---@alias FormaExportsRequestCallback fun(result: FormaExportsRequestCompletion)
 
 ---@alias FormaStorageReadCallback fun(result: FormaStorageReadCompletion)
 
@@ -99,7 +113,11 @@
 
 ---@alias FormaCharacterSelectCallback fun(result: FormaCharacterSelectCompletion)
 
+---@alias FormaCharacterRespawnCallback fun(result: FormaCharacterRespawnCompletion)
+
 ---@alias FormaAnimationPlayCallback fun(result: FormaAnimationPlayCompletion)
+
+---@alias FormaAnimationPlayMontageCallback fun(result: FormaAnimationPlayMontageCompletion)
 
 ---@alias FormaConnectionsIsAllowedCallback fun(result: FormaConnectionsIsAllowedCompletion)
 
@@ -141,16 +159,23 @@
 
 ---@class FormaArgument
 ---@field name string
----@field type FormaArgumentType
 ---@field optional? boolean
 ---@field default? FormaValue
 ---@field choices? string[]
+---@field description? string
+---@field required? boolean
+---@field min? number
+---@field max? number
+---@field type? FormaArgumentType
 
 ---@class FormaCommandDefinition
----@field description string
 ---@field arguments? FormaArgument[]
 ---@field execute? FormaCommandCallback
 ---@field subcommands? table<string, FormaCommandDefinition>
+---@field aliases? string[]
+---@field category? string
+---@field permission? string
+---@field description? string
 
 ---@class FormaVector2
 ---@field x number
@@ -215,6 +240,9 @@
 ---@field asset FormaAssetId
 ---@field owner FormaResourceId
 ---@field transform FormaTransform
+---@field metadata? FormaPayload
+---@field visible boolean
+---@field collision boolean
 
 ---@class FormaLocation
 ---@field id string
@@ -305,8 +333,13 @@
 
 ---@class FormaConfigRule
 ---@field kind string
+---@field visibility string
+---@field required? boolean
+---@field min? number
+---@field max? number
+---@field items? string
+---@field enum? string[]
 ---@field fallback? FormaPayload
----@field serverOnly? boolean
 
 ---@class FormaAction
 ---@field keyboard string
@@ -324,11 +357,87 @@
 ---@field delivered integer
 ---@field failed integer
 
+---@class FormaReadiness
+---@field world boolean
+---@field player boolean
+---@field character boolean
+---@field epoch integer
+
+---@class FormaResourceSummary
+---@field id FormaResourceId
+---@field version string
+---@field state FormaResourceState
+
+---@class FormaMotionOptions
+---@field rate number
+---@field blendMs integer
+---@field loop boolean
+---@field layer string
+---@field section? string
+
+---@class FormaActionOptions
+---@field label string
+---@field icon? FormaAssetId
+---@field holdMs integer
+---@field radius number
+---@field slots integer
+---@field defaultAction boolean
+
+---@class FormaDecal
+---@field image FormaAssetId
+---@field offset FormaVector2
+---@field scale FormaVector2
+---@field rotation number
+
+---@class FormaDesign
+---@field template FormaAssetId
+---@field revision string
+---@field slot string
+---@field tint FormaColor
+---@field layers FormaDecal[]
+
+---@class FormaVehicleControls
+---@field lights boolean
+---@field openDoors integer[]
+---@field paint FormaColor
+
+---@class FormaAudioOptions
+---@field pitch number
+---@field loop boolean
+---@field fadeMs integer
+---@field category string
+
+---@class FormaViewMetrics
+---@field size FormaVector2
+---@field dpiScale number
+
+---@class FormaMapRequirement
+---@field semantic string
+---@field minimum integer
+---@field kind string
+
+---@class FormaEntityPatch
+---@field visible boolean
+---@field collision boolean
+---@field metadata FormaPayload
+
 ---@class FormaResourcesGetDependenciesResult
 ---@field success boolean
 ---@field code FormaResultCode|string
 ---@field message string
 ---@field data? FormaResourceId[]
+
+---@class FormaResourcesGetInfoResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaResourceSummary
+
+---@class FormaResourcesOnDependencyResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaSubscriptionHandle
 
 ---@class FormaCommandsSuggestResult
 ---@field success boolean
@@ -372,11 +481,35 @@
 ---@field message string
 ---@field data? FormaEventReport
 
+---@class FormaEventsPublishResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? integer
+
+---@class FormaEventsSubscribeResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaSubscriptionHandle
+
 ---@class FormaExportsHasResult
 ---@field success boolean
 ---@field code FormaResultCode|string
 ---@field message string
 ---@field data? boolean
+
+---@class FormaExportsRequestCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? table|nil
+
+---@class FormaExportsRequestResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
 
 ---@class FormaTimersSetTimeoutResult
 ---@field success boolean
@@ -425,6 +558,12 @@
 ---@field code FormaResultCode|string
 ---@field message string
 ---@field data? boolean
+
+---@class FormaRuntimeOnReadinessResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaSubscriptionHandle
 
 ---@class FormaLocalizationGetResult
 ---@field success boolean
@@ -579,7 +718,19 @@
 ---@field message string
 ---@field data? FormaSoundHandle
 
+---@class FormaAudioPlayLoopResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaSoundHandle
+
 ---@class FormaEffectsPlayResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaSubscriptionHandle
+
+---@class FormaEffectsAttachResult
 ---@field success boolean
 ---@field code FormaResultCode|string
 ---@field message string
@@ -687,6 +838,18 @@
 ---@field message string
 ---@field data? FormaCharacterInfo
 
+---@class FormaCharacterRespawnCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaPlayerHandle
+
+---@class FormaCharacterRespawnResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
 ---@class FormaAppearanceGetSchemaResult
 ---@field success boolean
 ---@field code FormaResultCode|string
@@ -699,6 +862,12 @@
 ---@field message string
 ---@field data? boolean
 
+---@class FormaClothingValidateDesignResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaDesign
+
 ---@class FormaAnimationPlayCompletion
 ---@field success boolean
 ---@field code FormaResultCode|string
@@ -710,6 +879,23 @@
 ---@field message string
 ---@field data? FormaTaskHandle
 
+---@class FormaAnimationPlayMontageCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+
+---@class FormaAnimationPlayMontageResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
+---@class FormaMovementModifyResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaSubscriptionHandle
+
 ---@class FormaHealthGetResult
 ---@field success boolean
 ---@field code FormaResultCode|string
@@ -717,6 +903,12 @@
 ---@field data? number
 
 ---@class FormaInputRegisterResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaSubscriptionHandle
+
+---@class FormaInputPushContextResult
 ---@field success boolean
 ---@field code FormaResultCode|string
 ---@field message string
@@ -817,6 +1009,12 @@
 ---@field message string
 ---@field data? FormaScreenPoint
 
+---@class FormaScreenGetMetricsResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaViewMetrics
+
 ---@class FormaWebUICreateResult
 ---@field success boolean
 ---@field code FormaResultCode|string
@@ -840,6 +1038,12 @@
 ---@field code FormaResultCode|string
 ---@field message string
 ---@field data? FormaTaskHandle
+
+---@class FormaWebUIOnReadyResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaSubscriptionHandle
 
 ---@class FormaPreviewsCreateResult
 ---@field success boolean
@@ -865,6 +1069,12 @@
 ---@field message string
 ---@field data? FormaLocation[]
 
+---@class FormaMapsCheckResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaMapRequirement[]
+
 ---@class FormaEntitiesCreateResult
 ---@field success boolean
 ---@field code FormaResultCode|string
@@ -883,7 +1093,25 @@
 ---@field message string
 ---@field data? FormaEntityInfo
 
+---@class FormaEntitiesCreateLocalResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaEntityHandle
+
+---@class FormaEntitiesQueryResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaEntityId[]
+
 ---@class FormaInteractionsRegisterResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaInteractionHandle
+
+---@class FormaInteractionsRegisterProfileResult
 ---@field success boolean
 ---@field code FormaResultCode|string
 ---@field message string
@@ -963,25 +1191,22 @@ Forma = {}
 ---@class FormaNSLog
 Forma.Log = {}
 
----Append UTF-8 plain text tagged with the owning package and info severity. Ignore formatting tokens and return nil.
+---Append UTF-8 plain text tagged with the owning package and info severity. Ignore formatting tokens.
 ---Proposal · stable · native pending · core · 0.1.0 · standalone, client, server · local · log
 ---Runtime floors — standalone 0.1.0, client 0.1.0, server 0.7.0
 ---@param message string Plain text without secrets
----@return nil
 function Forma.Log.Info(message) end
 
 ---Append plain text at warning severity without changing resource state. Never interpolate the message.
 ---Proposal · stable · native pending · core · 0.1.0 · standalone, client, server · local · log
 ---Runtime floors — standalone 0.1.0, client 0.1.0, server 0.7.0
 ---@param message string Plain text without secrets
----@return nil
 function Forma.Log.Warn(message) end
 
----Append an error diagnostic and return nil. Logging does not throw or abort startup.
+---Record SCRIPT_REPORTED without aborting startup for a permitted message.
 ---Proposal · stable · native pending · core · 0.1.0 · standalone, client, server · local · log
 ---Runtime floors — standalone 0.1.0, client 0.1.0, server 0.7.0
 ---@param message string Plain text without secrets
----@return nil
 function Forma.Log.Error(message) end
 
 ---Write an info record with copied object fields. Host adds resource ID and timestamp outside user fields.
@@ -999,24 +1224,25 @@ Forma.Commands = {}
 ---Validate the entire command tree before publishing a unique lowercase root. Roll back the whole tree on an invalid leaf.
 ---Proposal · stable · native pending · core · 0.1.0 · standalone, client, server · local · commands
 ---Runtime floors — standalone 0.1.0, client 0.1.0, server 0.7.0
----Failures — duplicate_command, invalid_arguments, permission_denied, unavailable, resource_stopping, budget_exceeded, unsupported_environment, quota_exceeded
+---Failures — duplicate_command, invalid_arguments, permission_denied, unavailable, resource_stopping, budget_exceeded, unsupported_environment, quota_exceeded, invalid_name, invalid_definition, reserved, not_shared, unknown_parent, limit_reached
 ---@param name string Command name without a slash
 ---@param definition FormaCommandDefinition Leaf handler or subcommand tree
 ---@return FormaResult
 function Forma.Commands.Register(name, definition) end
 
----Remove a caller-owned root and its subcommands. A running handler finishes. Foreign roots return permission_denied.
+---Remove a caller-owned root and its subcommands. A running handler finishes. Foreign roots return not_owner. Strict grant denial returns permission_denied.
 ---Proposal · stable · native pending · core · 0.1.0 · standalone, client, server · local · commands
 ---Runtime floors — standalone 0.1.0, client 0.1.0, server 0.7.0
----Failures — unknown_command, permission_denied, unavailable, resource_stopping, budget_exceeded, unsupported_environment
+---Failures — unknown_command, permission_denied, unavailable, resource_stopping, budget_exceeded, unsupported_environment, not_owner, not_registered, invalid_arguments
 ---@param name string Command name without a slash
 ---@return FormaResult
 function Forma.Commands.Unregister(name) end
 
----Resolve the complete path, bind positional arguments and check actor permissions. Invoke the leaf under its owner and return one validated result. Exceptions become error.
+---Resolve the complete path, bind positional or named arguments and check actor permissions. Invoke the leaf under its owner and return one validated result. Exceptions become error.
 ---Proposal · stable · native pending · core · 0.1.0 · standalone, client, server · local · commands
 ---Runtime floors — standalone 0.1.0, client 0.1.0, server 0.7.0
----Failures — unknown_command, invalid_arguments, error, permission_denied, unavailable, resource_stopping, budget_exceeded, unsupported_environment, recursion_limit
+---Failures — unknown_command, invalid_arguments, error, permission_denied, unavailable, resource_stopping, budget_exceeded, unsupported_environment, recursion_limit, invalid_result
+---@overload fun(name: string, arguments: table<string,FormaValue>): FormaResult
 ---@param name string Space-separated command path
 ---@param arguments? FormaValue[] Positional arguments in declaration order (default [])
 ---@return FormaResult
@@ -1033,7 +1259,7 @@ function Forma.Commands.Suggest(prefix) end
 ---@class FormaNSResources
 Forma.Resources = {}
 
----Copy the package ID, display name, SemVer and active script category. Callback code retains its registration category.
+---Copy package identity and current loading category. Shared applies during shared file loading. Later standalone callbacks report client.
 ---Proposal · stable · native pending · core · 0.1.0 · standalone, client, server · local · resources
 ---Runtime floors — standalone 0.1.0, client 0.1.0, server 0.7.0
 ---@return FormaResourceInfo
@@ -1053,18 +1279,18 @@ function Forma.Resources.GetState(id) end
 ---@return boolean
 function Forma.Resources.IsRunning(id) end
 
----Register during initialization. Notify once in registration order after scripts succeed, before queued work.
+---Run in registration order during starting after scripts succeed. Publish commands and exports only when all callbacks succeed.
 ---Proposal · stable · native pending · core · 0.1.0 · standalone, client, server · local · resources
 ---Runtime floors — standalone 0.1.0, client 0.1.0, server 0.7.0
----Failures — permission_denied, unavailable, resource_stopping, budget_exceeded, unsupported_environment, quota_exceeded
+---Failures — permission_denied, unavailable, resource_stopping, budget_exceeded, unsupported_environment, quota_exceeded, limit_reached
 ---@param callback FormaLifecycleCallback Resource-local notification
 ---@return FormaResult
 function Forma.Resources.OnStart(callback) end
 
----Register during initialization. Notify once in reverse order before teardown only if the state reached running.
+---Accept until stopping. Invoke once in reverse order if startup reached running. Cleanup continues after errors.
 ---Proposal · stable · native pending · core · 0.1.0 · standalone, client, server · local · resources
 ---Runtime floors — standalone 0.1.0, client 0.1.0, server 0.7.0
----Failures — permission_denied, unavailable, resource_stopping, budget_exceeded, unsupported_environment, quota_exceeded
+---Failures — permission_denied, unavailable, resource_stopping, budget_exceeded, unsupported_environment, quota_exceeded, limit_reached
 ---@param callback FormaLifecycleCallback Resource-local notification
 ---@return FormaResult
 function Forma.Resources.OnStop(callback) end
@@ -1075,6 +1301,23 @@ function Forma.Resources.OnStop(callback) end
 ---Failures — budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
 ---@return FormaResourcesGetDependenciesResult
 function Forma.Resources.GetDependencies() end
+
+---Return public version and state of self or a locked direct dependency. Conceal all other packages as absent.
+---Proposal · proposed · native pending · core · 0.3.0 · standalone, client, server · local · resources
+---Runtime floors — standalone 0.3.0, client 0.3.0, server 0.7.0
+---Failures — budget_exceeded, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param id FormaResourceId id
+---@return FormaResourcesGetInfoResult
+function Forma.Resources.GetInfo(id) end
+
+---Observe current and subsequent dependency states. Notify stopping before the dependent closes ingress. Resubscribe after restart.
+---Proposal · proposed · native pending · core · 0.3.0 · standalone, client, server · local · resources
+---Runtime floors — standalone 0.3.0, client 0.3.0, server 0.7.0
+---Failures — budget_exceeded, dependency_failed, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---@param id FormaResourceId id
+---@param callback FormaDependencyCallback Non-yielding handler retained by this resource
+---@return FormaResourcesOnDependencyResult
+function Forma.Resources.OnDependency(id, callback) end
 
 ---@class FormaNSAssets
 Forma.Assets = {}
@@ -1143,6 +1386,26 @@ function Forma.Events.Off(subscription) end
 ---@return FormaEventsEmitResult
 function Forma.Events.Emit(event, payload) end
 
+---Queue copied notifications for authorized direct dependents in this role. Return recipient count after atomic queue admission.
+---Proposal · proposed · native pending · core · 0.3.0 · standalone, client, server · local · events.publish
+---Runtime floors — standalone 0.3.0, client 0.3.0, server 0.7.0
+---Failures — budget_exceeded, invalid_arguments, invalid_payload, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param event string Exact dotted name in this resource state
+---@param payload FormaPayload Portable value copied across the boundary before dispatch
+---@return FormaEventsPublishResult
+function Forma.Events.Publish(event, payload) end
+
+---Subscribe to explicit publication by a running direct dependency. Native identity accompanies every delivery. Omitted once means false.
+---Proposal · proposed · native pending · core · 0.3.0 · standalone, client, server · local · events.receive
+---Runtime floors — standalone 0.3.0, client 0.3.0, server 0.7.0
+---Failures — budget_exceeded, dependency_failed, invalid_arguments, permission_denied, provider_stopped, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---@param provider FormaResourceId Exact package ID of a direct resolved dependency
+---@param event string Exact dotted name in this resource state
+---@param callback FormaPublishedCallback Non-yielding handler retained by this resource
+---@param once? boolean once (default false)
+---@return FormaEventsSubscribeResult
+function Forma.Events.Subscribe(provider, event, callback, once) end
+
 ---@class FormaNSExports
 Forma.Exports = {}
 
@@ -1181,6 +1444,26 @@ function Forma.Exports.Call(provider, name, payload) end
 ---@param name string name
 ---@return FormaExportsHasResult
 function Forma.Exports.Has(provider, name) end
+
+---Register one deferred responder sharing the provider name registry. Reply may be called once on the provider thread until timeout.
+---Proposal · proposed · native pending · core · 0.6.0 · standalone, client, server · local · exports.register
+---Runtime floors — standalone 0.6.0, client 0.6.0, server 0.7.0
+---Failures — budget_exceeded, duplicate_registration, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param name string name
+---@param callback FormaAsyncExport Non-yielding handler retained by this resource
+---@return FormaResult
+function Forma.Exports.RegisterAsync(name, callback) end
+
+---Queue an asynchronous dependency request for next tick. Relay a copied result within five seconds. Cancellation invalidates the reply closure.
+---Proposal · proposed · native pending · core · 0.6.0 · standalone, client, server · local · exports.call
+---Runtime floors — standalone 0.6.0, client 0.6.0, server 0.7.0
+---Failures — budget_exceeded, callback_error, cancelled, dependency_failed, invalid_arguments, invalid_payload, missing_export, permission_denied, provider_stopped, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param provider FormaResourceId Exact package ID of a direct resolved dependency
+---@param name string name
+---@param payload FormaPayload Portable value copied across the boundary before dispatch
+---@param done FormaExportsRequestCallback One completion on the owning game thread unless the state stops
+---@return FormaExportsRequestResult
+function Forma.Exports.Request(provider, name, payload, done) end
 
 ---@class FormaNSTimers
 Forma.Timers = {}
@@ -1268,6 +1551,14 @@ function Forma.Runtime.GetInfo() end
 ---@param name string name
 ---@return FormaRuntimeHasCapabilityResult
 function Forma.Runtime.HasCapability(name) end
+
+---Subscribe atomically and queue an initial snapshot then ordered readiness edges. Never deliver a stale true across epochs.
+---Proposal · proposed · native pending · core · 0.3.0 · standalone, client · presentation · runtime.read
+---Runtime floors — standalone 0.3.0, client 0.3.0
+---Failures — budget_exceeded, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---@param callback FormaReadyCallback Non-yielding handler retained by this resource
+---@return FormaRuntimeOnReadinessResult
+function Forma.Runtime.OnReadiness(callback) end
 
 ---@class FormaNSTasks
 Forma.Tasks = {}
@@ -1469,6 +1760,15 @@ function Forma.Vehicles.Exit(player) end
 ---@return FormaResult
 function Forma.Vehicles.SetEngine(vehicle, running) end
 
+---Replace lights, door set and approved paint on an owned vehicle. Reject invalid door indices as one transaction.
+---Proposal · proposed · native pending · vehicles · 0.8.0 · standalone, server · authority · vehicles.control
+---Runtime floors — standalone 0.8.0, server 0.8.0
+---Failures — budget_exceeded, incompatible, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---@param vehicle FormaEntityHandle vehicle
+---@param controls FormaVehicleControls controls
+---@return FormaResult
+function Forma.Vehicles.Configure(vehicle, controls) end
+
 ---@class FormaNSWeapons
 Forma.Weapons = {}
 
@@ -1552,6 +1852,16 @@ function Forma.Audio.SetVolume(sound, gain) end
 ---@return FormaResult
 function Forma.Audio.Stop(sound) end
 
+---Start spatial audio with an approved mixer category, pitch and fade. Stop on owner teardown or through Audio.Stop.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · audio.play
+---Runtime floors — standalone 0.8.0, client 0.8.0
+---Failures — budget_exceeded, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---@param clip FormaAssetId clip
+---@param position FormaVector3 World point in metres
+---@param options FormaAudioOptions options
+---@return FormaAudioPlayLoopResult
+function Forma.Audio.PlayLoop(clip, position, options) end
+
 ---@class FormaNSEffects
 Forma.Effects = {}
 
@@ -1563,6 +1873,16 @@ Forma.Effects = {}
 ---@param pose FormaTransform World transform in metres and degrees
 ---@return FormaEffectsPlayResult
 function Forma.Effects.Play(effect, pose) end
+
+---Attach local particles to a permitted socket until unsubscribe or stream exit.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · effects.play
+---Runtime floors — standalone 0.8.0, client 0.8.0
+---Failures — budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, unavailable, unsupported_environment
+---@param entity FormaEntityHandle entity
+---@param socket string socket
+---@param effect FormaAssetId effect
+---@return FormaEffectsAttachResult
+function Forma.Effects.Attach(entity, socket, effect) end
 
 ---@class FormaNSMaterials
 Forma.Materials = {}
@@ -1815,6 +2135,16 @@ function Forma.Character.Select(player, id, done) end
 ---@return FormaCharacterGetResult
 function Forma.Character.Get(player) end
 
+---Possess a fresh pawn for the selected character at the first clear named spawn. Preserve the old pawn if preparation fails.
+---Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · character.control
+---Runtime floors — standalone 0.4.0, server 0.7.0
+---Failures — blocked, budget_exceeded, cancelled, invalid_arguments, not_found, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param player FormaPlayerId Participant in the current instance
+---@param spawn string spawn
+---@param done FormaCharacterRespawnCallback One completion on the owning game thread unless the state stops
+---@return FormaCharacterRespawnResult
+function Forma.Character.Respawn(player, spawn, done) end
+
 ---@class FormaNSAppearance
 Forma.Appearance = {}
 
@@ -1858,6 +2188,24 @@ function Forma.Clothing.IsCompatible(body, slot, wearable) end
 ---@return FormaResult
 function Forma.Clothing.Equip(player, slot, wearable) end
 
+---Resolve a versioned template and approved decal stack. Return a canonical portable copy, with no ownership or entitlement implied.
+---Proposal · proposed · native pending · composition · 0.8.0 · standalone, client, server · local · clothing.read
+---Runtime floors — standalone 0.8.0, client 0.8.0, server 0.8.0
+---Failures — budget_exceeded, incompatible, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param body FormaAssetId body
+---@param design FormaDesign design
+---@return FormaClothingValidateDesignResult
+function Forma.Clothing.ValidateDesign(body, design) end
+
+---Revalidate template revision, layer limits and entitlement at commit. Replicate canonical parameters, never raw textures.
+---Proposal · proposed · native pending · composition · 0.8.0 · standalone, server · authority · clothing.edit
+---Runtime floors — standalone 0.8.0, server 0.8.0
+---Failures — budget_exceeded, incompatible, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param player FormaPlayerHandle Participant in the current instance
+---@param design FormaDesign design
+---@return FormaResult
+function Forma.Clothing.ApplyDesign(player, design) end
+
 ---@class FormaNSAnimation
 Forma.Animation = {}
 
@@ -1871,6 +2219,18 @@ Forma.Animation = {}
 ---@return FormaAnimationPlayResult
 function Forma.Animation.Play(player, clip, done) end
 
+---Play a compatible cosmetic montage on an approved layer. Report authored cues once per crossing and blend out on cancellation. Ignore root motion.
+---Proposal · proposed · native pending · core · 0.4.0 · standalone, client · presentation · animation.play
+---Runtime floors — standalone 0.4.0, client 0.4.0
+---Failures — budget_exceeded, cancelled, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param player FormaPlayerHandle Participant in the current instance
+---@param asset FormaAssetId asset
+---@param options FormaMotionOptions options
+---@param cue FormaCueCallback cue
+---@param done FormaAnimationPlayMontageCallback One completion on the owning game thread unless the state stops
+---@return FormaAnimationPlayMontageResult
+function Forma.Animation.PlayMontage(player, asset, options, cue, done) end
+
 ---@class FormaNSMovement
 Forma.Movement = {}
 
@@ -1882,6 +2242,15 @@ Forma.Movement = {}
 ---@param mode FormaMovementMode mode
 ---@return FormaResult
 function Forma.Movement.SetMode(player, mode) end
+
+---Acquire one authoritative speed multiplier from 0.1 to 2 until unsubscribe or pawn loss. Lock takes precedence.
+---Proposal · proposed · native pending · core · 0.3.0 · standalone, server · authority · movement.control
+---Runtime floors — standalone 0.3.0, server 0.7.0
+---Failures — budget_exceeded, conflict, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---@param player FormaPlayerHandle Participant in the current instance
+---@param speedScale number speed scale
+---@return FormaMovementModifyResult
+function Forma.Movement.Modify(player, speedScale) end
 
 ---@class FormaNSHealth
 Forma.Health = {}
@@ -1925,6 +2294,14 @@ function Forma.Input.Register(name, defaults, callback) end
 ---@return FormaResult
 function Forma.Input.Rebind(name, binding) end
 
+---Push an exclusive context of owned action names below system UI. Pop on unsubscribe or shutdown and synthesize releases.
+---Proposal · proposed · native pending · core · 0.3.0 · standalone, client · presentation · input.bind
+---Runtime floors — standalone 0.3.0, client 0.3.0
+---Failures — budget_exceeded, conflict, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---@param actions string[] actions
+---@return FormaInputPushContextResult
+function Forma.Input.PushContext(actions) end
+
 ---@class FormaNSCamera
 Forma.Camera = {}
 
@@ -1953,6 +2330,16 @@ function Forma.Camera.Blend(camera, durationMs) end
 ---@param camera FormaCameraHandle View returned by Camera.Create
 ---@return FormaResult
 function Forma.Camera.Restore(camera) end
+
+---Track a visible pawn using first or third person authored offsets. Release tracking on pawn loss and restore the view.
+---Proposal · proposed · native pending · core · 0.3.0 · standalone, client · presentation · camera.control
+---Runtime floors — standalone 0.3.0, client 0.3.0
+---Failures — budget_exceeded, conflict, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param camera FormaCameraHandle View returned by Camera.Create
+---@param player FormaPlayerHandle Participant in the current instance
+---@param mode string mode
+---@return FormaResult
+function Forma.Camera.Follow(camera, player, mode) end
 
 ---@class FormaNSVoice
 Forma.Voice = {}
@@ -2140,6 +2527,13 @@ function Forma.Screen.GetSize() end
 ---@return FormaScreenProjectResult
 function Forma.Screen.Project(position) end
 
+---Read physical viewport size and positive device scale together. Divide by scale for logical layout units.
+---Proposal · proposed · native pending · core · 0.5.0 · standalone, client · presentation · screen.read
+---Runtime floors — standalone 0.5.0, client 0.5.0
+---Failures — budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@return FormaScreenGetMetricsResult
+function Forma.Screen.GetMetrics() end
+
 ---@class FormaNSWebUI
 Forma.WebUI = {}
 
@@ -2199,6 +2593,15 @@ function Forma.WebUI.On(view, topic, callback) end
 ---@return FormaWebUIRequestResult
 function Forma.WebUI.Request(view, topic, payload, done) end
 
+---Queue one ready callback for the current navigation even if already loaded. Destroy invalidates it.
+---Proposal · proposed · native pending · webui · 0.5.0 · standalone, client · presentation · webui.message
+---Runtime floors — standalone 0.5.0, client 0.5.0
+---Failures — budget_exceeded, invalid_arguments, invalid_handle, invalid_payload, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---@param view FormaUIHandle Surface owned by the current state
+---@param callback FormaLifecycleCallback Non-yielding handler retained by this resource
+---@return FormaWebUIOnReadyResult
+function Forma.WebUI.OnReady(view, callback) end
+
 ---@class FormaNSPreviews
 Forma.Previews = {}
 
@@ -2220,6 +2623,15 @@ function Forma.Previews.Create(subject, appearance) end
 ---@param texture FormaTextureHandle texture
 ---@return FormaResult
 function Forma.Previews.Apply(view, slot, texture) end
+
+---Validate against preview rig and render the portable design in isolation. Reject mismatched revisions without changing the previous display.
+---Proposal · proposed · native pending · composition · 0.8.0 · standalone, client · presentation · previews.create
+---Runtime floors — standalone 0.8.0, client 0.8.0
+---Failures — budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param view FormaUIHandle Surface owned by the current state
+---@param design FormaDesign design
+---@return FormaResult
+function Forma.Previews.ShowDesign(view, design) end
 
 ---@class FormaNSWorld
 Forma.World = {}
@@ -2249,6 +2661,15 @@ function Forma.Maps.GetInfo(map) end
 ---@param semantic string Exact case-sensitive map tag, independent of private engine paths
 ---@return FormaMapsFindResult
 function Forma.Maps.Find(semantic) end
+
+---Return unsatisfied semantic requirements in input order from catalog metadata including unloaded cells. Empty means compatible.
+---Proposal · proposed · native pending · core · 0.9.0 · standalone, client, server · local · maps.read
+---Runtime floors — standalone 0.9.0, client 0.9.0, server 0.9.0
+---Failures — budget_exceeded, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param map FormaMapId map
+---@param requirements FormaMapRequirement[] requirements
+---@return FormaMapsCheckResult
+function Forma.Maps.Check(map, requirements) end
 
 ---@class FormaNSEntities
 Forma.Entities = {}
@@ -2294,6 +2715,42 @@ function Forma.Entities.SetTransform(entity, pose) end
 ---@param entity FormaEntityHandle entity
 ---@return FormaResult
 function Forma.Entities.Destroy(entity) end
+
+---Create a local noncolliding decoration. Never replicate or allow gameplay actions against it. Destroy on stream exit or stop.
+---Proposal · proposed · native pending · core · 0.4.0 · standalone, client · presentation · entities.local
+---Runtime floors — standalone 0.4.0, client 0.4.0
+---Failures — budget_exceeded, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---@param asset FormaAssetId asset
+---@param pose FormaTransform World transform in metres and degrees
+---@return FormaEntitiesCreateLocalResult
+function Forma.Entities.CreateLocal(asset, pose) end
+
+---Remove only a local decoration owned by this resource. Reject authoritative entities.
+---Proposal · proposed · native pending · core · 0.4.0 · standalone, client · presentation · entities.local
+---Runtime floors — standalone 0.4.0, client 0.4.0
+---Failures — budget_exceeded, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---@param entity FormaEntityHandle entity
+---@return FormaResult
+function Forma.Entities.ReleaseLocal(entity) end
+
+---Search loaded visible entity origins within 1 to 100 metres. Return nearest first then ID with a limit of 1 to 128.
+---Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · entities.read
+---Runtime floors — standalone 0.4.0, client 0.4.0, server 0.7.0
+---Failures — budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param center FormaVector3 center
+---@param radius number Search radius in metres, inclusive range 1 through 100
+---@param limit integer limit
+---@return FormaEntitiesQueryResult
+function Forma.Entities.Query(center, radius, limit) end
+
+---Atomically replace visibility, collision and public portable metadata of an owned prop. Reject overlap when enabling collision.
+---Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · entities.edit
+---Runtime floors — standalone 0.4.0, server 0.7.0
+---Failures — blocked, budget_exceeded, invalid_arguments, invalid_handle, invalid_payload, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---@param entity FormaEntityHandle entity
+---@param patch FormaEntityPatch patch
+---@return FormaResult
+function Forma.Entities.Configure(entity, patch) end
 
 ---@class FormaNSInteractions
 Forma.Interactions = {}
@@ -2343,6 +2800,17 @@ function Forma.Interactions.Cancel(interaction, player) end
 ---@param interaction FormaInteractionHandle Active registration returned by Interactions.Register
 ---@return FormaResult
 function Forma.Interactions.Unregister(interaction) end
+
+---Attach an authored action to a compatible model. Reserve declared participant slots on authority and expose a native hold prompt.
+---Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · interactions.register
+---Runtime floors — standalone 0.4.0, server 0.7.0
+---Failures — budget_exceeded, conflict, incompatible, invalid_arguments, not_found, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---@param target FormaEntityId target
+---@param profile FormaAssetId profile
+---@param options FormaActionOptions options
+---@param callback FormaInteractionCallback Non-yielding handler retained by this resource
+---@return FormaInteractionsRegisterProfileResult
+function Forma.Interactions.RegisterProfile(target, profile, options, callback) end
 
 ---@class FormaNSZones
 Forma.Zones = {}

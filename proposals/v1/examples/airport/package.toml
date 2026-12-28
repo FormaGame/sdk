@@ -5,7 +5,7 @@ name = "Airport"
 type = "resource"
 version = "1.0.0"
 runtime = "^0.11.0"
-capabilities = ["connections.admit", "interactions.register", "maps.read", "network.client", "network.receive", "network.server", "notifications.show", "player.read", "timers", "travel.transfer", "ui.create"]
+capabilities = ["commands", "connections.admit", "interactions.register", "maps.read", "network.client", "network.receive", "network.server", "notifications.show", "player.read", "server.read", "timers", "travel.transfer", "ui.create"]
 
 [scripts]
 client = ["client/main.lua"]

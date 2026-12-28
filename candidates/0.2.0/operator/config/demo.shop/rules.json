@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "rules": {
+    "shop.sku": {
+      "kind": "string",
+      "visibility": "public",
+      "required": true,
+      "enum": [
+        "cap",
+        "boots"
+      ]
+    },
+    "shop.delay": {
+      "kind": "integer",
+      "visibility": "public",
+      "min": 1,
+      "max": 5000,
+      "fallback": 1000
+    },
+    "shop.tags": {
+      "kind": "array",
+      "visibility": "public",
+      "items": "string"
+    },
+    "shop.region": {
+      "kind": "string",
+      "visibility": "server"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+schema = 1
+[dependencies]
+"demo.shop" = "^1.0.0"
+[sources]
+"demo.shop" = "../shop"
+"demo.catalog" = "../catalog"

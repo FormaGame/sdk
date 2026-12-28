@@ -1,24 +1,25 @@
 # Proposal coverage
 
-Pending means unknown. Missing binding count is null until inventory is complete. Fixture IDs denote planned tests only. See [decisions](../DECISIONS.md).
+This matrix concerns target roles. For the reviewed 0.1 bindings see [native evidence](../../../specs/native-compatibility.md). Pending means unknown. Missing binding count is null until inventory is complete. Fixture IDs denote planned tests only. See [decisions](../DECISIONS.md).
 
 - namespaces `66`
-- types `142`
+- types `175`
 - handles `13`
 - aliases `9`
 - enums `13`
-- callbacks `35`
-- capabilities `88`
-- functions `148`
-- snippets `148`
-- examples `31`
-- fixtures `59`
-- milestone `{"0.1.0": 11, "0.11.0": 8, "0.2.0": 23, "0.3.0": 21, "0.4.0": 21, "0.5.0": 17, "0.6.0": 11, "0.7.0": 14, "0.8.0": 19, "0.9.0": 3}`
-- nativeStatus `{"pending": 148}`
-- status `{"proposed": 137, "stable": 11}`
-- environments `{"client": 94, "server": 114, "standalone": 128}`
+- callbacks `44`
+- capabilities `91`
+- functions `174`
+- snippets `174`
+- examples `32`
+- fixtures `63`
+- milestone `{"0.1.0": 11, "0.11.0": 8, "0.2.0": 23, "0.3.0": 29, "0.4.0": 28, "0.5.0": 19, "0.6.0": 13, "0.7.0": 14, "0.8.0": 25, "0.9.0": 4}`
+- nativeStatus `{"pending": 174}`
+- status `{"proposed": 163, "stable": 11}`
+- environments `{"client": 114, "server": 129, "standalone": 154}`
+- baselineSourceBindings `11`
 - existingBindings `0`
-- missingEvidence `148`
+- missingEvidence `174`
 - mismatchCount `0`
 - verifiedBindings `0`
 - missingBindings `null`
@@ -30,6 +31,7 @@ API | Target | Grant | Roles | Design | Native | Docs | Test
 Forma.AI.Move | 0.8.0 | ai.control | standalone, server | proposed | pending | generated | static only
 Forma.AI.SetBehaviour | 0.8.0 | ai.control | standalone, server | proposed | pending | generated | static only
 Forma.Animation.Play | 0.3.0 | animation.play | standalone, client | proposed | pending | generated | static only
+Forma.Animation.PlayMontage | 0.4.0 | animation.play | standalone, client | proposed | pending | generated | static only
 Forma.Appearance.GetSchema | 0.3.0 | appearance.read | standalone, client, server | proposed | pending | generated | static only
 Forma.Appearance.Set | 0.3.0 | appearance.edit | standalone, server | proposed | pending | generated | static only
 Forma.Assets.GetInfo | 0.9.0 | assets.read | standalone, client, server | proposed | pending | generated | static only
@@ -38,15 +40,20 @@ Forma.Assets.Unload | 0.9.0 | assets.load | standalone, client, server | propose
 Forma.Attachments.Attach | 0.8.0 | attachments.edit | standalone, server | proposed | pending | generated | static only
 Forma.Attachments.Detach | 0.8.0 | attachments.edit | standalone, server | proposed | pending | generated | static only
 Forma.Audio.Play | 0.8.0 | audio.play | standalone, client | proposed | pending | generated | static only
+Forma.Audio.PlayLoop | 0.8.0 | audio.play | standalone, client | proposed | pending | generated | static only
 Forma.Audio.SetVolume | 0.8.0 | audio.play | standalone, client | proposed | pending | generated | static only
 Forma.Audio.Stop | 0.8.0 | audio.play | standalone, client | proposed | pending | generated | static only
 Forma.Camera.Blend | 0.3.0 | camera.control | standalone, client | proposed | pending | generated | static only
 Forma.Camera.Create | 0.3.0 | camera.control | standalone, client | proposed | pending | generated | static only
+Forma.Camera.Follow | 0.3.0 | camera.control | standalone, client | proposed | pending | generated | static only
 Forma.Camera.Restore | 0.3.0 | camera.control | standalone, client | proposed | pending | generated | static only
 Forma.Character.Get | 0.3.0 | character.read | standalone, client, server | proposed | pending | generated | static only
+Forma.Character.Respawn | 0.4.0 | character.control | standalone, server | proposed | pending | generated | static only
 Forma.Character.Select | 0.3.0 | character.control | standalone, server | proposed | pending | generated | static only
+Forma.Clothing.ApplyDesign | 0.8.0 | clothing.edit | standalone, server | proposed | pending | generated | static only
 Forma.Clothing.Equip | 0.3.0 | clothing.edit | standalone, server | proposed | pending | generated | static only
 Forma.Clothing.IsCompatible | 0.3.0 | clothing.read | standalone, client, server | proposed | pending | generated | static only
+Forma.Clothing.ValidateDesign | 0.8.0 | clothing.read | standalone, client, server | proposed | pending | generated | static only
 Forma.Commands.Execute | 0.1.0 | commands | standalone, client, server | stable | pending | generated | core-39
 Forma.Commands.Register | 0.1.0 | commands | standalone, client, server | stable | pending | generated | core-38
 Forma.Commands.Suggest | 0.2.0 | commands | standalone, client, server | proposed | pending | generated | core-27
@@ -56,25 +63,34 @@ Forma.Config.Has | 0.2.0 | config.read | standalone, client, server | proposed |
 Forma.Connections.Decide | 0.11.0 | connections.admit | server | proposed | pending | generated | static only
 Forma.Connections.IsAllowed | 0.11.0 | connections.admit | server | proposed | pending | generated | static only
 Forma.Connections.OnRequest | 0.11.0 | connections.admit | server | proposed | pending | generated | static only
-Forma.Connections.Request | 0.11.0 | connections.admit | server | proposed | pending | generated | static only
+Forma.Connections.Request | 0.11.0 | connections.admit | server | proposed | pending | generated | future-60
 Forma.Cursor.SetVisible | 0.5.0 | cursor.control | standalone, client | proposed | pending | generated | static only
 Forma.Damage.OnHit | 0.8.0 | damage.read | standalone, server | proposed | pending | generated | static only
 Forma.Database.Execute | 0.6.0 | database.execute | server | proposed | pending | generated | static only
 Forma.Debug.Trace | 0.2.0 | debug.trace | standalone, client, server | proposed | pending | generated | core-31
+Forma.Effects.Attach | 0.8.0 | effects.play | standalone, client | proposed | pending | generated | static only
 Forma.Effects.Play | 0.8.0 | effects.play | standalone, client | proposed | pending | generated | static only
+Forma.Entities.Configure | 0.4.0 | entities.edit | standalone, server | proposed | pending | generated | static only
 Forma.Entities.Create | 0.4.0 | entities.create | standalone, server | proposed | pending | generated | static only
+Forma.Entities.CreateLocal | 0.4.0 | entities.local | standalone, client | proposed | pending | generated | static only
 Forma.Entities.Destroy | 0.4.0 | entities.destroy | standalone, server | proposed | pending | generated | static only
 Forma.Entities.Find | 0.4.0 | entities.read | standalone, client, server | proposed | pending | generated | static only
 Forma.Entities.GetInfo | 0.4.0 | entities.read | standalone, client, server | proposed | pending | generated | audit-43
+Forma.Entities.Query | 0.4.0 | entities.read | standalone, client, server | proposed | pending | generated | static only
+Forma.Entities.ReleaseLocal | 0.4.0 | entities.local | standalone, client | proposed | pending | generated | static only
 Forma.Entities.SetTransform | 0.4.0 | entities.edit | standalone, server | proposed | pending | generated | static only
 Forma.Environment.Set | 0.4.0 | environment.control | standalone, server | proposed | pending | generated | static only
 Forma.Events.Emit | 0.2.0 | events.emit | standalone, client, server | proposed | pending | generated | core-04, core-05, core-06, core-20, audit-52, audit-53, audit-54, audit-55
 Forma.Events.Off | 0.2.0 | events.subscribe | standalone, client, server | proposed | pending | generated | core-03, core-34
 Forma.Events.On | 0.2.0 | events.subscribe | standalone, client, server | proposed | pending | generated | core-01
 Forma.Events.Once | 0.2.0 | events.subscribe | standalone, client, server | proposed | pending | generated | core-02
+Forma.Events.Publish | 0.3.0 | events.publish | standalone, client, server | proposed | pending | generated | future-63
+Forma.Events.Subscribe | 0.3.0 | events.receive | standalone, client, server | proposed | pending | generated | static only
 Forma.Exports.Call | 0.2.0 | exports.call | standalone, client, server | proposed | pending | generated | core-09, core-10, core-11, core-22, core-32, core-33, audit-59
 Forma.Exports.Has | 0.2.0 | exports.call | standalone, client, server | proposed | pending | generated | core-12
 Forma.Exports.Register | 0.2.0 | exports.register | standalone, client, server | proposed | pending | generated | core-07
+Forma.Exports.RegisterAsync | 0.6.0 | exports.register | standalone, client, server | proposed | pending | generated | static only
+Forma.Exports.Request | 0.6.0 | exports.call | standalone, client, server | proposed | pending | generated | static only
 Forma.Exports.Unregister | 0.2.0 | exports.register | standalone, client, server | proposed | pending | generated | core-08
 Forma.Files.Read | 0.6.0 | files.read | standalone, client, server | proposed | pending | generated | static only
 Forma.Files.Write | 0.6.0 | files.write | standalone, client, server | proposed | pending | generated | static only
@@ -83,6 +99,7 @@ Forma.HUD.SetVisible | 0.5.0 | hud.control | standalone, client | proposed | pen
 Forma.Health.Get | 0.3.0 | health.read | standalone, client, server | proposed | pending | generated | static only
 Forma.Health.Set | 0.3.0 | health.control | standalone, server | proposed | pending | generated | static only
 Forma.Identity.Resolve | 0.11.0 | identity.read | server | proposed | pending | generated | static only
+Forma.Input.PushContext | 0.3.0 | input.bind | standalone, client | proposed | pending | generated | static only
 Forma.Input.Rebind | 0.3.0 | input.bind | standalone, client | proposed | pending | generated | static only
 Forma.Input.Register | 0.3.0 | input.bind | standalone, client | proposed | pending | generated | static only
 Forma.Instances.Create | 0.7.0 | instances.create | server | proposed | pending | generated | static only
@@ -90,6 +107,7 @@ Forma.Instances.Move | 0.7.0 | instances.control | server | proposed | pending |
 Forma.Interactions.Cancel | 0.4.0 | interactions.register | standalone, server | proposed | pending | generated | static only
 Forma.Interactions.Complete | 0.4.0 | interactions.register | standalone, server | proposed | pending | generated | audit-44
 Forma.Interactions.Register | 0.4.0 | interactions.register | standalone, server | proposed | pending | generated | static only
+Forma.Interactions.RegisterProfile | 0.4.0 | interactions.register | standalone, server | proposed | pending | generated | static only
 Forma.Interactions.SetAvailable | 0.4.0 | interactions.register | standalone, server | proposed | pending | generated | static only
 Forma.Interactions.Unregister | 0.4.0 | interactions.register | standalone, server | proposed | pending | generated | static only
 Forma.JSON.Decode | 0.6.0 | json.decode | standalone, client, server | proposed | pending | generated | static only
@@ -99,10 +117,12 @@ Forma.Log.Error | 0.1.0 | log | standalone, client, server | stable | pending | 
 Forma.Log.Info | 0.1.0 | log | standalone, client, server | stable | pending | generated | static only
 Forma.Log.Warn | 0.1.0 | log | standalone, client, server | stable | pending | generated | static only
 Forma.Log.Write | 0.2.0 | log | standalone, client, server | proposed | pending | generated | core-28
+Forma.Maps.Check | 0.9.0 | maps.read | standalone, client, server | proposed | pending | generated | static only
 Forma.Maps.Find | 0.4.0 | maps.read | standalone, client, server | proposed | pending | generated | static only
 Forma.Maps.GetInfo | 0.4.0 | maps.read | standalone, client, server | proposed | pending | generated | static only
 Forma.Markers.Create | 0.4.0 | markers.create | standalone, client | proposed | pending | generated | static only
 Forma.Materials.SetColor | 0.8.0 | materials.edit | standalone, client | proposed | pending | generated | static only
+Forma.Movement.Modify | 0.3.0 | movement.control | standalone, server | proposed | pending | generated | static only
 Forma.Movement.SetMode | 0.3.0 | movement.control | standalone, server | proposed | pending | generated | static only
 Forma.Navigation.RequestPath | 0.4.0 | navigation.read | standalone, server | proposed | pending | generated | static only
 Forma.Network.Broadcast | 0.7.0 | network.server | server | proposed | pending | generated | static only
@@ -122,15 +142,20 @@ Forma.Players.Find | 0.3.0 | player.read | standalone, client, server | proposed
 Forma.Players.List | 0.3.0 | player.read | standalone, server | proposed | pending | generated | static only
 Forma.Previews.Apply | 0.8.0 | previews.create | standalone, client | proposed | pending | generated | static only
 Forma.Previews.Create | 0.5.0 | previews.create | standalone, client | proposed | pending | generated | static only
+Forma.Previews.ShowDesign | 0.8.0 | previews.create | standalone, client | proposed | pending | generated | static only
 Forma.Replication.SetVisible | 0.7.0 | replication.control | server | proposed | pending | generated | static only
 Forma.Resources.GetCurrent | 0.1.0 | resources | standalone, client, server | stable | pending | generated | static only
 Forma.Resources.GetDependencies | 0.2.0 | resources | standalone, client, server | proposed | pending | generated | core-26
+Forma.Resources.GetInfo | 0.3.0 | resources | standalone, client, server | proposed | pending | generated | static only
 Forma.Resources.GetState | 0.1.0 | resources | standalone, client, server | stable | pending | generated | core-40
 Forma.Resources.IsRunning | 0.1.0 | resources | standalone, client, server | stable | pending | generated | static only
+Forma.Resources.OnDependency | 0.3.0 | resources | standalone, client, server | proposed | pending | generated | static only
 Forma.Resources.OnStart | 0.1.0 | resources | standalone, client, server | stable | pending | generated | static only
 Forma.Resources.OnStop | 0.1.0 | resources | standalone, client, server | stable | pending | generated | core-41
 Forma.Runtime.GetInfo | 0.2.0 | runtime.read | standalone, client, server | proposed | pending | generated | core-24
 Forma.Runtime.HasCapability | 0.2.0 | runtime.read | standalone, client, server | proposed | pending | generated | core-25
+Forma.Runtime.OnReadiness | 0.3.0 | runtime.read | standalone, client | proposed | pending | generated | static only
+Forma.Screen.GetMetrics | 0.5.0 | screen.read | standalone, client | proposed | pending | generated | static only
 Forma.Screen.GetSize | 0.5.0 | screen.read | standalone, client | proposed | pending | generated | static only
 Forma.Screen.Project | 0.5.0 | screen.read | standalone, client | proposed | pending | generated | static only
 Forma.Secrets.Get | 0.6.0 | secrets.read | server | proposed | pending | generated | static only
@@ -152,12 +177,13 @@ Forma.Timers.Clear | 0.2.0 | timers | standalone, client, server | proposed | pe
 Forma.Timers.IsActive | 0.2.0 | timers | standalone, client, server | proposed | pending | generated | core-16
 Forma.Timers.SetInterval | 0.2.0 | timers | standalone, client, server | proposed | pending | generated | core-14, core-21, audit-56
 Forma.Timers.SetTimeout | 0.2.0 | timers | standalone, client, server | proposed | pending | generated | core-13, core-37
-Forma.Travel.Transfer | 0.11.0 | travel.transfer | server | proposed | pending | generated | audit-51
+Forma.Travel.Transfer | 0.11.0 | travel.transfer | server | proposed | pending | generated | audit-51, future-61, future-62
 Forma.UI.Confirm | 0.5.0 | ui.create | standalone, client | proposed | pending | generated | static only
 Forma.UI.Destroy | 0.5.0 | ui.create | standalone, client | proposed | pending | generated | static only
 Forma.UI.Progress | 0.5.0 | ui.create | standalone, client | proposed | pending | generated | static only
 Forma.UI.Select | 0.5.0 | ui.create | standalone, client | proposed | pending | generated | static only
 Forma.UI.Update | 0.5.0 | ui.create | standalone, client | proposed | pending | generated | static only
+Forma.Vehicles.Configure | 0.8.0 | vehicles.control | standalone, server | proposed | pending | generated | static only
 Forma.Vehicles.Create | 0.8.0 | vehicles.create | standalone, server | proposed | pending | generated | static only
 Forma.Vehicles.Enter | 0.8.0 | vehicles.control | standalone, server | proposed | pending | generated | audit-49
 Forma.Vehicles.Exit | 0.8.0 | vehicles.control | standalone, server | proposed | pending | generated | static only
@@ -170,6 +196,7 @@ Forma.Weapons.Fire | 0.8.0 | weapons.control | standalone, server | proposed | p
 Forma.WebUI.Close | 0.5.0 | webui.create | standalone, client | proposed | pending | generated | static only
 Forma.WebUI.Create | 0.5.0 | webui.create | standalone, client | proposed | pending | generated | static only
 Forma.WebUI.On | 0.5.0 | webui.message | standalone, client | proposed | pending | generated | static only
+Forma.WebUI.OnReady | 0.5.0 | webui.message | standalone, client | proposed | pending | generated | static only
 Forma.WebUI.Open | 0.5.0 | webui.create | standalone, client | proposed | pending | generated | static only
 Forma.WebUI.Request | 0.5.0 | webui.message | standalone, client | proposed | pending | generated | audit-45
 Forma.WebUI.Send | 0.5.0 | webui.message | standalone, client | proposed | pending | generated | static only

@@ -1,0 +1,51 @@
+{
+  "catalog/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Exports.Register"
+    ],
+    "capabilities": [
+      "exports.register"
+    ],
+    "minimumRuntime": "0.2.0",
+    "features": [
+      "core"
+    ],
+    "packageRuntime": "^0.2.0",
+    "excludedUpperBound": "0.3.0"
+  },
+  "shop/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Commands.Register",
+      "Config.Get",
+      "Events.Emit",
+      "Events.Off",
+      "Events.On",
+      "Exports.Call",
+      "Log.Info",
+      "Permissions.Has",
+      "Resources.OnStart",
+      "Resources.OnStop",
+      "Timers.Clear",
+      "Timers.SetTimeout"
+    ],
+    "capabilities": [
+      "commands",
+      "config.read",
+      "events.emit",
+      "events.subscribe",
+      "exports.call",
+      "log",
+      "permissions.check",
+      "resources",
+      "timers"
+    ],
+    "minimumRuntime": "0.2.0",
+    "features": [
+      "core"
+    ],
+    "packageRuntime": "^0.2.0",
+    "excludedUpperBound": "0.3.0"
+  }
+}

@@ -10,6 +10,7 @@ Each grant permits the following operations subject to role, ownership, module a
 ## animation.play
 
 - `Forma.Animation.Play` — Play one compatible cosmetic clip without root motion
+- `Forma.Animation.PlayMontage` — Play a compatible cosmetic montage on an approved layer
 
 ## appearance.edit
 
@@ -38,16 +39,19 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.Audio.Play` — Start a spatial one-shot at world position and expire the token at natural end.
 - `Forma.Audio.SetVolume` — Set linear gain between zero and one on this playback.
 - `Forma.Audio.Stop` — Stop playback immediately and release its voice.
+- `Forma.Audio.PlayLoop` — Start spatial audio with an approved mixer category, pitch and fade
 
 ## camera.control
 
 - `Forma.Camera.Create` — Allocate an inactive view with horizontal field of view strictly between 1 and 179 degrees.
 - `Forma.Camera.Blend` — Push the view above the gameplay camera and interpolate from the current pose over the duration.
 - `Forma.Camera.Restore` — Release the owned view and reveal the most recent surviving view when active.
+- `Forma.Camera.Follow` — Track a visible pawn using first or third person authored offsets
 
 ## character.control
 
 - `Forma.Character.Select` — Verify roster ownership and load saved character
+- `Forma.Character.Respawn` — Possess a fresh pawn for the selected character at the first clear named spawn
 
 ## character.read
 
@@ -56,10 +60,12 @@ Each grant permits the following operations subject to role, ownership, module a
 ## clothing.edit
 
 - `Forma.Clothing.Equip` — Require authoritative entitlement and compatibility
+- `Forma.Clothing.ApplyDesign` — Revalidate template revision, layer limits and entitlement at commit
 
 ## clothing.read
 
 - `Forma.Clothing.IsCompatible` — Check skeleton, rig and slot tags against cooked metadata
+- `Forma.Clothing.ValidateDesign` — Resolve a versioned template and approved decal stack
 
 ## commands
 
@@ -99,6 +105,7 @@ Each grant permits the following operations subject to role, ownership, module a
 ## effects.play
 
 - `Forma.Effects.Play` — Start a local approved particle effect until natural end or unsubscribe.
+- `Forma.Effects.Attach` — Attach local particles to a permitted socket until unsubscribe or stream exit.
 
 ## entities.create
 
@@ -111,11 +118,18 @@ Each grant permits the following operations subject to role, ownership, module a
 ## entities.edit
 
 - `Forma.Entities.SetTransform` — Move an owned root with collision sweep
+- `Forma.Entities.Configure` — Atomically replace visibility, collision and public portable metadata of an owned prop
+
+## entities.local
+
+- `Forma.Entities.CreateLocal` — Create a local noncolliding decoration
+- `Forma.Entities.ReleaseLocal` — Remove only a local decoration owned by this resource
 
 ## entities.read
 
 - `Forma.Entities.Find` — Resolve a visible ID for this map epoch
 - `Forma.Entities.GetInfo` — Read owner package, asset and current world transform in one snapshot.
+- `Forma.Entities.Query` — Search loaded visible entity origins within 1 to 100 metres
 
 ## environment.control
 
@@ -124,6 +138,14 @@ Each grant permits the following operations subject to role, ownership, module a
 ## events.emit
 
 - `Forma.Events.Emit` — Dispatch synchronously within this resource and role
+
+## events.publish
+
+- `Forma.Events.Publish` — Queue copied notifications for authorized direct dependents in this role
+
+## events.receive
+
+- `Forma.Events.Subscribe` — Subscribe to explicit publication by a running direct dependency
 
 ## events.subscribe
 
@@ -135,11 +157,13 @@ Each grant permits the following operations subject to role, ownership, module a
 
 - `Forma.Exports.Call` — Resolve a running direct dependency and relay its validated result by value
 - `Forma.Exports.Has` — Return false for missing, invisible or stopped providers
+- `Forma.Exports.Request` — Queue an asynchronous dependency request for next tick
 
 ## exports.register
 
 - `Forma.Exports.Register` — Publish a synchronous handler to declared dependents
 - `Forma.Exports.Unregister` — Withdraw this provider's name before the next lookup
+- `Forma.Exports.RegisterAsync` — Register one deferred responder sharing the provider name registry
 
 ## files.read
 
@@ -173,6 +197,7 @@ Each grant permits the following operations subject to role, ownership, module a
 
 - `Forma.Input.Register` — Register a resource action with keyboard and controller defaults
 - `Forma.Input.Rebind` — Save both device mappings for this local profile after checking reserved shortcuts.
+- `Forma.Input.PushContext` — Push an exclusive context of owned action names below system UI
 
 ## instances.control
 
@@ -189,6 +214,7 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.Interactions.Complete` — Finish an active player reservation and deliver complete after final proximity validation.
 - `Forma.Interactions.Cancel` — Release a player's active slot and notify the owner with cancel once.
 - `Forma.Interactions.Unregister` — Withdraw the prompt and cancel all active reservations before releasing the registration.
+- `Forma.Interactions.RegisterProfile` — Attach an authored action to a compatible model
 
 ## json.decode
 
@@ -213,6 +239,7 @@ Each grant permits the following operations subject to role, ownership, module a
 
 - `Forma.Maps.GetInfo` — Read title, tags and revision from an installed map catalog entry.
 - `Forma.Maps.Find` — Return all matching loaded anchors ordered by stable anchor ID
+- `Forma.Maps.Check` — Return unsatisfied semantic requirements in input order from catalog metadata including unloaded cells
 
 ## markers.create
 
@@ -225,6 +252,7 @@ Each grant permits the following operations subject to role, ownership, module a
 ## movement.control
 
 - `Forma.Movement.SetMode` — Set the authoritative movement constraint
+- `Forma.Movement.Modify` — Acquire one authoritative speed multiplier from 0.1 to 2 until unsubscribe or pawn loss
 
 ## navigation.read
 
@@ -276,6 +304,7 @@ Each grant permits the following operations subject to role, ownership, module a
 
 - `Forma.Previews.Create` — Render a prop or mannequin in an isolated viewport
 - `Forma.Previews.Apply` — Apply a composed texture to one visible material slot of this preview only.
+- `Forma.Previews.ShowDesign` — Validate against preview rig and render the portable design in isolation
 
 ## replication.control
 
@@ -289,16 +318,20 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.Resources.OnStart` — Register a start callback
 - `Forma.Resources.OnStop` — Register a stop callback
 - `Forma.Resources.GetDependencies` — List direct locked IDs in byte order including graph-only bundles.
+- `Forma.Resources.GetInfo` — Return public version and state of self or a locked direct dependency
+- `Forma.Resources.OnDependency` — Observe current and subsequent dependency states
 
 ## runtime.read
 
 - `Forma.Runtime.GetInfo` — Return host mode, effective role, runtime version and installed feature versions
 - `Forma.Runtime.HasCapability` — Check the effective grant in this state
+- `Forma.Runtime.OnReadiness` — Subscribe atomically and queue an initial snapshot then ordered readiness edges
 
 ## screen.read
 
 - `Forma.Screen.GetSize` — Return drawable viewport width and height in physical pixels.
 - `Forma.Screen.Project` — Project a world point into top-left pixel coordinates
+- `Forma.Screen.GetMetrics` — Read physical viewport size and positive device scale together
 
 ## secrets.read
 
@@ -375,6 +408,7 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.Vehicles.Enter` — Reserve and occupy a free one-based seat for a nearby unseated participant atomically.
 - `Forma.Vehicles.Exit` — Release the occupied seat only after locating a clear adjacent exit point.
 - `Forma.Vehicles.SetEngine` — Change propulsion availability on an owned vehicle without assigning a driver.
+- `Forma.Vehicles.Configure` — Replace lights, door set and approved paint on an owned vehicle
 
 ## vehicles.create
 
@@ -405,6 +439,7 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.WebUI.Send` — Post one copied event to this view's listeners in FIFO order.
 - `Forma.WebUI.On` — Bind one handler per inbound topic for posts or requests
 - `Forma.WebUI.Request` — Ask the page handler for one result with a five second deadline.
+- `Forma.WebUI.OnReady` — Queue one ready callback for the current navigation even if already loaded
 
 ## world.read
 

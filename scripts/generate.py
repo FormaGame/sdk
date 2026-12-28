@@ -6,13 +6,23 @@ import contract
 
 root = pathlib.Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
-parser.add_argument("--target", choices=["current", "proposal-v1"], default="current")
+parser.add_argument("--target", choices=["current", "proposal-v1", "candidate-0.2.0"], default="current")
 parser.add_argument("--check", action="store_true")
 parser.add_argument("--luac", help="Lua 5.4 compiler")
 args = parser.parse_args()
 
 api = contract.read(root / "schemas/api.json")
 contract.baseline(root, api)
+if args.target == "candidate-0.2.0":
+    import candidate
+    base = root / "candidates/0.2.0"
+    contract.outputs(base, candidate.build(base, api), args.check)
+    contract.syntax(base, args.luac)
+    if args.luac:
+        candidate.syntax(base, args.luac)
+    print("Standalone 0.2.0 candidate consistent")
+    raise SystemExit(0)
+
 if args.target == "proposal-v1":
     contract.generate(root, api, args.check, args.luac)
     raise SystemExit(0)

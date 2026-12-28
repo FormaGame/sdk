@@ -1,4 +1,6 @@
-local counter = assert(Forma.Maps.Find("store.counter").data[1])
+local counters = Forma.Maps.Find("store.counter")
+assert(counters.success,counters.code)
+local counter = assert(counters.data[1],"Missing store.counter anchor")
 local active, hook = {}
 local ok = {success=true,code="ok",message=""}
 hook = Forma.Interactions.Register(counter.entity,"shop",2,function(ctx)
@@ -25,6 +27,9 @@ assert(Forma.Network.On("buy",{fields={sku="string"}},function(ctx,p)
     local order = {player=id,sku=p.sku,price=price,request=ctx.requestId}
     local space = Forma.Exports.Call("demo.inventory","fits",order)
     if not space.success then return {success=false,code=space.code,message="Inventory unavailable"} end
+    if not Forma.Permissions.Has("store.buy",id).data then
+        return {success=false,code="permission_denied",message="Purchase refused"}
+    end
     -- Only the economy provider commits. Its atomic operation rechecks capacity.
     local sale = Forma.Exports.Call("demo.economy","purchase",order)
     if not sale.success then

@@ -155,6 +155,38 @@
         "feature": "vehicles",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "Configure",
+        "capability": "vehicles.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "controls",
+            "type": "FormaVehicleControls",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_owned",
+          "incompatible"
+        ],
+        "description": "Replace lights, door set and approved paint on an owned vehicle. Reject invalid door indices as one transaction.",
+        "example": "Forma.Vehicles.Configure(car,{lights=true,openDoors={1},paint=tint})",
+        "milestone": "0.8.0",
+        "feature": "vehicles",
+        "status": "proposed",
+        "nativeStatus": "pending"
       }
     ],
     "Weapons": [
@@ -407,6 +439,42 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "PlayLoop",
+        "capability": "audio.play",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "clip",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "position",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "options",
+            "type": "FormaAudioOptions",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSoundHandle",
+        "errors": [
+          "incompatible"
+        ],
+        "description": "Start spatial audio with an approved mixer category, pitch and fade. Stop on owner teardown or through Audio.Stop.",
+        "example": "local motor = Forma.Audio.PlayLoop(clip,point,options)",
+        "milestone": "0.8.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
       }
     ],
     "Effects": [
@@ -436,6 +504,42 @@
         ],
         "description": "Start a local approved particle effect until natural end or unsubscribe.",
         "example": "local sparks = Forma.Effects.Play(\"demo.spark\",pose)",
+        "milestone": "0.8.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Attach",
+        "capability": "effects.play",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "socket",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "effect",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "incompatible"
+        ],
+        "description": "Attach local particles to a permitted socket until unsubscribe or stream exit.",
+        "example": "local trail = Forma.Effects.Attach(car,\"rear\",\"demo.smoke\")",
         "milestone": "0.8.0",
         "feature": "core",
         "status": "proposed",

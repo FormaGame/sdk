@@ -294,6 +294,24 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "GetMetrics",
+        "capability": "screen.read",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [],
+        "returns": "FormaViewMetrics",
+        "errors": [],
+        "description": "Read physical viewport size and positive device scale together. Divide by scale for logical layout units.",
+        "example": "local metrics = Forma.Screen.GetMetrics()",
+        "milestone": "0.5.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
       }
     ],
     "WebUI": [
@@ -496,6 +514,35 @@
         "status": "proposed",
         "nativeStatus": "pending",
         "completion": "table|nil"
+      },
+      {
+        "name": "OnReady",
+        "capability": "webui.message",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "view",
+            "type": "FormaUIHandle",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaLifecycleCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [],
+        "description": "Queue one ready callback for the current navigation even if already loaded. Destroy invalidates it.",
+        "example": "local ready = Forma.WebUI.OnReady(view,function() Forma.Log.Info(\"Loaded\") end)",
+        "milestone": "0.5.0",
+        "feature": "webui",
+        "status": "proposed",
+        "nativeStatus": "pending"
       }
     ],
     "Previews": [
@@ -562,6 +609,37 @@
         ],
         "description": "Apply a composed texture to one visible material slot of this preview only.",
         "example": "Forma.Previews.Apply(preview.data,\"shirt\",design.data)",
+        "milestone": "0.8.0",
+        "feature": "composition",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "ShowDesign",
+        "capability": "previews.create",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "view",
+            "type": "FormaUIHandle",
+            "optional": false
+          },
+          {
+            "name": "design",
+            "type": "FormaDesign",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible"
+        ],
+        "description": "Validate against preview rig and render the portable design in isolation. Reject mismatched revisions without changing the previous display.",
+        "example": "Forma.Previews.ShowDesign(view,design)",
         "milestone": "0.8.0",
         "feature": "composition",
         "status": "proposed",

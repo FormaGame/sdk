@@ -462,12 +462,14 @@
   "airport/client/main.lua": {
     "role": "client",
     "calls": [
+      "Commands.Register",
       "Network.On",
       "Network.Send",
       "Notifications.Show",
       "UI.Select"
     ],
     "capabilities": [
+      "commands",
       "network.client",
       "network.receive",
       "notifications.show",
@@ -494,6 +496,8 @@
       "Network.SendTo",
       "Player.GetInfo",
       "Players.Find",
+      "Server.OnConnection",
+      "Timers.Clear",
       "Timers.SetTimeout",
       "Travel.Transfer"
     ],
@@ -504,6 +508,7 @@
       "network.receive",
       "network.server",
       "player.read",
+      "server.read",
       "timers",
       "travel.transfer"
     ],
@@ -561,6 +566,24 @@
     ],
     "packageRuntime": "^0.6.0",
     "excludedUpperBound": "0.7.0"
+  },
+  "storage.lua": {
+    "role": "standalone",
+    "calls": [
+      "Log.Warn",
+      "Storage.Read",
+      "Storage.Transaction",
+      "Storage.Write"
+    ],
+    "capabilities": [
+      "log",
+      "storage.read",
+      "storage.write"
+    ],
+    "minimumRuntime": "0.6.0",
+    "features": [
+      "core"
+    ]
   },
   "store/client/main.lua": {
     "role": "client",

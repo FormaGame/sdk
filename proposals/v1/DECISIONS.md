@@ -13,3 +13,7 @@ Mandatory offline profile includes core lifecycle, commands, local services, pla
 |Can a ledger coordinate ownership across hosts?|Durable transfer journal and single writer lease|Disable transfer without coordinator, services|
 |Which current calls are actually bound?|Run a fresh inventory and fixtures against the Windows commit|Keep pending until evidence arrives, SDK|
 |Are quota defaults viable at scale?|Profile 100 resources under load before freezing|Lower advertised concurrency before relaxing security, Windows|
+
+## Review amendments
+
+[Extension rationale](specs/expansion.md) covers service boundaries, readiness, grouped actions and authoring. [Experience analysis](specs/gaps.md) records use cases and deferrals. Keep published events out of synchronous local dispatch to avoid re-entry across arbitrary states. Reserve task cancellation in 0.2 for adapter verification instead of adding a second public task producer. Use a projected candidate instead of copying schemas so a signature edit changes all targets consistently. Preserve native startup timing to avoid exposing half-initialized providers. Source observations for the legacy build stay in the separate native inventory. Proposal statuses describe evidence for target behaviour across roles.

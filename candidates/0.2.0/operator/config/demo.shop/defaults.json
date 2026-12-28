@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "values": {
+    "shop": {
+      "sku": "boots",
+      "tags": [
+        "local"
+      ]
+    }
+  }
+}

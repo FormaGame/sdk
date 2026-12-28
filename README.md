@@ -1,6 +1,6 @@
 # Forma Lua SDK
 
-Contract 0.1.0 targets Lua 5.4. Start with [hello](lua/examples/hello.lua), [lifecycle](lua/examples/lifecycle.lua) and [commands](lua/examples/commands.lua). See the [runtime agreement](specs/runtime.md) and [generated reference](specs/api.md). Native execution awaits Windows integration.
+Contract 0.1.0 targets Lua 5.4. Start with [hello](lua/examples/hello.lua), [lifecycle](lua/examples/lifecycle.lua) and [commands](lua/examples/commands.lua). See the [runtime agreement](specs/runtime.md) and [generated reference](specs/api.md). The [native inventory](specs/native-compatibility.md) distinguishes source support from executed tests. See the [standalone candidate](candidates/0.2.0/README.md).
 
 In VS Code install Lua Language Server, or use another LuaLS editor. Register this checkout with `forma sdk install --path ../forma-sdk`. From a generated resource run `forma sdk link` to copy declarations to its ignored .forma directory. Repeat after switching versions. For a manual .luarc.json merge the following settings and preserve existing libraries.
 
@@ -13,3 +13,5 @@ Use the path relative to the workspace root or a local absolute path such as C:/
 ## Future contract
 
 The [isolated v1 proposal](proposals/v1/README.md) contains unverified designs, examples and implementation handoffs. SDK installation and linking still select 0.1.0. Do not add the proposal library to an existing linked project.
+
+[Creator onboarding](guides/README.md) · [0.2.0 candidate](candidates/0.2.0/README.md) · [migration](guides/migration.md)

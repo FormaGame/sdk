@@ -1,0 +1,282 @@
+{
+  "status": "candidate",
+  "sdk": "0.2.0",
+  "runtime": "^0.2.0",
+  "role": "standalone",
+  "lua": "5.4",
+  "manifest": 1,
+  "capabilities": [
+    "commands",
+    "config.read",
+    "debug.trace",
+    "events.emit",
+    "events.subscribe",
+    "exports.call",
+    "exports.register",
+    "localization.read",
+    "log",
+    "permissions.check",
+    "resources",
+    "runtime.read",
+    "tasks",
+    "timers"
+  ],
+  "functions": {
+    "Log.Info": {
+      "grant": "log",
+      "status": "pending",
+      "tests": [
+        "standalone.001"
+      ]
+    },
+    "Log.Warn": {
+      "grant": "log",
+      "status": "pending",
+      "tests": [
+        "standalone.002"
+      ]
+    },
+    "Log.Error": {
+      "grant": "log",
+      "status": "pending",
+      "tests": [
+        "standalone.003"
+      ]
+    },
+    "Log.Write": {
+      "grant": "log",
+      "status": "pending",
+      "tests": [
+        "standalone.004"
+      ]
+    },
+    "Commands.Register": {
+      "grant": "commands",
+      "status": "pending",
+      "tests": [
+        "standalone.005",
+        "standalone.047"
+      ]
+    },
+    "Commands.Unregister": {
+      "grant": "commands",
+      "status": "pending",
+      "tests": [
+        "standalone.007"
+      ]
+    },
+    "Commands.Execute": {
+      "grant": "commands",
+      "status": "pending",
+      "tests": [
+        "standalone.006"
+      ]
+    },
+    "Commands.Suggest": {
+      "grant": "commands",
+      "status": "pending",
+      "tests": [
+        "standalone.008"
+      ]
+    },
+    "Resources.GetCurrent": {
+      "grant": "resources",
+      "status": "pending",
+      "tests": [
+        "standalone.009"
+      ]
+    },
+    "Resources.GetState": {
+      "grant": "resources",
+      "status": "pending",
+      "tests": [
+        "standalone.010"
+      ]
+    },
+    "Resources.IsRunning": {
+      "grant": "resources",
+      "status": "pending",
+      "tests": [
+        "standalone.011"
+      ]
+    },
+    "Resources.OnStart": {
+      "grant": "resources",
+      "status": "pending",
+      "tests": [
+        "standalone.013"
+      ]
+    },
+    "Resources.OnStop": {
+      "grant": "resources",
+      "status": "pending",
+      "tests": [
+        "standalone.014"
+      ]
+    },
+    "Resources.GetDependencies": {
+      "grant": "resources",
+      "status": "pending",
+      "tests": [
+        "standalone.012"
+      ]
+    },
+    "Events.On": {
+      "grant": "events.subscribe",
+      "status": "pending",
+      "tests": [
+        "standalone.015"
+      ]
+    },
+    "Events.Once": {
+      "grant": "events.subscribe",
+      "status": "pending",
+      "tests": [
+        "standalone.016"
+      ]
+    },
+    "Events.Off": {
+      "grant": "events.subscribe",
+      "status": "pending",
+      "tests": [
+        "standalone.017"
+      ]
+    },
+    "Events.Emit": {
+      "grant": "events.emit",
+      "status": "pending",
+      "tests": [
+        "standalone.018",
+        "standalone.019",
+        "standalone.020",
+        "standalone.021",
+        "standalone.022",
+        "standalone.023",
+        "standalone.024",
+        "standalone.025",
+        "standalone.026",
+        "standalone.027",
+        "standalone.050",
+        "standalone.051",
+        "standalone.052"
+      ]
+    },
+    "Exports.Register": {
+      "grant": "exports.register",
+      "status": "pending",
+      "tests": [
+        "standalone.028"
+      ]
+    },
+    "Exports.Unregister": {
+      "grant": "exports.register",
+      "status": "pending",
+      "tests": [
+        "standalone.029"
+      ]
+    },
+    "Exports.Call": {
+      "grant": "exports.call",
+      "status": "pending",
+      "tests": [
+        "standalone.030",
+        "standalone.031",
+        "standalone.032",
+        "standalone.048"
+      ]
+    },
+    "Exports.Has": {
+      "grant": "exports.call",
+      "status": "pending",
+      "tests": [
+        "standalone.033"
+      ]
+    },
+    "Timers.SetTimeout": {
+      "grant": "timers",
+      "status": "pending",
+      "tests": [
+        "standalone.034"
+      ]
+    },
+    "Timers.SetInterval": {
+      "grant": "timers",
+      "status": "pending",
+      "tests": [
+        "standalone.035",
+        "standalone.049"
+      ]
+    },
+    "Timers.Clear": {
+      "grant": "timers",
+      "status": "pending",
+      "tests": [
+        "standalone.037",
+        "standalone.038"
+      ]
+    },
+    "Timers.IsActive": {
+      "grant": "timers",
+      "status": "pending",
+      "tests": [
+        "standalone.036"
+      ]
+    },
+    "Config.Get": {
+      "grant": "config.read",
+      "status": "pending",
+      "tests": [
+        "standalone.039"
+      ]
+    },
+    "Config.Has": {
+      "grant": "config.read",
+      "status": "pending",
+      "tests": [
+        "standalone.040"
+      ]
+    },
+    "Permissions.Has": {
+      "grant": "permissions.check",
+      "status": "pending",
+      "tests": [
+        "standalone.041"
+      ]
+    },
+    "Runtime.GetInfo": {
+      "grant": "runtime.read",
+      "status": "pending",
+      "tests": [
+        "standalone.042"
+      ]
+    },
+    "Runtime.HasCapability": {
+      "grant": "runtime.read",
+      "status": "pending",
+      "tests": [
+        "standalone.043"
+      ]
+    },
+    "Tasks.Cancel": {
+      "grant": "tasks",
+      "status": "pending",
+      "tests": [
+        "standalone.044"
+      ]
+    },
+    "Localization.Get": {
+      "grant": "localization.read",
+      "status": "pending",
+      "tests": [
+        "standalone.045"
+      ]
+    },
+    "Debug.Trace": {
+      "grant": "debug.trace",
+      "status": "pending",
+      "tests": [
+        "standalone.046"
+      ]
+    }
+  }
+}

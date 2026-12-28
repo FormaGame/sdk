@@ -1,0 +1,2057 @@
+[
+  {
+    "id": "standalone.001",
+    "revision": "0.2.0-1",
+    "api": "Log.Info",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "log"
+    ],
+    "grants": [
+      "log"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(select(\"#\",Forma.Log.Info(\"hello\"))==0)"
+      }
+    ],
+    "expect": {
+      "events": [
+        {
+          "log": "Info",
+          "message": "hello"
+        }
+      ],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.002",
+    "revision": "0.2.0-1",
+    "api": "Log.Warn",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "log"
+    ],
+    "grants": [
+      "log"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(select(\"#\",Forma.Log.Warn(\"hello\"))==0)"
+      }
+    ],
+    "expect": {
+      "events": [
+        {
+          "log": "Warn",
+          "message": "hello"
+        }
+      ],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.003",
+    "revision": "0.2.0-1",
+    "api": "Log.Error",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "log"
+    ],
+    "grants": [
+      "log"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(select(\"#\",Forma.Log.Error(\"hello\"))==0)"
+      }
+    ],
+    "expect": {
+      "events": [
+        {
+          "log": "Error",
+          "message": "hello"
+        }
+      ],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.004",
+    "revision": "0.2.0-1",
+    "api": "Log.Write",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "log"
+    ],
+    "grants": [
+      "log"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Log.Write(\"hello\",{count=3}).success)"
+      }
+    ],
+    "expect": {
+      "events": [
+        {
+          "log": "Info",
+          "message": "hello",
+          "fields": {
+            "count": 3
+          }
+        }
+      ],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.005",
+    "revision": "0.2.0-1",
+    "api": "Commands.Register",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "commands"
+    ],
+    "grants": [
+      "commands"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Commands.Register(\"echo\",{description=\"echo\",execute=function(ctx) return {success=true,code=\"ok\",message=ctx.resource} end}).success)"
+      },
+      {
+        "op": "lua",
+        "source": "assert(Forma.Commands.Register(\"echo\",{description=\"echo\",execute=function() end}).code==\"duplicate_command\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.006",
+    "revision": "0.2.0-1",
+    "api": "Commands.Execute",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "commands"
+    ],
+    "grants": [
+      "commands"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Commands.Register(\"echo\",{description=\"echo\",execute=function(ctx) return {success=true,code=\"ok\",message=ctx.resource} end}).success)"
+      },
+      {
+        "op": "start",
+        "value": ""
+      },
+      {
+        "op": "lua",
+        "source": "local r=Forma.Commands.Execute(\"echo\") assert(r.success and r.message==\"test.owner\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.007",
+    "revision": "0.2.0-1",
+    "api": "Commands.Unregister",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "commands"
+    ],
+    "grants": [
+      "commands"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Commands.Register(\"echo\",{description=\"echo\",execute=function(ctx) return {success=true,code=\"ok\",message=ctx.resource} end}).success)"
+      },
+      {
+        "op": "start",
+        "value": ""
+      },
+      {
+        "op": "lua",
+        "source": "assert(Forma.Commands.Unregister(\"echo\").success) assert(Forma.Commands.Execute(\"echo\").code==\"unknown_command\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.008",
+    "revision": "0.2.0-1",
+    "api": "Commands.Suggest",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "commands"
+    ],
+    "grants": [
+      "commands"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Commands.Register(\"echo\",{description=\"echo\",execute=function(ctx) return {success=true,code=\"ok\",message=ctx.resource} end}).success)"
+      },
+      {
+        "op": "start",
+        "value": ""
+      },
+      {
+        "op": "lua",
+        "source": "assert(Forma.Commands.Suggest(\"ech\").data[1]==\"echo\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.009",
+    "revision": "0.2.0-1",
+    "api": "Resources.GetCurrent",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "resources"
+    ],
+    "grants": [
+      "resources"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Resources.GetCurrent().id==\"test.owner\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.010",
+    "revision": "0.2.0-1",
+    "api": "Resources.GetState",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "resources"
+    ],
+    "grants": [
+      "resources"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Resources.GetState(\"test.owner\")==\"starting\") assert(Forma.Resources.GetState(\"missing.one\")==nil)"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.011",
+    "revision": "0.2.0-1",
+    "api": "Resources.IsRunning",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "resources"
+    ],
+    "grants": [
+      "resources"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "start",
+        "value": ""
+      },
+      {
+        "op": "lua",
+        "source": "assert(Forma.Resources.IsRunning(\"test.owner\"))"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.012",
+    "revision": "0.2.0-1",
+    "api": "Resources.GetDependencies",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "resources"
+    ],
+    "grants": [
+      "resources"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(#Forma.Resources.GetDependencies().data==0)"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.013",
+    "revision": "0.2.0-1",
+    "api": "Resources.OnStart",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "resources"
+    ],
+    "grants": [
+      "resources"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "n=0 assert(Forma.Resources.OnStart(function() n=n+1 assert(Forma.Resources.GetState(\"test.owner\")==\"starting\") end).success)"
+      },
+      {
+        "op": "start",
+        "value": ""
+      },
+      {
+        "op": "lua",
+        "source": "assert(n==1)"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.014",
+    "revision": "0.2.0-1",
+    "api": "Resources.OnStop",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "resources",
+      "log"
+    ],
+    "grants": [
+      "resources",
+      "log"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Resources.OnStop(function() Forma.Log.Info(\"stop\") end).success)"
+      },
+      {
+        "op": "start",
+        "value": ""
+      },
+      {
+        "op": "reload",
+        "value": ""
+      },
+      {
+        "op": "stop",
+        "value": ""
+      }
+    ],
+    "expect": {
+      "events": [
+        {
+          "log": "Info",
+          "message": "stop"
+        },
+        {
+          "log": "Info",
+          "message": "stop"
+        }
+      ],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.015",
+    "revision": "0.2.0-1",
+    "api": "Events.On",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "events.subscribe",
+      "events.emit"
+    ],
+    "grants": [
+      "events.subscribe",
+      "events.emit"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "n=0 assert(Forma.Events.On(\"x\",function(v) n=v.a v.a=0 end).success) local v={a=4} assert(Forma.Events.Emit(\"x\",v).data.delivered==1 and v.a==4 and n==4)"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.016",
+    "revision": "0.2.0-1",
+    "api": "Events.Once",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "events.subscribe",
+      "events.emit"
+    ],
+    "grants": [
+      "events.subscribe",
+      "events.emit"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "n=0 assert(Forma.Events.Once(\"x\",function(v) n=n+1 assert(Forma.Events.Emit(\"x\",v).data.delivered==0) end).success) assert(Forma.Events.Emit(\"x\",1).data.failed==0) assert(n==1)"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.017",
+    "revision": "0.2.0-1",
+    "api": "Events.Off",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "events.subscribe",
+      "events.emit"
+    ],
+    "grants": [
+      "events.subscribe",
+      "events.emit"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "local h=Forma.Events.On(\"x\",function() end).data assert(Forma.Events.Off(h).success) assert(Forma.Events.Off(h).code==\"invalid_handle\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.018",
+    "revision": "0.2.0-1",
+    "api": "Events.Emit",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "events.subscribe",
+      "events.emit"
+    ],
+    "grants": [
+      "events.subscribe",
+      "events.emit"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Events.On(\"x\",function() error(\"boom\") end).success) assert(Forma.Events.Emit(\"x\",false).data.failed==1)"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.019",
+    "revision": "0.2.0-1",
+    "api": "Events.Emit",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "events.emit"
+    ],
+    "grants": [
+      "events.emit"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "local t={} t.t=t assert(Forma.Events.Emit(\"x\",t).code==\"invalid_payload\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.020",
+    "revision": "0.2.0-1",
+    "api": "Events.Emit",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "events.emit"
+    ],
+    "grants": [
+      "events.emit"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "local t=string.char(255) assert(Forma.Events.Emit(\"x\",t).code==\"invalid_payload\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.021",
+    "revision": "0.2.0-1",
+    "api": "Events.Emit",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "events.emit"
+    ],
+    "grants": [
+      "events.emit"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "local t=string.rep(\"a\",65532) assert(Forma.Events.Emit(\"x\",t).code==\"invalid_payload\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.022",
+    "revision": "0.2.0-1",
+    "api": "Events.Emit",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "events.emit"
+    ],
+    "grants": [
+      "events.emit"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "local t=function() end assert(Forma.Events.Emit(\"x\",t).code==\"invalid_payload\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.023",
+    "revision": "0.2.0-1",
+    "api": "Events.Emit",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "events.emit"
+    ],
+    "grants": [
+      "events.emit"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "local t={1,2,a=3} assert(Forma.Events.Emit(\"x\",t).code==\"invalid_payload\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.024",
+    "revision": "0.2.0-1",
+    "api": "Events.Emit",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "events.emit"
+    ],
+    "grants": [
+      "events.emit"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "local t=0/0 assert(Forma.Events.Emit(\"x\",t).code==\"invalid_payload\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.025",
+    "revision": "0.2.0-1",
+    "api": "Events.Emit",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "events.emit"
+    ],
+    "grants": [
+      "events.emit"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Events.Emit(\"x\",string.rep(\"a\",65531)).success)"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.026",
+    "revision": "0.2.0-1",
+    "api": "Events.Emit",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "events.emit"
+    ],
+    "grants": [],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Events.Emit(\"x\",1).code==\"permission_denied\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.027",
+    "revision": "0.2.0-1",
+    "api": "Events.Emit",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "events.emit"
+    ],
+    "grants": [
+      "events.emit"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "start",
+        "value": ""
+      },
+      {
+        "op": "revoke",
+        "value": "events.emit"
+      },
+      {
+        "op": "lua",
+        "source": "assert(Forma.Events.Emit(\"x\",1).code==\"permission_denied\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.028",
+    "revision": "0.2.0-1",
+    "api": "Exports.Register",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "exports.register"
+    ],
+    "grants": [
+      "exports.register"
+    ],
+    "resources": [
+      "test.owner",
+      "test.provider"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Exports.Register(\"price\",function(id,v) return {success=true,code=\"ok\",message=id,data={price=v}} end).success)"
+      },
+      {
+        "op": "lua",
+        "source": "assert(Forma.Exports.Register(\"price\",function() end).code==\"duplicate_registration\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.029",
+    "revision": "0.2.0-1",
+    "api": "Exports.Unregister",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "exports.register"
+    ],
+    "grants": [
+      "exports.register"
+    ],
+    "resources": [
+      "test.owner",
+      "test.provider"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Exports.Register(\"price\",function(id,v) return {success=true,code=\"ok\",message=id,data={price=v}} end).success)"
+      },
+      {
+        "op": "lua",
+        "source": "assert(Forma.Exports.Unregister(\"price\").success) assert(Forma.Exports.Unregister(\"price\").code==\"missing_export\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.030",
+    "revision": "0.2.0-1",
+    "api": "Exports.Call",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "exports.call"
+    ],
+    "grants": [
+      "exports.call"
+    ],
+    "resources": [
+      "test.owner",
+      "test.provider"
+    ],
+    "initial": {
+      "provider": {
+        "script": "assert(Forma.Exports.Register(\"price\",function(id,v) return {success=true,code=\"ok\",message=id,data={price=v}} end).success)",
+        "grants": [
+          "exports.register"
+        ],
+        "direct": true,
+        "state": "running"
+      }
+    },
+    "operations": [
+      {
+        "op": "lua",
+        "source": "local r=Forma.Exports.Call(\"test.provider\",\"price\",7) assert(r.success and r.data.price==7 and r.message==\"test.owner\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.031",
+    "revision": "0.2.0-1",
+    "api": "Exports.Call",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "exports.call"
+    ],
+    "grants": [
+      "exports.call"
+    ],
+    "resources": [
+      "test.owner",
+      "test.provider"
+    ],
+    "initial": {
+      "provider": {
+        "script": "assert(Forma.Exports.Register(\"price\",function(id,v) return {success=true,code=\"ok\",message=id,data={price=v}} end).success)",
+        "grants": [
+          "exports.register"
+        ],
+        "direct": false,
+        "state": "unrelated"
+      }
+    },
+    "operations": [
+      {
+        "op": "lua",
+        "source": "local r=Forma.Exports.Call(\"test.provider\",\"price\",7) assert(r.code==\"dependency_failed\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.032",
+    "revision": "0.2.0-1",
+    "api": "Exports.Call",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "exports.call"
+    ],
+    "grants": [
+      "exports.call"
+    ],
+    "resources": [
+      "test.owner",
+      "test.provider"
+    ],
+    "initial": {
+      "provider": {
+        "script": "assert(Forma.Exports.Register(\"price\",function(id,v) return {success=true,code=\"ok\",message=id,data={price=v}} end).success)",
+        "grants": [
+          "exports.register"
+        ],
+        "direct": true,
+        "state": "stopping"
+      }
+    },
+    "operations": [
+      {
+        "op": "lua",
+        "source": "local r=Forma.Exports.Call(\"test.provider\",\"price\",7) assert(r.code==\"provider_stopped\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.033",
+    "revision": "0.2.0-1",
+    "api": "Exports.Has",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "exports.call"
+    ],
+    "grants": [
+      "exports.call"
+    ],
+    "resources": [
+      "test.owner",
+      "test.provider"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "local r=Forma.Exports.Has(\"demo.unknown\",\"price\") assert(r.success and r.data==false)"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.034",
+    "revision": "0.2.0-1",
+    "api": "Timers.SetTimeout",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "timers"
+    ],
+    "grants": [
+      "timers"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "n=0 h=Forma.Timers.SetTimeout(1,function(t) n=n+1 assert(not Forma.Timers.IsActive(t).data) end).data"
+      },
+      {
+        "op": "start",
+        "value": ""
+      },
+      {
+        "op": "tick",
+        "value": 1
+      },
+      {
+        "op": "tick",
+        "value": 2
+      },
+      {
+        "op": "lua",
+        "source": "assert(n==1)"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.035",
+    "revision": "0.2.0-1",
+    "api": "Timers.SetInterval",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "timers"
+    ],
+    "grants": [
+      "timers"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "n=0 assert(Forma.Timers.SetInterval(10,function() n=n+1 end).success)"
+      },
+      {
+        "op": "start",
+        "value": ""
+      },
+      {
+        "op": "tick",
+        "value": 35
+      },
+      {
+        "op": "lua",
+        "source": "assert(n==1)"
+      },
+      {
+        "op": "tick",
+        "value": 40
+      },
+      {
+        "op": "lua",
+        "source": "assert(n==2)"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.036",
+    "revision": "0.2.0-1",
+    "api": "Timers.IsActive",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "timers"
+    ],
+    "grants": [
+      "timers"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "h=Forma.Timers.SetTimeout(1,function() end).data assert(Forma.Timers.IsActive(h).data)"
+      },
+      {
+        "op": "start",
+        "value": ""
+      },
+      {
+        "op": "tick",
+        "value": 1
+      },
+      {
+        "op": "lua",
+        "source": "assert(Forma.Timers.IsActive(h).data==false)"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.037",
+    "revision": "0.2.0-1",
+    "api": "Timers.Clear",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "timers"
+    ],
+    "grants": [
+      "timers"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "n=0 h=Forma.Timers.SetTimeout(1,function() n=n+1 end).data assert(Forma.Timers.Clear(h).success) assert(Forma.Timers.Clear(h).code==\"invalid_handle\")"
+      },
+      {
+        "op": "start",
+        "value": ""
+      },
+      {
+        "op": "tick",
+        "value": 5
+      },
+      {
+        "op": "lua",
+        "source": "assert(n==0)"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.038",
+    "revision": "0.2.0-1",
+    "api": "Timers.Clear",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "timers"
+    ],
+    "grants": [
+      "timers"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "foreign",
+        "value": "timer"
+      },
+      {
+        "op": "lua",
+        "source": "assert(Forma.Timers.Clear(testToken).code==\"invalid_handle\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.039",
+    "revision": "0.2.0-1",
+    "api": "Config.Get",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "config.read"
+    ],
+    "grants": [
+      "config.read"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Config.Get(\"game.limit\",5).data==5) assert(Forma.Config.Get(\"game.limit\").code==\"missing_key\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.040",
+    "revision": "0.2.0-1",
+    "api": "Config.Has",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "config.read"
+    ],
+    "grants": [
+      "config.read"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {
+      "config": {
+        "game.show": false
+      }
+    },
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Config.Has(\"game.show\").data==true)"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.041",
+    "revision": "0.2.0-1",
+    "api": "Permissions.Has",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "permissions.check"
+    ],
+    "grants": [
+      "permissions.check"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "local r=Forma.Permissions.Has(\"world.edit\") assert(r.success and r.data==false)"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.042",
+    "revision": "0.2.0-1",
+    "api": "Runtime.GetInfo",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "runtime.read"
+    ],
+    "grants": [
+      "runtime.read"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "local r=Forma.Runtime.GetInfo().data assert(r.role==\"standalone\" and r.mode==\"standalone\" and r.version==\"0.2.0\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.043",
+    "revision": "0.2.0-1",
+    "api": "Runtime.HasCapability",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "runtime.read"
+    ],
+    "grants": [
+      "runtime.read"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Runtime.HasCapability(\"runtime.read\").data and not Forma.Runtime.HasCapability(\"events.emit\").data)"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.044",
+    "revision": "0.2.0-1",
+    "api": "Tasks.Cancel",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "tasks"
+    ],
+    "grants": [
+      "tasks"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "start",
+        "value": ""
+      },
+      {
+        "op": "job",
+        "value": "pending"
+      },
+      {
+        "op": "lua",
+        "source": "assert(Forma.Tasks.Cancel(testToken).success)"
+      },
+      {
+        "op": "tick",
+        "value": 1
+      }
+    ],
+    "expect": {
+      "events": [
+        {
+          "completion": "cancelled"
+        }
+      ],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.045",
+    "revision": "0.2.0-1",
+    "api": "Localization.Get",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "localization.read"
+    ],
+    "grants": [
+      "localization.read"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {
+      "locale": "fr",
+      "locales": {
+        "en": {
+          "menu.start": "Start"
+        }
+      }
+    },
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Localization.Get(\"menu.start\").data==\"Start\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.046",
+    "revision": "0.2.0-1",
+    "api": "Debug.Trace",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "debug.trace"
+    ],
+    "grants": [
+      "debug.trace"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Debug.Trace(\"round.score\",1).success)"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {
+        "traceCount": 1
+      },
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.047",
+    "revision": "0.2.0-1",
+    "api": "Commands.Register",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "commands"
+    ],
+    "grants": [
+      "commands"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Commands.Register(\"oops\",{description=\"empty\"}).code==\"invalid_definition\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.048",
+    "revision": "0.2.0-1",
+    "api": "Exports.Call",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "exports.call"
+    ],
+    "grants": [
+      "exports.call"
+    ],
+    "resources": [
+      "test.owner",
+      "test.provider"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Exports.Call(\"demo.absent\",\"price\",1).code==\"missing_resource\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.049",
+    "revision": "0.2.0-1",
+    "api": "Timers.SetInterval",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "timers"
+    ],
+    "grants": [
+      "timers"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "assert(Forma.Timers.SetInterval(9,function() end).code==\"invalid_arguments\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.050",
+    "revision": "0.2.0-1",
+    "api": "Events.Emit",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "events.emit"
+    ],
+    "grants": [
+      "events.emit"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "local v=1 for i=1,16 do v={v} end assert(Forma.Events.Emit(\"x\",v).success) assert(Forma.Events.Emit(\"x\",{v}).code==\"invalid_payload\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.051",
+    "revision": "0.2.0-1",
+    "api": "Events.Emit",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "events.emit"
+    ],
+    "grants": [
+      "events.emit"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "local v={} for i=1,1024 do v[i]=i end assert(Forma.Events.Emit(\"x\",v).success) v[1025]=0 assert(Forma.Events.Emit(\"x\",v).code==\"invalid_payload\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  },
+  {
+    "id": "standalone.052",
+    "revision": "0.2.0-1",
+    "api": "Events.Emit",
+    "role": "standalone",
+    "features": [
+      "core"
+    ],
+    "requested": [
+      "events.emit"
+    ],
+    "grants": [
+      "events.emit"
+    ],
+    "resources": [
+      "test.owner"
+    ],
+    "initial": {},
+    "operations": [
+      {
+        "op": "lua",
+        "source": "local v={a=1} assert(Forma.Events.Emit(\"x\",{v,v}).success) assert(Forma.Events.Emit(\"x\",{[2]=1}).code==\"invalid_payload\")"
+      }
+    ],
+    "expect": {
+      "events": [],
+      "mutations": {},
+      "cleanup": {
+        "handles": 0,
+        "callbacks": 0,
+        "jobs": 0,
+        "states": 0
+      }
+    }
+  }
+]

@@ -1,4 +1,5 @@
 """Validation and proposal compilation. All paths are relative to the checkout."""
+from pathlib import Path
 import hashlib
 import json
 import re
@@ -233,6 +234,11 @@ def compile_api(base, api):
     schema = read(base / "module.schema.json")["oneOf"]
     api.update(version="1.0.0", status="proposal", environments=ROLES["local"])
     api["enums"]["FormaEnvironment"].append("server")
+    api["types"]["FormaCommandDefinition"].update({"aliases?":"string[]","category?":"string","permission?":"string"})
+    api["types"]["FormaArgument"].update({"description?":"string","required?":"boolean","min?":"number","max?":"number"})
+    for record,field in (("FormaArgument","type"),("FormaCommandDefinition","description")):
+        fields=api["types"][record]
+        fields[field+"?"]=fields.pop(field)
     api["types"]["FormaCommandContext"]["player?"] = "FormaPlayerId"
     api["callbacks"] = {n: api["aliases"].pop(n) for n in list(api["aliases"]) if n.endswith("Callback")}
     types = read(base / "schemas/types.json")
@@ -331,6 +337,7 @@ def compile_api(base, api):
                 p.setdefault("default", None)
             p.setdefault("description", descriptions.get(p["name"], re.sub("([A-Z])", r" \1", p["name"]).lower()))
         if key == "Commands.Execute":
+            f["overloads"]=["fun(name: string, arguments: table<string,FormaValue>): FormaResult"]
             f["parameters"][-1]["default"] = []
         if key not in inherited:
             require(f["milestone"] != "0.1.0", "Frozen milestone " + key)
@@ -369,6 +376,7 @@ def compile_api(base, api):
                 f["returns"] = name
             else:
                 f["returns"] = "FormaResult"
+        f["returnArity"] = 0 if key in ("Log.Info", "Log.Warn", "Log.Error") else 1 + len(f.get("additionalReturns", []))
         if f["returns"] in ("nil", "boolean", "FormaResourceInfo", "FormaResourceState|nil"):
             f["failureMode"] = "legacy_direct"
         else:
@@ -424,7 +432,7 @@ def render(api):
                 continue
             params = f["parameters"]
             sig = f["qualifiedName"] + "(" + ", ".join(p["name"] for p in params) + ")"
-            availability = (f"Proposal · {f['status']} · native {f['nativeStatus']} · {f['feature']} · "
+            availability = (f"{api['status'].title()} · {f['status']} · native {f['nativeStatus']} · {f['feature']} · "
                             f"{f['milestone']} · {', '.join(f['environments'])} · {f['authority']} · {f['capability']}")
             floors = ", ".join(role + " " + floor for role, floor in f["minimumRuntime"].items())
             doc.extend([f"## `{sig}`", "", availability, "", f["behaviour"], "", "Minimum runtime by role — " + floors, ""])
@@ -444,7 +452,9 @@ def render(api):
                     desc += " (default " + ("nil" if p["default"] is None else json.dumps(p["default"])) + ")"
                 lua.append(f"---@param {k} {p['type']} {desc}")
                 doc.append(f"- `{k}` → `{p['type']}` {desc}")
-            for t in [f["returns"]] + f.get("additionalReturns", []):
+            if not f["returnArity"]:
+                doc.append("- Returns zero Lua values. Assignment adjusts to nil.")
+            for t in ([f["returns"]] + f.get("additionalReturns", [])) if f["returnArity"] else []:
                 lua.append("---@return " + t)
                 doc.append("- Returns `" + t + "`")
             lua.extend(["function " + sig + " end", ""])
@@ -464,7 +474,7 @@ def references(source, catalog):
     for key, argc in lua_calls.calls(source):
         require(key in catalog and catalog[key]["status"] != "removed", "Unknown API " + key)
         params = catalog[key]["parameters"]
-        if not catalog[key].get("overloads"):
+        if not catalog[key].get("overloads") or key=="Commands.Execute":
             require(sum(not p["optional"] for p in params) <= argc <= len(params),
                     f"{key} called with {argc} arguments")
         calls.append(key)
@@ -477,6 +487,7 @@ def report(api, catalog, examples, cases):
     for field in ("milestone", "nativeStatus", "status"):
         info[field] = Counter(f[field] for f in catalog.values())
     info["environments"] = Counter(e for f in catalog.values() for e in f["environments"])
+    info["baselineSourceBindings"] = len(read(Path(__file__).resolve().parents[1] / "compatibility/native-inventory.json")["bindings"])
     info["existingBindings"] = sum(f["nativeStatus"] in ("implemented", "verified", "partially_supported") for f in catalog.values())
     info["missingEvidence"] = sum(not f.get("evidence") for f in catalog.values())
     info["mismatchCount"] = sum("mismatch" in f for f in catalog.values())
@@ -484,7 +495,7 @@ def report(api, catalog, examples, cases):
     info["missingBindings"] = info["nativeStatus"]["unavailable"] if not info["nativeStatus"]["pending"] else None
     info["confirmedUnavailable"] = info["nativeStatus"]["unavailable"]
     info["mismatches"] = {k: f["mismatch"] for k, f in catalog.items() if "mismatch" in f}
-    lines = ["# Proposal coverage", "", "Pending means unknown. Missing binding count is null until inventory is complete. Fixture IDs denote planned tests only. See [decisions](../DECISIONS.md).", ""]
+    lines = ["# Proposal coverage", "", "This matrix concerns target roles. For the reviewed 0.1 bindings see [native evidence](../../../specs/native-compatibility.md). Pending means unknown. Missing binding count is null until inventory is complete. Fixture IDs denote planned tests only. See [decisions](../DECISIONS.md).", ""]
     lines.extend(f"- {key} `{json.dumps(value, sort_keys=True)}`" for key, value in info.items())
     lines += ["", "API | Target | Grant | Roles | Design | Native | Docs | Test",
               "---|---|---|---|---|---|---|---"]
@@ -509,6 +520,9 @@ def build(base, current):
     check_handoff(base, api, catalog)
     examples = sorted((base / "examples").rglob("*.lua"))
     inventory = example_inventory(base / "examples", catalog, examples)
+    lab = base / "bridge/examples/main.lua"
+    for key in references(lab.read_text(encoding="utf8"), catalog):
+        require("client" in catalog[key]["environments"], "Bridge client cannot use " + key)
     for key, f in catalog.items():
         if f["status"] != "removed":
             require(key in references(f["example"], catalog), key + " missing direct example")
@@ -538,7 +552,7 @@ def build(base, current):
         grants.extend(["## " + cap, ""])
         grants.extend(f"- `{f['qualifiedName']}` — {f['summary']}" for f in catalog.values() if f["capability"] == cap)
         grants.append("")
-    return {"examples.json": dump(inventory), "capabilities.md": "\n".join(grants), "forma.d.ts": bridge, "api.json": dump(api), "lua/forma.lua": lua, "reference.md": doc,
+    return {"docs.json":dump(documentation(api,catalog)), "examples.json": dump(inventory), "capabilities.md": "\n".join(grants), "forma.d.ts": bridge, "api.json": dump(api), "lua/forma.lua": lua, "reference.md": doc,
             "coverage.md": md, "coverage.json": dump(data),
             "compatibility.json": dump(dict(target=api["version"], status="proposal", lua="5.4", manifest=1,
                 features=api["features"], requirements={k: {n: f[n] for n in ("runtime", "runtimeByEnvironment", "minimumRuntime", "feature", "requiredFeatures", "authority", "capability", "environments", "nativeStatus", "status")}
@@ -548,17 +562,7 @@ def build(base, current):
 def generate(root, api, check, compiler):
     base = root / "proposals/v1"
     files = build(base, api)
-    target = base / "generated"
-    if check:
-        actual = {p.relative_to(target).as_posix() for p in target.rglob("*") if p.is_file() and p.name != ".DS_Store"}
-        require(actual == files.keys(), f"Missing or unexpected outputs {actual ^ files.keys()}")
-    for name, data in files.items():
-        path = target / name
-        if check:
-            require(path.read_bytes() == data.encode(), "Regenerate " + name)
-        else:
-            path.parent.mkdir(exist_ok=True, parents=True)
-            path.write_bytes(data.encode())
+    outputs(base, files, check)
     syntax(base, compiler)
     if compiler:
         for f in (f for group in api["namespaces"].values() for f in group):
@@ -591,9 +595,12 @@ def example_inventory(directory, catalog, files):
     for package, categories in packages.items():
         manifest = (directory / package / "package.toml").read_text(encoding="utf8")
         def field(name):
-            matches = re.findall(r"^" + name + r" = (.+)$", manifest, re.M)
-            require(matches, package + " missing " + name)
+            section = "scripts" if name in categories else "package"
+            body = manifest.partition("[" + section + "]")[2].split("\n[", 1)[0]
+            matches = re.findall(r"^" + name + r" = (.+)$", body, re.M)
+            require(len(matches) == 1, package + " missing or repeated " + name)
             return json.loads(matches[0])
+        require(field("id") == "demo." + package, package + " example ID drift")
         runtime = field("runtime")
         floor, upper = caret_bounds(runtime)
         used = set()
@@ -631,3 +638,40 @@ def check_handoff(base, api, catalog):
         expected.append(sig.replace("FormaPayload", "P").replace(" ", ""))
     distinct(actual)
     require(set(actual) == set(expected), "Windows handoff signature drift " + str(set(expected) ^ set(actual)))
+
+
+def outputs(base, files, check):
+    target = base / "generated"
+    if check:
+        actual = {p.relative_to(target).as_posix() for p in target.rglob("*") if p.is_file() and p.name != ".DS_Store"}
+        require(actual == files.keys(), f"Missing or unexpected outputs {actual ^ files.keys()}")
+    for name, data in files.items():
+        path = target / name
+        if check:
+            require(path.read_bytes() == data.encode(), "Regenerate " + name)
+        else:
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_bytes(data.encode())
+
+
+def documentation(api, catalog):
+    pages = {}
+    def add(kind, name, **fields):
+        key = kind + '/' + name
+        pages[key] = dict(title=name, kind=kind,
+                          keywords=re.findall('[A-Z]?[a-z]+|[A-Z]+(?![a-z])',name), **fields)
+    for ns, functions in api['namespaces'].items():
+        add('namespace',ns,functions=['function/'+f['qualifiedName'] for f in functions])
+    for f in catalog.values():
+        add('function',f['qualifiedName'],contract=f,deprecated=f.get('deprecated'),
+            migration='guides/migration.md' if f['since'] in ('0.1.0','0.2.0') else None,
+            related=['function/Forma.'+k for k in f['related']])
+    for group in ('types','aliases','enums','handles','callbacks'):
+        for name in api[group]:
+            add('type',name,category=group,definition=api[group][name] if group!='handles' else 'opaque')
+    for group,kind in [('capabilities','capability'),('errors','error')]:
+        for name in api[group]:
+            add(kind,name,meaning=api['errors'].get(name),
+                functions=['function/'+f['qualifiedName'] for f in catalog.values()
+                           if (f['capability']==name if group=='capabilities' else name in f['errors'])])
+    return dict(schema=1,target=api['version'],status=api['status'],pages=pages)

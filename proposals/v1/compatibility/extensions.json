@@ -54,6 +54,65 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "GetInfo",
+        "capability": "resources",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "FormaResourceId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaResourceSummary",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Return public version and state of self or a locked direct dependency. Conceal all other packages as absent.",
+        "example": "local info = Forma.Resources.GetInfo(\"demo.catalog\")",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "OnDependency",
+        "capability": "resources",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "FormaResourceId",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaDependencyCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "dependency_failed"
+        ],
+        "description": "Observe current and subsequent dependency states. Notify stopping before the dependent closes ingress. Resubscribe after restart.",
+        "example": "local hook = Forma.Resources.OnDependency(\"demo.catalog\",function(d) Forma.Log.Info(d.state) end)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
       }
     ],
     "Commands": [

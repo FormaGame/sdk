@@ -1,0 +1,4047 @@
+{
+  "schema": 1,
+  "target": "0.2.0",
+  "status": "candidate",
+  "pages": {
+    "namespace/Log": {
+      "title": "Log",
+      "kind": "namespace",
+      "keywords": [
+        "Log"
+      ],
+      "functions": [
+        "function/Forma.Log.Info",
+        "function/Forma.Log.Warn",
+        "function/Forma.Log.Error",
+        "function/Forma.Log.Write"
+      ]
+    },
+    "namespace/Commands": {
+      "title": "Commands",
+      "kind": "namespace",
+      "keywords": [
+        "Commands"
+      ],
+      "functions": [
+        "function/Forma.Commands.Register",
+        "function/Forma.Commands.Unregister",
+        "function/Forma.Commands.Execute",
+        "function/Forma.Commands.Suggest"
+      ]
+    },
+    "namespace/Resources": {
+      "title": "Resources",
+      "kind": "namespace",
+      "keywords": [
+        "Resources"
+      ],
+      "functions": [
+        "function/Forma.Resources.GetCurrent",
+        "function/Forma.Resources.GetState",
+        "function/Forma.Resources.IsRunning",
+        "function/Forma.Resources.OnStart",
+        "function/Forma.Resources.OnStop",
+        "function/Forma.Resources.GetDependencies"
+      ]
+    },
+    "namespace/Events": {
+      "title": "Events",
+      "kind": "namespace",
+      "keywords": [
+        "Events"
+      ],
+      "functions": [
+        "function/Forma.Events.On",
+        "function/Forma.Events.Once",
+        "function/Forma.Events.Off",
+        "function/Forma.Events.Emit"
+      ]
+    },
+    "namespace/Exports": {
+      "title": "Exports",
+      "kind": "namespace",
+      "keywords": [
+        "Exports"
+      ],
+      "functions": [
+        "function/Forma.Exports.Register",
+        "function/Forma.Exports.Unregister",
+        "function/Forma.Exports.Call",
+        "function/Forma.Exports.Has"
+      ]
+    },
+    "namespace/Timers": {
+      "title": "Timers",
+      "kind": "namespace",
+      "keywords": [
+        "Timers"
+      ],
+      "functions": [
+        "function/Forma.Timers.SetTimeout",
+        "function/Forma.Timers.SetInterval",
+        "function/Forma.Timers.Clear",
+        "function/Forma.Timers.IsActive"
+      ]
+    },
+    "namespace/Config": {
+      "title": "Config",
+      "kind": "namespace",
+      "keywords": [
+        "Config"
+      ],
+      "functions": [
+        "function/Forma.Config.Get",
+        "function/Forma.Config.Has"
+      ]
+    },
+    "namespace/Permissions": {
+      "title": "Permissions",
+      "kind": "namespace",
+      "keywords": [
+        "Permissions"
+      ],
+      "functions": [
+        "function/Forma.Permissions.Has"
+      ]
+    },
+    "namespace/Runtime": {
+      "title": "Runtime",
+      "kind": "namespace",
+      "keywords": [
+        "Runtime"
+      ],
+      "functions": [
+        "function/Forma.Runtime.GetInfo",
+        "function/Forma.Runtime.HasCapability"
+      ]
+    },
+    "namespace/Tasks": {
+      "title": "Tasks",
+      "kind": "namespace",
+      "keywords": [
+        "Tasks"
+      ],
+      "functions": [
+        "function/Forma.Tasks.Cancel"
+      ]
+    },
+    "namespace/Localization": {
+      "title": "Localization",
+      "kind": "namespace",
+      "keywords": [
+        "Localization"
+      ],
+      "functions": [
+        "function/Forma.Localization.Get"
+      ]
+    },
+    "namespace/Debug": {
+      "title": "Debug",
+      "kind": "namespace",
+      "keywords": [
+        "Debug"
+      ],
+      "functions": [
+        "function/Forma.Debug.Trace"
+      ]
+    },
+    "function/Forma.Log.Info": {
+      "title": "Forma.Log.Info",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Log",
+        "Info"
+      ],
+      "contract": {
+        "name": "Info",
+        "description": "Write a resource-scoped info message",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "string",
+            "description": "Plain text without secrets",
+            "optional": false
+          }
+        ],
+        "returns": "nil",
+        "capability": "log",
+        "example": "Forma.Log.Info(\"Ready\")",
+        "errors": [],
+        "nativeStatus": "pending",
+        "behaviour": "Append UTF-8 plain text tagged with the owning package and info severity. Ignore formatting tokens.",
+        "milestone": "0.1.0",
+        "status": "stable",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "feature": "core",
+        "namespace": "Log",
+        "qualifiedName": "Forma.Log.Info",
+        "related": [
+          "Log.Warn",
+          "Log.Error",
+          "Log.Write"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.1.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 0,
+        "failureMode": "legacy_direct",
+        "summary": "Write a resource-scoped info message"
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Log.Warn",
+        "function/Forma.Log.Error",
+        "function/Forma.Log.Write"
+      ]
+    },
+    "function/Forma.Log.Warn": {
+      "title": "Forma.Log.Warn",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Log",
+        "Warn"
+      ],
+      "contract": {
+        "name": "Warn",
+        "description": "Write a resource-scoped warn message",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "string",
+            "description": "Plain text without secrets",
+            "optional": false
+          }
+        ],
+        "returns": "nil",
+        "capability": "log",
+        "example": "Forma.Log.Warn(\"Missing anchor\")",
+        "errors": [],
+        "nativeStatus": "pending",
+        "behaviour": "Append plain text at warning severity without changing resource state. Never interpolate the message.",
+        "milestone": "0.1.0",
+        "status": "stable",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "feature": "core",
+        "namespace": "Log",
+        "qualifiedName": "Forma.Log.Warn",
+        "related": [
+          "Log.Info",
+          "Log.Error",
+          "Log.Write"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.1.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 0,
+        "failureMode": "legacy_direct",
+        "summary": "Write a resource-scoped warn message"
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Log.Info",
+        "function/Forma.Log.Error",
+        "function/Forma.Log.Write"
+      ]
+    },
+    "function/Forma.Log.Error": {
+      "title": "Forma.Log.Error",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Log",
+        "Error"
+      ],
+      "contract": {
+        "name": "Error",
+        "description": "Write a resource-scoped error message",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "string",
+            "description": "Plain text without secrets",
+            "optional": false
+          }
+        ],
+        "returns": "nil",
+        "capability": "log",
+        "example": "Forma.Log.Error(\"Startup failed\")",
+        "errors": [],
+        "nativeStatus": "pending",
+        "behaviour": "Record SCRIPT_REPORTED without aborting startup for a permitted message.",
+        "milestone": "0.1.0",
+        "status": "stable",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "feature": "core",
+        "namespace": "Log",
+        "qualifiedName": "Forma.Log.Error",
+        "related": [
+          "Log.Info",
+          "Log.Warn",
+          "Log.Write"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.1.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 0,
+        "failureMode": "legacy_direct",
+        "summary": "Write a resource-scoped error message"
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Log.Info",
+        "function/Forma.Log.Warn",
+        "function/Forma.Log.Write"
+      ]
+    },
+    "function/Forma.Log.Write": {
+      "title": "Forma.Log.Write",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Log",
+        "Write"
+      ],
+      "contract": {
+        "name": "Write",
+        "capability": "log",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "string",
+            "optional": false,
+            "description": "message"
+          },
+          {
+            "name": "fields",
+            "type": "table<string,FormaPayload>",
+            "optional": false,
+            "description": "String-keyed portable fields without credentials"
+          }
+        ],
+        "returns": "FormaResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "invalid_payload",
+          "permission_denied",
+          "quota_exceeded",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Write an info record with copied object fields. Host adds resource ID and timestamp outside user fields.",
+        "example": "Forma.Log.Write(\"Joined\",{count=2})",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Log",
+        "qualifiedName": "Forma.Log.Write",
+        "related": [
+          "Log.Info",
+          "Log.Warn",
+          "Log.Error"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Write an info record with copied object fields",
+        "behaviour": "Write an info record with copied object fields. Host adds resource ID and timestamp outside user fields."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Log.Info",
+        "function/Forma.Log.Warn",
+        "function/Forma.Log.Error"
+      ]
+    },
+    "function/Forma.Commands.Register": {
+      "title": "Forma.Commands.Register",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Commands",
+        "Register"
+      ],
+      "contract": {
+        "name": "Register",
+        "description": "Register a command owned by this resource",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Command name without a slash",
+            "optional": false
+          },
+          {
+            "name": "definition",
+            "type": "FormaCommandDefinition",
+            "description": "Leaf handler or subcommand tree",
+            "optional": false
+          }
+        ],
+        "returns": "FormaResult",
+        "capability": "commands",
+        "example": "local result = Forma.Commands.Register(\"hello\",{description=\"Greet\",execute=function(ctx) return {success=true,code=\"ok\",message=ctx.resource} end})",
+        "errors": [
+          "duplicate_command",
+          "invalid_arguments",
+          "permission_denied",
+          "unavailable",
+          "resource_stopping",
+          "budget_exceeded",
+          "unsupported_environment",
+          "quota_exceeded",
+          "invalid_name",
+          "invalid_definition",
+          "reserved",
+          "not_shared",
+          "unknown_parent",
+          "limit_reached"
+        ],
+        "nativeStatus": "pending",
+        "behaviour": "Validate the entire command tree before publishing a unique lowercase root. Roll back the whole tree on an invalid leaf.",
+        "milestone": "0.1.0",
+        "status": "stable",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "feature": "core",
+        "namespace": "Commands",
+        "qualifiedName": "Forma.Commands.Register",
+        "related": [
+          "Commands.Unregister",
+          "Commands.Execute",
+          "Commands.Suggest"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.1.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Register a command owned by this resource"
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Commands.Unregister",
+        "function/Forma.Commands.Execute",
+        "function/Forma.Commands.Suggest"
+      ]
+    },
+    "function/Forma.Commands.Unregister": {
+      "title": "Forma.Commands.Unregister",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Commands",
+        "Unregister"
+      ],
+      "contract": {
+        "name": "Unregister",
+        "description": "Remove an owned command",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Command name without a slash",
+            "optional": false
+          }
+        ],
+        "returns": "FormaResult",
+        "capability": "commands",
+        "example": "local result = Forma.Commands.Unregister(\"hello\")",
+        "errors": [
+          "unknown_command",
+          "permission_denied",
+          "unavailable",
+          "resource_stopping",
+          "budget_exceeded",
+          "unsupported_environment",
+          "not_owner",
+          "not_registered",
+          "invalid_arguments"
+        ],
+        "nativeStatus": "pending",
+        "behaviour": "Remove a caller-owned root and its subcommands. A running handler finishes. Foreign roots return not_owner. Strict grant denial returns permission_denied.",
+        "milestone": "0.1.0",
+        "status": "stable",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "feature": "core",
+        "namespace": "Commands",
+        "qualifiedName": "Forma.Commands.Unregister",
+        "related": [
+          "Commands.Register",
+          "Commands.Execute",
+          "Commands.Suggest"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.1.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Remove an owned command"
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Commands.Register",
+        "function/Forma.Commands.Execute",
+        "function/Forma.Commands.Suggest"
+      ]
+    },
+    "function/Forma.Commands.Execute": {
+      "title": "Forma.Commands.Execute",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Commands",
+        "Execute"
+      ],
+      "contract": {
+        "name": "Execute",
+        "description": "Invoke a command through normal validation and permissions",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Space-separated command path",
+            "optional": false
+          },
+          {
+            "name": "arguments",
+            "type": "FormaValue[]",
+            "description": "Positional arguments in declaration order",
+            "optional": true,
+            "default": []
+          }
+        ],
+        "returns": "FormaResult",
+        "capability": "commands",
+        "example": "local result = Forma.Commands.Execute(\"example add\",{5,10})",
+        "errors": [
+          "unknown_command",
+          "invalid_arguments",
+          "error",
+          "permission_denied",
+          "unavailable",
+          "resource_stopping",
+          "budget_exceeded",
+          "unsupported_environment",
+          "recursion_limit",
+          "invalid_result"
+        ],
+        "nativeStatus": "pending",
+        "behaviour": "Resolve the complete path, bind positional or named arguments and check actor permissions. Invoke the leaf under its owner and return one validated result. Exceptions become error.",
+        "milestone": "0.1.0",
+        "status": "stable",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "feature": "core",
+        "namespace": "Commands",
+        "qualifiedName": "Forma.Commands.Execute",
+        "related": [
+          "Commands.Register",
+          "Commands.Unregister",
+          "Commands.Suggest"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.1.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "overloads": [
+          "fun(name: string, arguments: table<string,FormaValue>): FormaResult"
+        ],
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Invoke a command through normal validation and permissions"
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Commands.Register",
+        "function/Forma.Commands.Unregister",
+        "function/Forma.Commands.Suggest"
+      ]
+    },
+    "function/Forma.Commands.Suggest": {
+      "title": "Forma.Commands.Suggest",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Commands",
+        "Suggest"
+      ],
+      "contract": {
+        "name": "Suggest",
+        "capability": "commands",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "prefix",
+            "type": "string",
+            "optional": false,
+            "description": "prefix"
+          }
+        ],
+        "returns": "FormaCommandsSuggestResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Return at most twenty authorized matching paths in byte order without invoking handlers.",
+        "example": "local paths = Forma.Commands.Suggest(\"shop \")",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Commands",
+        "qualifiedName": "Forma.Commands.Suggest",
+        "related": [
+          "Commands.Register",
+          "Commands.Unregister",
+          "Commands.Execute"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Return at most twenty authorized matching paths in byte order without invoking handlers.",
+        "behaviour": "Return at most twenty authorized matching paths in byte order without invoking handlers."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Commands.Register",
+        "function/Forma.Commands.Unregister",
+        "function/Forma.Commands.Execute"
+      ]
+    },
+    "function/Forma.Resources.GetCurrent": {
+      "title": "Forma.Resources.GetCurrent",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Resources",
+        "Get",
+        "Current"
+      ],
+      "contract": {
+        "name": "GetCurrent",
+        "description": "Read current resource metadata",
+        "parameters": [],
+        "returns": "FormaResourceInfo",
+        "capability": "resources",
+        "example": "local result = Forma.Resources.GetCurrent()",
+        "errors": [],
+        "nativeStatus": "pending",
+        "behaviour": "Copy package identity and current loading category. Shared applies during shared file loading. Later standalone callbacks report client.",
+        "milestone": "0.1.0",
+        "status": "stable",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "feature": "core",
+        "namespace": "Resources",
+        "qualifiedName": "Forma.Resources.GetCurrent",
+        "related": [
+          "Resources.GetState",
+          "Resources.IsRunning",
+          "Resources.OnStart"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.1.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "legacy_direct",
+        "summary": "Read current resource metadata"
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Resources.GetState",
+        "function/Forma.Resources.IsRunning",
+        "function/Forma.Resources.OnStart"
+      ]
+    },
+    "function/Forma.Resources.GetState": {
+      "title": "Forma.Resources.GetState",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Resources",
+        "Get",
+        "State"
+      ],
+      "contract": {
+        "name": "GetState",
+        "description": "Read lifecycle state or nil for an unknown ID",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Dotted package ID",
+            "optional": false
+          }
+        ],
+        "returns": "FormaResourceState|nil",
+        "capability": "resources",
+        "example": "local result = Forma.Resources.GetState(\"demo.shop\")",
+        "errors": [],
+        "nativeStatus": "pending",
+        "behaviour": "Read the last committed state by exact ID in this role. Unknown IDs yield nil without loading anything.",
+        "milestone": "0.1.0",
+        "status": "stable",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "feature": "core",
+        "namespace": "Resources",
+        "qualifiedName": "Forma.Resources.GetState",
+        "related": [
+          "Resources.GetCurrent",
+          "Resources.IsRunning",
+          "Resources.OnStart"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.1.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "legacy_direct",
+        "summary": "Read lifecycle state or nil for an unknown ID"
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Resources.GetCurrent",
+        "function/Forma.Resources.IsRunning",
+        "function/Forma.Resources.OnStart"
+      ]
+    },
+    "function/Forma.Resources.IsRunning": {
+      "title": "Forma.Resources.IsRunning",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Resources",
+        "Is",
+        "Running"
+      ],
+      "contract": {
+        "name": "IsRunning",
+        "description": "Test whether the resource is running",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Dotted package ID",
+            "optional": false
+          }
+        ],
+        "returns": "boolean",
+        "capability": "resources",
+        "example": "local result = Forma.Resources.IsRunning(\"demo.shop\")",
+        "errors": [],
+        "nativeStatus": "pending",
+        "behaviour": "Return true only in running state. Absent, starting and stopping resources yield false.",
+        "milestone": "0.1.0",
+        "status": "stable",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "feature": "core",
+        "namespace": "Resources",
+        "qualifiedName": "Forma.Resources.IsRunning",
+        "related": [
+          "Resources.GetCurrent",
+          "Resources.GetState",
+          "Resources.OnStart"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.1.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "legacy_direct",
+        "summary": "Test whether the resource is running"
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Resources.GetCurrent",
+        "function/Forma.Resources.GetState",
+        "function/Forma.Resources.OnStart"
+      ]
+    },
+    "function/Forma.Resources.OnStart": {
+      "title": "Forma.Resources.OnStart",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Resources",
+        "On",
+        "Start"
+      ],
+      "contract": {
+        "name": "OnStart",
+        "description": "Register a start callback",
+        "parameters": [
+          {
+            "name": "callback",
+            "type": "FormaLifecycleCallback",
+            "description": "Resource-local notification",
+            "optional": false
+          }
+        ],
+        "returns": "FormaResult",
+        "capability": "resources",
+        "example": "local result = Forma.Resources.OnStart(function() Forma.Log.Info(\"Ready\") end)",
+        "errors": [
+          "permission_denied",
+          "unavailable",
+          "resource_stopping",
+          "budget_exceeded",
+          "unsupported_environment",
+          "quota_exceeded",
+          "limit_reached"
+        ],
+        "nativeStatus": "pending",
+        "behaviour": "Run in registration order during starting after scripts succeed. Publish commands and exports only when all callbacks succeed.",
+        "milestone": "0.1.0",
+        "status": "stable",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "feature": "core",
+        "namespace": "Resources",
+        "qualifiedName": "Forma.Resources.OnStart",
+        "related": [
+          "Resources.GetCurrent",
+          "Resources.GetState",
+          "Resources.IsRunning"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.1.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Register a start callback"
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Resources.GetCurrent",
+        "function/Forma.Resources.GetState",
+        "function/Forma.Resources.IsRunning"
+      ]
+    },
+    "function/Forma.Resources.OnStop": {
+      "title": "Forma.Resources.OnStop",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Resources",
+        "On",
+        "Stop"
+      ],
+      "contract": {
+        "name": "OnStop",
+        "description": "Register a stop callback",
+        "parameters": [
+          {
+            "name": "callback",
+            "type": "FormaLifecycleCallback",
+            "description": "Resource-local notification",
+            "optional": false
+          }
+        ],
+        "returns": "FormaResult",
+        "capability": "resources",
+        "example": "local result = Forma.Resources.OnStop(function() Forma.Log.Info(\"Stopping\") end)",
+        "errors": [
+          "permission_denied",
+          "unavailable",
+          "resource_stopping",
+          "budget_exceeded",
+          "unsupported_environment",
+          "quota_exceeded",
+          "limit_reached"
+        ],
+        "nativeStatus": "pending",
+        "behaviour": "Accept until stopping. Invoke once in reverse order if startup reached running. Cleanup continues after errors.",
+        "milestone": "0.1.0",
+        "status": "stable",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "feature": "core",
+        "namespace": "Resources",
+        "qualifiedName": "Forma.Resources.OnStop",
+        "related": [
+          "Resources.GetCurrent",
+          "Resources.GetState",
+          "Resources.IsRunning"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.1.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Register a stop callback"
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Resources.GetCurrent",
+        "function/Forma.Resources.GetState",
+        "function/Forma.Resources.IsRunning"
+      ]
+    },
+    "function/Forma.Resources.GetDependencies": {
+      "title": "Forma.Resources.GetDependencies",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Resources",
+        "Get",
+        "Dependencies"
+      ],
+      "contract": {
+        "name": "GetDependencies",
+        "capability": "resources",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [],
+        "returns": "FormaResourcesGetDependenciesResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "List direct locked IDs in byte order including graph-only bundles.",
+        "example": "local needed = Forma.Resources.GetDependencies()",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Resources",
+        "qualifiedName": "Forma.Resources.GetDependencies",
+        "related": [
+          "Resources.GetCurrent",
+          "Resources.GetState",
+          "Resources.IsRunning"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "List direct locked IDs in byte order including graph-only bundles.",
+        "behaviour": "List direct locked IDs in byte order including graph-only bundles."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Resources.GetCurrent",
+        "function/Forma.Resources.GetState",
+        "function/Forma.Resources.IsRunning"
+      ]
+    },
+    "function/Forma.Events.On": {
+      "title": "Forma.Events.On",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Events",
+        "On"
+      ],
+      "contract": {
+        "name": "On",
+        "capability": "events.subscribe",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "event",
+            "type": "string",
+            "optional": false,
+            "description": "Exact dotted name in this resource state"
+          },
+          {
+            "name": "callback",
+            "type": "FormaEventCallback",
+            "optional": false,
+            "description": "Non-yielding handler retained by this resource"
+          }
+        ],
+        "returns": "FormaEventsOnResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "permission_denied",
+          "quota_exceeded",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Listen in registration order. Each notification receives a fresh copy of the emitted value.",
+        "example": "local sub = Forma.Events.On(\"round.end\", function(score) Forma.Log.Info(tostring(score)) end)",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "cleanup": "Remove on Off or stop. Retire one-shot listeners before invocation.",
+        "namespace": "Events",
+        "qualifiedName": "Forma.Events.On",
+        "related": [
+          "Events.Once",
+          "Events.Off",
+          "Events.Emit"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Listen in registration order",
+        "behaviour": "Listen in registration order. Each notification receives a fresh copy of the emitted value."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Events.Once",
+        "function/Forma.Events.Off",
+        "function/Forma.Events.Emit"
+      ]
+    },
+    "function/Forma.Events.Once": {
+      "title": "Forma.Events.Once",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Events",
+        "Once"
+      ],
+      "contract": {
+        "name": "Once",
+        "capability": "events.subscribe",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "event",
+            "type": "string",
+            "optional": false,
+            "description": "Exact dotted name in this resource state"
+          },
+          {
+            "name": "callback",
+            "type": "FormaEventCallback",
+            "optional": false,
+            "description": "Non-yielding handler retained by this resource"
+          }
+        ],
+        "returns": "FormaEventsOnceResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "permission_denied",
+          "quota_exceeded",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Consume the listener before first invocation. A nested emit cannot invoke it again.",
+        "example": "Forma.Events.Once(\"round.start\", function(_) Forma.Log.Info(\"Ready\") end)",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "cleanup": "Remove on Off or stop. Retire one-shot listeners before invocation.",
+        "namespace": "Events",
+        "qualifiedName": "Forma.Events.Once",
+        "related": [
+          "Events.On",
+          "Events.Off",
+          "Events.Emit"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Consume the listener before first invocation",
+        "behaviour": "Consume the listener before first invocation. A nested emit cannot invoke it again."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Events.On",
+        "function/Forma.Events.Off",
+        "function/Forma.Events.Emit"
+      ]
+    },
+    "function/Forma.Events.Off": {
+      "title": "Forma.Events.Off",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Events",
+        "Off"
+      ],
+      "contract": {
+        "name": "Off",
+        "capability": "events.subscribe",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "subscription",
+            "type": "FormaSubscriptionHandle",
+            "optional": false,
+            "description": "Live subscription issued to this state"
+          }
+        ],
+        "returns": "FormaResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "invalid_handle",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Remove an owned event listener immediately. Skip its remaining snapshot entries.",
+        "example": "local sub = Forma.Events.On(\"round.end\",function(_) end) if sub.success then Forma.Events.Off(sub.data) end",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Events",
+        "qualifiedName": "Forma.Events.Off",
+        "related": [
+          "Events.On",
+          "Events.Once",
+          "Events.Emit"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Remove an owned event listener immediately",
+        "behaviour": "Remove an owned event listener immediately. Skip its remaining snapshot entries."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Events.On",
+        "function/Forma.Events.Once",
+        "function/Forma.Events.Emit"
+      ]
+    },
+    "function/Forma.Events.Emit": {
+      "title": "Forma.Events.Emit",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Events",
+        "Emit"
+      ],
+      "contract": {
+        "name": "Emit",
+        "capability": "events.emit",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "event",
+            "type": "string",
+            "optional": false,
+            "description": "Exact dotted name in this resource state"
+          },
+          {
+            "name": "payload",
+            "type": "FormaPayload",
+            "optional": false,
+            "description": "Portable value copied across the boundary before dispatch"
+          }
+        ],
+        "returns": "FormaEventsEmitResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "invalid_payload",
+          "permission_denied",
+          "recursion_limit",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Dispatch synchronously within this resource and role. Count successful and failed listeners separately.",
+        "example": "local report = Forma.Events.Emit(\"round.end\", 42)",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Events",
+        "qualifiedName": "Forma.Events.Emit",
+        "related": [
+          "Events.On",
+          "Events.Once",
+          "Events.Off"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Dispatch synchronously within this resource and role",
+        "behaviour": "Dispatch synchronously within this resource and role. Count successful and failed listeners separately."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Events.On",
+        "function/Forma.Events.Once",
+        "function/Forma.Events.Off"
+      ]
+    },
+    "function/Forma.Exports.Register": {
+      "title": "Forma.Exports.Register",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Exports",
+        "Register"
+      ],
+      "contract": {
+        "name": "Register",
+        "capability": "exports.register",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false,
+            "description": "name"
+          },
+          {
+            "name": "callback",
+            "type": "FormaExportCallback",
+            "optional": false,
+            "description": "Non-yielding handler retained by this resource"
+          }
+        ],
+        "returns": "FormaResult",
+        "errors": [
+          "budget_exceeded",
+          "duplicate_registration",
+          "invalid_arguments",
+          "permission_denied",
+          "quota_exceeded",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Publish a synchronous handler to declared dependents. Native code supplies the consumer ID.",
+        "example": "Forma.Exports.Register(\"price\",function(caller,sku) if caller==\"demo.store\" and sku==\"cap\" then return {success=true,code=\"ok\",message=\"\",data={price=10}} end return {success=false,code=\"permission_denied\",message=\"No quote\"} end)",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "cleanup": "Remove handler on explicit release or owner stop. Drop queued deliveries to retired generations.",
+        "namespace": "Exports",
+        "qualifiedName": "Forma.Exports.Register",
+        "related": [
+          "Exports.Unregister",
+          "Exports.Call",
+          "Exports.Has"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Publish a synchronous handler to declared dependents",
+        "behaviour": "Publish a synchronous handler to declared dependents. Native code supplies the consumer ID."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Exports.Unregister",
+        "function/Forma.Exports.Call",
+        "function/Forma.Exports.Has"
+      ]
+    },
+    "function/Forma.Exports.Unregister": {
+      "title": "Forma.Exports.Unregister",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Exports",
+        "Unregister"
+      ],
+      "contract": {
+        "name": "Unregister",
+        "capability": "exports.register",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false,
+            "description": "name"
+          }
+        ],
+        "returns": "FormaResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "missing_export",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Withdraw this provider's name before the next lookup. Active calls may finish.",
+        "example": "Forma.Exports.Unregister(\"price\")",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Exports",
+        "qualifiedName": "Forma.Exports.Unregister",
+        "related": [
+          "Exports.Register",
+          "Exports.Call",
+          "Exports.Has"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Withdraw this provider's name before the next lookup",
+        "behaviour": "Withdraw this provider's name before the next lookup. Active calls may finish."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Exports.Register",
+        "function/Forma.Exports.Call",
+        "function/Forma.Exports.Has"
+      ]
+    },
+    "function/Forma.Exports.Call": {
+      "title": "Forma.Exports.Call",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Exports",
+        "Call"
+      ],
+      "contract": {
+        "name": "Call",
+        "capability": "exports.call",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "provider",
+            "type": "FormaResourceId",
+            "optional": false,
+            "description": "Exact package ID of a direct resolved dependency"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false,
+            "description": "name"
+          },
+          {
+            "name": "payload",
+            "type": "FormaPayload",
+            "optional": false,
+            "description": "Portable value copied across the boundary before dispatch"
+          }
+        ],
+        "returns": "FormaResult",
+        "errors": [
+          "budget_exceeded",
+          "callback_error",
+          "dependency_failed",
+          "invalid_arguments",
+          "invalid_payload",
+          "missing_export",
+          "missing_resource",
+          "permission_denied",
+          "provider_stopped",
+          "recursion_limit",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Resolve a running direct dependency and relay its validated result by value. Preserve provider failure codes.",
+        "example": "local quote = Forma.Exports.Call(\"shop.catalog\",\"price\",\"cap\")",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Exports",
+        "qualifiedName": "Forma.Exports.Call",
+        "related": [
+          "Exports.Register",
+          "Exports.Unregister",
+          "Exports.Has"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Resolve a running direct dependency and relay its validated result by value",
+        "behaviour": "Resolve a running direct dependency and relay its validated result by value. Preserve provider failure codes."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Exports.Register",
+        "function/Forma.Exports.Unregister",
+        "function/Forma.Exports.Has"
+      ]
+    },
+    "function/Forma.Exports.Has": {
+      "title": "Forma.Exports.Has",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Exports",
+        "Has"
+      ],
+      "contract": {
+        "name": "Has",
+        "capability": "exports.call",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "provider",
+            "type": "FormaResourceId",
+            "optional": false,
+            "description": "Exact package ID of a direct resolved dependency"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false,
+            "description": "name"
+          }
+        ],
+        "returns": "FormaExportsHasResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Return false for missing, invisible or stopped providers. Recheck at call time.",
+        "example": "if Forma.Exports.Has(\"shop.catalog\",\"price\").data then Forma.Log.Info(\"Catalog online\") end",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Exports",
+        "qualifiedName": "Forma.Exports.Has",
+        "related": [
+          "Exports.Register",
+          "Exports.Unregister",
+          "Exports.Call"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Return false for missing, invisible or stopped providers",
+        "behaviour": "Return false for missing, invisible or stopped providers. Recheck at call time."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Exports.Register",
+        "function/Forma.Exports.Unregister",
+        "function/Forma.Exports.Call"
+      ]
+    },
+    "function/Forma.Timers.SetTimeout": {
+      "title": "Forma.Timers.SetTimeout",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Timers",
+        "Set",
+        "Timeout"
+      ],
+      "contract": {
+        "name": "SetTimeout",
+        "capability": "timers",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "delayMs",
+            "type": "integer",
+            "optional": false,
+            "description": "Integer delay from 1 through 86400000 ms"
+          },
+          {
+            "name": "callback",
+            "type": "FormaTimerCallback",
+            "optional": false,
+            "description": "Non-yielding handler retained by this resource"
+          }
+        ],
+        "returns": "FormaTimersSetTimeoutResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "permission_denied",
+          "quota_exceeded",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Schedule one callback on the first eligible tick. Retire the handle before invocation.",
+        "example": "local alarm = Forma.Timers.SetTimeout(500, function(_) Forma.Log.Info(\"Go\") end)",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "cleanup": "Cancel on Clear, callback failure, map transition or stop. Expire one-shots before dispatch.",
+        "namespace": "Timers",
+        "qualifiedName": "Forma.Timers.SetTimeout",
+        "related": [
+          "Timers.SetInterval",
+          "Timers.Clear",
+          "Timers.IsActive"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Schedule one callback on the first eligible tick",
+        "behaviour": "Schedule one callback on the first eligible tick. Retire the handle before invocation."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Timers.SetInterval",
+        "function/Forma.Timers.Clear",
+        "function/Forma.Timers.IsActive"
+      ]
+    },
+    "function/Forma.Timers.SetInterval": {
+      "title": "Forma.Timers.SetInterval",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Timers",
+        "Set",
+        "Interval"
+      ],
+      "contract": {
+        "name": "SetInterval",
+        "capability": "timers",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "intervalMs",
+            "type": "integer",
+            "optional": false,
+            "description": "Integer period from 10 through 86400000 ms"
+          },
+          {
+            "name": "callback",
+            "type": "FormaTimerCallback",
+            "optional": false,
+            "description": "Non-yielding handler retained by this resource"
+          }
+        ],
+        "returns": "FormaTimersSetIntervalResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "permission_denied",
+          "quota_exceeded",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Repeat on fixed deadlines. Coalesce missed periods into one invocation.",
+        "example": "local clock = Forma.Timers.SetInterval(1000, function(_) Forma.Log.Info(\"Tick\") end)",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "cleanup": "Cancel on Clear, callback failure, map transition or stop. Expire one-shots before dispatch.",
+        "namespace": "Timers",
+        "qualifiedName": "Forma.Timers.SetInterval",
+        "related": [
+          "Timers.SetTimeout",
+          "Timers.Clear",
+          "Timers.IsActive"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Repeat on fixed deadlines",
+        "behaviour": "Repeat on fixed deadlines. Coalesce missed periods into one invocation."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Timers.SetTimeout",
+        "function/Forma.Timers.Clear",
+        "function/Forma.Timers.IsActive"
+      ]
+    },
+    "function/Forma.Timers.Clear": {
+      "title": "Forma.Timers.Clear",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Timers",
+        "Clear"
+      ],
+      "contract": {
+        "name": "Clear",
+        "capability": "timers",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "timer",
+            "type": "FormaTimerHandle",
+            "optional": false,
+            "description": "Timer token from the owning scheduler"
+          }
+        ],
+        "returns": "FormaResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "invalid_handle",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Invalidate a live owned timer and suppress later firings. Allow the current frame to finish.",
+        "example": "local clock = Forma.Timers.SetInterval(1000,function(_) end) if clock.success then Forma.Timers.Clear(clock.data) end",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Timers",
+        "qualifiedName": "Forma.Timers.Clear",
+        "related": [
+          "Timers.SetTimeout",
+          "Timers.SetInterval",
+          "Timers.IsActive"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Invalidate a live owned timer and suppress later firings",
+        "behaviour": "Invalidate a live owned timer and suppress later firings. Allow the current frame to finish."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Timers.SetTimeout",
+        "function/Forma.Timers.SetInterval",
+        "function/Forma.Timers.IsActive"
+      ]
+    },
+    "function/Forma.Timers.IsActive": {
+      "title": "Forma.Timers.IsActive",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Timers",
+        "Is",
+        "Active"
+      ],
+      "contract": {
+        "name": "IsActive",
+        "capability": "timers",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "timer",
+            "type": "FormaTimerHandle",
+            "optional": false,
+            "description": "Timer token from the owning scheduler"
+          }
+        ],
+        "returns": "FormaTimersIsActiveResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Report whether this state can still receive a firing. Expired or foreign timer tokens return false.",
+        "example": "local alarm = Forma.Timers.SetTimeout(100,function(_) end) if alarm.success then local live = Forma.Timers.IsActive(alarm.data) end",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Timers",
+        "qualifiedName": "Forma.Timers.IsActive",
+        "related": [
+          "Timers.SetTimeout",
+          "Timers.SetInterval",
+          "Timers.Clear"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Report whether this state can still receive a firing",
+        "behaviour": "Report whether this state can still receive a firing. Expired or foreign timer tokens return false."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Timers.SetTimeout",
+        "function/Forma.Timers.SetInterval",
+        "function/Forma.Timers.Clear"
+      ]
+    },
+    "function/Forma.Config.Get": {
+      "title": "Forma.Config.Get",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Config",
+        "Get"
+      ],
+      "contract": {
+        "name": "Get",
+        "capability": "config.read",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "string",
+            "optional": false,
+            "description": "key"
+          },
+          {
+            "name": "fallback",
+            "type": "FormaPayload",
+            "optional": true,
+            "default": null,
+            "description": "Portable value to copy when the visible key is absent"
+          }
+        ],
+        "returns": "FormaConfigGetResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "invalid_payload",
+          "missing_key",
+          "permission_denied",
+          "resource_stopping",
+          "type_mismatch",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Read a dotted path from the immutable startup snapshot. Copy the fallback only when absent and visible.",
+        "example": "local limit = Forma.Config.Get(\"game.limit\",10)",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Config",
+        "qualifiedName": "Forma.Config.Get",
+        "related": [
+          "Config.Has"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Read a dotted path from the immutable startup snapshot",
+        "behaviour": "Read a dotted path from the immutable startup snapshot. Copy the fallback only when absent and visible."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Config.Has"
+      ]
+    },
+    "function/Forma.Config.Has": {
+      "title": "Forma.Config.Has",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Config",
+        "Has"
+      ],
+      "contract": {
+        "name": "Has",
+        "capability": "config.read",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "string",
+            "optional": false,
+            "description": "key"
+          }
+        ],
+        "returns": "FormaConfigHasResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Test visible snapshot membership. A stored false still counts as present.",
+        "example": "if Forma.Config.Has(\"game.limit\").data then Forma.Log.Info(\"Configured\") end",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Config",
+        "qualifiedName": "Forma.Config.Has",
+        "related": [
+          "Config.Get"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Test visible snapshot membership",
+        "behaviour": "Test visible snapshot membership. A stored false still counts as present."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Config.Get"
+      ]
+    },
+    "function/Forma.Permissions.Has": {
+      "title": "Forma.Permissions.Has",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Permissions",
+        "Has"
+      ],
+      "contract": {
+        "name": "Has",
+        "capability": "permissions.check",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "permission",
+            "type": "string",
+            "optional": false,
+            "description": "Exact gameplay permission, without wildcard expansion"
+          },
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": true,
+            "default": null,
+            "description": "Participant in the current instance"
+          }
+        ],
+        "returns": "FormaPermissionsHasResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Evaluate gameplay permission for the current actor or an authorized subject. Deny unknown grants and missing providers.",
+        "example": "local canBuild = Forma.Permissions.Has(\"world.build\")",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Permissions",
+        "qualifiedName": "Forma.Permissions.Has",
+        "related": [],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Evaluate gameplay permission for the current actor or an authorized subject",
+        "behaviour": "Evaluate gameplay permission for the current actor or an authorized subject. Deny unknown grants and missing providers."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": []
+    },
+    "function/Forma.Runtime.GetInfo": {
+      "title": "Forma.Runtime.GetInfo",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Runtime",
+        "Get",
+        "Info"
+      ],
+      "contract": {
+        "name": "GetInfo",
+        "capability": "runtime.read",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [],
+        "returns": "FormaRuntimeGetInfoResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Return host mode, effective role, runtime version and installed feature versions. Shared scripts inherit the executing role.",
+        "example": "local host = Forma.Runtime.GetInfo()",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Runtime",
+        "qualifiedName": "Forma.Runtime.GetInfo",
+        "related": [
+          "Runtime.HasCapability"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Return host mode, effective role, runtime version and installed feature versions",
+        "behaviour": "Return host mode, effective role, runtime version and installed feature versions. Shared scripts inherit the executing role."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Runtime.HasCapability"
+      ]
+    },
+    "function/Forma.Runtime.HasCapability": {
+      "title": "Forma.Runtime.HasCapability",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Runtime",
+        "Has",
+        "Capability"
+      ],
+      "contract": {
+        "name": "HasCapability",
+        "capability": "runtime.read",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false,
+            "description": "name"
+          }
+        ],
+        "returns": "FormaRuntimeHasCapabilityResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Check the effective grant in this state. Unknown names return false.",
+        "example": "local allowed = Forma.Runtime.HasCapability(\"events.emit\")",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Runtime",
+        "qualifiedName": "Forma.Runtime.HasCapability",
+        "related": [
+          "Runtime.GetInfo"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Check the effective grant in this state",
+        "behaviour": "Check the effective grant in this state. Unknown names return false."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": [
+        "function/Forma.Runtime.GetInfo"
+      ]
+    },
+    "function/Forma.Tasks.Cancel": {
+      "title": "Forma.Tasks.Cancel",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Tasks",
+        "Cancel"
+      ],
+      "contract": {
+        "name": "Cancel",
+        "capability": "tasks",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "task",
+            "type": "FormaTaskHandle",
+            "optional": false,
+            "description": "Outstanding operation owned by the caller"
+          }
+        ],
+        "returns": "FormaResult",
+        "errors": [
+          "already_committed",
+          "budget_exceeded",
+          "invalid_arguments",
+          "invalid_handle",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Request cancellation before commit. Complete accepted cancellation once with cancelled.",
+        "example": "-- Pending task supplied by the native test adapter only.\nassert(Forma.Tasks.Cancel(testToken).success)",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Tasks",
+        "qualifiedName": "Forma.Tasks.Cancel",
+        "related": [],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Request cancellation before commit",
+        "behaviour": "Request cancellation before commit. Complete accepted cancellation once with cancelled. Only the test adapter supplies pending tasks in this candidate."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": []
+    },
+    "function/Forma.Localization.Get": {
+      "title": "Forma.Localization.Get",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Localization",
+        "Get"
+      ],
+      "contract": {
+        "name": "Get",
+        "capability": "localization.read",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "string",
+            "optional": false,
+            "description": "key"
+          }
+        ],
+        "returns": "FormaLocalizationGetResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "missing_key",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Look up a resource string in active locale then English. Return plain text without interpolation.",
+        "example": "local title = Forma.Localization.Get(\"menu.start\")",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Localization",
+        "qualifiedName": "Forma.Localization.Get",
+        "related": [],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Look up a resource string in active locale then English",
+        "behaviour": "Look up a resource string in active locale then English. Return plain text without interpolation."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": []
+    },
+    "function/Forma.Debug.Trace": {
+      "title": "Forma.Debug.Trace",
+      "kind": "function",
+      "keywords": [
+        "Forma",
+        "Debug",
+        "Trace"
+      ],
+      "contract": {
+        "name": "Trace",
+        "capability": "debug.trace",
+        "environments": [
+          "standalone"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "label",
+            "type": "string",
+            "optional": false,
+            "description": "label"
+          },
+          {
+            "name": "value",
+            "type": "FormaPayload",
+            "optional": false,
+            "description": "value"
+          }
+        ],
+        "returns": "FormaResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "invalid_payload",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Append a copied value to the development trace ring. Disabled on production hosts.",
+        "example": "Forma.Debug.Trace(\"round.score\",42)",
+        "milestone": "0.2.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Debug",
+        "qualifiedName": "Forma.Debug.Trace",
+        "related": [],
+        "minimumRuntime": {
+          "standalone": "0.2.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.2.0, <0.3.0"
+        },
+        "since": "0.2.0",
+        "runtime": ">=0.2.0, <0.3.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Append a copied value to the development trace ring",
+        "behaviour": "Append a copied value to the development trace ring. Disabled on production hosts."
+      },
+      "deprecated": null,
+      "migration": "guides/migration.md",
+      "related": []
+    },
+    "type/FormaVector3": {
+      "title": "FormaVector3",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Vector"
+      ],
+      "category": "types",
+      "definition": {
+        "x": "number",
+        "y": "number",
+        "z": "number"
+      }
+    },
+    "type/FormaResourceInfo": {
+      "title": "FormaResourceInfo",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Resource",
+        "Info"
+      ],
+      "category": "types",
+      "definition": {
+        "id": "string",
+        "name": "string",
+        "version": "string",
+        "environment": "FormaEnvironment"
+      }
+    },
+    "type/FormaResult": {
+      "title": "FormaResult",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Result"
+      ],
+      "category": "types",
+      "definition": {
+        "success": "boolean",
+        "code": "FormaResultCode|string",
+        "message": "string",
+        "data?": "table"
+      }
+    },
+    "type/FormaCommandContext": {
+      "title": "FormaCommandContext",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Command",
+        "Context"
+      ],
+      "category": "types",
+      "definition": {
+        "command": "string",
+        "resource": "string",
+        "args": "table<string, FormaValue>",
+        "source": "string",
+        "player?": "FormaPlayerId"
+      }
+    },
+    "type/FormaArgument": {
+      "title": "FormaArgument",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Argument"
+      ],
+      "category": "types",
+      "definition": {
+        "name": "string",
+        "optional?": "boolean",
+        "default?": "FormaValue",
+        "choices?": "string[]",
+        "description?": "string",
+        "required?": "boolean",
+        "min?": "number",
+        "max?": "number",
+        "type?": "FormaArgumentType"
+      }
+    },
+    "type/FormaCommandDefinition": {
+      "title": "FormaCommandDefinition",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Command",
+        "Definition"
+      ],
+      "category": "types",
+      "definition": {
+        "arguments?": "FormaArgument[]",
+        "execute?": "FormaCommandCallback",
+        "subcommands?": "table<string, FormaCommandDefinition>",
+        "aliases?": "string[]",
+        "category?": "string",
+        "permission?": "string",
+        "description?": "string"
+      }
+    },
+    "type/FormaRuntimeInfo": {
+      "title": "FormaRuntimeInfo",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Runtime",
+        "Info"
+      ],
+      "category": "types",
+      "definition": {
+        "version": "string",
+        "mode": "FormaMode",
+        "features": "table<string,string>",
+        "role": "FormaRole"
+      }
+    },
+    "type/FormaEventReport": {
+      "title": "FormaEventReport",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Event",
+        "Report"
+      ],
+      "category": "types",
+      "definition": {
+        "delivered": "integer",
+        "failed": "integer"
+      }
+    },
+    "type/FormaResourcesGetDependenciesResult": {
+      "title": "FormaResourcesGetDependenciesResult",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Resources",
+        "Get",
+        "Dependencies",
+        "Result"
+      ],
+      "category": "types",
+      "definition": {
+        "success": "boolean",
+        "code": "FormaResultCode|string",
+        "message": "string",
+        "data?": "FormaResourceId[]"
+      }
+    },
+    "type/FormaCommandsSuggestResult": {
+      "title": "FormaCommandsSuggestResult",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Commands",
+        "Suggest",
+        "Result"
+      ],
+      "category": "types",
+      "definition": {
+        "success": "boolean",
+        "code": "FormaResultCode|string",
+        "message": "string",
+        "data?": "string[]"
+      }
+    },
+    "type/FormaEventsOnResult": {
+      "title": "FormaEventsOnResult",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Events",
+        "On",
+        "Result"
+      ],
+      "category": "types",
+      "definition": {
+        "success": "boolean",
+        "code": "FormaResultCode|string",
+        "message": "string",
+        "data?": "FormaSubscriptionHandle"
+      }
+    },
+    "type/FormaEventsOnceResult": {
+      "title": "FormaEventsOnceResult",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Events",
+        "Once",
+        "Result"
+      ],
+      "category": "types",
+      "definition": {
+        "success": "boolean",
+        "code": "FormaResultCode|string",
+        "message": "string",
+        "data?": "FormaSubscriptionHandle"
+      }
+    },
+    "type/FormaEventsEmitResult": {
+      "title": "FormaEventsEmitResult",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Events",
+        "Emit",
+        "Result"
+      ],
+      "category": "types",
+      "definition": {
+        "success": "boolean",
+        "code": "FormaResultCode|string",
+        "message": "string",
+        "data?": "FormaEventReport"
+      }
+    },
+    "type/FormaExportsHasResult": {
+      "title": "FormaExportsHasResult",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Exports",
+        "Has",
+        "Result"
+      ],
+      "category": "types",
+      "definition": {
+        "success": "boolean",
+        "code": "FormaResultCode|string",
+        "message": "string",
+        "data?": "boolean"
+      }
+    },
+    "type/FormaTimersSetTimeoutResult": {
+      "title": "FormaTimersSetTimeoutResult",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Timers",
+        "Set",
+        "Timeout",
+        "Result"
+      ],
+      "category": "types",
+      "definition": {
+        "success": "boolean",
+        "code": "FormaResultCode|string",
+        "message": "string",
+        "data?": "FormaTimerHandle"
+      }
+    },
+    "type/FormaTimersSetIntervalResult": {
+      "title": "FormaTimersSetIntervalResult",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Timers",
+        "Set",
+        "Interval",
+        "Result"
+      ],
+      "category": "types",
+      "definition": {
+        "success": "boolean",
+        "code": "FormaResultCode|string",
+        "message": "string",
+        "data?": "FormaTimerHandle"
+      }
+    },
+    "type/FormaTimersIsActiveResult": {
+      "title": "FormaTimersIsActiveResult",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Timers",
+        "Is",
+        "Active",
+        "Result"
+      ],
+      "category": "types",
+      "definition": {
+        "success": "boolean",
+        "code": "FormaResultCode|string",
+        "message": "string",
+        "data?": "boolean"
+      }
+    },
+    "type/FormaConfigGetResult": {
+      "title": "FormaConfigGetResult",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Config",
+        "Get",
+        "Result"
+      ],
+      "category": "types",
+      "definition": {
+        "success": "boolean",
+        "code": "FormaResultCode|string",
+        "message": "string",
+        "data?": "FormaPayload"
+      }
+    },
+    "type/FormaConfigHasResult": {
+      "title": "FormaConfigHasResult",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Config",
+        "Has",
+        "Result"
+      ],
+      "category": "types",
+      "definition": {
+        "success": "boolean",
+        "code": "FormaResultCode|string",
+        "message": "string",
+        "data?": "boolean"
+      }
+    },
+    "type/FormaPermissionsHasResult": {
+      "title": "FormaPermissionsHasResult",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Permissions",
+        "Has",
+        "Result"
+      ],
+      "category": "types",
+      "definition": {
+        "success": "boolean",
+        "code": "FormaResultCode|string",
+        "message": "string",
+        "data?": "boolean"
+      }
+    },
+    "type/FormaRuntimeGetInfoResult": {
+      "title": "FormaRuntimeGetInfoResult",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Runtime",
+        "Get",
+        "Info",
+        "Result"
+      ],
+      "category": "types",
+      "definition": {
+        "success": "boolean",
+        "code": "FormaResultCode|string",
+        "message": "string",
+        "data?": "FormaRuntimeInfo"
+      }
+    },
+    "type/FormaRuntimeHasCapabilityResult": {
+      "title": "FormaRuntimeHasCapabilityResult",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Runtime",
+        "Has",
+        "Capability",
+        "Result"
+      ],
+      "category": "types",
+      "definition": {
+        "success": "boolean",
+        "code": "FormaResultCode|string",
+        "message": "string",
+        "data?": "boolean"
+      }
+    },
+    "type/FormaLocalizationGetResult": {
+      "title": "FormaLocalizationGetResult",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Localization",
+        "Get",
+        "Result"
+      ],
+      "category": "types",
+      "definition": {
+        "success": "boolean",
+        "code": "FormaResultCode|string",
+        "message": "string",
+        "data?": "string"
+      }
+    },
+    "type/FormaValue": {
+      "title": "FormaValue",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Value"
+      ],
+      "category": "aliases",
+      "definition": "string|number|boolean|FormaVector3"
+    },
+    "type/FormaPlayerId": {
+      "title": "FormaPlayerId",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Player",
+        "Id"
+      ],
+      "category": "aliases",
+      "definition": "string"
+    },
+    "type/FormaResourceId": {
+      "title": "FormaResourceId",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Resource",
+        "Id"
+      ],
+      "category": "aliases",
+      "definition": "string"
+    },
+    "type/FormaPayload": {
+      "title": "FormaPayload",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Payload"
+      ],
+      "category": "aliases",
+      "definition": "string|boolean|number|table"
+    },
+    "type/FormaResourceState": {
+      "title": "FormaResourceState",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Resource",
+        "State"
+      ],
+      "category": "enums",
+      "definition": [
+        "discovered",
+        "validating",
+        "ready",
+        "starting",
+        "running",
+        "stopping",
+        "stopped",
+        "disabled",
+        "failed"
+      ]
+    },
+    "type/FormaArgumentType": {
+      "title": "FormaArgumentType",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Argument",
+        "Type"
+      ],
+      "category": "enums",
+      "definition": [
+        "string",
+        "integer",
+        "float",
+        "boolean",
+        "enum",
+        "vector3",
+        "text"
+      ]
+    },
+    "type/FormaResultCode": {
+      "title": "FormaResultCode",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Result",
+        "Code"
+      ],
+      "category": "enums",
+      "definition": [
+        "ok",
+        "already_committed",
+        "budget_exceeded",
+        "callback_error",
+        "dependency_failed",
+        "duplicate_command",
+        "duplicate_registration",
+        "error",
+        "invalid_arguments",
+        "invalid_handle",
+        "invalid_payload",
+        "missing_export",
+        "missing_key",
+        "missing_resource",
+        "permission_denied",
+        "provider_stopped",
+        "quota_exceeded",
+        "recursion_limit",
+        "resource_stopping",
+        "type_mismatch",
+        "unavailable",
+        "unknown_command",
+        "unsupported_environment",
+        "invalid_name",
+        "invalid_definition",
+        "reserved",
+        "not_shared",
+        "unknown_parent",
+        "limit_reached",
+        "not_owner",
+        "not_registered",
+        "invalid_result"
+      ]
+    },
+    "type/FormaEnvironment": {
+      "title": "FormaEnvironment",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Environment"
+      ],
+      "category": "enums",
+      "definition": [
+        "shared",
+        "client"
+      ]
+    },
+    "type/FormaMode": {
+      "title": "FormaMode",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Mode"
+      ],
+      "category": "enums",
+      "definition": [
+        "standalone"
+      ]
+    },
+    "type/FormaRole": {
+      "title": "FormaRole",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Role"
+      ],
+      "category": "enums",
+      "definition": [
+        "standalone"
+      ]
+    },
+    "type/FormaSubscriptionHandle": {
+      "title": "FormaSubscriptionHandle",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Subscription",
+        "Handle"
+      ],
+      "category": "handles",
+      "definition": "opaque"
+    },
+    "type/FormaTimerHandle": {
+      "title": "FormaTimerHandle",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Timer",
+        "Handle"
+      ],
+      "category": "handles",
+      "definition": "opaque"
+    },
+    "type/FormaTaskHandle": {
+      "title": "FormaTaskHandle",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Task",
+        "Handle"
+      ],
+      "category": "handles",
+      "definition": "opaque"
+    },
+    "type/FormaCommandCallback": {
+      "title": "FormaCommandCallback",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Command",
+        "Callback"
+      ],
+      "category": "callbacks",
+      "definition": "fun(ctx: FormaCommandContext): FormaResult"
+    },
+    "type/FormaLifecycleCallback": {
+      "title": "FormaLifecycleCallback",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Lifecycle",
+        "Callback"
+      ],
+      "category": "callbacks",
+      "definition": "fun()"
+    },
+    "type/FormaEventCallback": {
+      "title": "FormaEventCallback",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Event",
+        "Callback"
+      ],
+      "category": "callbacks",
+      "definition": "fun(payload: FormaPayload)"
+    },
+    "type/FormaExportCallback": {
+      "title": "FormaExportCallback",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Export",
+        "Callback"
+      ],
+      "category": "callbacks",
+      "definition": "fun(consumer: FormaResourceId, payload: FormaPayload): FormaResult"
+    },
+    "type/FormaTimerCallback": {
+      "title": "FormaTimerCallback",
+      "kind": "type",
+      "keywords": [
+        "Forma",
+        "Timer",
+        "Callback"
+      ],
+      "category": "callbacks",
+      "definition": "fun(timer: FormaTimerHandle)"
+    },
+    "capability/commands": {
+      "title": "commands",
+      "kind": "capability",
+      "keywords": [
+        "commands"
+      ],
+      "meaning": null,
+      "functions": [
+        "function/Forma.Commands.Register",
+        "function/Forma.Commands.Unregister",
+        "function/Forma.Commands.Execute",
+        "function/Forma.Commands.Suggest"
+      ]
+    },
+    "capability/config.read": {
+      "title": "config.read",
+      "kind": "capability",
+      "keywords": [
+        "config",
+        "read"
+      ],
+      "meaning": null,
+      "functions": [
+        "function/Forma.Config.Get",
+        "function/Forma.Config.Has"
+      ]
+    },
+    "capability/debug.trace": {
+      "title": "debug.trace",
+      "kind": "capability",
+      "keywords": [
+        "debug",
+        "trace"
+      ],
+      "meaning": null,
+      "functions": [
+        "function/Forma.Debug.Trace"
+      ]
+    },
+    "capability/events.emit": {
+      "title": "events.emit",
+      "kind": "capability",
+      "keywords": [
+        "events",
+        "emit"
+      ],
+      "meaning": null,
+      "functions": [
+        "function/Forma.Events.Emit"
+      ]
+    },
+    "capability/events.subscribe": {
+      "title": "events.subscribe",
+      "kind": "capability",
+      "keywords": [
+        "events",
+        "subscribe"
+      ],
+      "meaning": null,
+      "functions": [
+        "function/Forma.Events.On",
+        "function/Forma.Events.Once",
+        "function/Forma.Events.Off"
+      ]
+    },
+    "capability/exports.call": {
+      "title": "exports.call",
+      "kind": "capability",
+      "keywords": [
+        "exports",
+        "call"
+      ],
+      "meaning": null,
+      "functions": [
+        "function/Forma.Exports.Call",
+        "function/Forma.Exports.Has"
+      ]
+    },
+    "capability/exports.register": {
+      "title": "exports.register",
+      "kind": "capability",
+      "keywords": [
+        "exports",
+        "register"
+      ],
+      "meaning": null,
+      "functions": [
+        "function/Forma.Exports.Register",
+        "function/Forma.Exports.Unregister"
+      ]
+    },
+    "capability/localization.read": {
+      "title": "localization.read",
+      "kind": "capability",
+      "keywords": [
+        "localization",
+        "read"
+      ],
+      "meaning": null,
+      "functions": [
+        "function/Forma.Localization.Get"
+      ]
+    },
+    "capability/log": {
+      "title": "log",
+      "kind": "capability",
+      "keywords": [
+        "log"
+      ],
+      "meaning": null,
+      "functions": [
+        "function/Forma.Log.Info",
+        "function/Forma.Log.Warn",
+        "function/Forma.Log.Error",
+        "function/Forma.Log.Write"
+      ]
+    },
+    "capability/permissions.check": {
+      "title": "permissions.check",
+      "kind": "capability",
+      "keywords": [
+        "permissions",
+        "check"
+      ],
+      "meaning": null,
+      "functions": [
+        "function/Forma.Permissions.Has"
+      ]
+    },
+    "capability/resources": {
+      "title": "resources",
+      "kind": "capability",
+      "keywords": [
+        "resources"
+      ],
+      "meaning": null,
+      "functions": [
+        "function/Forma.Resources.GetCurrent",
+        "function/Forma.Resources.GetState",
+        "function/Forma.Resources.IsRunning",
+        "function/Forma.Resources.OnStart",
+        "function/Forma.Resources.OnStop",
+        "function/Forma.Resources.GetDependencies"
+      ]
+    },
+    "capability/runtime.read": {
+      "title": "runtime.read",
+      "kind": "capability",
+      "keywords": [
+        "runtime",
+        "read"
+      ],
+      "meaning": null,
+      "functions": [
+        "function/Forma.Runtime.GetInfo",
+        "function/Forma.Runtime.HasCapability"
+      ]
+    },
+    "capability/tasks": {
+      "title": "tasks",
+      "kind": "capability",
+      "keywords": [
+        "tasks"
+      ],
+      "meaning": null,
+      "functions": [
+        "function/Forma.Tasks.Cancel"
+      ]
+    },
+    "capability/timers": {
+      "title": "timers",
+      "kind": "capability",
+      "keywords": [
+        "timers"
+      ],
+      "meaning": null,
+      "functions": [
+        "function/Forma.Timers.SetTimeout",
+        "function/Forma.Timers.SetInterval",
+        "function/Forma.Timers.Clear",
+        "function/Forma.Timers.IsActive"
+      ]
+    },
+    "error/already_committed": {
+      "title": "already_committed",
+      "kind": "error",
+      "keywords": [
+        "already",
+        "committed"
+      ],
+      "meaning": "The task crossed its commit point. Await its original completion.",
+      "functions": [
+        "function/Forma.Tasks.Cancel"
+      ]
+    },
+    "error/budget_exceeded": {
+      "title": "budget_exceeded",
+      "kind": "error",
+      "keywords": [
+        "budget",
+        "exceeded"
+      ],
+      "meaning": "Execution exhausted a CPU or memory limit. Abort the current operation and reduce work.",
+      "functions": [
+        "function/Forma.Log.Write",
+        "function/Forma.Commands.Register",
+        "function/Forma.Commands.Unregister",
+        "function/Forma.Commands.Execute",
+        "function/Forma.Commands.Suggest",
+        "function/Forma.Resources.OnStart",
+        "function/Forma.Resources.OnStop",
+        "function/Forma.Resources.GetDependencies",
+        "function/Forma.Events.On",
+        "function/Forma.Events.Once",
+        "function/Forma.Events.Off",
+        "function/Forma.Events.Emit",
+        "function/Forma.Exports.Register",
+        "function/Forma.Exports.Unregister",
+        "function/Forma.Exports.Call",
+        "function/Forma.Exports.Has",
+        "function/Forma.Timers.SetTimeout",
+        "function/Forma.Timers.SetInterval",
+        "function/Forma.Timers.Clear",
+        "function/Forma.Timers.IsActive",
+        "function/Forma.Config.Get",
+        "function/Forma.Config.Has",
+        "function/Forma.Permissions.Has",
+        "function/Forma.Runtime.GetInfo",
+        "function/Forma.Runtime.HasCapability",
+        "function/Forma.Tasks.Cancel",
+        "function/Forma.Localization.Get",
+        "function/Forma.Debug.Trace"
+      ]
+    },
+    "error/callback_error": {
+      "title": "callback_error",
+      "kind": "error",
+      "keywords": [
+        "callback",
+        "error"
+      ],
+      "meaning": "A handler threw, yielded or returned an invalid result. Check sanitized provider diagnostics.",
+      "functions": [
+        "function/Forma.Exports.Call"
+      ]
+    },
+    "error/dependency_failed": {
+      "title": "dependency_failed",
+      "kind": "error",
+      "keywords": [
+        "dependency",
+        "failed"
+      ],
+      "meaning": "A required direct dependency edge is absent or failed validation.",
+      "functions": [
+        "function/Forma.Exports.Call"
+      ]
+    },
+    "error/duplicate_command": {
+      "title": "duplicate_command",
+      "kind": "error",
+      "keywords": [
+        "duplicate",
+        "command"
+      ],
+      "meaning": "A command root already exists. The original tree remains registered.",
+      "functions": [
+        "function/Forma.Commands.Register"
+      ]
+    },
+    "error/duplicate_registration": {
+      "title": "duplicate_registration",
+      "kind": "error",
+      "keywords": [
+        "duplicate",
+        "registration"
+      ],
+      "meaning": "A unique registration already exists. The current handler remains installed.",
+      "functions": [
+        "function/Forma.Exports.Register"
+      ]
+    },
+    "error/error": {
+      "title": "error",
+      "kind": "error",
+      "keywords": [
+        "error"
+      ],
+      "meaning": "Legacy command handler failed. Its own prior side effects may remain.",
+      "functions": [
+        "function/Forma.Commands.Execute"
+      ]
+    },
+    "error/invalid_arguments": {
+      "title": "invalid_arguments",
+      "kind": "error",
+      "keywords": [
+        "invalid",
+        "arguments"
+      ],
+      "meaning": "Argument shape or value is outside the accepted domain. Fix it before retrying.",
+      "functions": [
+        "function/Forma.Log.Write",
+        "function/Forma.Commands.Register",
+        "function/Forma.Commands.Unregister",
+        "function/Forma.Commands.Execute",
+        "function/Forma.Commands.Suggest",
+        "function/Forma.Resources.GetDependencies",
+        "function/Forma.Events.On",
+        "function/Forma.Events.Once",
+        "function/Forma.Events.Off",
+        "function/Forma.Events.Emit",
+        "function/Forma.Exports.Register",
+        "function/Forma.Exports.Unregister",
+        "function/Forma.Exports.Call",
+        "function/Forma.Exports.Has",
+        "function/Forma.Timers.SetTimeout",
+        "function/Forma.Timers.SetInterval",
+        "function/Forma.Timers.Clear",
+        "function/Forma.Timers.IsActive",
+        "function/Forma.Config.Get",
+        "function/Forma.Config.Has",
+        "function/Forma.Permissions.Has",
+        "function/Forma.Runtime.GetInfo",
+        "function/Forma.Runtime.HasCapability",
+        "function/Forma.Tasks.Cancel",
+        "function/Forma.Localization.Get",
+        "function/Forma.Debug.Trace"
+      ]
+    },
+    "error/invalid_handle": {
+      "title": "invalid_handle",
+      "kind": "error",
+      "keywords": [
+        "invalid",
+        "handle"
+      ],
+      "meaning": "Token is stale, foreign, released or of the wrong kind. Resolve a fresh local token.",
+      "functions": [
+        "function/Forma.Events.Off",
+        "function/Forma.Timers.Clear",
+        "function/Forma.Tasks.Cancel"
+      ]
+    },
+    "error/invalid_payload": {
+      "title": "invalid_payload",
+      "kind": "error",
+      "keywords": [
+        "invalid",
+        "payload"
+      ],
+      "meaning": "A portable copy failed validation. Check keys, cycles, finite values and size limits.",
+      "functions": [
+        "function/Forma.Log.Write",
+        "function/Forma.Events.Emit",
+        "function/Forma.Exports.Call",
+        "function/Forma.Config.Get",
+        "function/Forma.Debug.Trace"
+      ]
+    },
+    "error/missing_export": {
+      "title": "missing_export",
+      "kind": "error",
+      "keywords": [
+        "missing",
+        "export"
+      ],
+      "meaning": "The running provider has no such visible registration.",
+      "functions": [
+        "function/Forma.Exports.Unregister",
+        "function/Forma.Exports.Call"
+      ]
+    },
+    "error/missing_key": {
+      "title": "missing_key",
+      "kind": "error",
+      "keywords": [
+        "missing",
+        "key"
+      ],
+      "meaning": "No visible configuration, localization or storage value exists. Use an explicit default.",
+      "functions": [
+        "function/Forma.Config.Get",
+        "function/Forma.Localization.Get"
+      ]
+    },
+    "error/missing_resource": {
+      "title": "missing_resource",
+      "kind": "error",
+      "keywords": [
+        "missing",
+        "resource"
+      ],
+      "meaning": "The requested package ID is absent from this installation.",
+      "functions": [
+        "function/Forma.Exports.Call"
+      ]
+    },
+    "error/permission_denied": {
+      "title": "permission_denied",
+      "kind": "error",
+      "keywords": [
+        "permission",
+        "denied"
+      ],
+      "meaning": "An effective grant, policy or actor check failed. Do not retry under a different identity.",
+      "functions": [
+        "function/Forma.Log.Write",
+        "function/Forma.Commands.Register",
+        "function/Forma.Commands.Unregister",
+        "function/Forma.Commands.Execute",
+        "function/Forma.Commands.Suggest",
+        "function/Forma.Resources.OnStart",
+        "function/Forma.Resources.OnStop",
+        "function/Forma.Resources.GetDependencies",
+        "function/Forma.Events.On",
+        "function/Forma.Events.Once",
+        "function/Forma.Events.Off",
+        "function/Forma.Events.Emit",
+        "function/Forma.Exports.Register",
+        "function/Forma.Exports.Unregister",
+        "function/Forma.Exports.Call",
+        "function/Forma.Exports.Has",
+        "function/Forma.Timers.SetTimeout",
+        "function/Forma.Timers.SetInterval",
+        "function/Forma.Timers.Clear",
+        "function/Forma.Timers.IsActive",
+        "function/Forma.Config.Get",
+        "function/Forma.Config.Has",
+        "function/Forma.Permissions.Has",
+        "function/Forma.Runtime.GetInfo",
+        "function/Forma.Runtime.HasCapability",
+        "function/Forma.Tasks.Cancel",
+        "function/Forma.Localization.Get",
+        "function/Forma.Debug.Trace"
+      ]
+    },
+    "error/provider_stopped": {
+      "title": "provider_stopped",
+      "kind": "error",
+      "keywords": [
+        "provider",
+        "stopped"
+      ],
+      "meaning": "The declared provider is not running. Resolve again after dependency startup.",
+      "functions": [
+        "function/Forma.Exports.Call"
+      ]
+    },
+    "error/quota_exceeded": {
+      "title": "quota_exceeded",
+      "kind": "error",
+      "keywords": [
+        "quota",
+        "exceeded"
+      ],
+      "meaning": "The registration, byte or rate quota is full. Release unused items or back off.",
+      "functions": [
+        "function/Forma.Log.Write",
+        "function/Forma.Commands.Register",
+        "function/Forma.Resources.OnStart",
+        "function/Forma.Resources.OnStop",
+        "function/Forma.Events.On",
+        "function/Forma.Events.Once",
+        "function/Forma.Exports.Register",
+        "function/Forma.Timers.SetTimeout",
+        "function/Forma.Timers.SetInterval"
+      ]
+    },
+    "error/recursion_limit": {
+      "title": "recursion_limit",
+      "kind": "error",
+      "keywords": [
+        "recursion",
+        "limit"
+      ],
+      "meaning": "A synchronous call cycle or excessive callback depth was rejected.",
+      "functions": [
+        "function/Forma.Commands.Execute",
+        "function/Forma.Events.Emit",
+        "function/Forma.Exports.Call"
+      ]
+    },
+    "error/resource_stopping": {
+      "title": "resource_stopping",
+      "kind": "error",
+      "keywords": [
+        "resource",
+        "stopping"
+      ],
+      "meaning": "The state is closing. Only permitted teardown operations can proceed.",
+      "functions": [
+        "function/Forma.Log.Write",
+        "function/Forma.Commands.Register",
+        "function/Forma.Commands.Unregister",
+        "function/Forma.Commands.Execute",
+        "function/Forma.Commands.Suggest",
+        "function/Forma.Resources.OnStart",
+        "function/Forma.Resources.OnStop",
+        "function/Forma.Resources.GetDependencies",
+        "function/Forma.Events.On",
+        "function/Forma.Events.Once",
+        "function/Forma.Events.Off",
+        "function/Forma.Events.Emit",
+        "function/Forma.Exports.Register",
+        "function/Forma.Exports.Unregister",
+        "function/Forma.Exports.Call",
+        "function/Forma.Exports.Has",
+        "function/Forma.Timers.SetTimeout",
+        "function/Forma.Timers.SetInterval",
+        "function/Forma.Timers.Clear",
+        "function/Forma.Timers.IsActive",
+        "function/Forma.Config.Get",
+        "function/Forma.Config.Has",
+        "function/Forma.Permissions.Has",
+        "function/Forma.Runtime.GetInfo",
+        "function/Forma.Runtime.HasCapability",
+        "function/Forma.Tasks.Cancel",
+        "function/Forma.Localization.Get",
+        "function/Forma.Debug.Trace"
+      ]
+    },
+    "error/type_mismatch": {
+      "title": "type_mismatch",
+      "kind": "error",
+      "keywords": [
+        "type",
+        "mismatch"
+      ],
+      "meaning": "The fallback differs from the declared configuration kind. No conversion occurs.",
+      "functions": [
+        "function/Forma.Config.Get"
+      ]
+    },
+    "error/unavailable": {
+      "title": "unavailable",
+      "kind": "error",
+      "keywords": [
+        "unavailable"
+      ],
+      "meaning": "The feature, service or required session state is unavailable. Use an optional fallback.",
+      "functions": [
+        "function/Forma.Log.Write",
+        "function/Forma.Commands.Register",
+        "function/Forma.Commands.Unregister",
+        "function/Forma.Commands.Execute",
+        "function/Forma.Commands.Suggest",
+        "function/Forma.Resources.OnStart",
+        "function/Forma.Resources.OnStop",
+        "function/Forma.Resources.GetDependencies",
+        "function/Forma.Events.On",
+        "function/Forma.Events.Once",
+        "function/Forma.Events.Off",
+        "function/Forma.Events.Emit",
+        "function/Forma.Exports.Register",
+        "function/Forma.Exports.Unregister",
+        "function/Forma.Exports.Call",
+        "function/Forma.Exports.Has",
+        "function/Forma.Timers.SetTimeout",
+        "function/Forma.Timers.SetInterval",
+        "function/Forma.Timers.Clear",
+        "function/Forma.Timers.IsActive",
+        "function/Forma.Config.Get",
+        "function/Forma.Config.Has",
+        "function/Forma.Permissions.Has",
+        "function/Forma.Runtime.GetInfo",
+        "function/Forma.Runtime.HasCapability",
+        "function/Forma.Tasks.Cancel",
+        "function/Forma.Localization.Get",
+        "function/Forma.Debug.Trace"
+      ]
+    },
+    "error/unknown_command": {
+      "title": "unknown_command",
+      "kind": "error",
+      "keywords": [
+        "unknown",
+        "command"
+      ],
+      "meaning": "No matching command path exists. Check the installed provider and spelling.",
+      "functions": [
+        "function/Forma.Commands.Unregister",
+        "function/Forma.Commands.Execute"
+      ]
+    },
+    "error/unsupported_environment": {
+      "title": "unsupported_environment",
+      "kind": "error",
+      "keywords": [
+        "unsupported",
+        "environment"
+      ],
+      "meaning": "This role cannot execute the operation. Move the call to the documented role.",
+      "functions": [
+        "function/Forma.Log.Write",
+        "function/Forma.Commands.Register",
+        "function/Forma.Commands.Unregister",
+        "function/Forma.Commands.Execute",
+        "function/Forma.Commands.Suggest",
+        "function/Forma.Resources.OnStart",
+        "function/Forma.Resources.OnStop",
+        "function/Forma.Resources.GetDependencies",
+        "function/Forma.Events.On",
+        "function/Forma.Events.Once",
+        "function/Forma.Events.Off",
+        "function/Forma.Events.Emit",
+        "function/Forma.Exports.Register",
+        "function/Forma.Exports.Unregister",
+        "function/Forma.Exports.Call",
+        "function/Forma.Exports.Has",
+        "function/Forma.Timers.SetTimeout",
+        "function/Forma.Timers.SetInterval",
+        "function/Forma.Timers.Clear",
+        "function/Forma.Timers.IsActive",
+        "function/Forma.Config.Get",
+        "function/Forma.Config.Has",
+        "function/Forma.Permissions.Has",
+        "function/Forma.Runtime.GetInfo",
+        "function/Forma.Runtime.HasCapability",
+        "function/Forma.Tasks.Cancel",
+        "function/Forma.Localization.Get",
+        "function/Forma.Debug.Trace"
+      ]
+    },
+    "error/invalid_name": {
+      "title": "invalid_name",
+      "kind": "error",
+      "keywords": [
+        "invalid",
+        "name"
+      ],
+      "meaning": "Invalid command spelling.",
+      "functions": [
+        "function/Forma.Commands.Register"
+      ]
+    },
+    "error/invalid_definition": {
+      "title": "invalid_definition",
+      "kind": "error",
+      "keywords": [
+        "invalid",
+        "definition"
+      ],
+      "meaning": "Rejected command tree or argument definition.",
+      "functions": [
+        "function/Forma.Commands.Register"
+      ]
+    },
+    "error/reserved": {
+      "title": "reserved",
+      "kind": "error",
+      "keywords": [
+        "reserved"
+      ],
+      "meaning": "Protected command or permission.",
+      "functions": [
+        "function/Forma.Commands.Register"
+      ]
+    },
+    "error/not_shared": {
+      "title": "not_shared",
+      "kind": "error",
+      "keywords": [
+        "not",
+        "shared"
+      ],
+      "meaning": "The parent forbids extensions.",
+      "functions": [
+        "function/Forma.Commands.Register"
+      ]
+    },
+    "error/unknown_parent": {
+      "title": "unknown_parent",
+      "kind": "error",
+      "keywords": [
+        "unknown",
+        "parent"
+      ],
+      "meaning": "Missing command parent.",
+      "functions": [
+        "function/Forma.Commands.Register"
+      ]
+    },
+    "error/limit_reached": {
+      "title": "limit_reached",
+      "kind": "error",
+      "keywords": [
+        "limit",
+        "reached"
+      ],
+      "meaning": "Legacy registration ceiling reached.",
+      "functions": [
+        "function/Forma.Commands.Register",
+        "function/Forma.Resources.OnStart",
+        "function/Forma.Resources.OnStop"
+      ]
+    },
+    "error/not_owner": {
+      "title": "not_owner",
+      "kind": "error",
+      "keywords": [
+        "not",
+        "owner"
+      ],
+      "meaning": "Another package owns this registration.",
+      "functions": [
+        "function/Forma.Commands.Unregister"
+      ]
+    },
+    "error/not_registered": {
+      "title": "not_registered",
+      "kind": "error",
+      "keywords": [
+        "not",
+        "registered"
+      ],
+      "meaning": "Remove the originally registered root.",
+      "functions": [
+        "function/Forma.Commands.Unregister"
+      ]
+    },
+    "error/invalid_result": {
+      "title": "invalid_result",
+      "kind": "error",
+      "keywords": [
+        "invalid",
+        "result"
+      ],
+      "meaning": "Invalid command handler return.",
+      "functions": [
+        "function/Forma.Commands.Execute"
+      ]
+    }
+  }
+}

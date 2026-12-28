@@ -197,6 +197,44 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "Respawn",
+        "capability": "character.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "spawn",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "blocked",
+          "not_found"
+        ],
+        "description": "Possess a fresh pawn for the selected character at the first clear named spawn. Preserve the old pawn if preparation fails.",
+        "example": "Forma.Character.Respawn(id,\"spawn.default\",function(r) Forma.Log.Info(r.code) end)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaPlayerHandle"
       }
     ],
     "Appearance": [
@@ -333,6 +371,71 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "ValidateDesign",
+        "capability": "clothing.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "body",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "design",
+            "type": "FormaDesign",
+            "optional": false
+          }
+        ],
+        "returns": "FormaDesign",
+        "errors": [
+          "incompatible",
+          "not_found"
+        ],
+        "description": "Resolve a versioned template and approved decal stack. Return a canonical portable copy, with no ownership or entitlement implied.",
+        "example": "local validated = Forma.Clothing.ValidateDesign(body,design)",
+        "milestone": "0.8.0",
+        "feature": "composition",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "ApplyDesign",
+        "capability": "clothing.edit",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false
+          },
+          {
+            "name": "design",
+            "type": "FormaDesign",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible",
+          "not_owned"
+        ],
+        "description": "Revalidate template revision, layer limits and entitlement at commit. Replicate canonical parameters, never raw textures.",
+        "example": "Forma.Clothing.ApplyDesign(player,design)",
+        "milestone": "0.8.0",
+        "feature": "composition",
+        "status": "proposed",
+        "nativeStatus": "pending"
       }
     ],
     "Animation": [
@@ -372,6 +475,54 @@
         "status": "proposed",
         "nativeStatus": "pending",
         "completion": "nil"
+      },
+      {
+        "name": "PlayMontage",
+        "capability": "animation.play",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false
+          },
+          {
+            "name": "asset",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "options",
+            "type": "FormaMotionOptions",
+            "optional": false
+          },
+          {
+            "name": "cue",
+            "type": "FormaCueCallback",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "incompatible",
+          "conflict"
+        ],
+        "description": "Play a compatible cosmetic montage on an approved layer. Report authored cues once per crossing and blend out on cancellation. Ignore root motion.",
+        "example": "Forma.Animation.PlayMontage(player,clip,options,function(cue) Forma.Log.Info(cue) end,function(r) Forma.Log.Info(r.code) end)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "nil"
       }
     ],
     "Movement": [
@@ -402,6 +553,37 @@
         ],
         "description": "Set the authoritative movement constraint. Locked suppresses locomotion until changed or released.",
         "example": "Forma.Movement.SetMode(player,\"locked\")",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Modify",
+        "capability": "movement.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false
+          },
+          {
+            "name": "speedScale",
+            "type": "number",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "conflict"
+        ],
+        "description": "Acquire one authoritative speed multiplier from 0.1 to 2 until unsubscribe or pawn loss. Lock takes precedence.",
+        "example": "local slow = Forma.Movement.Modify(player,0.5)",
         "milestone": "0.3.0",
         "feature": "core",
         "status": "proposed",
@@ -535,6 +717,32 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "PushContext",
+        "capability": "input.bind",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "actions",
+            "type": "string[]",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "conflict"
+        ],
+        "description": "Push an exclusive context of owned action names below system UI. Pop on unsubscribe or shutdown and synthesize releases.",
+        "example": "local menu = Forma.Input.PushContext({\"select\",\"back\"})",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
       }
     ],
     "Camera": [
@@ -621,6 +829,42 @@
         ],
         "description": "Release the owned view and reveal the most recent surviving view when active.",
         "example": "Forma.Camera.Restore(view.data)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Follow",
+        "capability": "camera.control",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "camera",
+            "type": "FormaCameraHandle",
+            "optional": false
+          },
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false
+          },
+          {
+            "name": "mode",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "conflict"
+        ],
+        "description": "Track a visible pawn using first or third person authored offsets. Release tracking on pawn loss and restore the view.",
+        "example": "Forma.Camera.Follow(view,me,\"third\")",
         "milestone": "0.3.0",
         "feature": "core",
         "status": "proposed",

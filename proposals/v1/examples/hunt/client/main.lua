@@ -6,7 +6,7 @@ local function close(round)
     if round.timer then Forma.Timers.Clear(round.timer) end
     for _,item in ipairs(round.items) do
         Forma.Interactions.Unregister(item.hook)
-        Forma.Entities.Destroy(item.entity)
+        if item.entity then Forma.Entities.Destroy(item.entity) end
     end
 end
 
@@ -34,7 +34,8 @@ local function start()
     if saving then return {success=false,code="conflict",message="Saving score"} end
     if current then close(current) end
     local points = Forma.Maps.Find("hunt.token")
-    if not points.success or #points.data == 0 then
+    if not points.success then return points end
+    if #points.data == 0 then
         return {success=false,code="not_found",message="No token anchors"}
     end
     local me = Forma.Player.GetLocal()
@@ -59,7 +60,10 @@ local function start()
                 local result = Forma.Interactions.Complete(item.hook,ctx.player)
                 if not result.success then return result end
                 item.taken = true
-                Forma.Interactions.SetAvailable(item.hook,false)
+                local hidden = Forma.Interactions.SetAvailable(item.hook,false)
+                if not hidden.success then Forma.Log.Warn(hidden.code) end
+                local removed = Forma.Entities.Destroy(item.entity)
+                if removed.success then item.entity = nil else Forma.Log.Warn(removed.code) end
                 round.score = round.score+1
                 Forma.Notifications.Show("Found " .. round.score .. "/" .. #round.items,800)
                 if round.score == #round.items then finish(round) end
@@ -71,6 +75,7 @@ local function start()
         table.insert(round.items,item)
     end
     local timer = Forma.Timers.SetInterval(1000,function()
+        if current ~= round then return end
         round.left = round.left-1
         if round.left == 0 then finish(round)
         else Forma.Notifications.Show(round.left .. " ticks left",900) end

@@ -59,6 +59,15 @@
       "unavailable",
       "unknown_command",
       "unsupported_environment",
+      "invalid_name",
+      "invalid_definition",
+      "reserved",
+      "not_shared",
+      "unknown_parent",
+      "limit_reached",
+      "not_owner",
+      "not_registered",
+      "invalid_result",
       "ok"
     ],
     "FormaEnvironment": [
@@ -86,7 +95,10 @@
     "FormaScope": [
       "resource",
       "player",
-      "character"
+      "character",
+      "experience",
+      "server",
+      "network"
     ],
     "FormaSeatState": [
       "available",
@@ -153,16 +165,23 @@
     },
     "FormaArgument": {
       "name": "string",
-      "type": "FormaArgumentType",
       "optional?": "boolean",
       "default?": "FormaValue",
-      "choices?": "string[]"
+      "choices?": "string[]",
+      "description?": "string",
+      "required?": "boolean",
+      "min?": "number",
+      "max?": "number",
+      "type?": "FormaArgumentType"
     },
     "FormaCommandDefinition": {
-      "description": "string",
       "arguments?": "FormaArgument[]",
       "execute?": "FormaCommandCallback",
-      "subcommands?": "table<string, FormaCommandDefinition>"
+      "subcommands?": "table<string, FormaCommandDefinition>",
+      "aliases?": "string[]",
+      "category?": "string",
+      "permission?": "string",
+      "description?": "string"
     },
     "FormaVector2": {
       "x": "number",
@@ -226,7 +245,10 @@
       "id": "FormaEntityId",
       "asset": "FormaAssetId",
       "owner": "FormaResourceId",
-      "transform": "FormaTransform"
+      "transform": "FormaTransform",
+      "metadata?": "FormaPayload",
+      "visible": "boolean",
+      "collision": "boolean"
     },
     "FormaLocation": {
       "id": "string",
@@ -317,8 +339,13 @@
     },
     "FormaConfigRule": {
       "kind": "string",
-      "fallback?": "FormaPayload",
-      "serverOnly?": "boolean"
+      "visibility": "string",
+      "required?": "boolean",
+      "min?": "number",
+      "max?": "number",
+      "items?": "string",
+      "enum?": "string[]",
+      "fallback?": "FormaPayload"
     },
     "FormaAction": {
       "keyboard": "string",
@@ -336,11 +363,87 @@
       "delivered": "integer",
       "failed": "integer"
     },
+    "FormaReadiness": {
+      "world": "boolean",
+      "player": "boolean",
+      "character": "boolean",
+      "epoch": "integer"
+    },
+    "FormaResourceSummary": {
+      "id": "FormaResourceId",
+      "version": "string",
+      "state": "FormaResourceState"
+    },
+    "FormaMotionOptions": {
+      "rate": "number",
+      "blendMs": "integer",
+      "loop": "boolean",
+      "layer": "string",
+      "section?": "string"
+    },
+    "FormaActionOptions": {
+      "label": "string",
+      "icon?": "FormaAssetId",
+      "holdMs": "integer",
+      "radius": "number",
+      "slots": "integer",
+      "defaultAction": "boolean"
+    },
+    "FormaDecal": {
+      "image": "FormaAssetId",
+      "offset": "FormaVector2",
+      "scale": "FormaVector2",
+      "rotation": "number"
+    },
+    "FormaDesign": {
+      "template": "FormaAssetId",
+      "revision": "string",
+      "slot": "string",
+      "tint": "FormaColor",
+      "layers": "FormaDecal[]"
+    },
+    "FormaVehicleControls": {
+      "lights": "boolean",
+      "openDoors": "integer[]",
+      "paint": "FormaColor"
+    },
+    "FormaAudioOptions": {
+      "pitch": "number",
+      "loop": "boolean",
+      "fadeMs": "integer",
+      "category": "string"
+    },
+    "FormaViewMetrics": {
+      "size": "FormaVector2",
+      "dpiScale": "number"
+    },
+    "FormaMapRequirement": {
+      "semantic": "string",
+      "minimum": "integer",
+      "kind": "string"
+    },
+    "FormaEntityPatch": {
+      "visible": "boolean",
+      "collision": "boolean",
+      "metadata": "FormaPayload"
+    },
     "FormaResourcesGetDependenciesResult": {
       "success": "boolean",
       "code": "FormaResultCode|string",
       "message": "string",
       "data?": "FormaResourceId[]"
+    },
+    "FormaResourcesGetInfoResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaResourceSummary"
+    },
+    "FormaResourcesOnDependencyResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaSubscriptionHandle"
     },
     "FormaCommandsSuggestResult": {
       "success": "boolean",
@@ -384,11 +487,35 @@
       "message": "string",
       "data?": "FormaEventReport"
     },
+    "FormaEventsPublishResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "integer"
+    },
+    "FormaEventsSubscribeResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaSubscriptionHandle"
+    },
     "FormaExportsHasResult": {
       "success": "boolean",
       "code": "FormaResultCode|string",
       "message": "string",
       "data?": "boolean"
+    },
+    "FormaExportsRequestCompletion": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "table|nil"
+    },
+    "FormaExportsRequestResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaTaskHandle"
     },
     "FormaTimersSetTimeoutResult": {
       "success": "boolean",
@@ -437,6 +564,12 @@
       "code": "FormaResultCode|string",
       "message": "string",
       "data?": "boolean"
+    },
+    "FormaRuntimeOnReadinessResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaSubscriptionHandle"
     },
     "FormaLocalizationGetResult": {
       "success": "boolean",
@@ -591,7 +724,19 @@
       "message": "string",
       "data?": "FormaSoundHandle"
     },
+    "FormaAudioPlayLoopResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaSoundHandle"
+    },
     "FormaEffectsPlayResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaSubscriptionHandle"
+    },
+    "FormaEffectsAttachResult": {
       "success": "boolean",
       "code": "FormaResultCode|string",
       "message": "string",
@@ -699,6 +844,18 @@
       "message": "string",
       "data?": "FormaCharacterInfo"
     },
+    "FormaCharacterRespawnCompletion": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaPlayerHandle"
+    },
+    "FormaCharacterRespawnResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaTaskHandle"
+    },
     "FormaAppearanceGetSchemaResult": {
       "success": "boolean",
       "code": "FormaResultCode|string",
@@ -711,6 +868,12 @@
       "message": "string",
       "data?": "boolean"
     },
+    "FormaClothingValidateDesignResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaDesign"
+    },
     "FormaAnimationPlayCompletion": {
       "success": "boolean",
       "code": "FormaResultCode|string",
@@ -722,6 +885,23 @@
       "message": "string",
       "data?": "FormaTaskHandle"
     },
+    "FormaAnimationPlayMontageCompletion": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string"
+    },
+    "FormaAnimationPlayMontageResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaTaskHandle"
+    },
+    "FormaMovementModifyResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaSubscriptionHandle"
+    },
     "FormaHealthGetResult": {
       "success": "boolean",
       "code": "FormaResultCode|string",
@@ -729,6 +909,12 @@
       "data?": "number"
     },
     "FormaInputRegisterResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaSubscriptionHandle"
+    },
+    "FormaInputPushContextResult": {
       "success": "boolean",
       "code": "FormaResultCode|string",
       "message": "string",
@@ -829,6 +1015,12 @@
       "message": "string",
       "data?": "FormaScreenPoint"
     },
+    "FormaScreenGetMetricsResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaViewMetrics"
+    },
     "FormaWebUICreateResult": {
       "success": "boolean",
       "code": "FormaResultCode|string",
@@ -852,6 +1044,12 @@
       "code": "FormaResultCode|string",
       "message": "string",
       "data?": "FormaTaskHandle"
+    },
+    "FormaWebUIOnReadyResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaSubscriptionHandle"
     },
     "FormaPreviewsCreateResult": {
       "success": "boolean",
@@ -877,6 +1075,12 @@
       "message": "string",
       "data?": "FormaLocation[]"
     },
+    "FormaMapsCheckResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaMapRequirement[]"
+    },
     "FormaEntitiesCreateResult": {
       "success": "boolean",
       "code": "FormaResultCode|string",
@@ -895,7 +1099,25 @@
       "message": "string",
       "data?": "FormaEntityInfo"
     },
+    "FormaEntitiesCreateLocalResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaEntityHandle"
+    },
+    "FormaEntitiesQueryResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaEntityId[]"
+    },
     "FormaInteractionsRegisterResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "FormaInteractionHandle"
+    },
+    "FormaInteractionsRegisterProfileResult": {
       "success": "boolean",
       "code": "FormaResultCode|string",
       "message": "string",
@@ -962,7 +1184,7 @@
         "example": "Forma.Log.Info(\"Ready\")",
         "errors": [],
         "nativeStatus": "pending",
-        "behaviour": "Append UTF-8 plain text tagged with the owning package and info severity. Ignore formatting tokens and return nil.",
+        "behaviour": "Append UTF-8 plain text tagged with the owning package and info severity. Ignore formatting tokens.",
         "milestone": "0.1.0",
         "status": "stable",
         "environments": [
@@ -1005,6 +1227,7 @@
         "runtime": ">=0.1.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 0,
         "failureMode": "legacy_direct",
         "summary": "Write a resource-scoped info message"
       },
@@ -1067,6 +1290,7 @@
         "runtime": ">=0.1.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 0,
         "failureMode": "legacy_direct",
         "summary": "Write a resource-scoped warn message"
       },
@@ -1086,7 +1310,7 @@
         "example": "Forma.Log.Error(\"Startup failed\")",
         "errors": [],
         "nativeStatus": "pending",
-        "behaviour": "Append an error diagnostic and return nil. Logging does not throw or abort startup.",
+        "behaviour": "Record SCRIPT_REPORTED without aborting startup for a permitted message.",
         "milestone": "0.1.0",
         "status": "stable",
         "environments": [
@@ -1129,6 +1353,7 @@
         "runtime": ">=0.1.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 0,
         "failureMode": "legacy_direct",
         "summary": "Write a resource-scoped error message"
       },
@@ -1205,6 +1430,7 @@
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Write an info record with copied object fields",
         "behaviour": "Write an info record with copied object fields. Host adds resource ID and timestamp outside user fields."
@@ -1239,7 +1465,13 @@
           "resource_stopping",
           "budget_exceeded",
           "unsupported_environment",
-          "quota_exceeded"
+          "quota_exceeded",
+          "invalid_name",
+          "invalid_definition",
+          "reserved",
+          "not_shared",
+          "unknown_parent",
+          "limit_reached"
         ],
         "nativeStatus": "pending",
         "behaviour": "Validate the entire command tree before publishing a unique lowercase root. Roll back the whole tree on an invalid leaf.",
@@ -1285,6 +1517,7 @@
         "runtime": ">=0.1.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Register a command owned by this resource"
       },
@@ -1308,10 +1541,13 @@
           "unavailable",
           "resource_stopping",
           "budget_exceeded",
-          "unsupported_environment"
+          "unsupported_environment",
+          "not_owner",
+          "not_registered",
+          "invalid_arguments"
         ],
         "nativeStatus": "pending",
-        "behaviour": "Remove a caller-owned root and its subcommands. A running handler finishes. Foreign roots return permission_denied.",
+        "behaviour": "Remove a caller-owned root and its subcommands. A running handler finishes. Foreign roots return not_owner. Strict grant denial returns permission_denied.",
         "milestone": "0.1.0",
         "status": "stable",
         "environments": [
@@ -1354,6 +1590,7 @@
         "runtime": ">=0.1.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Remove an owned command"
       },
@@ -1387,10 +1624,11 @@
           "resource_stopping",
           "budget_exceeded",
           "unsupported_environment",
-          "recursion_limit"
+          "recursion_limit",
+          "invalid_result"
         ],
         "nativeStatus": "pending",
-        "behaviour": "Resolve the complete path, bind positional arguments and check actor permissions. Invoke the leaf under its owner and return one validated result. Exceptions become error.",
+        "behaviour": "Resolve the complete path, bind positional or named arguments and check actor permissions. Invoke the leaf under its owner and return one validated result. Exceptions become error.",
         "milestone": "0.1.0",
         "status": "stable",
         "environments": [
@@ -1433,6 +1671,10 @@
         "runtime": ">=0.1.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "overloads": [
+          "fun(name: string, arguments: table<string,FormaValue>): FormaResult"
+        ],
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Invoke a command through normal validation and permissions"
       },
@@ -1501,6 +1743,7 @@
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Return at most twenty authorized matching paths in byte order without invoking handlers.",
         "behaviour": "Return at most twenty authorized matching paths in byte order without invoking handlers."
@@ -1516,7 +1759,7 @@
         "example": "local result = Forma.Resources.GetCurrent()",
         "errors": [],
         "nativeStatus": "pending",
-        "behaviour": "Copy the package ID, display name, SemVer and active script category. Callback code retains its registration category.",
+        "behaviour": "Copy package identity and current loading category. Shared applies during shared file loading. Later standalone callbacks report client.",
         "milestone": "0.1.0",
         "status": "stable",
         "environments": [
@@ -1559,6 +1802,7 @@
         "runtime": ">=0.1.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "legacy_direct",
         "summary": "Read current resource metadata"
       },
@@ -1621,6 +1865,7 @@
         "runtime": ">=0.1.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "legacy_direct",
         "summary": "Read lifecycle state or nil for an unknown ID"
       },
@@ -1683,6 +1928,7 @@
         "runtime": ">=0.1.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "legacy_direct",
         "summary": "Test whether the resource is running"
       },
@@ -1706,10 +1952,11 @@
           "resource_stopping",
           "budget_exceeded",
           "unsupported_environment",
-          "quota_exceeded"
+          "quota_exceeded",
+          "limit_reached"
         ],
         "nativeStatus": "pending",
-        "behaviour": "Register during initialization. Notify once in registration order after scripts succeed, before queued work.",
+        "behaviour": "Run in registration order during starting after scripts succeed. Publish commands and exports only when all callbacks succeed.",
         "milestone": "0.1.0",
         "status": "stable",
         "environments": [
@@ -1752,6 +1999,7 @@
         "runtime": ">=0.1.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Register a start callback"
       },
@@ -1775,10 +2023,11 @@
           "resource_stopping",
           "budget_exceeded",
           "unsupported_environment",
-          "quota_exceeded"
+          "quota_exceeded",
+          "limit_reached"
         ],
         "nativeStatus": "pending",
-        "behaviour": "Register during initialization. Notify once in reverse order before teardown only if the state reached running.",
+        "behaviour": "Accept until stopping. Invoke once in reverse order if startup reached running. Cleanup continues after errors.",
         "milestone": "0.1.0",
         "status": "stable",
         "environments": [
@@ -1821,6 +2070,7 @@
         "runtime": ">=0.1.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Register a stop callback"
       },
@@ -1882,9 +2132,159 @@
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "List direct locked IDs in byte order including graph-only bundles.",
         "behaviour": "List direct locked IDs in byte order including graph-only bundles."
+      },
+      {
+        "name": "GetInfo",
+        "capability": "resources",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "FormaResourceId",
+            "optional": false,
+            "description": "id"
+          }
+        ],
+        "returns": "FormaResourcesGetInfoResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "not_found",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Return public version and state of self or a locked direct dependency. Conceal all other packages as absent.",
+        "example": "local info = Forma.Resources.GetInfo(\"demo.catalog\")",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Resources",
+        "qualifiedName": "Forma.Resources.GetInfo",
+        "related": [
+          "Resources.GetCurrent",
+          "Resources.GetState",
+          "Resources.IsRunning"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.3.0",
+          "client": "0.3.0",
+          "server": "0.7.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "client": [
+            "core"
+          ],
+          "server": [
+            "core",
+            "network"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.3.0, <2.0.0",
+          "client": ">=0.3.0, <2.0.0",
+          "server": ">=0.7.0, <2.0.0"
+        },
+        "since": "0.3.0",
+        "runtime": ">=0.3.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Return public version and state of self or a locked direct dependency",
+        "behaviour": "Return public version and state of self or a locked direct dependency. Conceal all other packages as absent."
+      },
+      {
+        "name": "OnDependency",
+        "capability": "resources",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "FormaResourceId",
+            "optional": false,
+            "description": "id"
+          },
+          {
+            "name": "callback",
+            "type": "FormaDependencyCallback",
+            "optional": false,
+            "description": "Non-yielding handler retained by this resource"
+          }
+        ],
+        "returns": "FormaResourcesOnDependencyResult",
+        "errors": [
+          "budget_exceeded",
+          "dependency_failed",
+          "invalid_arguments",
+          "permission_denied",
+          "quota_exceeded",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Observe current and subsequent dependency states. Notify stopping before the dependent closes ingress. Resubscribe after restart.",
+        "example": "local hook = Forma.Resources.OnDependency(\"demo.catalog\",function(d) Forma.Log.Info(d.state) end)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Resources",
+        "qualifiedName": "Forma.Resources.OnDependency",
+        "related": [
+          "Resources.GetCurrent",
+          "Resources.GetState",
+          "Resources.IsRunning"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.3.0",
+          "client": "0.3.0",
+          "server": "0.7.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "client": [
+            "core"
+          ],
+          "server": [
+            "core",
+            "network"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.3.0, <2.0.0",
+          "client": ">=0.3.0, <2.0.0",
+          "server": ">=0.7.0, <2.0.0"
+        },
+        "since": "0.3.0",
+        "runtime": ">=0.3.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Observe current and subsequent dependency states",
+        "behaviour": "Observe current and subsequent dependency states. Notify stopping before the dependent closes ingress. Resubscribe after restart."
       }
     ],
     "Assets": [
@@ -1953,6 +2353,7 @@
         "runtime": ">=0.9.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Read resolved type and cooked compatibility version without loading the asset.",
         "behaviour": "Read resolved type and cooked compatibility version without loading the asset."
@@ -2039,6 +2440,7 @@
         "since": "0.9.0",
         "runtime": ">=0.9.0, <2.0.0",
         "ownership": "calling resource",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Resolve declared dependencies and asynchronously pin a matching cooked asset",
         "behaviour": "Resolve declared dependencies and asynchronously pin a matching cooked asset. Return one AssetHandle."
@@ -2108,6 +2510,7 @@
         "runtime": ">=0.9.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Release one caller pin",
         "behaviour": "Release one caller pin. Live instances retain internal references until destroyed."
@@ -2186,6 +2589,7 @@
         "since": "0.2.0",
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Listen in registration order",
         "behaviour": "Listen in registration order. Each notification receives a fresh copy of the emitted value."
@@ -2262,6 +2666,7 @@
         "since": "0.2.0",
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Consume the listener before first invocation",
         "behaviour": "Consume the listener before first invocation. A nested emit cannot invoke it again."
@@ -2332,6 +2737,7 @@
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Remove an owned event listener immediately",
         "behaviour": "Remove an owned event listener immediately. Skip its remaining snapshot entries."
@@ -2409,9 +2815,179 @@
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Dispatch synchronously within this resource and role",
         "behaviour": "Dispatch synchronously within this resource and role. Count successful and failed listeners separately."
+      },
+      {
+        "name": "Publish",
+        "capability": "events.publish",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "event",
+            "type": "string",
+            "optional": false,
+            "description": "Exact dotted name in this resource state"
+          },
+          {
+            "name": "payload",
+            "type": "FormaPayload",
+            "optional": false,
+            "description": "Portable value copied across the boundary before dispatch"
+          }
+        ],
+        "returns": "FormaEventsPublishResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "invalid_payload",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Queue copied notifications for authorized direct dependents in this role. Return recipient count after atomic queue admission.",
+        "example": "local sent = Forma.Events.Publish(\"stock.v1\",{count=2})",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Events",
+        "qualifiedName": "Forma.Events.Publish",
+        "related": [
+          "Events.On",
+          "Events.Once",
+          "Events.Off"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.3.0",
+          "client": "0.3.0",
+          "server": "0.7.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "client": [
+            "core"
+          ],
+          "server": [
+            "core",
+            "network"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.3.0, <2.0.0",
+          "client": ">=0.3.0, <2.0.0",
+          "server": ">=0.7.0, <2.0.0"
+        },
+        "since": "0.3.0",
+        "runtime": ">=0.3.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Queue copied notifications for authorized direct dependents in this role",
+        "behaviour": "Queue copied notifications for authorized direct dependents in this role. Return recipient count after atomic queue admission."
+      },
+      {
+        "name": "Subscribe",
+        "capability": "events.receive",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "provider",
+            "type": "FormaResourceId",
+            "optional": false,
+            "description": "Exact package ID of a direct resolved dependency"
+          },
+          {
+            "name": "event",
+            "type": "string",
+            "optional": false,
+            "description": "Exact dotted name in this resource state"
+          },
+          {
+            "name": "callback",
+            "type": "FormaPublishedCallback",
+            "optional": false,
+            "description": "Non-yielding handler retained by this resource"
+          },
+          {
+            "name": "once",
+            "type": "boolean",
+            "optional": true,
+            "default": false,
+            "description": "once"
+          }
+        ],
+        "returns": "FormaEventsSubscribeResult",
+        "errors": [
+          "budget_exceeded",
+          "dependency_failed",
+          "invalid_arguments",
+          "permission_denied",
+          "provider_stopped",
+          "quota_exceeded",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Subscribe to explicit publication by a running direct dependency. Native identity accompanies every delivery. Omitted once means false.",
+        "example": "local stock = Forma.Events.Subscribe(\"demo.catalog\",\"stock.v1\",function(id,p) Forma.Log.Info(id) end)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Events",
+        "qualifiedName": "Forma.Events.Subscribe",
+        "related": [
+          "Events.On",
+          "Events.Once",
+          "Events.Off"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.3.0",
+          "client": "0.3.0",
+          "server": "0.7.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "client": [
+            "core"
+          ],
+          "server": [
+            "core",
+            "network"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.3.0, <2.0.0",
+          "client": ">=0.3.0, <2.0.0",
+          "server": ">=0.7.0, <2.0.0"
+        },
+        "since": "0.3.0",
+        "runtime": ">=0.3.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Subscribe to explicit publication by a running direct dependency",
+        "behaviour": "Subscribe to explicit publication by a running direct dependency. Native identity accompanies every delivery. Omitted once means false."
       }
     ],
     "Exports": [
@@ -2488,6 +3064,7 @@
         "since": "0.2.0",
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Publish a synchronous handler to declared dependents",
         "behaviour": "Publish a synchronous handler to declared dependents. Native code supplies the consumer ID."
@@ -2558,6 +3135,7 @@
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Withdraw this provider's name before the next lookup",
         "behaviour": "Withdraw this provider's name before the next lookup. Active calls may finish."
@@ -2646,6 +3224,7 @@
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Resolve a running direct dependency and relay its validated result by value",
         "behaviour": "Resolve a running direct dependency and relay its validated result by value. Preserve provider failure codes."
@@ -2721,9 +3300,184 @@
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Return false for missing, invisible or stopped providers",
         "behaviour": "Return false for missing, invisible or stopped providers. Recheck at call time."
+      },
+      {
+        "name": "RegisterAsync",
+        "capability": "exports.register",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false,
+            "description": "name"
+          },
+          {
+            "name": "callback",
+            "type": "FormaAsyncExport",
+            "optional": false,
+            "description": "Non-yielding handler retained by this resource"
+          }
+        ],
+        "returns": "FormaResult",
+        "errors": [
+          "budget_exceeded",
+          "duplicate_registration",
+          "invalid_arguments",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Register one deferred responder sharing the provider name registry. Reply may be called once on the provider thread until timeout.",
+        "example": "Forma.Exports.RegisterAsync(\"lookup\",function(id,p,reply) reply({success=true,code=\"ok\",message=id}) end)",
+        "milestone": "0.6.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Exports",
+        "qualifiedName": "Forma.Exports.RegisterAsync",
+        "related": [
+          "Exports.Register",
+          "Exports.Unregister",
+          "Exports.Call"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.6.0",
+          "client": "0.6.0",
+          "server": "0.7.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "client": [
+            "core"
+          ],
+          "server": [
+            "core",
+            "network"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.6.0, <2.0.0",
+          "client": ">=0.6.0, <2.0.0",
+          "server": ">=0.7.0, <2.0.0"
+        },
+        "since": "0.6.0",
+        "runtime": ">=0.6.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Register one deferred responder sharing the provider name registry",
+        "behaviour": "Register one deferred responder sharing the provider name registry. Reply may be called once on the provider thread until timeout."
+      },
+      {
+        "name": "Request",
+        "capability": "exports.call",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "provider",
+            "type": "FormaResourceId",
+            "optional": false,
+            "description": "Exact package ID of a direct resolved dependency"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false,
+            "description": "name"
+          },
+          {
+            "name": "payload",
+            "type": "FormaPayload",
+            "optional": false,
+            "description": "Portable value copied across the boundary before dispatch"
+          },
+          {
+            "name": "done",
+            "type": "FormaExportsRequestCallback",
+            "optional": false,
+            "description": "One completion on the owning game thread unless the state stops"
+          }
+        ],
+        "returns": "FormaExportsRequestResult",
+        "errors": [
+          "budget_exceeded",
+          "callback_error",
+          "cancelled",
+          "dependency_failed",
+          "invalid_arguments",
+          "invalid_payload",
+          "missing_export",
+          "permission_denied",
+          "provider_stopped",
+          "quota_exceeded",
+          "resource_stopping",
+          "timeout",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Queue an asynchronous dependency request for next tick. Relay a copied result within five seconds. Cancellation invalidates the reply closure.",
+        "example": "local task = Forma.Exports.Request(\"demo.catalog\",\"lookup\",\"cap\",function(r) Forma.Log.Info(r.code) end)",
+        "milestone": "0.6.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "table|nil",
+        "namespace": "Exports",
+        "qualifiedName": "Forma.Exports.Request",
+        "related": [
+          "Exports.Register",
+          "Exports.Unregister",
+          "Exports.Call"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.6.0",
+          "client": "0.6.0",
+          "server": "0.7.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "client": [
+            "core"
+          ],
+          "server": [
+            "core",
+            "network"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.6.0, <2.0.0",
+          "client": ">=0.6.0, <2.0.0",
+          "server": ">=0.7.0, <2.0.0"
+        },
+        "since": "0.6.0",
+        "runtime": ">=0.6.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "cancel outstanding task on stop and discard late completion",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Queue an asynchronous dependency request for next tick",
+        "behaviour": "Queue an asynchronous dependency request for next tick. Relay a copied result within five seconds. Cancellation invalidates the reply closure."
       }
     ],
     "Timers": [
@@ -2799,6 +3553,7 @@
         "since": "0.2.0",
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Schedule one callback on the first eligible tick",
         "behaviour": "Schedule one callback on the first eligible tick. Retire the handle before invocation."
@@ -2875,6 +3630,7 @@
         "since": "0.2.0",
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Repeat on fixed deadlines",
         "behaviour": "Repeat on fixed deadlines. Coalesce missed periods into one invocation."
@@ -2945,6 +3701,7 @@
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Invalidate a live owned timer and suppress later firings",
         "behaviour": "Invalidate a live owned timer and suppress later firings. Allow the current frame to finish."
@@ -3014,6 +3771,7 @@
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Report whether this state can still receive a firing",
         "behaviour": "Report whether this state can still receive a firing. Expired or foreign timer tokens return false."
@@ -3093,6 +3851,7 @@
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Read a dotted path from the immutable startup snapshot",
         "behaviour": "Read a dotted path from the immutable startup snapshot. Copy the fallback only when absent and visible."
@@ -3160,6 +3919,7 @@
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Test visible snapshot membership",
         "behaviour": "Test visible snapshot membership. A stored false still counts as present."
@@ -3234,6 +3994,7 @@
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Evaluate gameplay permission for the current actor or an authorized subject",
         "behaviour": "Evaluate gameplay permission for the current actor or an authorized subject. Deny unknown grants and missing providers."
@@ -3268,7 +4029,8 @@
         "namespace": "Runtime",
         "qualifiedName": "Forma.Runtime.GetInfo",
         "related": [
-          "Runtime.HasCapability"
+          "Runtime.HasCapability",
+          "Runtime.OnReadiness"
         ],
         "minimumRuntime": {
           "standalone": "0.2.0",
@@ -3296,6 +4058,7 @@
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Return host mode, effective role, runtime version and installed feature versions",
         "behaviour": "Return host mode, effective role, runtime version and installed feature versions. Shared scripts inherit the executing role."
@@ -3335,7 +4098,8 @@
         "namespace": "Runtime",
         "qualifiedName": "Forma.Runtime.HasCapability",
         "related": [
-          "Runtime.GetInfo"
+          "Runtime.GetInfo",
+          "Runtime.OnReadiness"
         ],
         "minimumRuntime": {
           "standalone": "0.2.0",
@@ -3363,9 +4127,73 @@
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Check the effective grant in this state",
         "behaviour": "Check the effective grant in this state. Unknown names return false."
+      },
+      {
+        "name": "OnReadiness",
+        "capability": "runtime.read",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "callback",
+            "type": "FormaReadyCallback",
+            "optional": false,
+            "description": "Non-yielding handler retained by this resource"
+          }
+        ],
+        "returns": "FormaRuntimeOnReadinessResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "permission_denied",
+          "quota_exceeded",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Subscribe atomically and queue an initial snapshot then ordered readiness edges. Never deliver a stale true across epochs.",
+        "example": "local hook = Forma.Runtime.OnReadiness(function(s) if s.character then Forma.Log.Info(\"Spawned\") end end)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Runtime",
+        "qualifiedName": "Forma.Runtime.OnReadiness",
+        "related": [
+          "Runtime.GetInfo",
+          "Runtime.HasCapability"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.3.0",
+          "client": "0.3.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "client": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.3.0, <2.0.0",
+          "client": ">=0.3.0, <2.0.0"
+        },
+        "since": "0.3.0",
+        "runtime": ">=0.3.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Subscribe atomically and queue an initial snapshot then ordered readiness edges",
+        "behaviour": "Subscribe atomically and queue an initial snapshot then ordered readiness edges. Never deliver a stale true across epochs."
       }
     ],
     "Tasks": [
@@ -3432,6 +4260,7 @@
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Request cancellation before commit",
         "behaviour": "Request cancellation before commit. Complete accepted cancellation once with cancelled."
@@ -3500,6 +4329,7 @@
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Look up a resource string in active locale then English",
         "behaviour": "Look up a resource string in active locale then English. Return plain text without interpolation."
@@ -3574,6 +4404,7 @@
         "runtime": ">=0.2.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Append a copied value to the development trace ring",
         "behaviour": "Append a copied value to the development trace ring. Disabled on production hosts."
@@ -3651,6 +4482,7 @@
         "runtime": ">=0.6.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion, retain durable commits",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Read a committed record and revision asynchronously",
         "behaviour": "Read a committed record and revision asynchronously. Missing keys have implicit revision zero."
@@ -3726,6 +4558,7 @@
         "runtime": ">=0.6.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion, retain durable commits",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Compare the expected revision and replace the value atomically",
         "behaviour": "Compare the expected revision and replace the value atomically. Return the new record."
@@ -3801,6 +4634,7 @@
         "runtime": ">=0.6.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion, retain durable commits",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Commit distinct keys in this partition together if every revision matches",
         "behaviour": "Commit distinct keys in this partition together if every revision matches. Return new records in input order."
@@ -3882,6 +4716,7 @@
         "runtime": ">=0.6.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion, retain durable commits",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Advance the partition schema by exactly one with conditional writes under an exclusive migration lock.",
         "behaviour": "Advance the partition schema by exactly one with conditional writes under an exclusive migration lock."
@@ -3956,6 +4791,7 @@
         "runtime": ">=0.7.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Bind named values to an operator-approved prepared transaction",
         "behaviour": "Bind named values to an operator-approved prepared transaction. Return an array of row maps without credentials."
@@ -4036,6 +4872,7 @@
         "runtime": ">=0.6.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Read bounded UTF-8 text below private data storage for the current role.",
         "behaviour": "Read bounded UTF-8 text below private data storage for the current role."
@@ -4119,6 +4956,7 @@
         "runtime": ">=0.6.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion, retain durable commits",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Atomically replace private text via a same-directory temporary file",
         "behaviour": "Atomically replace private text via a same-directory temporary file. Retain old data on failure."
@@ -4177,6 +5015,7 @@
         "runtime": ">=0.7.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Resolve an operator vault binding to a non-readable endpoint-scoped credential token.",
         "behaviour": "Resolve an operator vault binding to a non-readable endpoint-scoped credential token."
@@ -4259,6 +5098,7 @@
         "runtime": ">=0.7.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "POST a JSON value to a configured HTTPS endpoint",
         "behaviour": "POST a JSON value to a configured HTTPS endpoint. Return status and bounded response text even for HTTP errors."
@@ -4329,6 +5169,7 @@
         "runtime": ">=0.6.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Encode a transferable value as compact UTF-8 JSON with sorted object keys.",
         "behaviour": "Encode a transferable value as compact UTF-8 JSON with sorted object keys."
@@ -4397,6 +5238,7 @@
         "runtime": ">=0.6.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Parse one JSON value with duplicate-key rejection and portable value limits.",
         "behaviour": "Parse one JSON value with duplicate-key rejection and portable value limits."
@@ -4473,6 +5315,7 @@
         },
         "since": "0.8.0",
         "runtime": ">=0.8.0, <2.0.0",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Spawn an owned vehicle prefab with vacant indexed seats and engine off after clearance checks.",
         "behaviour": "Spawn an owned vehicle prefab with vacant indexed seats and engine off after clearance checks."
@@ -4547,6 +5390,7 @@
         "runtime": ">=0.8.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Read ordered seats, engine flag and scalar speed in metres per second.",
         "behaviour": "Read ordered seats, engine flag and scalar speed in metres per second."
@@ -4628,6 +5472,7 @@
         "runtime": ">=0.8.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Reserve and occupy a free one-based seat for a nearby unseated participant atomically.",
         "behaviour": "Reserve and occupy a free one-based seat for a nearby unseated participant atomically."
@@ -4694,6 +5539,7 @@
         "runtime": ">=0.8.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Release the occupied seat only after locating a clear adjacent exit point.",
         "behaviour": "Release the occupied seat only after locating a clear adjacent exit point."
@@ -4768,9 +5614,86 @@
         "runtime": ">=0.8.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Change propulsion availability on an owned vehicle without assigning a driver.",
         "behaviour": "Change propulsion availability on an owned vehicle without assigning a driver."
+      },
+      {
+        "name": "Configure",
+        "capability": "vehicles.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false,
+            "description": "vehicle"
+          },
+          {
+            "name": "controls",
+            "type": "FormaVehicleControls",
+            "optional": false,
+            "description": "controls"
+          }
+        ],
+        "returns": "FormaResult",
+        "errors": [
+          "budget_exceeded",
+          "incompatible",
+          "invalid_arguments",
+          "invalid_handle",
+          "not_owned",
+          "permission_denied",
+          "resource_stopping",
+          "streamed_out",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Replace lights, door set and approved paint on an owned vehicle. Reject invalid door indices as one transaction.",
+        "example": "Forma.Vehicles.Configure(car,{lights=true,openDoors={1},paint=tint})",
+        "milestone": "0.8.0",
+        "feature": "vehicles",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Vehicles",
+        "qualifiedName": "Forma.Vehicles.Configure",
+        "related": [
+          "Vehicles.Create",
+          "Vehicles.GetState",
+          "Vehicles.Enter"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.8.0",
+          "server": "0.8.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core",
+            "vehicles"
+          ],
+          "server": [
+            "core",
+            "network",
+            "vehicles"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.8.0, <2.0.0",
+          "server": ">=0.8.0, <2.0.0"
+        },
+        "since": "0.8.0",
+        "runtime": ">=0.8.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Replace lights, door set and approved paint on an owned vehicle",
+        "behaviour": "Replace lights, door set and approved paint on an owned vehicle. Reject invalid door indices as one transaction."
       }
     ],
     "Weapons": [
@@ -4840,6 +5763,7 @@
         "runtime": ">=0.8.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Check loadout entitlement and replace the active weapon with its authored ammo state.",
         "behaviour": "Check loadout entitlement and replace the active weapon with its authored ammo state."
@@ -4910,6 +5834,7 @@
         "runtime": ">=0.8.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Validate cooldown, aim cone and ammo before tracing a normalized direction from the authoritative muzzle",
         "behaviour": "Validate cooldown, aim cone and ammo before tracing a normalized direction from the authoritative muzzle. Emit authored damage on hit."
@@ -4972,6 +5897,7 @@
         "runtime": ">=0.8.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Observe validated damage amounts and native source attribution before gameplay health policy.",
         "behaviour": "Observe validated damage amounts and native source attribution before gameplay health policy."
@@ -5057,6 +5983,7 @@
         "runtime": ">=0.8.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Drive an owned NPC via navigation until within 0.25 metres",
         "behaviour": "Drive an owned NPC via navigation until within 0.25 metres. Cancellation halts steering."
@@ -5130,6 +6057,7 @@
         "runtime": ">=0.8.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Replace the approved behaviour graph on an owned NPC after cancelling active movement.",
         "behaviour": "Replace the approved behaviour graph on an owned NPC after cancelling active movement."
@@ -5179,7 +6107,8 @@
         "qualifiedName": "Forma.Audio.Play",
         "related": [
           "Audio.SetVolume",
-          "Audio.Stop"
+          "Audio.Stop",
+          "Audio.PlayLoop"
         ],
         "minimumRuntime": {
           "standalone": "0.8.0",
@@ -5201,6 +6130,7 @@
         "runtime": ">=0.8.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Start a spatial one-shot at world position and expire the token at natural end.",
         "behaviour": "Start a spatial one-shot at world position and expire the token at natural end."
@@ -5247,7 +6177,8 @@
         "qualifiedName": "Forma.Audio.SetVolume",
         "related": [
           "Audio.Play",
-          "Audio.Stop"
+          "Audio.Stop",
+          "Audio.PlayLoop"
         ],
         "minimumRuntime": {
           "standalone": "0.8.0",
@@ -5269,6 +6200,7 @@
         "runtime": ">=0.8.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Set linear gain between zero and one on this playback.",
         "behaviour": "Set linear gain between zero and one on this playback."
@@ -5309,7 +6241,8 @@
         "qualifiedName": "Forma.Audio.Stop",
         "related": [
           "Audio.Play",
-          "Audio.SetVolume"
+          "Audio.SetVolume",
+          "Audio.PlayLoop"
         ],
         "minimumRuntime": {
           "standalone": "0.8.0",
@@ -5331,9 +6264,87 @@
         "runtime": ">=0.8.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Stop playback immediately and release its voice.",
         "behaviour": "Stop playback immediately and release its voice."
+      },
+      {
+        "name": "PlayLoop",
+        "capability": "audio.play",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "clip",
+            "type": "FormaAssetId",
+            "optional": false,
+            "description": "clip"
+          },
+          {
+            "name": "position",
+            "type": "FormaVector3",
+            "optional": false,
+            "description": "World point in metres"
+          },
+          {
+            "name": "options",
+            "type": "FormaAudioOptions",
+            "optional": false,
+            "description": "options"
+          }
+        ],
+        "returns": "FormaAudioPlayLoopResult",
+        "errors": [
+          "budget_exceeded",
+          "incompatible",
+          "invalid_arguments",
+          "permission_denied",
+          "quota_exceeded",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Start spatial audio with an approved mixer category, pitch and fade. Stop on owner teardown or through Audio.Stop.",
+        "example": "local motor = Forma.Audio.PlayLoop(clip,point,options)",
+        "milestone": "0.8.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Audio",
+        "qualifiedName": "Forma.Audio.PlayLoop",
+        "related": [
+          "Audio.Play",
+          "Audio.SetVolume",
+          "Audio.Stop"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.8.0",
+          "client": "0.8.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "client": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.8.0, <2.0.0",
+          "client": ">=0.8.0, <2.0.0"
+        },
+        "since": "0.8.0",
+        "runtime": ">=0.8.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Start spatial audio with an approved mixer category, pitch and fade",
+        "behaviour": "Start spatial audio with an approved mixer category, pitch and fade. Stop on owner teardown or through Audio.Stop."
       }
     ],
     "Effects": [
@@ -5378,7 +6389,9 @@
         "nativeStatus": "pending",
         "namespace": "Effects",
         "qualifiedName": "Forma.Effects.Play",
-        "related": [],
+        "related": [
+          "Effects.Attach"
+        ],
         "minimumRuntime": {
           "standalone": "0.8.0",
           "client": "0.8.0"
@@ -5399,9 +6412,87 @@
         "runtime": ">=0.8.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Start a local approved particle effect until natural end or unsubscribe.",
         "behaviour": "Start a local approved particle effect until natural end or unsubscribe."
+      },
+      {
+        "name": "Attach",
+        "capability": "effects.play",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false,
+            "description": "entity"
+          },
+          {
+            "name": "socket",
+            "type": "string",
+            "optional": false,
+            "description": "socket"
+          },
+          {
+            "name": "effect",
+            "type": "FormaAssetId",
+            "optional": false,
+            "description": "effect"
+          }
+        ],
+        "returns": "FormaEffectsAttachResult",
+        "errors": [
+          "budget_exceeded",
+          "incompatible",
+          "invalid_arguments",
+          "invalid_handle",
+          "permission_denied",
+          "quota_exceeded",
+          "resource_stopping",
+          "streamed_out",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Attach local particles to a permitted socket until unsubscribe or stream exit.",
+        "example": "local trail = Forma.Effects.Attach(car,\"rear\",\"demo.smoke\")",
+        "milestone": "0.8.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Effects",
+        "qualifiedName": "Forma.Effects.Attach",
+        "related": [
+          "Effects.Play"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.8.0",
+          "client": "0.8.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "client": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.8.0, <2.0.0",
+          "client": ">=0.8.0, <2.0.0"
+        },
+        "since": "0.8.0",
+        "runtime": ">=0.8.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Attach local particles to a permitted socket until unsubscribe or stream exit.",
+        "behaviour": "Attach local particles to a permitted socket until unsubscribe or stream exit."
       }
     ],
     "Materials": [
@@ -5475,6 +6566,7 @@
         "runtime": ">=0.8.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "restore previous presentation or movement state on release or stop",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Override an exposed tint on this client until stream exit or cleanup",
         "behaviour": "Override an exposed tint on this client until stream exit or cleanup. Reject hidden parameters."
@@ -5539,6 +6631,7 @@
         "since": "0.8.0",
         "runtime": ">=0.8.0, <2.0.0",
         "ownership": "calling resource",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Composite one to eight loaded approved equal-size images bottom to top using source-over into a transient texture.",
         "behaviour": "Composite one to eight loaded approved equal-size images bottom to top using source-over into a transient texture."
@@ -5618,6 +6711,7 @@
         "runtime": ">=0.8.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Snap owned child to an approved parent bone or socket",
         "behaviour": "Snap owned child to an approved parent bone or socket. Reject cycles and cross-instance links."
@@ -5682,6 +6776,7 @@
         "runtime": ">=0.8.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Unparent an owned child preserving world pose and zeroing relative velocity.",
         "behaviour": "Unparent an owned child preserving world pose and zeroing relative velocity."
@@ -5770,6 +6865,7 @@
         "since": "0.7.0",
         "runtime": ">=0.7.0, <2.0.0",
         "ownership": "calling resource",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Register one destination handler for a declared incoming route",
         "behaviour": "Register one destination handler for a declared incoming route. Validate fields before invoking it with native context."
@@ -5836,6 +6932,7 @@
         "runtime": ">=0.7.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots, discard pending messages",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Enqueue a one-way message to the current authority",
         "behaviour": "Enqueue a one-way message to the current authority. Acceptance only confirms local queueing."
@@ -5908,6 +7005,7 @@
         "runtime": ">=0.7.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots, discard pending messages",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Queue a validated message for one authenticated session in the caller's instance.",
         "behaviour": "Queue a validated message for one authenticated session in the caller's instance."
@@ -5974,6 +7072,7 @@
         "runtime": ">=0.7.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots, discard pending messages",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Enqueue to a snapshot of all instance participants",
         "behaviour": "Enqueue to a snapshot of all instance participants. Reject the whole batch if queue capacity is insufficient."
@@ -6050,6 +7149,7 @@
         "runtime": ">=0.7.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion, discard pending messages",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Send to the paired server resource",
         "behaviour": "Send to the paired server resource. Deliver its validated handler result once or fail after five seconds."
@@ -6100,6 +7200,7 @@
         "runtime": ">=0.7.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Read the public server descriptor and connected count without transport addresses.",
         "behaviour": "Read the public server descriptor and connected count without transport addresses."
@@ -6156,6 +7257,7 @@
         "runtime": ">=0.7.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Observe admitted joins and final disconnects in authority order with stable IDs.",
         "behaviour": "Observe admitted joins and final disconnects in authority order with stable IDs."
@@ -6218,6 +7320,7 @@
         "runtime": ">=0.7.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Snapshot the current session identity, host mode and active flag.",
         "behaviour": "Snapshot the current session identity, host mode and active flag."
@@ -6286,6 +7389,7 @@
         "runtime": ">=0.7.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Observe activation and deactivation transitions after subscribing",
         "behaviour": "Observe activation and deactivation transitions after subscribing. Read initial status separately."
@@ -6350,6 +7454,7 @@
         "runtime": ">=0.7.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Replace visibility allowlist for an owned entity",
         "behaviour": "Replace visibility allowlist for an owned entity. An empty list hides it from every remote peer."
@@ -6421,6 +7526,7 @@
         "runtime": ">=0.7.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Publish a resource key to its instance replicas with increasing server revision",
         "behaviour": "Publish a resource key to its instance replicas with increasing server revision. Values are public to those peers."
@@ -6497,6 +7603,7 @@
         "runtime": ">=0.7.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Receive the current value next tick if present then newer snapshots",
         "behaviour": "Receive the current value next tick if present then newer snapshots. Intermediate changes may coalesce."
@@ -6556,6 +7663,7 @@
         "since": "0.7.0",
         "runtime": ">=0.7.0, <2.0.0",
         "ownership": "calling resource",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Allocate an isolated simulation of a preloaded map with no initial members.",
         "behaviour": "Allocate an isolated simulation of a preloaded map with no initial members."
@@ -6620,6 +7728,7 @@
         "runtime": ">=0.7.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Move an admitted player to a free default spawn and reset old replication visibility atomically.",
         "behaviour": "Move an admitted player to a free default spawn and reset old replication visibility atomically."
@@ -6677,6 +7786,7 @@
         },
         "since": "0.3.0",
         "runtime": ">=0.3.0, <2.0.0",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Resolve the primary local participant after login",
         "behaviour": "Resolve the primary local participant after login. The token expires at disconnect."
@@ -6746,6 +7856,7 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Snapshot identity and current pawn pose",
         "behaviour": "Snapshot identity and current pawn pose. Fail while the pawn is absent."
@@ -6816,6 +7927,7 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Move the authoritative pawn only to a loaded collision-free pose in this instance",
         "behaviour": "Move the authoritative pawn only to a loaded collision-free pose in this instance. Clear velocity."
@@ -6872,6 +7984,7 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "List connected IDs in join order for this instance",
         "behaviour": "List connected IDs in join order for this instance. Exclude queued connections."
@@ -6941,6 +8054,7 @@
         },
         "since": "0.3.0",
         "runtime": ">=0.3.0, <2.0.0",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Resolve an online visible participant within this instance",
         "behaviour": "Resolve an online visible participant within this instance. Clients see only replicated peers."
@@ -6999,7 +8113,8 @@
         "namespace": "Character",
         "qualifiedName": "Forma.Character.Select",
         "related": [
-          "Character.Get"
+          "Character.Get",
+          "Character.Respawn"
         ],
         "minimumRuntime": {
           "standalone": "0.3.0",
@@ -7022,6 +8137,7 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Verify roster ownership and load saved character",
         "behaviour": "Verify roster ownership and load saved character. Commit by replacing the pawn atomically and return CharacterInfo."
@@ -7063,7 +8179,8 @@
         "namespace": "Character",
         "qualifiedName": "Forma.Character.Get",
         "related": [
-          "Character.Select"
+          "Character.Select",
+          "Character.Respawn"
         ],
         "minimumRuntime": {
           "standalone": "0.3.0",
@@ -7091,9 +8208,91 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Copy the selected public appearance and clothing",
         "behaviour": "Copy the selected public appearance and clothing. Exclude private account fields."
+      },
+      {
+        "name": "Respawn",
+        "capability": "character.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false,
+            "description": "Participant in the current instance"
+          },
+          {
+            "name": "spawn",
+            "type": "string",
+            "optional": false,
+            "description": "spawn"
+          },
+          {
+            "name": "done",
+            "type": "FormaCharacterRespawnCallback",
+            "optional": false,
+            "description": "One completion on the owning game thread unless the state stops"
+          }
+        ],
+        "returns": "FormaCharacterRespawnResult",
+        "errors": [
+          "blocked",
+          "budget_exceeded",
+          "cancelled",
+          "invalid_arguments",
+          "not_found",
+          "permission_denied",
+          "quota_exceeded",
+          "resource_stopping",
+          "timeout",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Possess a fresh pawn for the selected character at the first clear named spawn. Preserve the old pawn if preparation fails.",
+        "example": "Forma.Character.Respawn(id,\"spawn.default\",function(r) Forma.Log.Info(r.code) end)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaPlayerHandle",
+        "namespace": "Character",
+        "qualifiedName": "Forma.Character.Respawn",
+        "related": [
+          "Character.Select",
+          "Character.Get"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.4.0",
+          "server": "0.7.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "server": [
+            "core",
+            "network"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.4.0, <2.0.0",
+          "server": ">=0.7.0, <2.0.0"
+        },
+        "since": "0.4.0",
+        "runtime": ">=0.4.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "cancel outstanding task on stop and discard late completion",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Possess a fresh pawn for the selected character at the first clear named spawn",
+        "behaviour": "Possess a fresh pawn for the selected character at the first clear named spawn. Preserve the old pawn if preparation fails."
       }
     ],
     "Appearance": [
@@ -7161,6 +8360,7 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Return allowed slider names with inclusive min and max plus supported slots for this body.",
         "behaviour": "Return allowed slider names with inclusive min and max plus supported slots for this body."
@@ -7230,6 +8430,7 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Patch named sliders together after validating all ranges",
         "behaviour": "Patch named sliders together after validating all ranges. Replicate only committed appearance."
@@ -7284,7 +8485,9 @@
         "namespace": "Clothing",
         "qualifiedName": "Forma.Clothing.IsCompatible",
         "related": [
-          "Clothing.Equip"
+          "Clothing.Equip",
+          "Clothing.ValidateDesign",
+          "Clothing.ApplyDesign"
         ],
         "minimumRuntime": {
           "standalone": "0.3.0",
@@ -7312,6 +8515,7 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Check skeleton, rig and slot tags against cooked metadata",
         "behaviour": "Check skeleton, rig and slot tags against cooked metadata. Ownership is checked on equip."
@@ -7365,7 +8569,9 @@
         "namespace": "Clothing",
         "qualifiedName": "Forma.Clothing.Equip",
         "related": [
-          "Clothing.IsCompatible"
+          "Clothing.IsCompatible",
+          "Clothing.ValidateDesign",
+          "Clothing.ApplyDesign"
         ],
         "minimumRuntime": {
           "standalone": "0.3.0",
@@ -7388,9 +8594,166 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Require authoritative entitlement and compatibility",
         "behaviour": "Require authoritative entitlement and compatibility. Replace one slot and replicate the resulting outfit."
+      },
+      {
+        "name": "ValidateDesign",
+        "capability": "clothing.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "body",
+            "type": "FormaAssetId",
+            "optional": false,
+            "description": "body"
+          },
+          {
+            "name": "design",
+            "type": "FormaDesign",
+            "optional": false,
+            "description": "design"
+          }
+        ],
+        "returns": "FormaClothingValidateDesignResult",
+        "errors": [
+          "budget_exceeded",
+          "incompatible",
+          "invalid_arguments",
+          "not_found",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Resolve a versioned template and approved decal stack. Return a canonical portable copy, with no ownership or entitlement implied.",
+        "example": "local validated = Forma.Clothing.ValidateDesign(body,design)",
+        "milestone": "0.8.0",
+        "feature": "composition",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Clothing",
+        "qualifiedName": "Forma.Clothing.ValidateDesign",
+        "related": [
+          "Clothing.IsCompatible",
+          "Clothing.Equip",
+          "Clothing.ApplyDesign"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.8.0",
+          "client": "0.8.0",
+          "server": "0.8.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "composition",
+            "core"
+          ],
+          "client": [
+            "composition",
+            "core"
+          ],
+          "server": [
+            "composition",
+            "core",
+            "network"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.8.0, <2.0.0",
+          "client": ">=0.8.0, <2.0.0",
+          "server": ">=0.8.0, <2.0.0"
+        },
+        "since": "0.8.0",
+        "runtime": ">=0.8.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Resolve a versioned template and approved decal stack",
+        "behaviour": "Resolve a versioned template and approved decal stack. Return a canonical portable copy, with no ownership or entitlement implied."
+      },
+      {
+        "name": "ApplyDesign",
+        "capability": "clothing.edit",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false,
+            "description": "Participant in the current instance"
+          },
+          {
+            "name": "design",
+            "type": "FormaDesign",
+            "optional": false,
+            "description": "design"
+          }
+        ],
+        "returns": "FormaResult",
+        "errors": [
+          "budget_exceeded",
+          "incompatible",
+          "invalid_arguments",
+          "invalid_handle",
+          "not_owned",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Revalidate template revision, layer limits and entitlement at commit. Replicate canonical parameters, never raw textures.",
+        "example": "Forma.Clothing.ApplyDesign(player,design)",
+        "milestone": "0.8.0",
+        "feature": "composition",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Clothing",
+        "qualifiedName": "Forma.Clothing.ApplyDesign",
+        "related": [
+          "Clothing.IsCompatible",
+          "Clothing.Equip",
+          "Clothing.ValidateDesign"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.8.0",
+          "server": "0.8.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "composition",
+            "core"
+          ],
+          "server": [
+            "composition",
+            "core",
+            "network"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.8.0, <2.0.0",
+          "server": ">=0.8.0, <2.0.0"
+        },
+        "since": "0.8.0",
+        "runtime": ">=0.8.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Revalidate template revision, layer limits and entitlement at commit",
+        "behaviour": "Revalidate template revision, layer limits and entitlement at commit. Replicate canonical parameters, never raw textures."
       }
     ],
     "Animation": [
@@ -7445,7 +8808,9 @@
         "completion": "nil",
         "namespace": "Animation",
         "qualifiedName": "Forma.Animation.Play",
-        "related": [],
+        "related": [
+          "Animation.PlayMontage"
+        ],
         "minimumRuntime": {
           "standalone": "0.3.0",
           "client": "0.3.0"
@@ -7466,9 +8831,102 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Play one compatible cosmetic clip without root motion",
         "behaviour": "Play one compatible cosmetic clip without root motion. Restore prior pose on completion or cancellation."
+      },
+      {
+        "name": "PlayMontage",
+        "capability": "animation.play",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false,
+            "description": "Participant in the current instance"
+          },
+          {
+            "name": "asset",
+            "type": "FormaAssetId",
+            "optional": false,
+            "description": "asset"
+          },
+          {
+            "name": "options",
+            "type": "FormaMotionOptions",
+            "optional": false,
+            "description": "options"
+          },
+          {
+            "name": "cue",
+            "type": "FormaCueCallback",
+            "optional": false,
+            "description": "cue"
+          },
+          {
+            "name": "done",
+            "type": "FormaAnimationPlayMontageCallback",
+            "optional": false,
+            "description": "One completion on the owning game thread unless the state stops"
+          }
+        ],
+        "returns": "FormaAnimationPlayMontageResult",
+        "errors": [
+          "budget_exceeded",
+          "cancelled",
+          "conflict",
+          "incompatible",
+          "invalid_arguments",
+          "invalid_handle",
+          "permission_denied",
+          "quota_exceeded",
+          "resource_stopping",
+          "timeout",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Play a compatible cosmetic montage on an approved layer. Report authored cues once per crossing and blend out on cancellation. Ignore root motion.",
+        "example": "Forma.Animation.PlayMontage(player,clip,options,function(cue) Forma.Log.Info(cue) end,function(r) Forma.Log.Info(r.code) end)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "nil",
+        "namespace": "Animation",
+        "qualifiedName": "Forma.Animation.PlayMontage",
+        "related": [
+          "Animation.Play"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.4.0",
+          "client": "0.4.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "client": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.4.0, <2.0.0",
+          "client": ">=0.4.0, <2.0.0"
+        },
+        "since": "0.4.0",
+        "runtime": ">=0.4.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "cancel outstanding task on stop and discard late completion",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Play a compatible cosmetic montage on an approved layer",
+        "behaviour": "Play a compatible cosmetic montage on an approved layer. Report authored cues once per crossing and blend out on cancellation. Ignore root motion."
       }
     ],
     "Movement": [
@@ -7514,7 +8972,9 @@
         "nativeStatus": "pending",
         "namespace": "Movement",
         "qualifiedName": "Forma.Movement.SetMode",
-        "related": [],
+        "related": [
+          "Movement.Modify"
+        ],
         "minimumRuntime": {
           "standalone": "0.3.0",
           "server": "0.7.0"
@@ -7536,9 +8996,81 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "restore previous presentation or movement state on release or stop",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Set the authoritative movement constraint",
         "behaviour": "Set the authoritative movement constraint. Locked suppresses locomotion until changed or released."
+      },
+      {
+        "name": "Modify",
+        "capability": "movement.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false,
+            "description": "Participant in the current instance"
+          },
+          {
+            "name": "speedScale",
+            "type": "number",
+            "optional": false,
+            "description": "speed scale"
+          }
+        ],
+        "returns": "FormaMovementModifyResult",
+        "errors": [
+          "budget_exceeded",
+          "conflict",
+          "invalid_arguments",
+          "invalid_handle",
+          "permission_denied",
+          "quota_exceeded",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Acquire one authoritative speed multiplier from 0.1 to 2 until unsubscribe or pawn loss. Lock takes precedence.",
+        "example": "local slow = Forma.Movement.Modify(player,0.5)",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Movement",
+        "qualifiedName": "Forma.Movement.Modify",
+        "related": [
+          "Movement.SetMode"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.3.0",
+          "server": "0.7.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "server": [
+            "core",
+            "network"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.3.0, <2.0.0",
+          "server": ">=0.7.0, <2.0.0"
+        },
+        "since": "0.3.0",
+        "runtime": ">=0.3.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "restore previous presentation or movement state on release or stop",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Acquire one authoritative speed multiplier from 0.1 to 2 until unsubscribe or pawn loss",
+        "behaviour": "Acquire one authoritative speed multiplier from 0.1 to 2 until unsubscribe or pawn loss. Lock takes precedence."
       }
     ],
     "Health": [
@@ -7607,6 +9139,7 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Read latest replicated health in points from zero to one hundred.",
         "behaviour": "Read latest replicated health in points from zero to one hundred."
@@ -7675,6 +9208,7 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Replace health within inclusive bounds",
         "behaviour": "Replace health within inclusive bounds. Zero alone does not trigger respawn."
@@ -7729,7 +9263,8 @@
         "namespace": "Input",
         "qualifiedName": "Forma.Input.Register",
         "related": [
-          "Input.Rebind"
+          "Input.Rebind",
+          "Input.PushContext"
         ],
         "minimumRuntime": {
           "standalone": "0.3.0",
@@ -7751,6 +9286,7 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Register a resource action with keyboard and controller defaults",
         "behaviour": "Register a resource action with keyboard and controller defaults. Respect user overrides and focus."
@@ -7796,7 +9332,8 @@
         "namespace": "Input",
         "qualifiedName": "Forma.Input.Rebind",
         "related": [
-          "Input.Register"
+          "Input.Register",
+          "Input.PushContext"
         ],
         "minimumRuntime": {
           "standalone": "0.3.0",
@@ -7818,9 +9355,74 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Save both device mappings for this local profile after checking reserved shortcuts.",
         "behaviour": "Save both device mappings for this local profile after checking reserved shortcuts."
+      },
+      {
+        "name": "PushContext",
+        "capability": "input.bind",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "actions",
+            "type": "string[]",
+            "optional": false,
+            "description": "actions"
+          }
+        ],
+        "returns": "FormaInputPushContextResult",
+        "errors": [
+          "budget_exceeded",
+          "conflict",
+          "invalid_arguments",
+          "permission_denied",
+          "quota_exceeded",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Push an exclusive context of owned action names below system UI. Pop on unsubscribe or shutdown and synthesize releases.",
+        "example": "local menu = Forma.Input.PushContext({\"select\",\"back\"})",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Input",
+        "qualifiedName": "Forma.Input.PushContext",
+        "related": [
+          "Input.Register",
+          "Input.Rebind"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.3.0",
+          "client": "0.3.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "client": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.3.0, <2.0.0",
+          "client": ">=0.3.0, <2.0.0"
+        },
+        "since": "0.3.0",
+        "runtime": ">=0.3.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Push an exclusive context of owned action names below system UI",
+        "behaviour": "Push an exclusive context of owned action names below system UI. Pop on unsubscribe or shutdown and synthesize releases."
       }
     ],
     "Camera": [
@@ -7866,7 +9468,8 @@
         "qualifiedName": "Forma.Camera.Create",
         "related": [
           "Camera.Blend",
-          "Camera.Restore"
+          "Camera.Restore",
+          "Camera.Follow"
         ],
         "minimumRuntime": {
           "standalone": "0.3.0",
@@ -7888,6 +9491,7 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "restore previous presentation or movement state on release or stop",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Allocate an inactive view with horizontal field of view strictly between 1 and 179 degrees.",
         "behaviour": "Allocate an inactive view with horizontal field of view strictly between 1 and 179 degrees."
@@ -7935,7 +9539,8 @@
         "qualifiedName": "Forma.Camera.Blend",
         "related": [
           "Camera.Create",
-          "Camera.Restore"
+          "Camera.Restore",
+          "Camera.Follow"
         ],
         "minimumRuntime": {
           "standalone": "0.3.0",
@@ -7957,6 +9562,7 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "restore previous presentation or movement state on release or stop",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Push the view above the gameplay camera and interpolate from the current pose over the duration.",
         "behaviour": "Push the view above the gameplay camera and interpolate from the current pose over the duration."
@@ -7997,7 +9603,8 @@
         "qualifiedName": "Forma.Camera.Restore",
         "related": [
           "Camera.Create",
-          "Camera.Blend"
+          "Camera.Blend",
+          "Camera.Follow"
         ],
         "minimumRuntime": {
           "standalone": "0.3.0",
@@ -8019,9 +9626,87 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "restore previous presentation or movement state on release or stop",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Release the owned view and reveal the most recent surviving view when active.",
         "behaviour": "Release the owned view and reveal the most recent surviving view when active."
+      },
+      {
+        "name": "Follow",
+        "capability": "camera.control",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "camera",
+            "type": "FormaCameraHandle",
+            "optional": false,
+            "description": "View returned by Camera.Create"
+          },
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false,
+            "description": "Participant in the current instance"
+          },
+          {
+            "name": "mode",
+            "type": "string",
+            "optional": false,
+            "description": "mode"
+          }
+        ],
+        "returns": "FormaResult",
+        "errors": [
+          "budget_exceeded",
+          "conflict",
+          "invalid_arguments",
+          "invalid_handle",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Track a visible pawn using first or third person authored offsets. Release tracking on pawn loss and restore the view.",
+        "example": "Forma.Camera.Follow(view,me,\"third\")",
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Camera",
+        "qualifiedName": "Forma.Camera.Follow",
+        "related": [
+          "Camera.Create",
+          "Camera.Blend",
+          "Camera.Restore"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.3.0",
+          "client": "0.3.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "client": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.3.0, <2.0.0",
+          "client": ">=0.3.0, <2.0.0"
+        },
+        "since": "0.3.0",
+        "runtime": ">=0.3.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "restore previous presentation or movement state on release or stop",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Track a visible pawn using first or third person authored offsets",
+        "behaviour": "Track a visible pawn using first or third person authored offsets. Release tracking on pawn loss and restore the view."
       }
     ],
     "Voice": [
@@ -8077,6 +9762,7 @@
         "runtime": ">=0.11.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Set an instance distance cap from zero to 100 metres",
         "behaviour": "Set an instance distance cap from zero to 100 metres. Zero disables proximity transmission."
@@ -8140,6 +9826,7 @@
         "runtime": ">=0.11.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Move the participant to one authorized instance channel",
         "behaviour": "Move the participant to one authorized instance channel. Preserve mute, block and consent settings."
@@ -8197,6 +9884,7 @@
         "runtime": ">=0.11.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Resolve a connected participant to a publisher-scoped opaque account ID without personal profile data.",
         "behaviour": "Resolve a connected participant to a publisher-scoped opaque account ID without personal profile data."
@@ -8273,6 +9961,7 @@
         "runtime": ">=0.11.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Ask destination policy for a whitelist decision",
         "behaviour": "Ask destination policy for a whitelist decision. Return boolean and fail closed when unavailable."
@@ -8347,6 +10036,7 @@
         "runtime": ">=0.11.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Poll or create an admission ticket for this session and destination",
         "behaviour": "Poll or create an admission ticket for this session and destination. Queued tickets include a positive position, approvals a single-use token and denials neither."
@@ -8412,6 +10102,7 @@
         "runtime": ">=0.11.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Resolve a pending inbound admission once subject to mandatory host policy and capacity.",
         "behaviour": "Resolve a pending inbound admission once subject to mandatory host policy and capacity."
@@ -8471,6 +10162,7 @@
         "runtime": ">=0.11.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Deliver an authenticated inbound admission request with requestId, candidate sender and destination payload",
         "behaviour": "Deliver an authenticated inbound admission request with requestId, candidate sender and destination payload. Use Decide before deadline."
@@ -8560,6 +10252,7 @@
         "runtime": ">=0.11.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Redeem a bound ticket and transfer the active character to a destination semantic anchor",
         "behaviour": "Redeem a bound ticket and transfer the active character to a destination semantic anchor. Release source authority only on durable commit."
@@ -8627,6 +10320,7 @@
         "runtime": ">=0.5.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Queue a plain text toast for the requested duration without taking focus.",
         "behaviour": "Queue a plain text toast for the requested duration without taking focus."
@@ -8702,6 +10396,7 @@
         "runtime": ">=0.5.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Ask a modal yes or no question",
         "behaviour": "Ask a modal yes or no question. Deliver a boolean choice or cancelled on dismissal."
@@ -8781,6 +10476,7 @@
         "runtime": ">=0.5.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Display ordered labels",
         "behaviour": "Display ordered labels. Return the one-based selected index or cancelled on dismissal."
@@ -8850,6 +10546,7 @@
         "runtime": ">=0.5.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Create a non-modal bar with initial fraction in [0,1].",
         "behaviour": "Create a non-modal bar with initial fraction in [0,1]."
@@ -8919,6 +10616,7 @@
         "runtime": ">=0.5.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Replace the fraction on an owned progress bar without dismissing it.",
         "behaviour": "Replace the fraction on an owned progress bar without dismissing it."
@@ -8982,6 +10680,7 @@
         "runtime": ">=0.5.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Dispose an owned bar, preview or web surface and release its focus and listeners",
         "behaviour": "Dispose an owned bar, preview or web surface and release its focus and listeners. Requires ui.create for explicit disposal."
@@ -9043,6 +10742,7 @@
         "runtime": ">=0.5.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "restore previous presentation or movement state on release or stop",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Request visibility of the local gameplay overlay",
         "behaviour": "Request visibility of the local gameplay overlay. System safety indicators remain visible."
@@ -9104,6 +10804,7 @@
         "runtime": ">=0.5.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "restore previous presentation or movement state on release or stop",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Set pointer visibility while this resource owns modal focus",
         "behaviour": "Set pointer visibility while this resource owns modal focus. Restore on blur."
@@ -9137,7 +10838,8 @@
         "namespace": "Screen",
         "qualifiedName": "Forma.Screen.GetSize",
         "related": [
-          "Screen.Project"
+          "Screen.Project",
+          "Screen.GetMetrics"
         ],
         "minimumRuntime": {
           "standalone": "0.5.0",
@@ -9159,6 +10861,7 @@
         "runtime": ">=0.5.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Return drawable viewport width and height in physical pixels.",
         "behaviour": "Return drawable viewport width and height in physical pixels."
@@ -9197,7 +10900,8 @@
         "namespace": "Screen",
         "qualifiedName": "Forma.Screen.Project",
         "related": [
-          "Screen.GetSize"
+          "Screen.GetSize",
+          "Screen.GetMetrics"
         ],
         "minimumRuntime": {
           "standalone": "0.5.0",
@@ -9219,9 +10923,65 @@
         "runtime": ">=0.5.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Project a world point into top-left pixel coordinates",
         "behaviour": "Project a world point into top-left pixel coordinates. Ignore pixel when outside the frustum."
+      },
+      {
+        "name": "GetMetrics",
+        "capability": "screen.read",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [],
+        "returns": "FormaScreenGetMetricsResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Read physical viewport size and positive device scale together. Divide by scale for logical layout units.",
+        "example": "local metrics = Forma.Screen.GetMetrics()",
+        "milestone": "0.5.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Screen",
+        "qualifiedName": "Forma.Screen.GetMetrics",
+        "related": [
+          "Screen.GetSize",
+          "Screen.Project"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.5.0",
+          "client": "0.5.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "client": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.5.0, <2.0.0",
+          "client": ">=0.5.0, <2.0.0"
+        },
+        "since": "0.5.0",
+        "runtime": ">=0.5.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Read physical viewport size and positive device scale together",
+        "behaviour": "Read physical viewport size and positive device scale together. Divide by scale for logical layout units."
       }
     ],
     "WebUI": [
@@ -9288,6 +11048,7 @@
         "runtime": ">=0.5.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots, discard pending messages",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Load a declared local HTML entry into a hidden isolated surface",
         "behaviour": "Load a declared local HTML entry into a hidden isolated surface. Queue messages until ready."
@@ -9362,6 +11123,7 @@
         "runtime": ">=0.5.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots, discard pending messages",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Show the surface and optionally acquire exclusive gameplay input focus atomically.",
         "behaviour": "Show the surface and optionally acquire exclusive gameplay input focus atomically."
@@ -9429,6 +11191,7 @@
         "runtime": ">=0.5.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots, discard pending messages",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Hide without losing document state",
         "behaviour": "Hide without losing document state. Return focus and cancel pending requests."
@@ -9508,6 +11271,7 @@
         "runtime": ">=0.5.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots, discard pending messages",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Post one copied event to this view's listeners in FIFO order.",
         "behaviour": "Post one copied event to this view's listeners in FIFO order."
@@ -9588,6 +11352,7 @@
         "since": "0.5.0",
         "runtime": ">=0.5.0, <2.0.0",
         "ownership": "calling resource",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Bind one handler per inbound topic for posts or requests",
         "behaviour": "Bind one handler per inbound topic for posts or requests. Only requests receive the returned result."
@@ -9677,9 +11442,84 @@
         "runtime": ">=0.5.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion, discard pending messages",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Ask the page handler for one result with a five second deadline.",
         "behaviour": "Ask the page handler for one result with a five second deadline."
+      },
+      {
+        "name": "OnReady",
+        "capability": "webui.message",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "view",
+            "type": "FormaUIHandle",
+            "optional": false,
+            "description": "Surface owned by the current state"
+          },
+          {
+            "name": "callback",
+            "type": "FormaLifecycleCallback",
+            "optional": false,
+            "description": "Non-yielding handler retained by this resource"
+          }
+        ],
+        "returns": "FormaWebUIOnReadyResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "invalid_handle",
+          "invalid_payload",
+          "permission_denied",
+          "quota_exceeded",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Queue one ready callback for the current navigation even if already loaded. Destroy invalidates it.",
+        "example": "local ready = Forma.WebUI.OnReady(view,function() Forma.Log.Info(\"Loaded\") end)",
+        "milestone": "0.5.0",
+        "feature": "webui",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "WebUI",
+        "qualifiedName": "Forma.WebUI.OnReady",
+        "related": [
+          "WebUI.Create",
+          "WebUI.Open",
+          "WebUI.Close"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.5.0",
+          "client": "0.5.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core",
+            "webui"
+          ],
+          "client": [
+            "core",
+            "webui"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.5.0, <2.0.0",
+          "client": ">=0.5.0, <2.0.0"
+        },
+        "since": "0.5.0",
+        "runtime": ">=0.5.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots, discard pending messages",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Queue one ready callback for the current navigation even if already loaded",
+        "behaviour": "Queue one ready callback for the current navigation even if already loaded. Destroy invalidates it."
       }
     ],
     "Previews": [
@@ -9726,7 +11566,8 @@
         "namespace": "Previews",
         "qualifiedName": "Forma.Previews.Create",
         "related": [
-          "Previews.Apply"
+          "Previews.Apply",
+          "Previews.ShowDesign"
         ],
         "minimumRuntime": {
           "standalone": "0.5.0",
@@ -9748,6 +11589,7 @@
         "runtime": ">=0.5.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Render a prop or mannequin in an isolated viewport",
         "behaviour": "Render a prop or mannequin in an isolated viewport. Supplying matching appearance previews a character copy."
@@ -9800,7 +11642,8 @@
         "namespace": "Previews",
         "qualifiedName": "Forma.Previews.Apply",
         "related": [
-          "Previews.Create"
+          "Previews.Create",
+          "Previews.ShowDesign"
         ],
         "minimumRuntime": {
           "standalone": "0.8.0",
@@ -9824,9 +11667,82 @@
         "runtime": ">=0.8.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Apply a composed texture to one visible material slot of this preview only.",
         "behaviour": "Apply a composed texture to one visible material slot of this preview only."
+      },
+      {
+        "name": "ShowDesign",
+        "capability": "previews.create",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "view",
+            "type": "FormaUIHandle",
+            "optional": false,
+            "description": "Surface owned by the current state"
+          },
+          {
+            "name": "design",
+            "type": "FormaDesign",
+            "optional": false,
+            "description": "design"
+          }
+        ],
+        "returns": "FormaResult",
+        "errors": [
+          "budget_exceeded",
+          "incompatible",
+          "invalid_arguments",
+          "invalid_handle",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Validate against preview rig and render the portable design in isolation. Reject mismatched revisions without changing the previous display.",
+        "example": "Forma.Previews.ShowDesign(view,design)",
+        "milestone": "0.8.0",
+        "feature": "composition",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Previews",
+        "qualifiedName": "Forma.Previews.ShowDesign",
+        "related": [
+          "Previews.Create",
+          "Previews.Apply"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.8.0",
+          "client": "0.8.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "composition",
+            "core"
+          ],
+          "client": [
+            "composition",
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.8.0, <2.0.0",
+          "client": ">=0.8.0, <2.0.0"
+        },
+        "since": "0.8.0",
+        "runtime": ">=0.8.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Validate against preview rig and render the portable design in isolation",
+        "behaviour": "Validate against preview rig and render the portable design in isolation. Reject mismatched revisions without changing the previous display."
       }
     ],
     "World": [
@@ -9884,6 +11800,7 @@
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Snapshot map ID, load epoch, solar hours and active weather preset for this instance.",
         "behaviour": "Snapshot map ID, load epoch, solar hours and active weather preset for this instance."
@@ -9926,7 +11843,8 @@
         "namespace": "Maps",
         "qualifiedName": "Forma.Maps.GetInfo",
         "related": [
-          "Maps.Find"
+          "Maps.Find",
+          "Maps.Check"
         ],
         "minimumRuntime": {
           "standalone": "0.4.0",
@@ -9954,6 +11872,7 @@
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Read title, tags and revision from an installed map catalog entry.",
         "behaviour": "Read title, tags and revision from an installed map catalog entry."
@@ -9993,7 +11912,8 @@
         "namespace": "Maps",
         "qualifiedName": "Forma.Maps.Find",
         "related": [
-          "Maps.GetInfo"
+          "Maps.GetInfo",
+          "Maps.Check"
         ],
         "minimumRuntime": {
           "standalone": "0.4.0",
@@ -10021,9 +11941,86 @@
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Return all matching loaded anchors ordered by stable anchor ID",
         "behaviour": "Return all matching loaded anchors ordered by stable anchor ID. No matches yields an empty array."
+      },
+      {
+        "name": "Check",
+        "capability": "maps.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "map",
+            "type": "FormaMapId",
+            "optional": false,
+            "description": "map"
+          },
+          {
+            "name": "requirements",
+            "type": "FormaMapRequirement[]",
+            "optional": false,
+            "description": "requirements"
+          }
+        ],
+        "returns": "FormaMapsCheckResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "not_found",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Return unsatisfied semantic requirements in input order from catalog metadata including unloaded cells. Empty means compatible.",
+        "example": "local missing = Forma.Maps.Check(map,{{semantic=\"race.grid\",minimum=4,kind=\"spawn\"}})",
+        "milestone": "0.9.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Maps",
+        "qualifiedName": "Forma.Maps.Check",
+        "related": [
+          "Maps.GetInfo",
+          "Maps.Find"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.9.0",
+          "client": "0.9.0",
+          "server": "0.9.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "client": [
+            "core"
+          ],
+          "server": [
+            "core",
+            "network"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.9.0, <2.0.0",
+          "client": ">=0.9.0, <2.0.0",
+          "server": ">=0.9.0, <2.0.0"
+        },
+        "since": "0.9.0",
+        "runtime": ">=0.9.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Return unsatisfied semantic requirements in input order from catalog metadata including unloaded cells",
+        "behaviour": "Return unsatisfied semantic requirements in input order from catalog metadata including unloaded cells. Empty means compatible."
       }
     ],
     "Entities": [
@@ -10096,6 +12093,7 @@
         },
         "since": "0.4.0",
         "runtime": ">=0.4.0, <2.0.0",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Spawn an approved loaded prefab at a clear pose",
         "behaviour": "Spawn an approved loaded prefab at a clear pose. Assign ownership to the caller and allocate a replicated ID."
@@ -10168,6 +12166,7 @@
         },
         "since": "0.4.0",
         "runtime": ">=0.4.0, <2.0.0",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Resolve a visible ID for this map epoch",
         "behaviour": "Resolve a visible ID for this map epoch. Streaming back in requires a fresh lookup."
@@ -10239,6 +12238,7 @@
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Read owner package, asset and current world transform in one snapshot.",
         "behaviour": "Read owner package, asset and current world transform in one snapshot."
@@ -10312,6 +12312,7 @@
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Move an owned root with collision sweep",
         "behaviour": "Move an owned root with collision sweep. Keep the original pose if blocked."
@@ -10378,9 +12379,304 @@
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Remove an owned entity and detach children preserving world pose",
         "behaviour": "Remove an owned entity and detach children preserving world pose. Invalidate tokens immediately."
+      },
+      {
+        "name": "CreateLocal",
+        "capability": "entities.local",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "asset",
+            "type": "FormaAssetId",
+            "optional": false,
+            "description": "asset"
+          },
+          {
+            "name": "pose",
+            "type": "FormaTransform",
+            "optional": false,
+            "description": "World transform in metres and degrees"
+          }
+        ],
+        "returns": "FormaEntitiesCreateLocalResult",
+        "errors": [
+          "budget_exceeded",
+          "incompatible",
+          "invalid_arguments",
+          "permission_denied",
+          "quota_exceeded",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Create a local noncolliding decoration. Never replicate or allow gameplay actions against it. Destroy on stream exit or stop.",
+        "example": "local ghost = Forma.Entities.CreateLocal(\"demo.ghost\",pose)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Entities",
+        "qualifiedName": "Forma.Entities.CreateLocal",
+        "related": [
+          "Entities.Create",
+          "Entities.Find",
+          "Entities.GetInfo"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.4.0",
+          "client": "0.4.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "client": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.4.0, <2.0.0",
+          "client": ">=0.4.0, <2.0.0"
+        },
+        "since": "0.4.0",
+        "runtime": ">=0.4.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Create a local noncolliding decoration",
+        "behaviour": "Create a local noncolliding decoration. Never replicate or allow gameplay actions against it. Destroy on stream exit or stop."
+      },
+      {
+        "name": "ReleaseLocal",
+        "capability": "entities.local",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false,
+            "description": "entity"
+          }
+        ],
+        "returns": "FormaResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "invalid_handle",
+          "not_owned",
+          "permission_denied",
+          "resource_stopping",
+          "streamed_out",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Remove only a local decoration owned by this resource. Reject authoritative entities.",
+        "example": "Forma.Entities.ReleaseLocal(ghost.data)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Entities",
+        "qualifiedName": "Forma.Entities.ReleaseLocal",
+        "related": [
+          "Entities.Create",
+          "Entities.Find",
+          "Entities.GetInfo"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.4.0",
+          "client": "0.4.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "client": [
+            "core"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.4.0, <2.0.0",
+          "client": ">=0.4.0, <2.0.0"
+        },
+        "since": "0.4.0",
+        "runtime": ">=0.4.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Remove only a local decoration owned by this resource",
+        "behaviour": "Remove only a local decoration owned by this resource. Reject authoritative entities."
+      },
+      {
+        "name": "Query",
+        "capability": "entities.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "center",
+            "type": "FormaVector3",
+            "optional": false,
+            "description": "center"
+          },
+          {
+            "name": "radius",
+            "type": "number",
+            "optional": false,
+            "description": "Search radius in metres, inclusive range 1 through 100"
+          },
+          {
+            "name": "limit",
+            "type": "integer",
+            "optional": false,
+            "description": "limit"
+          }
+        ],
+        "returns": "FormaEntitiesQueryResult",
+        "errors": [
+          "budget_exceeded",
+          "invalid_arguments",
+          "permission_denied",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Search loaded visible entity origins within 1 to 100 metres. Return nearest first then ID with a limit of 1 to 128.",
+        "example": "local close = Forma.Entities.Query(origin,20,16)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Entities",
+        "qualifiedName": "Forma.Entities.Query",
+        "related": [
+          "Entities.Create",
+          "Entities.Find",
+          "Entities.GetInfo"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.4.0",
+          "client": "0.4.0",
+          "server": "0.7.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "client": [
+            "core"
+          ],
+          "server": [
+            "core",
+            "network"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.4.0, <2.0.0",
+          "client": ">=0.4.0, <2.0.0",
+          "server": ">=0.7.0, <2.0.0"
+        },
+        "since": "0.4.0",
+        "runtime": ">=0.4.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Search loaded visible entity origins within 1 to 100 metres",
+        "behaviour": "Search loaded visible entity origins within 1 to 100 metres. Return nearest first then ID with a limit of 1 to 128."
+      },
+      {
+        "name": "Configure",
+        "capability": "entities.edit",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false,
+            "description": "entity"
+          },
+          {
+            "name": "patch",
+            "type": "FormaEntityPatch",
+            "optional": false,
+            "description": "patch"
+          }
+        ],
+        "returns": "FormaResult",
+        "errors": [
+          "blocked",
+          "budget_exceeded",
+          "invalid_arguments",
+          "invalid_handle",
+          "invalid_payload",
+          "not_owned",
+          "permission_denied",
+          "resource_stopping",
+          "streamed_out",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Atomically replace visibility, collision and public portable metadata of an owned prop. Reject overlap when enabling collision.",
+        "example": "Forma.Entities.Configure(prop,{visible=true,collision=false,metadata={label=\"Gate\"}})",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Entities",
+        "qualifiedName": "Forma.Entities.Configure",
+        "related": [
+          "Entities.Create",
+          "Entities.Find",
+          "Entities.GetInfo"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.4.0",
+          "server": "0.7.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "server": [
+            "core",
+            "network"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.4.0, <2.0.0",
+          "server": ">=0.7.0, <2.0.0"
+        },
+        "since": "0.4.0",
+        "runtime": ">=0.4.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Atomically replace visibility, collision and public portable metadata of an owned prop",
+        "behaviour": "Atomically replace visibility, collision and public portable metadata of an owned prop. Reject overlap when enabling collision."
       }
     ],
     "Interactions": [
@@ -10465,6 +12761,7 @@
         "since": "0.4.0",
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Offer a named action within a positive radius in metres",
         "behaviour": "Offer a named action within a positive radius in metres. Reserve compatible smart slots before begin."
@@ -10535,6 +12832,7 @@
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Toggle prompts for this registration",
         "behaviour": "Toggle prompts for this registration. Disabling cancels active reservations."
@@ -10606,6 +12904,7 @@
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Finish an active player reservation and deliver complete after final proximity validation.",
         "behaviour": "Finish an active player reservation and deliver complete after final proximity validation."
@@ -10677,6 +12976,7 @@
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Release a player's active slot and notify the owner with cancel once.",
         "behaviour": "Release a player's active slot and notify the owner with cancel once."
@@ -10741,9 +13041,96 @@
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Withdraw the prompt and cancel all active reservations before releasing the registration.",
         "behaviour": "Withdraw the prompt and cancel all active reservations before releasing the registration."
+      },
+      {
+        "name": "RegisterProfile",
+        "capability": "interactions.register",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "target",
+            "type": "FormaEntityId",
+            "optional": false,
+            "description": "target"
+          },
+          {
+            "name": "profile",
+            "type": "FormaAssetId",
+            "optional": false,
+            "description": "profile"
+          },
+          {
+            "name": "options",
+            "type": "FormaActionOptions",
+            "optional": false,
+            "description": "options"
+          },
+          {
+            "name": "callback",
+            "type": "FormaInteractionCallback",
+            "optional": false,
+            "description": "Non-yielding handler retained by this resource"
+          }
+        ],
+        "returns": "FormaInteractionsRegisterProfileResult",
+        "errors": [
+          "budget_exceeded",
+          "conflict",
+          "incompatible",
+          "invalid_arguments",
+          "not_found",
+          "permission_denied",
+          "quota_exceeded",
+          "resource_stopping",
+          "unavailable",
+          "unsupported_environment"
+        ],
+        "description": "Attach an authored action to a compatible model. Reserve declared participant slots on authority and expose a native hold prompt.",
+        "example": "local action = Forma.Interactions.RegisterProfile(id,\"demo.duet\",options,handler)",
+        "milestone": "0.4.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "namespace": "Interactions",
+        "qualifiedName": "Forma.Interactions.RegisterProfile",
+        "related": [
+          "Interactions.Register",
+          "Interactions.SetAvailable",
+          "Interactions.Complete"
+        ],
+        "minimumRuntime": {
+          "standalone": "0.4.0",
+          "server": "0.7.0"
+        },
+        "requiredFeatures": {
+          "standalone": [
+            "core"
+          ],
+          "server": [
+            "core",
+            "network"
+          ]
+        },
+        "runtimeByEnvironment": {
+          "standalone": ">=0.4.0, <2.0.0",
+          "server": ">=0.7.0, <2.0.0"
+        },
+        "since": "0.4.0",
+        "runtime": ">=0.4.0, <2.0.0",
+        "ownership": "calling resource",
+        "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
+        "failureMode": "result",
+        "summary": "Attach an authored action to a compatible model",
+        "behaviour": "Attach an authored action to a compatible model. Reserve declared participant slots on authority and expose a native hold prompt."
       }
     ],
     "Zones": [
@@ -10809,6 +13196,7 @@
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Track pawn origins in the inclusive box",
         "behaviour": "Track pawn origins in the inclusive box. Emit true on first inclusion and false on departure."
@@ -10886,6 +13274,7 @@
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Return the nearest blocking hit along the closed world segment against loaded collision.",
         "behaviour": "Return the nearest blocking hit along the closed world segment against loaded collision."
@@ -10954,6 +13343,7 @@
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Return unique loaded colliders intersecting the box in ID order.",
         "behaviour": "Return unique loaded colliders intersecting the box in ID order."
@@ -11026,6 +13416,7 @@
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Accumulate a world-space force at an owned dynamic body's centre for the next physics step.",
         "behaviour": "Accumulate a world-space force at an owned dynamic body's centre for the next physics step."
@@ -11094,6 +13485,7 @@
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Set solar hour in [0,24) and a registered map weather preset together for this instance.",
         "behaviour": "Set solar hour in [0,24) and a registered map weather preset together for this instance."
@@ -11155,6 +13547,7 @@
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Filter matching loaded spawn anchors to unoccupied pawn volumes in ID order",
         "behaviour": "Filter matching loaded spawn anchors to unoccupied pawn volumes in ID order. Recheck on placement."
@@ -11233,6 +13626,7 @@
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "cancel outstanding task on stop and discard late completion",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Compute a walkable path on loaded navigation data",
         "behaviour": "Compute a walkable path on loaded navigation data. Return ordered Vector3 waypoints including both ends or blocked."
@@ -11300,6 +13694,7 @@
         "runtime": ">=0.4.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Show a local world pin with a plain text caption until unsubscribed or map exit.",
         "behaviour": "Show a local world pin with a plain text caption until unsubscribed or map exit."
@@ -11368,6 +13763,7 @@
         "runtime": ">=0.3.0, <2.0.0",
         "ownership": "calling resource",
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
+        "returnArity": 1,
         "failureMode": "result",
         "summary": "Remove an owned subscription of any kind including input, zones and message handlers before subsequent delivery.",
         "behaviour": "Remove an owned subscription of any kind including input, zones and message handlers before subsequent delivery."
@@ -11391,7 +13787,14 @@
     "FormaConnectionCallback": "fun(player: FormaPlayerId, connected: boolean)",
     "FormaStateCallback": "fun(key: string, value: FormaPayload)",
     "FormaSessionCallback": "fun(session: FormaSessionInfo)",
+    "FormaReadyCallback": "fun(snapshot: FormaReadiness)",
+    "FormaPublishedCallback": "fun(provider: FormaResourceId, payload: FormaPayload)",
+    "FormaAsyncExport": "fun(consumer: FormaResourceId, payload: FormaPayload, reply: FormaReplyCallback)",
+    "FormaReplyCallback": "fun(result: FormaResult)",
+    "FormaCueCallback": "fun(name: string)",
+    "FormaDependencyCallback": "fun(resource: FormaResourceSummary)",
     "FormaAssetsLoadCallback": "fun(result: FormaAssetsLoadCompletion)",
+    "FormaExportsRequestCallback": "fun(result: FormaExportsRequestCompletion)",
     "FormaStorageReadCallback": "fun(result: FormaStorageReadCompletion)",
     "FormaStorageWriteCallback": "fun(result: FormaStorageWriteCompletion)",
     "FormaStorageTransactionCallback": "fun(result: FormaStorageTransactionCompletion)",
@@ -11403,7 +13806,9 @@
     "FormaAIMoveCallback": "fun(result: FormaAIMoveCompletion)",
     "FormaNetworkRequestCallback": "fun(result: FormaNetworkRequestCompletion)",
     "FormaCharacterSelectCallback": "fun(result: FormaCharacterSelectCompletion)",
+    "FormaCharacterRespawnCallback": "fun(result: FormaCharacterRespawnCompletion)",
     "FormaAnimationPlayCallback": "fun(result: FormaAnimationPlayCompletion)",
+    "FormaAnimationPlayMontageCallback": "fun(result: FormaAnimationPlayMontageCompletion)",
     "FormaConnectionsIsAllowedCallback": "fun(result: FormaConnectionsIsAllowedCompletion)",
     "FormaConnectionsRequestCallback": "fun(result: FormaConnectionsRequestCompletion)",
     "FormaTravelTransferCallback": "fun(result: FormaTravelTransferCompletion)",
@@ -11452,9 +13857,12 @@
     "entities.create",
     "entities.destroy",
     "entities.edit",
+    "entities.local",
     "entities.read",
     "environment.control",
     "events.emit",
+    "events.publish",
+    "events.receive",
     "events.subscribe",
     "exports.call",
     "exports.register",
@@ -11548,7 +13956,16 @@
     "type_mismatch": "The fallback differs from the declared configuration kind. No conversion occurs.",
     "unavailable": "The feature, service or required session state is unavailable. Use an optional fallback.",
     "unknown_command": "No matching command path exists. Check the installed provider and spelling.",
-    "unsupported_environment": "This role cannot execute the operation. Move the call to the documented role."
+    "unsupported_environment": "This role cannot execute the operation. Move the call to the documented role.",
+    "invalid_name": "Invalid command spelling.",
+    "invalid_definition": "Rejected command tree or argument definition.",
+    "reserved": "Protected command or permission.",
+    "not_shared": "The parent forbids extensions.",
+    "unknown_parent": "Missing command parent.",
+    "limit_reached": "Legacy registration ceiling reached.",
+    "not_owner": "Another package owns this registration.",
+    "not_registered": "Remove the originally registered root.",
+    "invalid_result": "Invalid command handler return."
   },
   "features": {
     "core": "1.0.0",

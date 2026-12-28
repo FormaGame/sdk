@@ -4,7 +4,7 @@ The audit covers the SDK worktree on top of the [reviewed revisions](compatibili
 
 | Brief sections | Evidence and corrections | Remaining gate |
 |---|---|---|
-|1–6 · scope, repository review and separation|Frozen root schema snapshot and unchanged public 0.1 paths. Proposal installation remains manual. CLI and packs were read-only.|No local native checkout. Reconcile the reported runtime policy on Windows.|
+|1–6 · scope, repository review and separation|Frozen root schema snapshot and unchanged public 0.1 paths. Proposal installation remains manual. CLI and packs were read-only.|Native source now reviewed. Windows execution pending.|
 |7–9 · generation and evidence|Module validation, deterministic outputs, typed tasks, versioned role floors, per-role evidence and removed API suppression. Inherited entries can now record implementation evidence.|Review native test artifacts before changing pending status.|
 |10–11 · naming, values and failures|Corrected omitted Execute arguments to an empty list. Added role to runtime info and host actor to command context. Registered platform errors, direct return rules and ownership exceptions.|Verify cross-state copying, equality and engine unit conversion.|
 |12 · API domains|[Reference](generated/reference.md), [runtime](specs/runtime.md), [storage](specs/data.md) and [scope decisions](DECISIONS.md). Aligned texture preview with composition and added transitive module requirements. Request completions accept absent data as used by the store.|Test actual module availability and authority per role.|
@@ -18,3 +18,5 @@ The audit covers the SDK worktree on top of the [reviewed revisions](compatibili
 ## Test interpretation
 
 The Python checks validate contract structure and static relationships. The direct call scanner skips comments and string literals and counts arguments across nested calls and callbacks. It does not resolve aliases, infer types or execute Lua. The example manifest reader checks the repository's normalized fixture format only. Lua syntax checks cover declarations, files and reference snippets. The mock harness tests example control flow with synthetic responses. The [native cases](conformance/cases.json) describe setup, inputs, expected results and cleanup for the Windows harness. Case IDs in coverage mean planned acceptance coverage. No native VM ran during this audit.
+
+The [subsequent review](compatibility/review.md) supersedes the original source-access limitation. Candidate tests, projection and policy now have their own [checklist](../../candidates/0.2.0/STATUS.md).

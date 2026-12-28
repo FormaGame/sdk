@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "repository": "FormaGame/forma",
+  "commit": "7a5fc317c2a84a0759554735b81bb2d35dbcf104",
+  "runtime": "0.1.0",
+  "evidence": "source reviewed and automation present, execution unknown",
+  "tests": "Source/FormaEditor/Private/FormaLuaTests.cpp",
+  "bindings": {
+    "Forma.Log.Info": {
+      "signature": "Forma.Log.Info(message:string) -> nil",
+      "registration": "Source/Forma/Private/Lua/FormaLuaBindings.cpp#FormaLuaBindings::Open",
+      "binding": "LogInfo",
+      "implementation": "Source/Forma/Private/Lua/FormaLuaRuntime.cpp:406 FFormaLuaResource::LogFrom",
+      "accepted": "string, number, boolean or nil",
+      "returns": "zero values",
+      "errors": "missing or unsupported raises, Error records SCRIPT_REPORTED",
+      "role": "development client, shared then client",
+      "capability": "log",
+      "enforcement": "implicit after eligibility",
+      "owner": "resource state",
+      "cleanup": "resource log retention only",
+      "restriction": "sanitized and rate limited",
+      "automation": [
+        "Forma.Lua.Errors",
+        "Forma.Lua.Compatibility"
+      ],
+      "nativeStatus": "implemented",
+      "verification": [],
+      "difference": "specs/native-compatibility.md#log"
+    },
+    "Forma.Log.Warn": {
+      "signature": "Forma.Log.Warn(message:string) -> nil",
+      "registration": "Source/Forma/Private/Lua/FormaLuaBindings.cpp#FormaLuaBindings::Open",
+      "binding": "LogWarn",
+      "implementation": "Source/Forma/Private/Lua/FormaLuaRuntime.cpp:406 FFormaLuaResource::LogFrom",
+      "accepted": "string, number, boolean or nil",
+      "returns": "zero values",
+      "errors": "missing or unsupported raises, Error records SCRIPT_REPORTED",
+      "role": "development client, shared then client",
+      "capability": "log",
+      "enforcement": "implicit after eligibility",
+      "owner": "resource state",
+      "cleanup": "resource log retention only",
+      "restriction": "sanitized and rate limited",
+      "automation": [
+        "Forma.Lua.Errors",
+        "Forma.Lua.Compatibility"
+      ],
+      "nativeStatus": "implemented",
+      "verification": [],
+      "difference": "specs/native-compatibility.md#log"
+    },
+    "Forma.Log.Error": {
+      "signature": "Forma.Log.Error(message:string) -> nil",
+      "registration": "Source/Forma/Private/Lua/FormaLuaBindings.cpp#FormaLuaBindings::Open",
+      "binding": "LogError",
+      "implementation": "Source/Forma/Private/Lua/FormaLuaRuntime.cpp:406 FFormaLuaResource::LogFrom",
+      "accepted": "string, number, boolean or nil",
+      "returns": "zero values",
+      "errors": "missing or unsupported raises, Error records SCRIPT_REPORTED",
+      "role": "development client, shared then client",
+      "capability": "log",
+      "enforcement": "implicit after eligibility",
+      "owner": "resource state",
+      "cleanup": "resource log retention only",
+      "restriction": "sanitized and rate limited",
+      "automation": [
+        "Forma.Lua.Errors",
+        "Forma.Lua.Compatibility"
+      ],
+      "nativeStatus": "implemented",
+      "verification": [],
+      "difference": "specs/native-compatibility.md#log"
+    },
+    "Forma.Commands.Register": {
+      "signature": "Forma.Commands.Register(name:string, definition:FormaCommandDefinition) -> FormaResult",
+      "registration": "Source/Forma/Private/Lua/FormaLuaBindings.cpp#FormaLuaBindings::Open",
+      "binding": "CommandsRegister",
+      "implementation": "Source/Forma/Private/Lua/FormaLuaRuntime.cpp:526 FFormaLuaResource::Register",
+      "accepted": "root or path, definition with aliases/category/permission and bounded arguments",
+      "returns": "FormaResult",
+      "errors": "invalid_definition, invalid_name, reserved, duplicate_command, limit_reached, not_shared, unknown_parent",
+      "role": "development client, shared then client",
+      "capability": "commands",
+      "enforcement": "implicit after eligibility",
+      "owner": "resource state",
+      "cleanup": "release held tree on removal or stop",
+      "restriction": "Script authorization and registry ownership",
+      "automation": [
+        "Forma.Lua.Commands",
+        "Forma.Lua.Compatibility"
+      ],
+      "nativeStatus": "implemented",
+      "verification": [],
+      "difference": "specs/native-compatibility.md#commands"
+    },
+    "Forma.Commands.Unregister": {
+      "signature": "Forma.Commands.Unregister(name:string) -> FormaResult",
+      "registration": "Source/Forma/Private/Lua/FormaLuaBindings.cpp#FormaLuaBindings::Open",
+      "binding": "CommandsUnregister",
+      "implementation": "Source/Forma/Private/Lua/FormaLuaRuntime.cpp:554 FFormaLuaResource::Unregister",
+      "accepted": "original registered path",
+      "returns": "FormaResult",
+      "errors": "not_owner, not_registered, unknown_command",
+      "role": "development client, shared then client",
+      "capability": "commands",
+      "enforcement": "implicit after eligibility",
+      "owner": "resource state",
+      "cleanup": "release held ref, active frame pinned",
+      "restriction": "Script authorization and registry ownership",
+      "automation": [
+        "Forma.Lua.Commands",
+        "Forma.Lua.Compatibility"
+      ],
+      "nativeStatus": "implemented",
+      "verification": [],
+      "difference": "specs/native-compatibility.md#commands"
+    },
+    "Forma.Commands.Execute": {
+      "signature": "Forma.Commands.Execute(name:string, arguments?:FormaValue[]) -> FormaResult",
+      "registration": "Source/Forma/Private/Lua/FormaLuaBindings.cpp#FormaLuaBindings::Open",
+      "binding": "CommandsExecute",
+      "implementation": "Source/Forma/Private/Lua/FormaLuaRuntime.cpp:575 FFormaLuaResource::Execute",
+      "accepted": "path and optional list or named map, no mixing",
+      "returns": "FormaResult",
+      "errors": "invalid_arguments, invalid_result, permission_denied, unknown_command, unavailable, error or handler code",
+      "role": "development client, shared then client",
+      "capability": "commands",
+      "enforcement": "implicit after eligibility",
+      "owner": "resource state",
+      "cleanup": "release copied arguments after call",
+      "restriction": "Script authorization and registry ownership",
+      "automation": [
+        "Forma.Lua.Commands",
+        "Forma.Lua.Compatibility"
+      ],
+      "nativeStatus": "implemented",
+      "verification": [],
+      "difference": "specs/native-compatibility.md#commands"
+    },
+    "Forma.Resources.GetCurrent": {
+      "signature": "Forma.Resources.GetCurrent() -> FormaResourceInfo",
+      "registration": "Source/Forma/Private/Lua/FormaLuaBindings.cpp#FormaLuaBindings::Open",
+      "binding": "ResourcesGetCurrent",
+      "implementation": "Source/Forma/Private/Lua/FormaLuaRuntime.cpp:682 FFormaLuaResource::GetCurrent",
+      "accepted": "no input",
+      "returns": "FormaResourceInfo",
+      "errors": "shared only while loading shared file",
+      "role": "development client, shared then client",
+      "capability": "resources",
+      "enforcement": "implicit after eligibility",
+      "owner": "resource state",
+      "cleanup": "detached copy",
+      "restriction": "read-only lifecycle, 64 handlers per phase",
+      "automation": [
+        "Forma.Lua.Resources",
+        "Forma.Lua.Compatibility"
+      ],
+      "nativeStatus": "implemented",
+      "verification": [],
+      "difference": "specs/native-compatibility.md#resources"
+    },
+    "Forma.Resources.GetState": {
+      "signature": "Forma.Resources.GetState(id:string) -> FormaResourceState|nil",
+      "registration": "Source/Forma/Private/Lua/FormaLuaBindings.cpp#FormaLuaBindings::Open",
+      "binding": "ResourcesGetState",
+      "implementation": "Source/Forma/Private/Lua/FormaLuaRuntime.cpp:691 FFormaLuaResource::GetState",
+      "accepted": "package ID",
+      "returns": "state or nil",
+      "errors": "invalid or absent gives nil",
+      "role": "development client, shared then client",
+      "capability": "resources",
+      "enforcement": "implicit after eligibility",
+      "owner": "resource state",
+      "cleanup": "snapshot",
+      "restriction": "read-only lifecycle, 64 handlers per phase",
+      "automation": [
+        "Forma.Lua.Resources",
+        "Forma.Lua.Compatibility"
+      ],
+      "nativeStatus": "implemented",
+      "verification": [],
+      "difference": "specs/native-compatibility.md#resources"
+    },
+    "Forma.Resources.IsRunning": {
+      "signature": "Forma.Resources.IsRunning(id:string) -> boolean",
+      "registration": "Source/Forma/Private/Lua/FormaLuaBindings.cpp#FormaLuaBindings::Open",
+      "binding": "ResourcesIsRunning",
+      "implementation": "Source/Forma/Private/Lua/FormaLuaRuntime.cpp:691 FFormaLuaResource::GetState",
+      "accepted": "package ID",
+      "returns": "boolean",
+      "errors": "invalid or absent gives false",
+      "role": "development client, shared then client",
+      "capability": "resources",
+      "enforcement": "implicit after eligibility",
+      "owner": "resource state",
+      "cleanup": "snapshot",
+      "restriction": "read-only lifecycle, 64 handlers per phase",
+      "automation": [
+        "Forma.Lua.Resources",
+        "Forma.Lua.Compatibility"
+      ],
+      "nativeStatus": "implemented",
+      "verification": [],
+      "difference": "specs/native-compatibility.md#resources"
+    },
+    "Forma.Resources.OnStart": {
+      "signature": "Forma.Resources.OnStart(callback:FormaLifecycleCallback) -> FormaResult",
+      "registration": "Source/Forma/Private/Lua/FormaLuaBindings.cpp#FormaLuaBindings::Open",
+      "binding": "ResourcesOnStart",
+      "implementation": "Source/Forma/Private/Lua/FormaLuaRuntime.cpp:705 FFormaLuaResource::AddHandler",
+      "accepted": "function during loading",
+      "returns": "FormaResult",
+      "errors": "bad callback raises, unavailable, limit_reached",
+      "role": "development client, shared then client",
+      "capability": "resources",
+      "enforcement": "implicit after eligibility",
+      "owner": "resource state",
+      "cleanup": "FIFO during starting, discard on failure",
+      "restriction": "read-only lifecycle, 64 handlers per phase",
+      "automation": [
+        "Forma.Lua.Lifecycle",
+        "Forma.Lua.Compatibility"
+      ],
+      "nativeStatus": "implemented",
+      "verification": [],
+      "difference": "specs/native-compatibility.md#resources"
+    },
+    "Forma.Resources.OnStop": {
+      "signature": "Forma.Resources.OnStop(callback:FormaLifecycleCallback) -> FormaResult",
+      "registration": "Source/Forma/Private/Lua/FormaLuaBindings.cpp#FormaLuaBindings::Open",
+      "binding": "ResourcesOnStop",
+      "implementation": "Source/Forma/Private/Lua/FormaLuaRuntime.cpp:705 FFormaLuaResource::AddHandler",
+      "accepted": "function before stopping",
+      "returns": "FormaResult",
+      "errors": "bad callback raises, unavailable, limit_reached",
+      "role": "development client, shared then client",
+      "capability": "resources",
+      "enforcement": "implicit after eligibility",
+      "owner": "resource state",
+      "cleanup": "LIFO while stopping, release at close",
+      "restriction": "read-only lifecycle, 64 handlers per phase",
+      "automation": [
+        "Forma.Lua.Lifecycle",
+        "Forma.Lua.Compatibility"
+      ],
+      "nativeStatus": "implemented",
+      "verification": [],
+      "difference": "specs/native-compatibility.md#resources"
+    }
+  }
+}

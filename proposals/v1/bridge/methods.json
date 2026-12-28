@@ -1,6 +1,6 @@
 {
-  "post": "(topic: string, payload: Payload): void",
-  "request": "(topic: string, payload: Payload): Promise<Result>",
-  "on": "(topic: string, listener: (payload: Payload) => void): () => void",
-  "handle": "(topic: string, listener: (payload: Payload) => Result | Promise<Result>): () => void"
+  "post": "<K extends keyof R & string>(topic: K, payload: R[K]['input']): void",
+  "request": "<K extends keyof R & string>(topic: K, payload: R[K]['input']): Promise<Result<R[K]['output']>>",
+  "on": "<K extends keyof R & string>(topic: K, listener: (payload: R[K]['input']) => void): () => void",
+  "handle": "<K extends keyof R & string>(topic: K, listener: (payload: R[K]['input']) => Result<R[K]['output']> | Promise<Result<R[K]['output']>>): () => void"
 }

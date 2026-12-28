@@ -29,5 +29,14 @@
   "type_mismatch": "The fallback differs from the declared configuration kind. No conversion occurs.",
   "unavailable": "The feature, service or required session state is unavailable. Use an optional fallback.",
   "unknown_command": "No matching command path exists. Check the installed provider and spelling.",
-  "unsupported_environment": "This role cannot execute the operation. Move the call to the documented role."
+  "unsupported_environment": "This role cannot execute the operation. Move the call to the documented role.",
+  "invalid_name": "Invalid command spelling.",
+  "invalid_definition": "Rejected command tree or argument definition.",
+  "reserved": "Protected command or permission.",
+  "not_shared": "The parent forbids extensions.",
+  "unknown_parent": "Missing command parent.",
+  "limit_reached": "Legacy registration ceiling reached.",
+  "not_owner": "Another package owns this registration.",
+  "not_registered": "Remove the originally registered root.",
+  "invalid_result": "Invalid command handler return."
 }

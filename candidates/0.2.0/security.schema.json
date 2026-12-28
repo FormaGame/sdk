@@ -1,0 +1,352 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1
+    },
+    "profile": {
+      "type": "string",
+      "enum": [
+        "legacy",
+        "strict"
+      ]
+    },
+    "deny": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]+([.][a-z]+)*$"
+      }
+    },
+    "session": {
+      "type": "object",
+      "properties": {
+        "memoryMiB": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 512
+        },
+        "frameUs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8000
+        },
+        "timers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "registrations": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "tasks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 512
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "resources": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(?:-+[a-z0-9]+)*(?:[.][a-z0-9]+(?:-+[a-z0-9]+)*)+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "allow": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z]+([.][a-z]+)*$"
+            }
+          },
+          "deny": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z]+([.][a-z]+)*$"
+            }
+          },
+          "limits": {
+            "type": "object",
+            "properties": {
+              "memoryMiB": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16
+              },
+              "timers": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "registrations": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 256
+              },
+              "tasks": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 32
+              },
+              "callbackUs": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2000
+              },
+              "tickUs": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5000
+              },
+              "instructions": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              },
+              "tickInstructions": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500000
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "standalone": {
+            "type": "object",
+            "properties": {
+              "allow": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z]+([.][a-z]+)*$"
+                }
+              },
+              "deny": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z]+([.][a-z]+)*$"
+                }
+              },
+              "limits": {
+                "type": "object",
+                "properties": {
+                  "memoryMiB": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "timers": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 128
+                  },
+                  "registrations": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 256
+                  },
+                  "tasks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 32
+                  },
+                  "callbackUs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000
+                  },
+                  "tickUs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5000
+                  },
+                  "instructions": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100000
+                  },
+                  "tickInstructions": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500000
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "client": {
+            "type": "object",
+            "properties": {
+              "allow": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z]+([.][a-z]+)*$"
+                }
+              },
+              "deny": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z]+([.][a-z]+)*$"
+                }
+              },
+              "limits": {
+                "type": "object",
+                "properties": {
+                  "memoryMiB": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "timers": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 128
+                  },
+                  "registrations": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 256
+                  },
+                  "tasks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 32
+                  },
+                  "callbackUs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000
+                  },
+                  "tickUs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5000
+                  },
+                  "instructions": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100000
+                  },
+                  "tickInstructions": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500000
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "server": {
+            "type": "object",
+            "properties": {
+              "allow": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z]+([.][a-z]+)*$"
+                }
+              },
+              "deny": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z]+([.][a-z]+)*$"
+                }
+              },
+              "limits": {
+                "type": "object",
+                "properties": {
+                  "memoryMiB": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "timers": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 128
+                  },
+                  "registrations": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 256
+                  },
+                  "tasks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 32
+                  },
+                  "callbackUs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000
+                  },
+                  "tickUs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5000
+                  },
+                  "instructions": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100000
+                  },
+                  "tickInstructions": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500000
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "profile",
+    "deny",
+    "session",
+    "resources"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

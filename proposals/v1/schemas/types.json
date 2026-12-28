@@ -62,7 +62,10 @@
       "id": "FormaEntityId",
       "asset": "FormaAssetId",
       "owner": "FormaResourceId",
-      "transform": "FormaTransform"
+      "transform": "FormaTransform",
+      "metadata?": "FormaPayload",
+      "visible": "boolean",
+      "collision": "boolean"
     },
     "FormaLocation": {
       "id": "string",
@@ -153,8 +156,13 @@
     },
     "FormaConfigRule": {
       "kind": "string",
-      "fallback?": "FormaPayload",
-      "serverOnly?": "boolean"
+      "visibility": "string",
+      "required?": "boolean",
+      "min?": "number",
+      "max?": "number",
+      "items?": "string",
+      "enum?": "string[]",
+      "fallback?": "FormaPayload"
     },
     "FormaAction": {
       "keyboard": "string",
@@ -171,6 +179,70 @@
     "FormaEventReport": {
       "delivered": "integer",
       "failed": "integer"
+    },
+    "FormaReadiness": {
+      "world": "boolean",
+      "player": "boolean",
+      "character": "boolean",
+      "epoch": "integer"
+    },
+    "FormaResourceSummary": {
+      "id": "FormaResourceId",
+      "version": "string",
+      "state": "FormaResourceState"
+    },
+    "FormaMotionOptions": {
+      "rate": "number",
+      "blendMs": "integer",
+      "loop": "boolean",
+      "layer": "string",
+      "section?": "string"
+    },
+    "FormaActionOptions": {
+      "label": "string",
+      "icon?": "FormaAssetId",
+      "holdMs": "integer",
+      "radius": "number",
+      "slots": "integer",
+      "defaultAction": "boolean"
+    },
+    "FormaDecal": {
+      "image": "FormaAssetId",
+      "offset": "FormaVector2",
+      "scale": "FormaVector2",
+      "rotation": "number"
+    },
+    "FormaDesign": {
+      "template": "FormaAssetId",
+      "revision": "string",
+      "slot": "string",
+      "tint": "FormaColor",
+      "layers": "FormaDecal[]"
+    },
+    "FormaVehicleControls": {
+      "lights": "boolean",
+      "openDoors": "integer[]",
+      "paint": "FormaColor"
+    },
+    "FormaAudioOptions": {
+      "pitch": "number",
+      "loop": "boolean",
+      "fadeMs": "integer",
+      "category": "string"
+    },
+    "FormaViewMetrics": {
+      "size": "FormaVector2",
+      "dpiScale": "number"
+    },
+    "FormaMapRequirement": {
+      "semantic": "string",
+      "minimum": "integer",
+      "kind": "string"
+    },
+    "FormaEntityPatch": {
+      "visible": "boolean",
+      "collision": "boolean",
+      "metadata": "FormaPayload"
     }
   },
   "aliases": {
@@ -204,7 +276,10 @@
     "FormaScope": [
       "resource",
       "player",
-      "character"
+      "character",
+      "experience",
+      "server",
+      "network"
     ],
     "FormaSeatState": [
       "available",
@@ -261,6 +336,12 @@
     "FormaUICallback": "fun(payload: FormaPayload): FormaResult",
     "FormaConnectionCallback": "fun(player: FormaPlayerId, connected: boolean)",
     "FormaStateCallback": "fun(key: string, value: FormaPayload)",
-    "FormaSessionCallback": "fun(session: FormaSessionInfo)"
+    "FormaSessionCallback": "fun(session: FormaSessionInfo)",
+    "FormaReadyCallback": "fun(snapshot: FormaReadiness)",
+    "FormaPublishedCallback": "fun(provider: FormaResourceId, payload: FormaPayload)",
+    "FormaAsyncExport": "fun(consumer: FormaResourceId, payload: FormaPayload, reply: FormaReplyCallback)",
+    "FormaReplyCallback": "fun(result: FormaResult)",
+    "FormaCueCallback": "fun(name: string)",
+    "FormaDependencyCallback": "fun(resource: FormaResourceSummary)"
   }
 }

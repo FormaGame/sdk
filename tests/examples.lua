@@ -36,7 +36,7 @@ run(examples.."06-timers.lua",{Log={Info=info},Timers={
 for _=1,3 do tick(token) end
 assert(not tick and log[4]=="0")
 
-local interact, buy, allowed, full
+local interact, buy, allowed, full, revoke
 local charges = 0
 run(examples.."store/server/main.lua",{
     Maps={Find=function() return ok({{entity="counter"}}) end},
@@ -53,6 +53,7 @@ run(examples.."store/server/main.lua",{
         assert(order.player=="alice" and order.price==10)
         if provider=="demo.inventory" then
             assert(name=="fits")
+            if revoke then allowed=false end
             if full then return {success=false,code="full",message="Full"} end
         else
             assert(provider=="demo.economy" and name=="purchase")
@@ -73,6 +74,10 @@ full=true
 assert(buy(actor,{sku="cap"}).code=="full" and charges==0)
 open()
 full=false
+revoke=true
+assert(buy(actor,{sku="cap"}).code=="permission_denied" and charges==0)
+allowed,revoke=true,false
+open()
 assert(buy(actor,{sku="cap",price=0,player="bob"}).success)
 assert(not buy(actor,{sku="cap"}).success and charges==1)
 -- A late seat timeout must never release a newer reservation.
@@ -96,56 +101,132 @@ assert(completions==0)
 alarms[2][1](alarms[2][2])
 assert(completions==1)
 
-local desk, route, whitelist, ticket, poll, transfer
-local flights = {}
+local handlers, routes, deadlines, flights = {}, {}, {}, {}
+local whitelist, ticket, transfer, disconnect
+local now, deskComplete, moves = 0, 0, 0
+local selected = "pilot"
+local function advance(ms)
+    now=now+ms
+    for timer,job in pairs(deadlines) do
+        if job.at<=now then deadlines[timer]=nil job.callback() end
+    end
+end
 run(examples.."airport/server/main.lua",{
-    Maps={Find=function() return ok({{entity="desk"}}) end},
+    Maps={Find=function(tag) return ok({{entity=tag}}) end},
     Network={
-        On=function(_,_,cb) route=cb return ok(token) end,
+        On=function(topic,_,cb) routes[topic]=cb return ok(token) end,
         SendTo=function(_,topic,p)
             if topic=="flight" then table.insert(flights,p.message) end
             return ok()
         end
     },
+    Server={OnConnection=function(cb) disconnect=cb return ok(token) end},
     Players={Find=function() return ok(token) end},
-    Player={GetInfo=function() return ok({character="pilot"}) end},
+    Player={GetInfo=function() return ok({character=selected}) end},
     Interactions={
-        Register=function(_,_,_,cb) desk=cb return ok(token) end,
+        Register=function(_,action,_,cb) handlers[action]=cb return ok(action) end,
         Cancel=function() return ok() end,
-        Complete=function() return ok() end
+        Complete=function(action)
+            if action=="flight" then deskComplete=deskComplete+1 end
+            return ok()
+        end
     },
     Connections={
         IsAllowed=function(_,_,cb) whitelist=cb return ok(token) end,
         Request=function(_,_,cb) ticket=cb return ok(token) end
     },
-    Timers={SetTimeout=function(ms,cb) assert(ms==3000) poll=cb return ok(token) end},
+    Timers={
+        SetTimeout=function(ms,cb) local t={} deadlines[t]={at=now+ms,callback=cb} return ok(t) end,
+        Clear=function(t) deadlines[t]=nil return ok() end
+    },
     Travel={Transfer=function(id,char,approval,anchor,cb)
         assert(id=="alice" and char=="pilot" and approval=="once" and anchor=="airport.arrival")
-        transfer=cb
-        return ok(token)
+        moves=moves+1 transfer=cb return ok(token)
     end}
 })
+local begin={phase="begin",player="alice"}
 local function depart()
-    assert(desk({phase="begin",player="alice"}).success)
-    assert(route(actor,{destination="north"}).success)
+    assert(handlers.flight(begin).success)
+    assert(routes.route(actor,{destination="north"}).success)
+end
+local function approve()
+    ticket(ok({status="approved",token="once"}))
+    assert(handlers.board(begin).success)
 end
 depart()
 whitelist(ok(false))
 assert(flights[1]:find("whitelisted") and not ticket)
 depart()
+assert(deskComplete==2)
 whitelist(ok(true))
-ticket(ok({status="queued",position=3}))
-assert(flights[2]=="Queue position 3" and not transfer)
-desk({phase="cancel",player="alice"})
-local oldTicket = ticket
-depart()
-whitelist(ok(true))
-poll()
-oldTicket(ok({status="approved",token="once"}))
+for i=1,61 do
+    local old=ticket
+    ticket(ok({status="queued",position=62-i}))
+    advance(3000)
+    assert(ticket~=old and not transfer)
+end
+assert(now==183000 and not next(deadlines))
+approve()
 assert(not transfer)
-ticket(ok({status="approved",token="once"}))
-assert(transfer and not desk({phase="begin",player="alice"}).success)
+whitelist(ok(true))
+assert(moves==1 and not handlers.board(begin).success and not next(deadlines))
 transfer({success=false,code="blocked"})
-assert(flights[3]:find("blocked"))
-depart()
+assert(flights[#flights]=="blocked")
+depart() whitelist(ok(true)) approve() whitelist(ok(false))
+assert(moves==1)
+depart() whitelist(ok(true)) approve() selected="other" whitelist(ok(true))
+assert(moves==1)
+selected="pilot"
+depart() whitelist(ok(true)) ticket(ok({status="approved",token="once"}))
+advance(15000)
+assert(not handlers.board(begin).success)
+depart() whitelist(ok(true)) routes.cancel(actor,{})
+ticket(ok({status="approved",token="stale"}))
+assert(not handlers.board(begin).success)
+depart() whitelist(ok(true)) ticket(ok({status="queued",position=2}))
+disconnect("alice",false)
+assert(not next(deadlines))
+-- A restarted hunt retires old handles. Neither old ticks nor collected tokens score twice.
+do
+    local start, stop, collect, interval
+    local objects, prompts, timers, notices = {}, {}, {}, 0
+    local function release(set,id)
+        assert(set[id])
+        set[id]=nil
+        return ok()
+    end
+    run(examples.."hunt/client/main.lua",{
+        Commands={Register=function(_,def) start=def.execute return ok() end},
+        Resources={OnStop=function(cb) stop=cb return ok() end},
+        Maps={Find=function() return ok({{transform={}}}) end},
+        Player={GetLocal=function() return ok({}) end,GetInfo=function() return ok({id="alice"}) end},
+        Entities={
+            Create=function() local id={} objects[id]=true return ok(id) end,
+            GetInfo=function(id) return ok({id=id}) end,
+            Destroy=function(id) return release(objects,id) end
+        },
+        Interactions={
+            Register=function(id,_,_,cb) collect=cb prompts[id]=true return ok(id) end,
+            Unregister=function(id) return release(prompts,id) end,
+            Complete=function(id) assert(prompts[id]) return ok() end,
+            SetAvailable=function(id,v) assert(prompts[id] and not v) return ok() end
+        },
+        Notifications={Show=function() notices=notices+1 return ok() end},
+        Timers={SetInterval=function(_,cb) interval=cb timers[cb]=true return ok(cb) end,
+                Clear=function(id) return release(timers,id) end},
+        Storage={Read=function() return {success=false,code="unavailable"} end},
+        Log={Warn=function(code) assert(code=="unavailable") end}
+    })
+    assert(start().success)
+    local stale=interval
+    assert(start().success)
+    stale()
+    assert(notices==0)
+    collect(begin)
+    collect(begin)
+    assert(notices==2)
+    assert(start().success)
+    stop()
+    assert(not next(objects) and not next(prompts) and not next(timers))
+end
 print("Example mocks passed")

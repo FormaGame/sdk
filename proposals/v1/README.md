@@ -58,3 +58,7 @@ See the [requirements audit](AUDIT.md) and [per-example requirements](generated/
 The compatibility directory contains shared parameter documentation, the platform error registry, feature minimum versions and module dependencies. A function can override parameter descriptions, ownership, cleanup and detailed behaviour locally. Inherited signatures stay frozen. Update their proposal-only behaviour and native evidence in compatibility/legacy.json.
 
 For implemented and verified entries supply an evidence array with one record per supported environment. Each record contains runtime, binding, commit (40 lowercase hex characters), test and environment. Use partially_supported for incomplete role coverage. The generator checks record shape, coverage and role version bounds. A reviewer must confirm the referenced commit, binding and successful native test execution independently. Pending and unavailable entries cannot claim positive evidence. Verified entries cannot retain unresolved mismatches.
+
+## Implementation review
+
+Read the [source findings](compatibility/review.md), [standalone candidate](../../candidates/0.2.0/README.md), [communication and gameplay decisions](specs/expansion.md), [ten experience checks](specs/gaps.md) and [documentation index handoff](handoffs/docs.md). The original audit is historical. The native checkout is now reviewed at source level. Target verification remains pending.
