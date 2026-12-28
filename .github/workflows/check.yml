@@ -1,14 +1,21 @@
 name: SDK checks
-on: [push, pull_request, workflow_call]
+on:
+  push:
+    branches: ['**']
+    tags-ignore: ['v*']
+  pull_request:
+  workflow_call:
 permissions:
   contents: read
 jobs:
   validate:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - run: ruby tests/workflows.rb
       - run: sudo apt-get update && sudo apt-get install -y lua5.4
       - run: python3 scripts/generate.py --check --luac luac5.4
       - run: python3 scripts/generate.py --target proposal-v1 --check --luac luac5.4
@@ -27,16 +34,15 @@ jobs:
   portable:
     strategy:
       matrix:
-        os: [windows-latest, macos-latest]
+        os: [windows-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - run: python3 scripts/generate.py --check
-      - run: python3 scripts/generate.py --target proposal-v1 --check
-      - run: python3 scripts/inventory.py --check
-      - run: python3 scripts/generate.py --target candidate-0.2.0 --check
-      - run: python3 scripts/package.py --check
-      - run: python3 scripts/package.py --channel candidate --version 0.2.0-rc.1 --check
-      - run: python3 -m unittest discover -s tests -v
+      - name: Require Windows x64
+        shell: pwsh
+        run: |
+          if ($env:RUNNER_ARCH -ne 'X64') { throw "Expected Windows x64" }
+      - uses: ./.github/actions/portable

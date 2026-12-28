@@ -15,10 +15,26 @@ concurrency:
   group: sdk-release-${{ github.event_name }}-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 jobs:
+  tag:
+    if: github.event_name == 'workflow_dispatch' || !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate release tag against the selected contract
+        working-directory: scripts
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: python3 -c 'import os, package; print(package.from_tag(os.environ["TAG"]))'
   validate:
+    needs: tag
     uses: ./.github/workflows/check.yml
   package:
+    needs: validate
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -29,10 +45,16 @@ jobs:
         run: python3 scripts/package.py --tag "$TAG" --check
       - run: python3 scripts/package.py --channel development --check
       - run: python3 scripts/release_fixtures.py
+      - name: Verify both installer fixture channels
+        run: |
+          for channel in stable candidate; do
+            python3 scripts/package.py --fixture --public-key "$(cat dist/fixtures/public.key)" --verify "dist/fixtures/$channel"
+          done
   publish:
     if: github.event_name == 'push' && github.ref_type == 'tag' && github.repository == 'FormaGame/sdk' && !github.event.deleted
     needs: [validate, package]
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment: sdk-release
     permissions:
       contents: write

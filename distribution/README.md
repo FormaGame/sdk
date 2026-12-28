@@ -1,6 +1,6 @@
 # Forma SDK distribution 1
 
-The installer consumes four assets from a single GitHub release in FormaGame/sdk. GitHub-generated source downloads are never SDKs. One ZIP works across Windows, macOS and Linux. Consumers need only the updated Forma CLI. A release candidate requires explicit opt-in.
+The installer consumes four assets from a single GitHub release in FormaGame/sdk. GitHub-generated source downloads are never SDKs. One ZIP serves Windows, macOS and Linux development tooling. See the [game client and CI policy](../README.md). Consumers need only the updated Forma CLI. A release candidate requires explicit opt-in.
 
 - [CLI implementation contract](cli-handoff.md)
 - [Compatibility and selection](compatibility.md)
@@ -12,7 +12,7 @@ The installer consumes four assets from a single GitHub release in FormaGame/sdk
 
 ## Review baseline
 
-GitHub main at review time:
+Original distribution review (historical). For the subsequent v0.1.0 tag and current workflow see [release recovery](maintainers.md).
 
 | Repository | Revision | Visibility and distribution |
 |---|---|---|

@@ -154,3 +154,28 @@ Buffer.from(publicKey.export({format:'jwk'}).x,'base64url').toString('base64'))"
                 publish.publish(tag,entries,self.commit)
             with self.assertRaisesRegex(SystemExit,'Incomplete local'):
                 publish.publish(tag,{},self.commit)
+
+    def test_platform_independent_archive(self):
+        import re
+        import stat
+        reserved = re.compile(r'^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)', re.I)
+        local_path = re.compile(r'(?i)(?:[a-z]:[\\/]|\\\\[^\\]+\\|/(?:Users|home|private|tmp|var|opt|mnt)/)')
+        for channel, version in [('stable', None), ('candidate', '0.2.0-rc.1')]:
+            manifest, raw = sdk.build(channel, version, self.commit)
+            self.assertEqual(manifest['archive']['filename'], 'forma-sdk-'+manifest['version']+'.zip')
+            with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                seen = {}
+                for entry in archive.infolist():
+                    parts = entry.filename.split('/')
+                    for i, part in enumerate(parts):
+                        self.assertRegex(part, r'^[A-Za-z0-9_-][A-Za-z0-9_.-]*$')
+                        self.assertFalse(part.endswith('.') or reserved.match(part), entry.filename)
+                        prefix = '/'.join(parts[:i+1])
+                        self.assertEqual(seen.setdefault(prefix.casefold(), prefix), prefix)
+                    mode = entry.external_attr >> 16
+                    self.assertTrue(stat.S_ISREG(mode))
+                    self.assertEqual(mode & 0o111, 0)
+                    text = archive.read(entry).decode('utf-8')
+                    self.assertFalse(text.startswith('\ufeff'))
+                    self.assertNotIn('\r', text)
+                    self.assertNotRegex(text, local_path, entry.filename)

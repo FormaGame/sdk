@@ -1,0 +1,14 @@
+name: Portable SDK validation
+description: Check generated SDK contracts, archives and Python tests
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        python3 scripts/generate.py --check
+        python3 scripts/generate.py --target proposal-v1 --check
+        python3 scripts/inventory.py --check
+        python3 scripts/generate.py --target candidate-0.2.0 --check
+        python3 scripts/package.py --check
+        python3 scripts/package.py --channel candidate --version 0.2.0-rc.1 --check
+        python3 -m unittest discover -s tests -v
