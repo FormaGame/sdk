@@ -2,6 +2,8 @@
 
 Implement the online installer in src/developer/sdk.rs using [selection rules](compatibility.md), [manifest schema](manifest.schema.json), [signing](signing.md), [ZIP validation](archive.md) and [cross-repository tests](fixtures/README.md). Treat these documents together as distribution protocol 1.
 
+Stable patch tags can advance independently of the API. For the stable-patch fixture, select and store 0.1.2, verify VERSION and schemas/api.json against contract_version 0.1.0 and check runtime ^0.1.0. Enforce equal major and minor and release patch >= contract patch. Use this rule for stable manifest validation, cache reuse, linking and selection. An exact --version selects a release.
+
 ## Commands
 
 | Command | Intent |

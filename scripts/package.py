@@ -46,12 +46,21 @@ def bounded(path, maximum):
     return data
 
 
+def check_stable_release(version, contract):
+    """Allow maintenance releases without changing the supported API or runtime floor."""
+    line, patch = contract.rsplit('.', 1)
+    require(re.fullmatch(re.escape(line) + r'\.(0|[1-9][0-9]*)', version)
+            and int(patch) <= int(version.rsplit('.', 1)[1]) < 2**64,
+            f'Expected a stable {line}.x release at or above contract {contract}')
+
+
 def profile(channel, version=None):
     stable = (ROOT / 'VERSION').read_text().strip()
     require(version is None or len(version) <= 96, 'Release version too long')
     if channel == 'stable':
-        require(version in (None, stable), 'Stable version must match VERSION')
-        return stable, stable
+        release = stable if version is None else version
+        check_stable_release(release, stable)
+        return release, stable
     if channel == 'development':
         dev = stable + '-dev.0'
         require(version in (None, dev), 'Invalid development version')
@@ -75,8 +84,10 @@ def manifest_check(m):
     require(len(v) <= 96, 'Release version too long')
     if channel == 'candidate':
         require(re.fullmatch(re.escape(contract) + r'-rc\.[1-9][0-9]*', v), 'Candidate version')
+    elif channel == 'stable':
+        check_stable_release(v, contract)
     else:
-        require(v == contract + ('-dev.0' if channel == 'development' else ''), 'Version mismatch')
+        require(v == contract + '-dev.0', 'Version mismatch')
     require(m['source']['tag'] == ('' if channel == 'development' else 'v'+v), 'Tag mismatch')
     require(m['archive']['filename'] == 'forma-sdk-'+v+'.zip', 'Filename mismatch')
     require(m['compatibility']['runtime'] == '^'+contract, 'Runtime mismatch')

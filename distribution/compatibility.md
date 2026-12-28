@@ -19,7 +19,7 @@ Use [JSON Schema](manifest.schema.json) plus the cross-field constraints below. 
 |source.commit|40 lowercase hexadecimal Git commit ID targeted by the tag|
 |source.tag|v followed by version, empty for development|
 
-Versions have at most 96 ASCII bytes. Core numbers are unsigned 64-bit decimal without leading zeros. No build metadata. Stable release equals contract_version. Candidate appends -rc.N with a positive decimal N without leading zeros. Development appends -dev.0 to the supported version and is never eligible for discovery. Local simulations use HEAD as the base commit and a prospective tag. Only signed production releases claim clean tagged provenance.
+Versions have at most 96 ASCII bytes. Core numbers are unsigned 64-bit decimal without leading zeros. No build metadata. Stable releases share the contract major and minor. Release patch must be at least the contract patch. For example, release 0.1.2 packages contract 0.1.0 for runtime ^0.1.0. Sort and install by release version, and check API support using contract_version. Candidate appends -rc.N with a positive decimal N without leading zeros. Development appends -dev.0 to the supported version and is never eligible for discovery. Local simulations use HEAD as the base commit and a prospective tag. Only signed production releases claim clean tagged provenance.
 
 ## Compatibility
 

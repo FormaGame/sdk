@@ -23,6 +23,7 @@ Read index.json as a map of case directory to expected result. For a CLI on 0.1.
 | Cases | Expected |
 |---|---|
 |stable|Accept stable, install, link, compare annotations|
+|stable-patch|Select release 0.1.2 ahead of 0.1.0. Check VERSION and API against contract 0.1.0 and retain runtime ^0.1.0.|
 |candidate|Skip by default, accept only with explicit opt-in targeting 0.2.0. VERSION is 0.2.0, release is 0.2.0-rc.1|
 |bad-signature|Reject the detached signature before interpreting JSON|
 |bad-checksum, bad-size|Reject archive digest or length despite matching diagnostic checksums|

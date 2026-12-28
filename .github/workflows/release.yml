@@ -45,9 +45,9 @@ jobs:
         run: python3 scripts/package.py --tag "$TAG" --check
       - run: python3 scripts/package.py --channel development --check
       - run: python3 scripts/release_fixtures.py
-      - name: Verify both installer fixture channels
+      - name: Verify stable, patch and candidate installer fixtures
         run: |
-          for channel in stable candidate; do
+          for channel in stable stable-patch candidate; do
             python3 scripts/package.py --fixture --public-key "$(cat dist/fixtures/public.key)" --verify "dist/fixtures/$channel"
           done
   publish:

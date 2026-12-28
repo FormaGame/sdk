@@ -37,3 +37,7 @@ Forma's initial game client targets are **Windows x86_64** and **macOS ARM64 (Ap
 Forma.uproject selects Unreal Engine 5.8. Epic's [Windows specifications](https://dev.epicgames.com/documentation/en-us/unreal-engine/hardware-and-software-specifications-for-unreal-engine?application_version=5.8) cover 64-bit Windows. Its [macOS development requirements](https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine?application_version=5.8) list Sonoma 14.5 and Xcode 26.0 as minimums for 5.8. Those are engine development requirements. Forma selects its own product targets and will need separate game hardware, OS and rendering tests.
 
 See [CI, dry runs and release recovery](distribution/maintainers.md).
+
+### Publishing an SDK patch
+
+After [one-time signing setup](distribution/maintainers.md), push the reviewed commit and a fresh stable tag such as `v0.1.2`. Actions builds, signs, verifies and publishes the release. Keep `VERSION` at the supported API contract (currently 0.1.0) for packaging and documentation patches.

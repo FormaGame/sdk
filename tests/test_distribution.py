@@ -32,7 +32,7 @@ class Distribution(unittest.TestCase):
     def test_signed_vectors(self):
         for name in self.index:
             with self.subTest(name=name):
-                if name in ('stable','candidate','cli'):
+                if name in ('stable','stable-patch','candidate','cli'):
                     m=sdk.verify(self.root/name,self.key,True)
                     self.assertEqual(m['compatibility']['cli'],'^9.0.0' if name=='cli' else '^0.1.0')
                 else:
@@ -61,6 +61,30 @@ class Distribution(unittest.TestCase):
                 for e in z.infolist():
                     self.assertEqual((e.create_system,e.external_attr,e.date_time,e.compress_type),
                                      (3,0o100644<<16,(1980,1,1,0,0,0),0))
+
+    def test_stable_patch_release(self):
+        for version in ('0.1.1', '0.1.2', '0.1.10'):
+            tag = 'v' + version
+            channel, release = sdk.from_tag(tag)
+            self.assertEqual((channel, release), ('stable', version))
+            m, data = sdk.build(channel, release, self.commit)
+            self.assertEqual((m, data), sdk.build(channel, release, self.commit))
+            self.assertEqual(m['version'], version)
+            self.assertEqual(m['source']['tag'], tag)
+            self.assertEqual(m['archive']['filename'], 'forma-sdk-'+version+'.zip')
+            self.assertEqual(m['contract_version'], '0.1.0')
+            self.assertEqual(m['compatibility']['runtime'], '^0.1.0')
+            files = sdk.unpack(data, m)
+            for path in ('VERSION', 'schemas/api.json', 'lua/library/forma.lua'):
+                self.assertEqual(files[path], (ROOT/path).read_bytes())
+            self.assertEqual(sdk.parse(files['compatibility/runtime.json'])['release'], version)
+        for version in ('0.1.00','0.1.1-rc.1','0.1.1+build','0.1.18446744073709551616','0.2.1'):
+            with self.assertRaises(SystemExit):
+                sdk.from_tag('v'+version)
+        for contract in ('0.1.11', '0.0.0'):
+            with self.assertRaises(SystemExit):
+                sdk.manifest_check(dict(m,contract_version=contract,
+                                        compatibility=dict(m['compatibility'],runtime='^'+contract)))
 
     def test_tags_and_manifest(self):
         self.assertEqual(sdk.from_tag('v0.1.0'),('stable','0.1.0'))

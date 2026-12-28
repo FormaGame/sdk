@@ -2,7 +2,7 @@
 
 ## Prepare
 
-Resolve redistribution licensing, verify the release branch, review CLI compatibility and obtain native approval before changing a supported version. Stable must equal root VERSION. Preserve the frozen 0.1.0 checksum. Future promotion needs a new reviewed baseline, schema, reference, runtime metadata and editor declarations. For a candidate keep root unchanged. Validate the versioned projection, examples, conformance vectors and role restrictions. The current packager allowlists 0.2.0 candidates. Coordinate new tracks with the CLI and update profile tests deliberately. Never release the v1 proposal.
+Resolve redistribution licensing, verify the release branch, review CLI compatibility and obtain native approval before changing a supported version. Root VERSION identifies the API contract. A stable tag supplies the distribution version on the same major.minor line, with a patch at least as high as the contract patch. Preserve the frozen 0.1.0 checksum. Future promotion needs a new reviewed baseline, schema, reference, runtime metadata and editor declarations. For a candidate keep root unchanged. Validate the versioned projection, examples, conformance vectors and role restrictions. The current packager allowlists 0.2.0 candidates. Coordinate new tracks with the CLI and update profile tests deliberately. Never release the v1 proposal.
 
 Use a clean Git checkout, Python 3.9+ (3.11+ for TOML tests), Node 20+, Lua 5.4 and the pinned TypeScript compiler in CI. Run these commands from repository root. Substitute the path to your Lua compiler if needed.
 
@@ -44,26 +44,19 @@ Review [main checks](https://github.com/FormaGame/sdk/actions/runs/52337872710),
 
 The annotated tag v0.1.0 resolves to 721512c1fcdd7d72d7a37772bbf76e6a77364f16. Publication was skipped. At review the releases API showed no draft, published release or uploaded release assets. [GitHub reruns](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs) retain the original SHA and ref. Do not rerun this tag expecting the corrected graph. Leave the tag intact.
 
-## Publish only after approval
+## Release by pushing a tag
 
-Merge this revision, review both mandatory jobs and run the manual simulation. Configure the [signing environment](signing.md), reviewer protection, restricted tag creation and the CLI trust store. Confirm licensing, release permissions and the compatibility line before approval.
+One time, configure [production signing](signing.md) under Settings → Environments → sdk-release. Set SDK_SIGNING_KEY as an environment secret and SDK_SIGNING_PUBLIC_KEY as an environment variable. Restrict deployment to protected release tags and approve deployments according to repository policy. Confirm release permissions, licensing and CLI trust.
 
-There is no unused stable tag for the current VERSION. For a corrected stable release prepare a separate reviewed patch, provisionally **0.1.1**. A tag alone will fail. Address the frozen 0.1.0 baseline and version assertions in scripts/contract.py, generator inputs, snapshots, release fixtures and tests together. Preserve historical evidence. Protocol 1 ties stable release, contract version and runtime floor together. Confirm native and CLI compatibility before adopting a new floor. If the runtime must remain 0.1.0, defer the stable patch until a coordinated versioning decision. Never claim compatibility by changing only VERSION. The separately approved 0.2.0-rc.1 preview is eligible under the current candidate rules but cannot replace a stable release.
-
-Only after the patch is approved, merged and selected in a clean checkout, run the following in stages. Use the reviewed full commit SHA for APPROVED_COMMIT. First validate without publishing.
+For each maintenance release commit the changes, then push main and a fresh tag on the reviewed commit. The existing v0.1.0 and v0.1.1 tags point at older workflows. Leave them untouched. Example for the next unused tag:
 
 ```sh
-test "$(git rev-parse HEAD)" = "$APPROVED_COMMIT" && test "$(cat VERSION)" = 0.1.1
-python3 scripts/package.py --tag v0.1.1 --check
-gh workflow run release.yml --repo FormaGame/sdk --ref main -f tag=v0.1.1
+git push origin main
+git tag -a v0.1.2 -m "Forma SDK 0.1.2"
+git push origin refs/tags/v0.1.2
 ```
 
-Verify the dry run used that exact SHA, the tag is unused and publish was skipped. After explicit release authorization:
-
-```sh
-git tag -a v0.1.1 -m "Forma SDK 0.1.1" "$APPROVED_COMMIT"
-git push origin refs/tags/v0.1.1
-```
+The tag controls the ZIP name, signed release version and install identity. VERSION, the API schema and runtime requirement stay at the supported contract until an intentional API change. No manual package build or version-file edit is needed. For another maintenance release increment the patch. For an explicit candidate use an unused v0.2.0-rc.N tag.
 
 Review the tagged workflow before approving sdk-release. The protected job rebuilds from clean tagged HEAD, signs, verifies signatures and checksums, creates or resumes a draft and downloads every asset for comparison before publishing. Candidate releases use the GitHub prerelease flag.
 
@@ -72,7 +65,7 @@ Review the tagged workflow before approving sdk-release. The protected job rebui
 Inspect Actions logs, tag SHA, environment approvals, public key ID, version range and release asset list. Never log secrets. Retry a later failed release only when its original workflow and commit are still correct and publication is authorized. A matching draft resumes, a complete identical published release succeeds without writing. Conflicting bytes, extra files, an incomplete upload, changed tag, wrong prerelease flag or incomplete published release block automatic action. Review and remove only demonstrably failed draft uploads through an authorized maintainer. Never overwrite a published asset. Verify locally in an empty directory using the independently pinned key.
 
 ```sh
-gh release download v0.1.1 --repo FormaGame/sdk --dir dist/download --pattern 'forma-sdk-*.zip' --pattern 'manifest.*' --pattern checksums.sha256
+gh release download v0.1.2 --repo FormaGame/sdk --dir dist/download --pattern 'forma-sdk-*.zip' --pattern 'manifest.*' --pattern checksums.sha256
 python3 scripts/package.py --verify dist/download --public-key "$SDK_SIGNING_PUBLIC_KEY"
 ```
 
