@@ -1,0 +1,156 @@
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+import package as sdk
+import publish
+import release_fixtures
+
+
+class Distribution(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp=tempfile.TemporaryDirectory()
+        cls.root=Path(cls.tmp.name)
+        cls.index=release_fixtures.generate(cls.root)
+        cls.key=(cls.root/'public.key').read_text().strip()
+        cls.commit=sdk.git('rev-parse','HEAD')
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_signed_vectors(self):
+        for name in self.index:
+            with self.subTest(name=name):
+                if name in ('stable','candidate','cli'):
+                    m=sdk.verify(self.root/name,self.key,True)
+                    self.assertEqual(m['compatibility']['cli'],'^9.0.0' if name=='cli' else '^0.1.0')
+                else:
+                    with self.assertRaises(SystemExit):
+                        sdk.verify(self.root/name,self.key,True)
+        with self.assertRaises(SystemExit):
+            sdk.verify(self.root/'stable',self.key)
+
+    def test_layout(self):
+        for channel,v in [('stable',None),('candidate','0.2.0-rc.1'),('development',None)]:
+            m,data=sdk.build(channel,v,self.commit)
+            self.assertEqual((m,data),sdk.build(channel,v,self.commit))
+            files=sdk.unpack(data,m)
+            self.assertEqual(set(files),sdk.COMMON | (sdk.CANDIDATE if channel=='candidate' else sdk.STABLE))
+            with tempfile.TemporaryDirectory() as tmp:
+                for name,content in files.items():
+                    path=Path(tmp)/name
+                    path.parent.mkdir(exist_ok=True,parents=True)
+                    path.write_bytes(content)
+                api=sdk.read(Path(tmp)/'schemas/api.json')
+                self.assertEqual((Path(tmp)/'VERSION').read_text().strip(),api['version'])
+                self.assertEqual(sum(len(g) for g in api['namespaces'].values()),34 if channel=='candidate' else 11)
+                self.assertNotIn('Vehicles',api['namespaces'])
+                self.assertNotIn(b'proposals/',data)
+            with zipfile.ZipFile(io.BytesIO(data)) as z:
+                for e in z.infolist():
+                    self.assertEqual((e.create_system,e.external_attr,e.date_time,e.compress_type),
+                                     (3,0o100644<<16,(1980,1,1,0,0,0),0))
+
+    def test_tags_and_manifest(self):
+        self.assertEqual(sdk.from_tag('v0.1.0'),('stable','0.1.0'))
+        self.assertEqual(sdk.from_tag('v0.2.0-rc.10'),('candidate','0.2.0-rc.10'))
+        for tag in ('v0.2.0','v1.0.0','v0.1.0-rc.1','v0.2.0-rc.0','0.1.0','v0.2.0-rc.01',
+                    'v0.1.0+build','v0.1.0-dev.0','v0.1.0\n','v0.2.0-rc.1/../../evil'):
+            with self.assertRaises(SystemExit):
+                sdk.from_tag(tag)
+        m=sdk.read(self.root/'stable/manifest.json')
+        for patch_data in (dict(schema=True),dict(extra=42),dict(channel='candidate'),
+                           dict(version='01.1.0'),dict(source={}),dict(archive=dict(m['archive'],size=True))):
+            with self.assertRaises(SystemExit):
+                sdk.manifest_check({**m,**patch_data})
+
+    def test_exact_bytes_and_missing_credentials(self):
+        m,data=sdk.build('stable',None,self.commit)
+        with patch.dict(os.environ,{'SDK_SIGNING_KEY':'','SDK_SIGNING_PUBLIC_KEY':''}):
+            with self.assertRaises(SystemExit):
+                sdk.assets(m,data,True)
+        entries,_=sdk.assets(m,data)
+        entries['manifest.json']+=b' '
+        entries['checksums.sha256']=sdk.checksums(entries)
+        sdk.write(self.root/'tampered',entries)
+        with self.assertRaises(SystemExit):
+            sdk.verify(self.root/'tampered',self.key,True)
+
+    def test_ephemeral_signing(self):
+        # Private material exists only inside the test process and signer.
+        code="""const crypto=require('node:crypto')
+const {privateKey,publicKey}=crypto.generateKeyPairSync('ed25519')
+process.stdout.write(privateKey.export({format:'der',type:'pkcs8'}).toString('base64')+' '+
+Buffer.from(publicKey.export({format:'jwk'}).x,'base64url').toString('base64'))"""
+        secret,pub=subprocess.check_output(['node','-e',code],text=True).split()
+        with patch.dict(os.environ,{'SDK_SIGNING_KEY':secret,'SDK_SIGNING_PUBLIC_KEY':pub}):
+            assets,_=sdk.assets(*sdk.build('stable',None,self.commit),production=True)
+            sdk.write(self.root/'ephemeral',assets)
+            sdk.verify(self.root/'ephemeral',pub)
+            os.environ['SDK_SIGNING_PUBLIC_KEY']=self.key
+            with self.assertRaises(SystemExit):
+                sdk.assets(*sdk.build('stable',None,self.commit),production=True)
+
+    def test_draft_resume(self):
+        entries={'manifest.json':b'a','manifest.sig':b'b','checksums.sha256':b'c','forma-sdk-0.1.0.zip':b'd'}
+        draft=dict(id=1,draft=True,tag_name='v0.1.0',prerelease=False,
+                   assets=[dict(name='manifest.json',size=1,state='uploaded',id=2)])
+        calls=[]
+        def fake(endpoint,*args,data=None):
+            if '?' in endpoint and 'uploads.' not in endpoint:
+                return json.dumps([[draft]]).encode()
+            if '/assets/' in endpoint:
+                return entries[draft['assets'][int(endpoint.split('/')[-1])-2]['name']]
+            if endpoint.startswith('https://uploads.'):
+                name=endpoint.split('=')[-1]
+                self.assertEqual(data,entries[name])
+                calls.append('upload')
+                draft['assets'].append(dict(name=name,size=1,state='uploaded',id=len(draft['assets'])+2))
+            elif '/commits/' in endpoint:
+                return sdk.encode({'sha':self.commit})
+            elif 'PATCH' in args:
+                calls.append('publish')
+                draft['draft']=False
+            return sdk.encode(draft)
+        with patch.object(publish,'gh',side_effect=fake):
+            for _ in range(2):
+                publish.publish('v0.1.0',entries,self.commit)
+            self.assertEqual(calls,['upload']*3+['publish'])
+            with self.assertRaises(SystemExit):
+                publish.publish('v0.1.0',{**entries,'manifest.json':b'x'},self.commit)
+            draft['assets'].pop()
+            with self.assertRaises(SystemExit):
+                publish.publish('v0.1.0',entries,self.commit)
+            draft['draft']=True
+            with self.assertRaises(SystemExit):
+                publish.publish('v0.1.0',{**entries,'manifest.json':b'x'},self.commit)
+            self.assertEqual(calls,['upload']*3+['publish'])
+
+    def test_new_candidate_draft_never_publishes_partial_upload(self):
+        tag='v0.2.0-rc.1'
+        draft=dict(tag_name=tag,id=4,draft=True,prerelease=True,assets=[])
+        entries={p.name:p.read_bytes() for p in (self.root/'candidate').iterdir()}
+        def fake(endpoint,*args,data=None):
+            if '--paginate' in args:
+                return b'[[]]'
+            if endpoint==publish.API:
+                self.assertTrue(json.loads(data)['draft'])
+                self.assertTrue(json.loads(data)['prerelease'])
+            self.assertNotIn('PATCH',args)
+            return sdk.encode(draft)
+        with patch.object(publish,'gh',side_effect=fake):
+            with self.assertRaisesRegex(SystemExit,'Incomplete draft'):
+                publish.publish(tag,entries,self.commit)
+            with self.assertRaisesRegex(SystemExit,'Incomplete local'):
+                publish.publish(tag,{},self.commit)

@@ -105,6 +105,7 @@ local handlers, routes, deadlines, flights = {}, {}, {}, {}
 local whitelist, ticket, transfer, disconnect
 local now, deskComplete, moves = 0, 0, 0
 local selected = "pilot"
+local booking
 local function advance(ms)
     now=now+ms
     for timer,job in pairs(deadlines) do
@@ -116,6 +117,7 @@ run(examples.."airport/server/main.lua",{
     Network={
         On=function(topic,_,cb) routes[topic]=cb return ok(token) end,
         SendTo=function(_,topic,p)
+            if topic=="depart" then booking=p.booking end
             if topic=="flight" then table.insert(flights,p.message) end
             return ok()
         end
@@ -147,7 +149,7 @@ run(examples.."airport/server/main.lua",{
 local begin={phase="begin",player="alice"}
 local function depart()
     assert(handlers.flight(begin).success)
-    assert(routes.route(actor,{destination="north"}).success)
+    assert(routes.route(actor,{booking=booking,destination="north"}).success)
 end
 local function approve()
     ticket(ok({status="approved",token="once"}))
@@ -180,12 +182,36 @@ selected="pilot"
 depart() whitelist(ok(true)) ticket(ok({status="approved",token="once"}))
 advance(15000)
 assert(not handlers.board(begin).success)
-depart() whitelist(ok(true)) routes.cancel(actor,{})
+depart() whitelist(ok(true)) routes.cancel(actor,{booking=booking})
 ticket(ok({status="approved",token="stale"}))
 assert(not handlers.board(begin).success)
 depart() whitelist(ok(true)) ticket(ok({status="queued",position=2}))
 disconnect("alice",false)
 assert(not next(deadlines))
+assert(handlers.flight(begin).success)
+local previous=booking
+handlers.flight({phase="cancel",player="alice"})
+assert(handlers.flight(begin).success and previous~=booking)
+assert(not routes.route(actor,{booking=previous,destination="north"}).success)
+assert(not routes.cancel(actor,{booking=previous}).success)
+assert(routes.route(actor,{booking=booking,destination="coast"}).success)
+assert(routes.cancel(actor,{booking=booking}).success)
+do
+    local receive, choose, sent
+    run(examples.."airport/client/main.lua",{
+        Network={On=function(topic,_,cb) if topic=="depart" then receive=cb end return ok() end,
+                 Send=function(_,p) sent=p return ok() end},
+        UI={Select=function(_,_,cb) choose=cb return ok() end},
+        Commands={Register=function() return ok() end}
+    })
+    receive({}, {booking=1})
+    local stale=choose
+    receive({}, {booking=2})
+    stale(ok(1))
+    assert(not sent)
+    choose(ok(2))
+    assert(sent.booking==2 and sent.destination=="coast")
+end
 -- A restarted hunt retires old handles. Neither old ticks nor collected tokens score twice.
 do
     local start, stop, collect, interval

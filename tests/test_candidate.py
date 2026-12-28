@@ -159,3 +159,21 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(manifest('shop/package.toml')['dependencies'],{'demo.catalog':'^1.0.0'})
         for package in ('catalog','shop'):
             self.assertEqual(manifest(package+'/package.toml')['package']['version'],'1.0.0')
+
+    def test_nested_array_types(self):
+        schema={'version':1,'rules':{'a':{'kind':'object','visibility':'public'}}}
+        for mixed in ([1,False],['a',{}],[[{'deep':[1,'bad']}]],[[1,2.5]]):
+            with self.assertRaises(SystemExit):
+                policy.snapshot(schema,{'defaults':{'version':1,'values':{'a':{'items':mixed}}}},'client')
+        policy.portable({'nested':[[1,2],['a','b']]})
+
+    def test_exact_adapter_response(self):
+        case=c.read(BASE/'conformance/scenarios.json')[0]
+        actual=dict(case['expect'],id=case['id'],steps=['passed'])
+        for value in (False,0.0,-1,'0',None):
+            with self.assertRaises(SystemExit):
+                scenarios.check_result(case,dict(actual,cleanup=dict(actual['cleanup'],jobs=value)))
+        for bad in (None,[],dict(actual,extra=0),dict(actual,events=[{'log':1,'message':'hello'}]),
+                    dict(actual,mutations=[]),dict(actual,cleanup={'jobs':0})):
+            with self.assertRaises(SystemExit):
+                scenarios.check_result(case,bad)

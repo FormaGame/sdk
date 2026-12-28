@@ -15,3 +15,9 @@ Use the path relative to the workspace root or a local absolute path such as C:/
 The [isolated v1 proposal](proposals/v1/README.md) contains unverified designs, examples and implementation handoffs. SDK installation and linking still select 0.1.0. Do not add the proposal library to an existing linked project.
 
 [Creator onboarding](guides/README.md) · [0.2.0 candidate](candidates/0.2.0/README.md) · [migration](guides/migration.md)
+
+## Installing a release
+
+The intended command is `forma sdk install`. Automatic discovery requires a CLI with the signed SDK installer and a published compatible release. Until then use the explicit local path above. Stable remains 0.1.0. Prereleases require explicit selection. End users of the online installer will need only the CLI.
+
+See the [distribution contract](distribution/README.md) and [release maintainer guide](distribution/maintainers.md).

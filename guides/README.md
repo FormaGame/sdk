@@ -32,3 +32,7 @@ From playground run `forma install --offline`, then `forma tree` and `forma inst
 - [Migration, conventions and troubleshooting](migration.md) and [ownership and security](ownership.md).
 - Candidate [shop command](../candidates/0.2.0/examples/shop/client/main.lua) reads configuration, checks permissions, calls another package, emits an event and schedules expiry. [Provider](../candidates/0.2.0/examples/catalog/client/main.lua) shows the other side.
 - Future [publication](../proposals/v1/specs/expansion.md), [seat interaction](../proposals/v1/examples/13-seating.lua), [interfaces](../proposals/v1/bridge/examples/README.md) and [saving values](../proposals/v1/examples/storage.lua) require their respective modules.
+
+## Upcoming automatic installation
+
+Once the corresponding CLI and a compatible signed release are available, use `forma sdk install` then `forma sdk link` in your project. Until then keep using the local path workflow above. Candidate selection will require explicit opt-in. See [distribution](../distribution/README.md).

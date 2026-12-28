@@ -6,6 +6,7 @@ end
 local gate, boarding = anchor("airport.departure"), anchor("airport.boarding")
 anchor("airport.arrival")
 local trips, desk, board = {}
+local sequence = 0
 local ok = {success=true,code="ok",message=""}
 local function refuse(message)
     return {success=false,code="conflict",message=message}
@@ -56,9 +57,10 @@ desk=Forma.Interactions.Register(assert(gate.entity),"flight",3,function(ctx)
     local id=ctx.player
     if ctx.phase=="begin" then
         if trips[id] then return refuse("Booking exists") end
-        local sent=Forma.Network.SendTo(id,"depart",{open=true})
+        sequence=sequence+1
+        local sent=Forma.Network.SendTo(id,"depart",{open=true,booking=sequence})
         if not sent.success then return sent end
-        trips[id]={selection=true}
+        trips[id]={selection=true,booking=sequence}
     elseif ctx.phase=="cancel" and trips[id] and trips[id].selection then
         trips[id]=nil
     end
@@ -66,10 +68,10 @@ desk=Forma.Interactions.Register(assert(gate.entity),"flight",3,function(ctx)
 end)
 assert(desk.success)
 
-assert(Forma.Network.On("route",{fields={destination="string"}},function(ctx,p)
+assert(Forma.Network.On("route",{fields={destination="string",booking="integer"}},function(ctx,p)
     local id=ctx.sender
     local t=trips[id]
-    if not t or not t.selection then return refuse("No open desk") end
+    if not t or t.booking~=p.booking or not t.selection then return refuse("No open desk") end
     if p.destination~="north" and p.destination~="coast" then drop(id,t,"Cancelled") return ok end
     t.character=character(id)
     if not t.character then drop(id,t,"Select a character") return ok end
@@ -113,9 +115,9 @@ board=Forma.Interactions.Register(assert(boarding.entity),"board",3,function(ctx
     return ok
 end)
 assert(board.success)
-assert(Forma.Network.On("cancel",{fields={}},function(ctx)
+assert(Forma.Network.On("cancel",{fields={booking="integer"}},function(ctx,p)
     local t=trips[ctx.sender]
-    if not t or t.moving then return refuse("Cannot cancel") end
+    if not t or t.booking~=p.booking or t.moving then return refuse("Cannot cancel") end
     drop(ctx.sender,t,"Cancelled")
     return ok
 end).success)

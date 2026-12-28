@@ -5,14 +5,28 @@ import subprocess
 from pathlib import Path
 
 import candidate
-from contract import read, require
+from contract import read, require, unique
+
+
+def compare(expected, actual, path):
+    require(type(actual) is type(expected), path + ' type mismatch')
+    if isinstance(expected, dict):
+        require(expected.keys() == actual.keys(), path + ' fields')
+        for key, value in expected.items():
+            compare(value, actual[key], path + '.' + key)
+    elif isinstance(expected, list):
+        require(len(expected) == len(actual), path + ' length')
+        for index, value in enumerate(expected):
+            compare(value, actual[index], f'{path}[{index}]')
+    else:
+        require(expected == actual, path + ' value')
 
 
 def check_result(case, actual):
-    require(actual.get('id') == case['id'], 'Case ID mismatch')
-    require(actual.get('steps') == ['passed']*len(case['operations']), 'Missing or failed step')
-    for field in ('events','mutations','cleanup'):
-        require(case['expect'][field] == actual.get(field), case['id']+' '+field)
+    expected = dict(case['expect'], id=case['id'], steps=['passed'] * len(case['operations']))
+    compare(expected, actual, case['id'])
+    for count in actual['cleanup'].values():
+        require(type(count) is int and count >= 0, 'Invalid cleanup count')
 
 
 if __name__ == '__main__':
@@ -30,7 +44,7 @@ if __name__ == '__main__':
         try:
             proc=subprocess.run([args.adapter],input=json.dumps(case).encode(),stdout=subprocess.PIPE,
                                 check=True,timeout=args.timeout)
-            check_result(case,json.loads(proc.stdout))
+            check_result(case,json.loads(proc.stdout, object_pairs_hook=unique))
             print(case['id'],'adapter assertions passed')
         except (SystemExit,subprocess.SubprocessError,ValueError) as error:
             print(case['id'],error)

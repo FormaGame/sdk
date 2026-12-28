@@ -1,0 +1,53 @@
+name: SDK release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Version tag to simulate (no publication)
+        required: true
+        default: v0.1.0
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: sdk-release-${{ github.event_name }}-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    uses: ./.github/workflows/check.yml
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate release and reproduce all assets using the fixture key
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: python3 scripts/package.py --tag "$TAG" --check
+      - run: python3 scripts/package.py --channel development --check
+      - run: python3 scripts/release_fixtures.py
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.repository == 'FormaGame/sdk' && !github.event.deleted
+    needs: [validate, package]
+    runs-on: ubuntu-24.04
+    environment: sdk-release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Rebuild from tagged source and verify production signatures
+        env:
+          SDK_SIGNING_KEY: ${{ secrets.SDK_SIGNING_KEY }}
+          SDK_SIGNING_PUBLIC_KEY: ${{ vars.SDK_SIGNING_PUBLIC_KEY }}
+        run: python3 scripts/package.py --tag "$GITHUB_REF_NAME" --check --production
+      - name: Verify, resume draft and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SDK_SIGNING_PUBLIC_KEY: ${{ vars.SDK_SIGNING_PUBLIC_KEY }}
+        run: python3 scripts/publish.py

@@ -71,6 +71,7 @@ def portable(value):
             entries += len(v)
             require(depth<=16 and entries<=1024, 'Container limit')
             if isinstance(v, list):
+                require(len({kind(x) for x in v}) <= 1, 'Mixed array element kinds')
                 return 5+sum(size(x,depth+1) for x in v)
             return 5+sum(size(k,depth+1)+size(x,depth+1) for k,x in v.items())
         if type(v) is str:
