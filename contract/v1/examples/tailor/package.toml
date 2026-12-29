@@ -1,0 +1,11 @@
+schema = 1
+[package]
+id = "demo.tailor"
+name = "Tailor"
+type = "resource"
+version = "1.0.0"
+runtime = "^1.0.0"
+capabilities = ["character.read", "clothing.edit", "clothing.read", "entities.create", "entities.destroy", "log", "notifications.show", "player.read", "previews.create", "storage.write", "ui.create"]
+
+[scripts]
+client = ["client/main.lua"]

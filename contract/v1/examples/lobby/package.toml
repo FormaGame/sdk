@@ -1,0 +1,11 @@
+schema = 1
+[package]
+id = "demo.lobby"
+name = "Multiplayer Lobby"
+type = "resource"
+version = "1.0.0"
+runtime = "^1.0.0"
+capabilities = ["connections.admit", "game.control", "game.read", "native.observe", "network.server", "player.control", "player.read", "resources", "subscriptions.remove"]
+
+[scripts]
+server = ["server/main.lua"]

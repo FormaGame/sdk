@@ -14,7 +14,9 @@
     },
     "version": {
       "type": "string",
-      "pattern": "^(?:0|[1-9][0-9]*)[.](?:0|[1-9][0-9]*)[.](?:0|[1-9][0-9]*)(?:-(?:rc[.][1-9][0-9]*|dev[.]0))?$"
+      "enum": [
+        "1.0.0"
+      ]
     },
     "contract_version": {
       "type": "string",
@@ -23,9 +25,7 @@
     "channel": {
       "type": "string",
       "enum": [
-        "stable",
-        "candidate",
-        "development"
+        "stable"
       ]
     },
     "lua": {
@@ -57,7 +57,9 @@
       "properties": {
         "filename": {
           "type": "string",
-          "pattern": "^forma-sdk-(?:0|[1-9][0-9]*)[.](?:0|[1-9][0-9]*)[.](?:0|[1-9][0-9]*)(?:-(?:rc[.][1-9][0-9]*|dev[.]0))?[.]zip$"
+          "enum": [
+            "forma-sdk-1.0.0.zip"
+          ]
         },
         "sha256": {
           "type": "string",
@@ -91,7 +93,10 @@
         },
         "tag": {
           "type": "string",
-          "pattern": "^(?:v(?:0|[1-9][0-9]*)[.](?:0|[1-9][0-9]*)[.](?:0|[1-9][0-9]*)(?:-rc[.][1-9][0-9]*)?)?$"
+          "enum": [
+            "",
+            "v1.0.0"
+          ]
         }
       },
       "required": [

@@ -1,0 +1,11 @@
+schema = 1
+[package]
+id = "demo.npc-traffic"
+name = "NPC Traffic and Pedestrians"
+type = "resource"
+version = "1.0.0"
+runtime = "^1.0.0"
+capabilities = ["ai.control", "navigation.read", "resources", "subscriptions.remove"]
+
+[scripts]
+server = ["server/main.lua"]

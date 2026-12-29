@@ -1,0 +1,747 @@
+{
+  "namespaces": {
+    "Voice": [
+      {
+        "name": "SetProximity",
+        "capability": "voice.control",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "metres",
+            "type": "number",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "invalid_arguments"
+        ],
+        "description": "Set an instance distance cap from zero to 100 metres. Zero disables proximity transmission.",
+        "example": "Forma.Voice.SetProximity(15)",
+        "milestone": "1.0.0",
+        "feature": "voice",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "SetChannel",
+        "capability": "voice.control",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "channel",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "disconnected"
+        ],
+        "description": "Move the participant to one authorized instance channel. Preserve mute, block and consent settings.",
+        "example": "Forma.Voice.SetChannel(id,\"team.blue\")",
+        "milestone": "1.0.0",
+        "feature": "voice",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Activity",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaChannelState",
+        "errors": [
+          "blocked"
+        ],
+        "capability": "voice.activity",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "voice",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Return consent-filtered activity for one audible peer in a shared channel without exposing samples.",
+        "example": "local result = Forma.Voice.Activity(peer)"
+      },
+      {
+        "name": "Effect",
+        "parameters": [
+          {
+            "name": "channel",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "preset",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "blocked",
+          "incompatible"
+        ],
+        "capability": "voice.effects",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "voice",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Apply an approved local receive filter to an opted-in channel after mute checks. Never expose raw audio.",
+        "example": "local result = Forma.Voice.Effect(\"squad\",\"demo.radio\")",
+        "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
+      },
+      {
+        "name": "CreateChannel",
+        "parameters": [
+          {
+            "name": "config",
+            "type": "FormaVoiceChannelConfig",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "duplicate_registration"
+        ],
+        "capability": "voice.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "voice",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Create a server-managed radio, call, or team voice channel.",
+        "example": "local r = Forma.Voice.CreateChannel(radioCfg)"
+      },
+      {
+        "name": "DestroyChannel",
+        "parameters": [
+          {
+            "name": "channel",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "voice.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "voice",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Destroy a server-managed voice channel and disconnect its members.",
+        "example": "local r = Forma.Voice.DestroyChannel(\"dispatch.1\")"
+      },
+      {
+        "name": "GetMembers",
+        "parameters": [
+          {
+            "name": "channel",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaPlayerId[]",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "voice.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "voice",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "List players currently assigned to a voice channel.",
+        "example": "local r = Forma.Voice.GetMembers(\"dispatch.1\")"
+      },
+      {
+        "name": "SetMuted",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "muted",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "voice.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "voice",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Apply or lift an authoritative server voice mute without overriding a user's local self-mute.",
+        "example": "local r = Forma.Voice.SetMuted(playerId, true)"
+      },
+      {
+        "name": "SetDeafened",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "deafened",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "voice.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "voice",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Apply or lift an authoritative server deafen state for a player.",
+        "example": "local r = Forma.Voice.SetDeafened(playerId, false)"
+      },
+      {
+        "name": "GetState",
+        "parameters": [],
+        "returns": "FormaVoiceState",
+        "errors": [],
+        "capability": "voice.activity",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "voice",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Inspect local push-to-talk, mute, deafen, proximity range, and OS microphone consent state without exposing audio samples.",
+        "example": "local r = Forma.Voice.GetState()"
+      }
+    ],
+    "Identity": [
+      {
+        "name": "Resolve",
+        "capability": "identity.read",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          }
+        ],
+        "returns": "string",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Resolve a connected participant to a publisher-scoped opaque account ID without personal profile data.",
+        "example": "local account = Forma.Identity.Resolve(id)",
+        "milestone": "1.0.0",
+        "feature": "identity",
+        "status": "public",
+        "nativeStatus": "pending"
+      }
+    ],
+    "Connections": [
+      {
+        "name": "IsAllowed",
+        "capability": "connections.admit",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "destination",
+            "type": "FormaDestination",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "timeout"
+        ],
+        "description": "Ask destination policy for a whitelist decision. Return boolean and fail closed when unavailable.",
+        "example": "Forma.Connections.IsAllowed(id,\"north\",function(r) if r.data then Forma.Log.Info(\"Allowed\") end end)",
+        "milestone": "1.0.0",
+        "feature": "admission",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "boolean"
+      },
+      {
+        "name": "Request",
+        "capability": "connections.admit",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "destination",
+            "type": "FormaDestination",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "timeout"
+        ],
+        "description": "Poll or create an admission ticket for this session and destination. Queued tickets include a positive position, approvals a single-use token and denials neither.",
+        "example": "Forma.Connections.Request(id,\"north\",function(r) if r.success then Forma.Log.Info(r.data.status) end end)",
+        "milestone": "1.0.0",
+        "feature": "admission",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "FormaTicket"
+      },
+      {
+        "name": "Decide",
+        "capability": "connections.admit",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "allow",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "conflict"
+        ],
+        "description": "Resolve a pending inbound admission once subject to mandatory host policy and capacity.",
+        "example": "Forma.Connections.Decide(request,false)",
+        "milestone": "1.0.0",
+        "feature": "admission",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "OnRequest",
+        "capability": "connections.admit",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "callback",
+            "type": "FormaMessageCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [],
+        "description": "Deliver an authenticated inbound admission request with requestId, candidate sender and destination payload. Use Decide before deadline.",
+        "example": "local sub = Forma.Connections.OnRequest(function(ctx,p) return Forma.Connections.Decide(ctx.requestId,false) end)",
+        "milestone": "1.0.0",
+        "feature": "admission",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Defer",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "message",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found",
+          "conflict"
+        ],
+        "capability": "connections.admit",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "admission",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Defer an incoming connection request while performing asynchronous whitelist or queue checks.",
+        "example": "local r = Forma.Connections.Defer(reqId, \"Checking whitelist...\")"
+      },
+      {
+        "name": "SetProgress",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "message",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "fraction",
+            "type": "number",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "connections.admit",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "admission",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Update the user-visible connection progress message and normalized fraction for a deferred request.",
+        "example": "local r = Forma.Connections.SetProgress(reqId, \"Loading character\", 0.5)"
+      },
+      {
+        "name": "GetQueue",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaQueueStatus",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "connections.admit",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "admission",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Inspect a queued player's position, total queue length, and estimated wait time.",
+        "example": "local r = Forma.Connections.GetQueue(playerId)"
+      },
+      {
+        "name": "SetWhitelist",
+        "parameters": [
+          {
+            "name": "enabled",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "connections.admit",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "admission",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Enable or disable strict operator whitelist enforcement during admission.",
+        "example": "local r = Forma.Connections.SetWhitelist(true)"
+      }
+    ],
+    "Travel": [
+      {
+        "name": "Transfer",
+        "capability": "travel.transfer",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "character",
+            "type": "FormaCharacterId",
+            "optional": false
+          },
+          {
+            "name": "token",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "arrival",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "timeout",
+          "conflict",
+          "blocked",
+          "disconnected"
+        ],
+        "description": "Redeem a bound ticket and transfer the active character to a destination semantic anchor. Release source authority only on durable commit.",
+        "example": "Forma.Travel.Transfer(id,character,token,\"airport.arrival\",function(r) Forma.Log.Info(r.code) end)",
+        "milestone": "1.0.0",
+        "feature": "travel",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "nil"
+      },
+      {
+        "name": "Resolve",
+        "parameters": [
+          {
+            "name": "destination",
+            "type": "FormaDestination",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "not_found",
+          "blocked"
+        ],
+        "capability": "travel.transfer",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "travel",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Resolve a registry destination into a public map and compatibility revision. Keep endpoints and admission secrets server-side.",
+        "example": "local result = Forma.Travel.Resolve(\"hub.north\", function(r) if not r.success then return end end)",
+        "completion": "FormaRouteInfo"
+      },
+      {
+        "name": "GetNetworkInfo",
+        "parameters": [],
+        "returns": "FormaNetworkIdentity",
+        "errors": [],
+        "capability": "travel.transfer",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "travel",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Read operator network identity, current server identity, region, and connected server count.",
+        "example": "local r = Forma.Travel.GetNetworkInfo()"
+      },
+      {
+        "name": "ListDestinations",
+        "parameters": [
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [],
+        "capability": "travel.transfer",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "travel",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Discover connected operator network destinations with live capacity, queue depth, and availability.",
+        "example": "local r = Forma.Travel.ListDestinations(onDests)",
+        "completion": "FormaDestinationInfo[]"
+      },
+      {
+        "name": "Cancel",
+        "parameters": [
+          {
+            "name": "transferId",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found",
+          "already_committed"
+        ],
+        "capability": "travel.transfer",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "travel",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Cancel a pending cross-server transfer before its commit point and release the reservation.",
+        "example": "local r = Forma.Travel.Cancel(\"xfer-9001\")"
+      },
+      {
+        "name": "GetStatus",
+        "parameters": [
+          {
+            "name": "transferId",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTransferStatus",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "travel.transfer",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "travel",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Inspect transfer state, destination, arrival anchor, and lease expiry timestamp.",
+        "example": "local r = Forma.Travel.GetStatus(\"xfer-9001\")"
+      },
+      {
+        "name": "RecoverTransfer",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "travel.transfer",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "travel",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Reconcile a failed or reconnecting cross-server transfer and restore single-writer character ownership.",
+        "example": "local r = Forma.Travel.RecoverTransfer(playerId, onRecovered)",
+        "completion": "FormaTransferStatus"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+schema = 1
+[package]
+id = "demo.arena"
+name = "Arena"
+type = "resource"
+version = "1.0.0"
+runtime = "^1.0.0"
+capabilities = ["damage.apply", "damage.read", "entities.read", "health.control", "health.read", "hooks.before", "log", "native.observe", "state.read", "state.write", "ui.create"]
+
+[scripts]
+server = ["server/main.lua"]
+client = ["client/main.lua"]

@@ -1,4 +1,4 @@
-"""Validation and proposal compilation. All paths are relative to the checkout."""
+"""Validation and contract compilation. All paths are relative to the checkout."""
 from pathlib import Path
 import hashlib
 import json
@@ -176,15 +176,9 @@ def signature(f, known):
 
 
 def baseline(root, api):
-    known = validate_types(api)
-    for ns, functions in api["namespaces"].items():
-        identifier(ns, True)
-        distinct([f["name"] for f in functions])
-        for f in functions:
-            signature(f, known)
-    digest = hashlib.sha256(json.dumps(api).encode()).hexdigest()
-    require(digest == (root / "compatibility/0.1.0.sha256").read_text().strip(),
-            "Frozen 0.1.0 contract changed")
+    validate_types(api)
+    require(api == read(root / "contract/v1/foundation.json"), "Foundation input drift")
+    require(api["version"] == "1.0.0", "Wrong contract version")
 
 
 def version(value):
@@ -232,7 +226,7 @@ def feature_closure(features, dependencies, name, path=()):
 
 def compile_api(base, api):
     schema = read(base / "module.schema.json")["oneOf"]
-    api.update(version="1.0.0", status="proposal", environments=ROLES["local"])
+    api.update(version="1.0.0", status="public", environments=ROLES["local"])
     api["enums"]["FormaEnvironment"].append("server")
     api["types"]["FormaCommandDefinition"].update({"aliases?":"string[]","category?":"string","permission?":"string"})
     api["types"]["FormaArgument"].update({"description?":"string","required?":"boolean","min?":"number","max?":"number"})
@@ -268,7 +262,7 @@ def compile_api(base, api):
                     {"example", "errors", "behaviour", "nativeStatus", "evidence", "mismatch"}, key + " legacy metadata")
             for name, value in metadata.items():
                 shape(value, fields[name], key + "." + name)
-            f.update(metadata, milestone="0.1.0", status="stable",
+            f.update(metadata, milestone="1.0.0", status="public",
                      environments=ROLES["local"], authority="local", feature="core")
             catalog[key] = f
     require(inherited == set(examples), "Unexpected legacy metadata")
@@ -307,13 +301,14 @@ def compile_api(base, api):
     api["registry"] = creator.compile_registry(base, api, catalog)
     require(api["enums"]["FormaRole"] == ROLES["local"], "Role enum drift")
     known = validate_types(api)
+    foundation = set(read(Path(__file__).resolve().parents[1]/"fixtures/working.json"))
     for key, f in catalog.items():
         signature(f, known)
         f["namespace"], _ = key.split(".")
         f["qualifiedName"] = "Forma." + key
         require(f["qualifiedName"] + "(" in f["example"], key + " example")
         require(f["capability"] in caps and f["environments"] == ROLES[f["authority"]], key)
-        require(re.fullmatch(r"0\.(?:[1-9]|1[0-2])\.0|1\.0\.0", f["milestone"]), key)
+        require(f["milestone"] == "1.0.0" and f["status"] == "public", key)
         require(f["feature"] in api["features"], "Unknown feature " + f["feature"])
         distinct(f["errors"])
         require(all(re.fullmatch("[a-z][a-z0-9_]*", code) for code in f["errors"]), key + " error code")
@@ -322,7 +317,7 @@ def compile_api(base, api):
         f.setdefault("related", [k for k in catalog if k != key and k.split(".")[0] == f["namespace"]][:3])
         require(set(f["related"]) <= catalog.keys(), key + " links")
         f["minimumRuntime"] = {
-            role: max(f["milestone"], "0.7.0" if role == "server" else "0.1.0", key=version)
+            role: api["version"]
             for role in f["environments"]
         }
         f["requiredFeatures"] = {role: sorted({"core"} | set(modules[f["feature"]]) |
@@ -342,7 +337,6 @@ def compile_api(base, api):
             f["overloads"]=["fun(name: string, arguments: table<string,FormaValue>): FormaResult"]
             f["parameters"][-1]["default"] = []
         if key not in inherited:
-            require(f["milestone"] != "0.1.0", "Frozen milestone " + key)
             data = f["returns"]
             errors = set(COMMON + f["errors"])
             require(("completion" in f) == (data == "FormaTaskHandle"), key + " completion")
@@ -395,11 +389,11 @@ def compile_api(base, api):
             f["cleanup"] = "restore previous presentation or movement state on release or stop"
         if key in ("Character.Save","Character.Create","Character.Delete","Clothing.DeleteOutfit","Clothing.SaveOutfit","Files.Delete"):
             f["cleanup"] += ", retain durable commits"
-        if f["name"].startswith(("Get","Has","Is","List")) and "completion" not in f and f["milestone"] not in ("0.1.0","0.2.0"):
+        if f["name"].startswith(("Get","Has","Is","List")) and "completion" not in f and key not in foundation:
             f["cleanup"] = "discard detached snapshot, expire any borrowed token with its owner generation"
-    # Reject unbounded generic table configs on new proposal functions (post-0.2.0)
+    # Preserve the working foundation contracts.
     for key, f in catalog.items():
-        if f["milestone"] not in ("0.1.0", "0.2.0") and f["name"] in ("Configure", "SetVisuals", "SetRenderProperties", "SetMaterial", "SetFeature", "Apply", "SetSystems", "SetEquipment"):
+        if f["name"] in ("Configure", "SetVisuals", "SetRenderProperties", "SetMaterial", "SetFeature", "Apply", "SetSystems", "SetEquipment"):
             for p in f["parameters"]:
                 require(p["type"] != "table" and not p["type"].startswith("table<"),
                         f"Unbounded generic config parameter {p['name']} in {key}")
@@ -413,8 +407,8 @@ def compile_api(base, api):
 
 
 def render(api):
-    lua = ["---@meta", "-- Proposal only. Never execute.", ""]
-    doc = ["# Proposed Forma 1.0.0", "", "All availability is a target. See [rules](../specs/runtime.md) and [first milestone](../handoffs/windows-runtime-v0.2.md).", "", "## Values", ""]
+    lua = ["---@meta", "-- Editor declarations. Never execute.", ""]
+    doc = ["# Forma 1.0.0", "", "See [rules](../specs/runtime.md) and [integration](../handoffs/framework.md).", "", "## Values", ""]
     doc.extend(["### Error codes", "", "Handlers may also return documented business failures. Match codes, never translated messages.", ""])
     doc.extend(f"- `{key}` — {meaning}" for key, meaning in api["errors"].items())
     doc.append("")
@@ -507,7 +501,7 @@ def report(api, catalog, examples, cases, properties=None, req_summary=None):
     info["roleMatrixSlots"] = len(catalog) * len(ROLES["local"])
     info["roleSupportedCombinations"] = sum(len(f["environments"]) for f in catalog.values())
     info["roleUnsupportedCombinations"] = info["roleMatrixSlots"] - info["roleSupportedCombinations"]
-    info["baselineSourceBindings"] = len(read(Path(__file__).resolve().parents[1] / "compatibility/native-inventory.json")["bindings"])
+    info["workingFoundationCalls"] = 34
     info["existingBindings"] = sum(f["nativeStatus"] in ("implemented", "verified", "partially_supported") for f in catalog.values())
     info["missingEvidence"] = sum(not f.get("evidence") for f in catalog.values())
     info["mismatchCount"] = sum("mismatch" in f for f in catalog.values())
@@ -515,7 +509,7 @@ def report(api, catalog, examples, cases, properties=None, req_summary=None):
     info["missingBindings"] = info["nativeStatus"]["unavailable"] if not info["nativeStatus"]["pending"] else None
     info["confirmedUnavailable"] = info["nativeStatus"]["unavailable"]
     info["mismatches"] = {k: f["mismatch"] for k, f in catalog.items() if "mismatch" in f}
-    lines = ["# Proposal coverage", "", "This matrix concerns target roles. For the reviewed 0.1 bindings see [native evidence](../../../specs/native-compatibility.md). Pending means unknown. Missing binding count is null until inventory is complete. Fixture IDs denote planned tests only. See [decisions](../DECISIONS.md).", ""]
+    lines = ["# Forma 1.0.0 coverage", "", "Roles are contract targets. See [support evidence](../handoffs/framework.md).", ""]
     lines.extend(f"- {key} `{json.dumps(value, sort_keys=True)}`" for key, value in info.items())
     lines += ["", "API | Target | Grant | Roles | Design | Native | Docs | Test",
               "---|---|---|---|---|---|---|---"]
@@ -554,8 +548,8 @@ def build(base, current):
             require(key in references(f["example"], catalog), key + " missing direct example")
     cases = read(base / "conformance/cases.json")
     distinct([c["id"] for c in cases])
-    require({k for k, f in catalog.items() if f["milestone"] == "0.2.0"} <= {c["api"] for c in cases},
-            "Every 0.2.0 contract needs an acceptance case")
+    require({k for k, f in catalog.items() } <= {c["api"] for c in cases},
+            "Every contract needs an acceptance case")
     targets = {e['id']:e for group in api['registry'].values() for e in group.values()}
     for case in cases:
         require(case.get("api") in catalog, case)
@@ -603,7 +597,7 @@ def build(base, current):
     grants.append("")
     result_files = {**extra, "docs.json":dump(docs), "examples.json": dump(inventory), "capabilities.md": "\n".join(grants), "forma.d.ts": bridge, "api.json": dump(api), "lua/forma.lua": lua, "reference.md": doc,
             "coverage.md": md, "coverage.json": dump(data),
-            "compatibility.json": dump(dict(target=api["version"], status="proposal", lua="5.4", manifest=1,
+            "compatibility.json": dump(dict(target=api["version"], status="public", lua="5.4", manifest=1,
                 features=api["features"], requirements={k: {n: f[n] for n in ("runtime", "runtimeByEnvironment", "minimumRuntime", "feature", "requiredFeatures", "authority", "capability", "environments", "nativeStatus", "status")}
                                                         for k, f in catalog.items()}))}
     if props_by_id:
@@ -613,18 +607,21 @@ def build(base, current):
         result_files["requirements.json"] = req_json
         result_files["requirements.md"] = req_md
     result_files.update(req_mod.traceability(base, api, catalog, props_by_id, inventory, result_files))
+    from framework import parity, reconcile
+    result_files["ids.json"]=dump(parity(base, api, props_by_id))
+    result_files["reconciliation.json"]=dump(reconcile(base, catalog))
     return result_files
 
 
 def generate(root, api, check, compiler):
-    base = root / "proposals/v1"
+    base = root / "contract/v1"
     files = build(base, api)
     outputs(base, files, check)
     syntax(base, compiler)
     if compiler:
         for f in (f for group in api["namespaces"].values() for f in group):
             subprocess.run([compiler, "-p", "-"], input=f["example"].encode(), check=True)
-    print("Forma proposal consistent")
+    print("Forma framework consistent")
 
 
 def example_inventory(directory, catalog, files, registry=None):
@@ -679,25 +676,8 @@ def example_inventory(directory, catalog, files, registry=None):
 
 
 def check_handoff(base, api, catalog):
-    """Prevent the standalone Windows instructions drifting from compiled signatures."""
-    handoff = (base / "handoffs/windows-runtime-v0.2.md").read_text(encoding="utf8")
-    block = handoff.split("```text\n", 1)[-1].split("```", 1)[0]
-    actual = [line.replace(" ", "") for line in block.splitlines() if line.strip()]
-    expected = []
-    for f in catalog.values():
-        if f["milestone"] != "0.2.0":
-            continue
-        args = []
-        for param in f["parameters"]:
-            kind = api["callbacks"].get(param["type"], param["type"])
-            args.append(param["name"] + ("?" if param["optional"] else "") + ":" + kind)
-        result = "R"
-        if f["returns"] != "FormaResult":
-            result += "<" + api["types"][f["returns"]]["data?"] + ">"
-        sig = f["qualifiedName"] + "(" + ",".join(args) + ")->" + result
-        expected.append(sig.replace("FormaPayload", "P").replace(" ", ""))
-    distinct(actual)
-    require(set(actual) == set(expected), "Windows handoff signature drift " + str(set(expected) ^ set(actual)))
+    from framework import reconcile
+    reconcile(base, catalog)
 
 
 def outputs(base, files, check):
@@ -724,7 +704,7 @@ def documentation(api, catalog):
         add('namespace',ns,functions=['function/'+f['qualifiedName'] for f in functions])
     for f in catalog.values():
         add('function',f['qualifiedName'],contract=f,deprecated=f.get('deprecated'),
-            migration='guides/migration.md' if f['since'] in ('0.1.0','0.2.0') else None,
+            migration="handoffs/migration.md",
             related=['function/Forma.'+k for k in f['related']])
     for group in ('types','aliases','enums','handles','callbacks'):
         for name in api[group]:

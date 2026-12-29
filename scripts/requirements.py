@@ -172,7 +172,7 @@ def compile_properties(base, api, catalog, cases):
                 f"`{p['positiveTest']}`, `{p['negativeTest']}`",
             ]))
         lines.append("")
-    payload = dict(schema=1, target=api["version"], status="proposal", count=len(props),
+    payload = dict(schema=1, target=api["version"], status="public", count=len(props),
                    groups={g: len(v) for g, v in sorted(by_group.items())}, properties=props)
     return by_id, "\n".join(lines) + "\n", dump(payload)
 
@@ -354,7 +354,7 @@ def compile_requirements(base, api, catalog, cases, properties_by_id):
             r["remainingLimitations"].replace("|", "/"),
         ]))
 
-    out_json = dump(dict(schema=1, target=api["version"], status="proposal", summary=summary, requirements=reqs))
+    out_json = dump(dict(schema=1, target=api["version"], status="public", summary=summary, requirements=reqs))
     return summary, "\n".join(lines) + "\n", out_json
 
 
@@ -384,8 +384,8 @@ def check_backlog(base, catalog, properties):
     require(sorted(operations)==sorted(catalog) and sorted(fields)==sorted(properties), "Backlog coverage drift")
     require(backlog["totalApis"]==len(operations) and backlog["totalProperties"]==len(fields)
             and backlog["totalWorkPackages"]==len(seen), "Backlog totals")
-    require(set(packages[0]["apis"])=={k for k,f in catalog.items() if f["milestone"] in ("0.1.0","0.2.0")}
-            and len(packages[0]["apis"])==34, "Standalone boundary")
+    require(set(packages[0]["apis"])==set(read(Path(__file__).resolve().parents[1]/"fixtures/working.json")),
+            "Standalone foundation drift")
 
 
 def traceability(base, api, catalog, properties, examples, outputs):
@@ -409,8 +409,8 @@ def traceability(base, api, catalog, properties, examples, outputs):
     for link in links:
         rid, doc = link["id"], link["document"]
         section = int(rid.split("-")[1])
-        # Fixture checkouts copy the proposal alone. Protocols live at SDK root.
-        source = Path(__file__).resolve().parents[1] / "proposals/v1" if doc.startswith("../../protocols/") else base
+        # Fixture checkouts copy the contract alone. Protocols live at SDK root.
+        source = Path(__file__).resolve().parents[1] / "contract/v1" if doc.startswith("../../protocols/") else base
         require(doc[10:] in outputs if doc.startswith("generated/") else (source / doc).is_file(), rid+" missing "+doc)
         calls = link.get("apis", [])
         example = "generated/bindings.json" if calls else doc

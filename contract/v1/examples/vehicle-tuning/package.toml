@@ -1,0 +1,11 @@
+schema = 1
+[package]
+id = "demo.vehicle-tuning"
+name = "Realistic Vehicle Tuning"
+type = "resource"
+version = "1.0.0"
+runtime = "^1.0.0"
+capabilities = ["entities.destroy", "log", "resources", "subscriptions.remove", "vehicles.create", "vehicles.read", "vehicles.tune"]
+
+[scripts]
+client = ["client/main.lua"]

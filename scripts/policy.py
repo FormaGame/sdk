@@ -1,9 +1,9 @@
-"""Operator document checks for the isolated standalone candidate."""
+"""Operator document checks for the Forma framework."""
 import re
 from pathlib import Path
 from contract import read, require, distinct
 
-BASE = Path(__file__).resolve().parents[1] / 'candidates/0.2.0'
+BASE = Path(__file__).resolve().parents[1] / 'schemas'
 WORD = r'[a-z][a-z0-9_]*'
 KEY = WORD + r'(?:\.' + WORD + r')*'
 
@@ -34,7 +34,7 @@ def shape(value, rule, path='root'):
 
 def validate(doc):
     shape(doc, read(BASE / 'security.schema.json'))
-    known=set(read(BASE.parents[1]/'proposals/v1/compatibility/capabilities.json'))
+    known=set(read(BASE.parent/'contract/v1/compatibility/capabilities.json'))
     require(set(doc['deny'])<=known,'Unknown policy capability')
     for entry in doc['resources'].values():
         for scope in [entry]+[entry.get(role,{}) for role in ('client','server','standalone')]:
@@ -45,17 +45,13 @@ def validate(doc):
 def effective(doc, resource, role, requested, available, ceiling, trusted=True):
     validate(doc)
     require(role in ('client','standalone','server'), role)
-    known = set(read(BASE.parent.parent / 'proposals/v1/compatibility/capabilities.json'))
+    known = set(read(BASE.parent / 'contract/v1/compatibility/capabilities.json'))
     require(set(requested) <= known, 'Unknown capability')
     if not trusted:
         return set()
     entry = doc['resources'].get(resource, {})
     local = entry.get(role, {})
-    if doc['profile'] == 'legacy':
-        base = {'log','commands','resources'}
-        require(set(requested) <= base, 'Unsupported legacy capability')
-    else:
-        base = set(requested) & (set(entry.get('allow', [])) | set(local.get('allow', [])))
+    base = set(requested) & (set(entry.get('allow', [])) | set(local.get('allow', [])))
     return base.intersection(available, ceiling).difference(doc['deny'], entry.get('deny', []), local.get('deny', []))
 
 

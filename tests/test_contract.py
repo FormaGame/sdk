@@ -9,13 +9,13 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "proposals/v1"
+BASE = ROOT / "contract/v1"
 sys.path.insert(0, str(ROOT / "scripts"))
 import contract as c
 
 
 def current():
-    return c.read(ROOT / "schemas/api.json")
+    return c.read(BASE / "foundation.json")
 
 
 def links(text, directory):
@@ -104,14 +104,15 @@ class ContractTests(unittest.TestCase):
     def test_stale(self):
         # Keep all writes inside this test's temporary folder.
         root = self.base / "checkout"
-        shutil.copytree(BASE, root / "proposals/v1")
-        path = root / "proposals/v1/generated/reference.md"
+        shutil.copytree(BASE, root / "contract/v1")
+        path = root / "contract/v1/generated/reference.md"
         path.write_text("stale")
         with self.assertRaisesRegex(SystemExit,"Regenerate"):
             c.generate(root, current(), True, None)
 
     def test_links(self):
         for path in ROOT.rglob("*.md"):
+            if path.relative_to(ROOT).parts[0] in ("history","dist"): continue
             links(path.read_text(encoding="utf8"), path.parent)
         with self.assertRaises(SystemExit):
             links("[bad](absent.md)", self.base)
@@ -122,7 +123,7 @@ class ContractTests(unittest.TestCase):
             c.references("Forma.Player.Bogus()", catalog)
         for file in (ROOT / "lua/examples").glob("*.lua"):
             for key in c.references(file.read_text(), catalog):
-                self.assertEqual(catalog[key]["milestone"], "0.1.0")
+                self.assertEqual(catalog[key]["milestone"], "1.0.0")
         profiles = c.read(BASE / "examples/profiles.json")["packages"]
         import creator
         creator.specialize(api["registry"],catalog)
@@ -167,9 +168,9 @@ class ContractTests(unittest.TestCase):
 
     def test_role_availability(self):
         _, catalog = c.compile_api(BASE, current())
-        self.assertEqual(catalog["Database.Execute"]["minimumRuntime"], {"server":"0.7.0"})
-        self.assertEqual(catalog["Events.On"]["minimumRuntime"]["standalone"], "0.2.0")
-        self.assertEqual(catalog["Previews.Apply"]["minimumRuntime"]["client"], "0.8.0")
+        self.assertEqual(catalog["Database.Execute"]["minimumRuntime"], {"server":"1.0.0"})
+        self.assertEqual(catalog["Events.On"]["minimumRuntime"]["standalone"], "1.0.0")
+        self.assertEqual(catalog["Previews.Apply"]["minimumRuntime"]["client"], "1.0.0")
         self.assertEqual(catalog["Previews.Apply"]["feature"], "composition")
         self.assertEqual(catalog["Travel.Transfer"]["requiredFeatures"]["server"],
                          ["admission", "core", "identity", "network", "travel"])
@@ -178,7 +179,7 @@ class ContractTests(unittest.TestCase):
 
     def test_example_profiles(self):
         for file, before, after in (
-            ("hunt/package.toml", "^0.6.0", "^0.5.0"),
+            ("hunt/package.toml", "^1.0.0", "^0.5.0"),
             ("store/package.toml", "network.server", "network.client"),
             ("airport/client/main.lua", "Forma.UI.Select", "Forma.Bad.Select"),
             ("01-hello.lua", "Forma.Log.Info", "Forma.Identity.Resolve"),
@@ -217,11 +218,11 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(catalog["Commands.Execute"]["parameters"][-1]["default"], [])
 
     def test_handoff_drift(self):
-        path = self.base / "handoffs/windows-runtime-v0.2.md"
-        text = path.read_text(encoding="utf8")
-        path.write_text(text.replace("delayMs:integer", "delayMs:string"), encoding="utf8")
-        with self.assertRaisesRegex(SystemExit, "handoff signature"):
-            c.build(self.base, current())
+        import framework
+        _, catalog = c.compile_api(self.base,current())
+        catalog['Timers.SetTimeout']['parameters'][0]['type']='number'
+        with self.assertRaisesRegex(SystemExit, "foundation drift"):
+            framework.reconcile(self.base,catalog)
 
     def test_fixture_contract(self):
         path = self.base / "conformance/cases.json"

@@ -18,26 +18,24 @@ jobs:
       - run: ruby tests/workflows.rb
       - run: sudo apt-get update && sudo apt-get install -y lua5.4
       - run: python3 scripts/generate.py --check --luac luac5.4
-      - run: python3 scripts/generate.py --target proposal-v1 --check --luac luac5.4
-      - run: python3 scripts/inventory.py --check
       - run: python3 scripts/development.py --check
-      - run: python3 scripts/generate.py --target candidate-0.2.0 --check --luac luac5.4
       - run: python3 scripts/package.py --check
-      - run: python3 scripts/package.py --channel candidate --version 0.2.0-rc.1 --check
       - run: python3 -m unittest discover -s tests -v
-      - run: node --check proposals/v1/examples/store/ui/shop.js
+      - run: node --check contract/v1/examples/store/ui/shop.js
       - run: |
-          for file in proposals/v1/bridge/examples/ui/*.js; do node --check "$file"; done
-          node --input-type=module --check < proposals/v1/bridge/examples/vue/inventory.js
-      - run: npx --yes --package typescript@5.9.3 tsc --noEmit --strict --target es2020 --moduleResolution node --allowJs --checkJs tests/bridge.ts proposals/v1/generated/forma.d.ts proposals/v1/examples/store/ui/shop.js
+          for file in contract/v1/bridge/examples/ui/*.js; do node --check "$file"; done
+          node --input-type=module --check < contract/v1/bridge/examples/vue/inventory.js
+      - run: npx --yes --package typescript@5.9.3 tsc --noEmit --strict --target es2020 --moduleResolution node --allowJs --checkJs tests/bridge.ts contract/v1/generated/forma.d.ts contract/v1/examples/store/ui/shop.js
       - run: |
-          npx --yes --package typescript@5.9.3 tsc --strict --target es2020 --moduleResolution node proposals/v1/examples/phone-webui/ui/phone.ts
-          git diff --exit-code -- proposals/v1/examples/phone-webui/ui/phone.js
+          npx --yes --package typescript@5.9.3 tsc --strict --target es2020 --moduleResolution node contract/v1/examples/phone-webui/ui/phone.ts
+          git diff --exit-code -- contract/v1/examples/phone-webui/ui/phone.js
       - run: lua5.4 tests/expansion.lua
       - run: lua5.4 tests/examples.lua
       - run: lua5.4 tests/shop.lua
+      - run: lua5.4 tests/framework.lua
       - run: lua5.4 tests/creator.lua
       - run: python3 scripts/runtime_contract.py
+      - run: python3 scripts/acceptance.py
   portable:
     strategy:
       matrix:

@@ -1,8 +1,11 @@
 {
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "runtime": "^1.0.0",
   "lua": "5.4",
   "environments": [
-    "shared",
-    "client"
-  ]
+    "standalone",
+    "client",
+    "server"
+  ],
+  "fingerprint": "ad046f15d70cdcfa1028c1be59e0c8ca17897354c8ab6a79292c47a3414921cc"
 }

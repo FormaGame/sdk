@@ -1,0 +1,92 @@
+{
+  "version": "1.0.0",
+  "coordinates": {
+    "world": "metres, right handed, X forward Y left Z up",
+    "angles": "degrees",
+    "toEngine": "(100x,-100y,100z)",
+    "rotation": "M R M where M=diag(1,-1,1)",
+    "conversion": "once at each crossing, never twice for cooked data"
+  },
+  "rays": "Normalize directions, reject length <= 1e-6, return distance in metres",
+  "alpha": "finite [0,1] else invalid_arguments",
+  "random": "u32((u32(seed) or 0x6D2B79F5 when zero)*1664525+1013904223+2*u32(stream)), integer = nextSeed, value = integer/4294967296",
+  "curve": "Ascending times, clamp endpoints. Both outgoing and incoming slopes select cubic Hermite scaled by duration. Otherwise ease normalized time.",
+  "callbackCount": "number of Lua callbacks entered during last complete frame, including failed calls, excluding direct binding calls",
+  "exportVersion": "declaring package version when not explicitly versioned",
+  "zone": "Named registration emits zone.entered and zone.exited after the local callback for each membership edge, owner-scoped and once per player. Unnamed registration has no topic.",
+  "cleanup": [
+    "stop",
+    "error",
+    "travel",
+    "reload",
+    "revocation"
+  ],
+  "dispatchOrder": [
+    "shape",
+    "liveness",
+    "role",
+    "feature",
+    "grants",
+    "actor",
+    "ownership",
+    "budget",
+    "domain",
+    "commit"
+  ],
+  "authorization": {
+    "request": "package.capabilities",
+    "operator": "security.json",
+    "player": "permissions.json",
+    "precedence": [
+      "integrity",
+      "trust",
+      "role",
+      "availability",
+      "publisherCeiling",
+      "requested",
+      "allow",
+      "deny",
+      "playerPermission"
+    ],
+    "local": {
+      "requires": [
+        "standalone",
+        "developerMode",
+        "canonicalFolder",
+        "packageConsent"
+      ],
+      "expanded": "reapprove",
+      "disabled": "forgetAll"
+    },
+    "revocation": [
+      "closeIngress",
+      "cancelPending",
+      "releaseOwned",
+      "invalidateGeneration",
+      "revalidateBeforeRestart"
+    ]
+  },
+  "ipc2": {
+    "helloMs": 5000,
+    "consentMs": 120000,
+    "frameBytes": 65536,
+    "sequence": "independent per sender from 1",
+    "maxInFlight": 1,
+    "starts": "session.hello",
+    "admission": "session.ready",
+    "reload": [
+      "resource.inspect",
+      "resource.inspected",
+      "resource.reload",
+      "resource.reloaded"
+    ],
+    "failure": "resource.failed preserves prior active generation",
+    "terminal": [
+      "session.failure",
+      "session.denied",
+      "session.timeout",
+      "session.revoked",
+      "session.stopped"
+    ]
+  }
+}

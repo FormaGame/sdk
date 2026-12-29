@@ -1,5 +1,5 @@
 -- Example control-flow tests only. These doubles do not emulate engine security.
-local examples = "proposals/v1/examples/"
+local examples = "contract/v1/examples/"
 local log = {}
 local function ok(data) return {success=true,code="ok",message="",data=data} end
 local function info(message) table.insert(log,message) end

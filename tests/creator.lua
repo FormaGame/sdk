@@ -7,7 +7,7 @@ local function anchors(tag)
 end
 local function run(name,api)
     local env=setmetatable({Forma=api},{__index=_G})
-    assert(loadfile("proposals/v1/examples/"..name.."/main.lua","t",env))()
+    assert(loadfile("contract/v1/examples/"..name.."/main.lua","t",env))()
 end
 do
     local use,activate,draw,released,complete
@@ -257,7 +257,7 @@ do
         UI={Progress=function() return retain("bar") end,Destroy=drop}
     }
     local function loadProvider(file)
-        assert(loadfile("proposals/v1/examples/"..file,"t",setmetatable({Forma=api},{__index=_G})))()
+        assert(loadfile("contract/v1/examples/"..file,"t",setmetatable({Forma=api},{__index=_G})))()
     end
     loadProvider("29-providers.lua")
     loadProvider("27-hud.lua")

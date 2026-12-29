@@ -1,0 +1,818 @@
+[
+  {
+    "api": "Log.Info",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Log.Warn",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Log.Error",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Log.Write",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Commands.Register",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Commands.Unregister",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Commands.Execute",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Commands.Suggest",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Resources.GetCurrent",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Resources.GetState",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Resources.IsRunning",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Resources.OnStart",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Resources.OnStop",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Resources.GetDependencies",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Events.On",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Events.Once",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Events.Off",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Events.Emit",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Exports.Register",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Exports.Unregister",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Exports.Call",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Exports.Has",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Timers.SetTimeout",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Timers.SetInterval",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Timers.Clear",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Timers.IsActive",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Config.Get",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Config.Has",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Permissions.Has",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Runtime.GetInfo",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Runtime.HasCapability",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Tasks.Cancel",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Real pending tasks now available"
+  },
+  {
+    "api": "Localization.Get",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  },
+  {
+    "api": "Debug.Trace",
+    "priorRoles": [
+      "standalone"
+    ],
+    "roles": [
+      "standalone",
+      "client",
+      "server"
+    ],
+    "preserved": [
+      "authority",
+      "capability",
+      "cleanup",
+      "errors",
+      "failureMode",
+      "feature",
+      "ownership",
+      "parameters",
+      "returnArity",
+      "returns"
+    ],
+    "semantics": "Preserved"
+  }
+]

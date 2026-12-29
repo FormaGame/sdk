@@ -1,0 +1,11 @@
+schema = 1
+[package]
+id = "demo.police"
+name = "Police Interaction"
+type = "resource"
+version = "1.0.0"
+runtime = "^1.0.0"
+capabilities = ["commands", "permissions.check", "player.control", "resources", "server.admin", "voice.control"]
+
+[scripts]
+server = ["server/main.lua"]

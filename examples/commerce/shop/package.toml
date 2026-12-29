@@ -1,0 +1,12 @@
+schema = 1
+[package]
+id = "demo.shop"
+name = "Shop"
+version = "1.0.0"
+type = "resource"
+runtime = "^1.0.0"
+capabilities = ["commands", "config.read", "events.emit", "events.subscribe", "exports.call", "log", "permissions.check", "resources", "timers"]
+[scripts]
+client = ["client/main.lua"]
+[dependencies]
+"demo.catalog" = "^1.0.0"

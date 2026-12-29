@@ -1,4 +1,4 @@
-"""Static proposal gates. Native execution requires independent evidence."""
+"""Static contract gates. Native execution requires independent evidence."""
 from pathlib import Path
 import copy
 import sys
@@ -6,11 +6,11 @@ import unittest
 from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
-BASE=ROOT/'proposals/v1'
+BASE=ROOT/'contract/v1'
 sys.path.insert(0,str(ROOT/'scripts'))
 import contract
 import creator
-import candidate
+import framework
 import package
 
 
@@ -22,16 +22,11 @@ class CreatorTests(unittest.TestCase):
         cls.bindings=contract.read(BASE/'generated/bindings.json')['bindings']
 
     def test_projection(self):
-        projected,calls,deferred=candidate.project(self.api)
-        self.assertEqual(len(calls),34)
-        self.assertEqual(projected,contract.read(ROOT/'candidates/0.2.0/generated/api.json'))
-        self.assertEqual(deferred,contract.read(ROOT/'candidates/0.2.0/generated/deferred.json'))
-        self.assertEqual(calls.keys() | deferred.keys(),self.bindings.keys())
-        for channel,version,v in [('stable','0.1.2','0.1.0'),('candidate','0.2.0-rc.1','0.2.0')]:
-            archive=package.files(channel,version,v)
-            for blob in archive.values():
-                for word in (b'Forma.Hooks.',b'FormaNativeName',b'FormaComponentConfig',b'session.hello'):
-                    self.assertNotIn(word,blob)
+        calls={ns+'.'+f['name']:f for ns,fs in self.api['namespaces'].items() for f in fs}
+        self.assertEqual(len(framework.reconcile(BASE,calls)),34)
+        calls['Tasks.Cancel']['returns']='broken'
+        with self.assertRaises(SystemExit):
+            framework.reconcile(BASE,calls)
 
     def test_binding_inventory(self):
         names=set()
@@ -86,7 +81,7 @@ class CreatorTests(unittest.TestCase):
             reg=contract.read(BASE/'platform/registry.json')
             reg[section][name].update(change)
             with self.subTest(name=name),patch.object(creator,'read',side_effect=[reg,contract.read(BASE/'platform/selection.json')]),self.assertRaises(SystemExit):
-                contract.compile_api(BASE,contract.read(ROOT/'schemas/api.json'))
+                contract.compile_api(BASE,contract.read(BASE/'foundation.json'))
 
     def test_provider_selection(self):
         spec=contract.read(BASE/'platform/selection.json')

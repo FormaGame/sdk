@@ -1,7 +1,24 @@
-Edit schemas/api.json first. Coordinate breaking changes with the native team. Run `python3 scripts/generate.py` then `python3 scripts/generate.py --check --luac luac5.4`. The checks compile Lua without executing examples. Licensing remains undecided.
+# Local verification
 
-For the opt-in proposal see [authoring](proposals/v1/README.md). Use Python 3.9 or later. Run `python3 -m unittest discover -s tests` and both generator targets before review. The 0.1.0 SHA-256 snapshot covers the ordered parsed contract, ignoring formatting. Do not refresh it to accommodate a breaking change. Create a new versioned baseline only after coordinated promotion.
+Use Python 3.9+, Node, Git, Lua 5.4 and TypeScript 5.9.3. Edit the contract inputs. Regenerate with python3 scripts/consent.py, python3 scripts/development.py and python3 scripts/generate.py. Review every public delta against the parity and working fixtures. Keep execution evidence separate.
 
-Run all three generator targets and the [release checks](distribution/maintainers.md) before submission. Packaging and signing tests use Node 20+ and Git. Only dist/ is disposable release output. Keep checked-in generated SDK contracts, handoffs and public fixture key under review.
+```sh
+python3 scripts/generate.py --check --luac luac5.4
+python3 scripts/development.py --check
+python3 scripts/consent.py --check
+python3 scripts/policy.py fixtures/operator/security.json
+python3 scripts/runtime_contract.py
+python3 scripts/package.py --check
+python3 -m unittest discover -s tests
+for suite in examples creator expansion shop framework; do lua5.4 tests/$suite.lua; done
+tsc --strict --noEmit --target es2020 --moduleResolution node --allowJs --checkJs tests/bridge.ts contract/v1/generated/forma.d.ts contract/v1/examples/store/ui/shop.js contract/v1/examples/phone-webui/ui/phone.ts
+ruby tests/workflows.rb
+```
 
-Branch pushes and pull requests run Ubuntu and Windows x64 checks. Version tags use the same checks through the release workflow. Keep the [portable checks](.github/actions/portable/action.yml) shared between Windows and the separate weekly or manual [Apple Silicon workflow](.github/workflows/macos-compatibility.yml). Run `ruby tests/workflows.rb` with Ruby's standard YAML library and `actionlint .github/workflows/*.yml` when editing workflows. See [maintainer instructions](distribution/maintainers.md) for required check names and recovery.
+The local build creates dist/internal/1.0.0 using a public fixture signer. Never install that key as a trusted release key. Native observations and external CLI tests require separate executables. See the linked handoffs in README.md. Keep history outside generation and CI discovery.
+
+For isolated test extraction only, run the following after the package check. The destination must be new.
+
+```sh
+python3 scripts/package.py --verify dist/internal/1.0.0 --fixture --public-key "$(cat distribution/fixtures/public.key)" --extract dist/inspect-1.0.0
+```

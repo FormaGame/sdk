@@ -1,0 +1,1096 @@
+{
+  "Log.Info": {
+    "parameters": [
+      {
+        "name": "message",
+        "type": "string",
+        "description": "Plain text without secrets",
+        "optional": false
+      }
+    ],
+    "returns": "nil",
+    "errors": [],
+    "failureMode": "legacy_direct",
+    "returnArity": 0,
+    "capability": "log",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Append UTF-8 plain text tagged with the owning package and info severity. Ignore formatting tokens.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Log.Warn": {
+    "parameters": [
+      {
+        "name": "message",
+        "type": "string",
+        "description": "Plain text without secrets",
+        "optional": false
+      }
+    ],
+    "returns": "nil",
+    "errors": [],
+    "failureMode": "legacy_direct",
+    "returnArity": 0,
+    "capability": "log",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Append plain text at warning severity without changing resource state. Never interpolate the message.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Log.Error": {
+    "parameters": [
+      {
+        "name": "message",
+        "type": "string",
+        "description": "Plain text without secrets",
+        "optional": false
+      }
+    ],
+    "returns": "nil",
+    "errors": [],
+    "failureMode": "legacy_direct",
+    "returnArity": 0,
+    "capability": "log",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Record SCRIPT_REPORTED without aborting startup for a permitted message.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Log.Write": {
+    "parameters": [
+      {
+        "name": "message",
+        "type": "string",
+        "optional": false,
+        "description": "message"
+      },
+      {
+        "name": "fields",
+        "type": "table<string,FormaPayload>",
+        "optional": false,
+        "description": "String-keyed portable fields without credentials"
+      }
+    ],
+    "returns": "FormaResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "invalid_payload",
+      "permission_denied",
+      "quota_exceeded",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "log",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Write an info record with copied object fields. Host adds resource ID and timestamp outside user fields.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Commands.Register": {
+    "parameters": [
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Command name without a slash",
+        "optional": false
+      },
+      {
+        "name": "definition",
+        "type": "FormaCommandDefinition",
+        "description": "Leaf handler or subcommand tree",
+        "optional": false
+      }
+    ],
+    "returns": "FormaResult",
+    "errors": [
+      "duplicate_command",
+      "invalid_arguments",
+      "permission_denied",
+      "unavailable",
+      "resource_stopping",
+      "budget_exceeded",
+      "unsupported_environment",
+      "quota_exceeded",
+      "invalid_name",
+      "invalid_definition",
+      "reserved",
+      "not_shared",
+      "unknown_parent",
+      "limit_reached"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "commands",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Validate the entire command tree before publishing a unique lowercase root. Roll back the whole tree on an invalid leaf.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Commands.Unregister": {
+    "parameters": [
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Command name without a slash",
+        "optional": false
+      }
+    ],
+    "returns": "FormaResult",
+    "errors": [
+      "unknown_command",
+      "permission_denied",
+      "unavailable",
+      "resource_stopping",
+      "budget_exceeded",
+      "unsupported_environment",
+      "not_owner",
+      "not_registered",
+      "invalid_arguments"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "commands",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Remove a caller-owned root and its subcommands. A running handler finishes. Foreign roots return not_owner. Strict grant denial returns permission_denied.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Commands.Execute": {
+    "parameters": [
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Space-separated command path",
+        "optional": false
+      },
+      {
+        "name": "arguments",
+        "type": "FormaValue[]",
+        "description": "Positional arguments in declaration order",
+        "optional": true,
+        "default": []
+      }
+    ],
+    "returns": "FormaResult",
+    "errors": [
+      "unknown_command",
+      "invalid_arguments",
+      "error",
+      "permission_denied",
+      "unavailable",
+      "resource_stopping",
+      "budget_exceeded",
+      "unsupported_environment",
+      "recursion_limit",
+      "invalid_result"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "commands",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Resolve the complete path, bind positional or named arguments and check actor permissions. Invoke the leaf under its owner and return one validated result. Exceptions become error.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Commands.Suggest": {
+    "parameters": [
+      {
+        "name": "prefix",
+        "type": "string",
+        "optional": false,
+        "description": "prefix"
+      }
+    ],
+    "returns": "FormaCommandsSuggestResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "permission_denied",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "commands",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Return at most twenty authorized matching paths in byte order without invoking handlers.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Resources.GetCurrent": {
+    "parameters": [],
+    "returns": "FormaResourceInfo",
+    "errors": [],
+    "failureMode": "legacy_direct",
+    "returnArity": 1,
+    "capability": "resources",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Copy package identity and current loading category. Shared applies during shared file loading. Later standalone callbacks report client.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Resources.GetState": {
+    "parameters": [
+      {
+        "name": "id",
+        "type": "string",
+        "description": "Dotted package ID",
+        "optional": false
+      }
+    ],
+    "returns": "FormaResourceState|nil",
+    "errors": [],
+    "failureMode": "legacy_direct",
+    "returnArity": 1,
+    "capability": "resources",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Read the last committed state by exact ID in this role. Unknown IDs yield nil without loading anything.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Resources.IsRunning": {
+    "parameters": [
+      {
+        "name": "id",
+        "type": "string",
+        "description": "Dotted package ID",
+        "optional": false
+      }
+    ],
+    "returns": "boolean",
+    "errors": [],
+    "failureMode": "legacy_direct",
+    "returnArity": 1,
+    "capability": "resources",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Return true only in running state. Absent, starting and stopping resources yield false.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Resources.OnStart": {
+    "parameters": [
+      {
+        "name": "callback",
+        "type": "FormaLifecycleCallback",
+        "description": "Resource-local notification",
+        "optional": false
+      }
+    ],
+    "returns": "FormaResult",
+    "errors": [
+      "permission_denied",
+      "unavailable",
+      "resource_stopping",
+      "budget_exceeded",
+      "unsupported_environment",
+      "quota_exceeded",
+      "limit_reached"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "resources",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Run in registration order during starting after scripts succeed. Publish commands and exports only when all callbacks succeed.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Resources.OnStop": {
+    "parameters": [
+      {
+        "name": "callback",
+        "type": "FormaLifecycleCallback",
+        "description": "Resource-local notification",
+        "optional": false
+      }
+    ],
+    "returns": "FormaResult",
+    "errors": [
+      "permission_denied",
+      "unavailable",
+      "resource_stopping",
+      "budget_exceeded",
+      "unsupported_environment",
+      "quota_exceeded",
+      "limit_reached"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "resources",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Accept until stopping. Invoke once in reverse order if startup reached running. Cleanup continues after errors.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Resources.GetDependencies": {
+    "parameters": [],
+    "returns": "FormaResourcesGetDependenciesResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "permission_denied",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "resources",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "List direct locked IDs in byte order including graph-only bundles.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Events.On": {
+    "parameters": [
+      {
+        "name": "event",
+        "type": "string",
+        "optional": false,
+        "description": "Exact dotted name in this resource state"
+      },
+      {
+        "name": "callback",
+        "type": "FormaEventCallback",
+        "optional": false,
+        "description": "Non-yielding handler retained by this resource"
+      }
+    ],
+    "returns": "FormaEventsOnResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "permission_denied",
+      "quota_exceeded",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "events.subscribe",
+    "ownership": "calling resource",
+    "cleanup": "Remove on Off or stop. Retire one-shot listeners before invocation.",
+    "behaviour": "Listen in registration order. Each notification receives a fresh copy of the emitted value.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Events.Once": {
+    "parameters": [
+      {
+        "name": "event",
+        "type": "string",
+        "optional": false,
+        "description": "Exact dotted name in this resource state"
+      },
+      {
+        "name": "callback",
+        "type": "FormaEventCallback",
+        "optional": false,
+        "description": "Non-yielding handler retained by this resource"
+      }
+    ],
+    "returns": "FormaEventsOnceResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "permission_denied",
+      "quota_exceeded",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "events.subscribe",
+    "ownership": "calling resource",
+    "cleanup": "Remove on Off or stop. Retire one-shot listeners before invocation.",
+    "behaviour": "Consume the listener before first invocation. A nested emit cannot invoke it again.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Events.Off": {
+    "parameters": [
+      {
+        "name": "subscription",
+        "type": "FormaSubscriptionHandle",
+        "optional": false,
+        "description": "Live subscription issued to this state"
+      }
+    ],
+    "returns": "FormaResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "invalid_handle",
+      "permission_denied",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "events.subscribe",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Remove an owned event listener immediately. Skip its remaining snapshot entries.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Events.Emit": {
+    "parameters": [
+      {
+        "name": "event",
+        "type": "string",
+        "optional": false,
+        "description": "Exact dotted name in this resource state"
+      },
+      {
+        "name": "payload",
+        "type": "FormaPayload",
+        "optional": false,
+        "description": "Portable value copied across the boundary before dispatch"
+      }
+    ],
+    "returns": "FormaEventsEmitResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "invalid_payload",
+      "permission_denied",
+      "recursion_limit",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "events.emit",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Dispatch synchronously within this resource and role. Count successful and failed listeners separately.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Exports.Register": {
+    "parameters": [
+      {
+        "name": "name",
+        "type": "string",
+        "optional": false,
+        "description": "name"
+      },
+      {
+        "name": "callback",
+        "type": "FormaExportCallback",
+        "optional": false,
+        "description": "Non-yielding handler retained by this resource"
+      }
+    ],
+    "returns": "FormaResult",
+    "errors": [
+      "budget_exceeded",
+      "duplicate_registration",
+      "invalid_arguments",
+      "permission_denied",
+      "quota_exceeded",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "exports.register",
+    "ownership": "calling resource",
+    "cleanup": "Remove handler on explicit release or owner stop. Drop queued deliveries to retired generations.",
+    "behaviour": "Publish a synchronous handler to declared dependents. Native code supplies the consumer ID.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Exports.Unregister": {
+    "parameters": [
+      {
+        "name": "name",
+        "type": "string",
+        "optional": false,
+        "description": "name"
+      }
+    ],
+    "returns": "FormaResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "missing_export",
+      "permission_denied",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "exports.register",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Withdraw this provider's name before the next lookup. Active calls may finish.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Exports.Call": {
+    "parameters": [
+      {
+        "name": "provider",
+        "type": "FormaResourceId",
+        "optional": false,
+        "description": "Exact package ID of a direct resolved dependency"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": false,
+        "description": "name"
+      },
+      {
+        "name": "payload",
+        "type": "FormaPayload",
+        "optional": false,
+        "description": "Portable value copied across the boundary before dispatch"
+      }
+    ],
+    "returns": "FormaResult",
+    "errors": [
+      "budget_exceeded",
+      "callback_error",
+      "dependency_failed",
+      "invalid_arguments",
+      "invalid_payload",
+      "missing_export",
+      "missing_resource",
+      "permission_denied",
+      "provider_stopped",
+      "recursion_limit",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "exports.call",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Resolve a running direct dependency and relay its validated result by value. Preserve provider failure codes.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Exports.Has": {
+    "parameters": [
+      {
+        "name": "provider",
+        "type": "FormaResourceId",
+        "optional": false,
+        "description": "Exact package ID of a direct resolved dependency"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": false,
+        "description": "name"
+      }
+    ],
+    "returns": "FormaExportsHasResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "permission_denied",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "exports.call",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Return false for missing, invisible or stopped providers. Recheck at call time.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Timers.SetTimeout": {
+    "parameters": [
+      {
+        "name": "delayMs",
+        "type": "integer",
+        "optional": false,
+        "description": "Integer delay from 1 through 86400000 ms"
+      },
+      {
+        "name": "callback",
+        "type": "FormaTimerCallback",
+        "optional": false,
+        "description": "Non-yielding handler retained by this resource"
+      }
+    ],
+    "returns": "FormaTimersSetTimeoutResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "permission_denied",
+      "quota_exceeded",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "timers",
+    "ownership": "calling resource",
+    "cleanup": "Cancel on Clear, callback failure, map transition or stop. Expire one-shots before dispatch.",
+    "behaviour": "Schedule one callback on the first eligible tick. Retire the handle before invocation.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Timers.SetInterval": {
+    "parameters": [
+      {
+        "name": "intervalMs",
+        "type": "integer",
+        "optional": false,
+        "description": "Integer period from 10 through 86400000 ms"
+      },
+      {
+        "name": "callback",
+        "type": "FormaTimerCallback",
+        "optional": false,
+        "description": "Non-yielding handler retained by this resource"
+      }
+    ],
+    "returns": "FormaTimersSetIntervalResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "permission_denied",
+      "quota_exceeded",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "timers",
+    "ownership": "calling resource",
+    "cleanup": "Cancel on Clear, callback failure, map transition or stop. Expire one-shots before dispatch.",
+    "behaviour": "Repeat on fixed deadlines. Coalesce missed periods into one invocation.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Timers.Clear": {
+    "parameters": [
+      {
+        "name": "timer",
+        "type": "FormaTimerHandle",
+        "optional": false,
+        "description": "Timer token from the owning scheduler"
+      }
+    ],
+    "returns": "FormaResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "invalid_handle",
+      "permission_denied",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "timers",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Invalidate a live owned timer and suppress later firings. Allow the current frame to finish.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Timers.IsActive": {
+    "parameters": [
+      {
+        "name": "timer",
+        "type": "FormaTimerHandle",
+        "optional": false,
+        "description": "Timer token from the owning scheduler"
+      }
+    ],
+    "returns": "FormaTimersIsActiveResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "permission_denied",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "timers",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Report whether this state can still receive a firing. Expired or foreign timer tokens return false.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Config.Get": {
+    "parameters": [
+      {
+        "name": "key",
+        "type": "string",
+        "optional": false,
+        "description": "key"
+      },
+      {
+        "name": "fallback",
+        "type": "FormaPayload",
+        "optional": true,
+        "default": null,
+        "description": "Portable value to copy when the visible key is absent"
+      }
+    ],
+    "returns": "FormaConfigGetResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "invalid_payload",
+      "missing_key",
+      "permission_denied",
+      "resource_stopping",
+      "type_mismatch",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "config.read",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Read a dotted path from the immutable startup snapshot. Copy the fallback only when absent and visible.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Config.Has": {
+    "parameters": [
+      {
+        "name": "key",
+        "type": "string",
+        "optional": false,
+        "description": "key"
+      }
+    ],
+    "returns": "FormaConfigHasResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "permission_denied",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "config.read",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Test visible snapshot membership. A stored false still counts as present.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Permissions.Has": {
+    "parameters": [
+      {
+        "name": "permission",
+        "type": "string",
+        "optional": false,
+        "description": "Exact gameplay permission, without wildcard expansion"
+      },
+      {
+        "name": "player",
+        "type": "FormaPlayerId",
+        "optional": true,
+        "default": null,
+        "description": "Participant in the current instance"
+      }
+    ],
+    "returns": "FormaPermissionsHasResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "permission_denied",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "permissions.check",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Evaluate gameplay permission for the current actor or an authorized subject. Deny unknown grants and missing providers.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Runtime.GetInfo": {
+    "parameters": [],
+    "returns": "FormaRuntimeGetInfoResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "permission_denied",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "runtime.read",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Return host mode, effective role, runtime version and installed feature versions. Shared scripts inherit the executing role.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Runtime.HasCapability": {
+    "parameters": [
+      {
+        "name": "name",
+        "type": "string",
+        "optional": false,
+        "description": "name"
+      }
+    ],
+    "returns": "FormaRuntimeHasCapabilityResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "permission_denied",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "runtime.read",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Check the effective grant in this state. Unknown names return false.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Tasks.Cancel": {
+    "parameters": [
+      {
+        "name": "task",
+        "type": "FormaTaskHandle",
+        "optional": false,
+        "description": "Outstanding operation owned by the caller"
+      }
+    ],
+    "returns": "FormaResult",
+    "errors": [
+      "already_committed",
+      "budget_exceeded",
+      "invalid_arguments",
+      "invalid_handle",
+      "permission_denied",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "tasks",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Request cancellation before commit. Complete accepted cancellation once with cancelled. Only the test adapter supplies pending tasks in this candidate.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Localization.Get": {
+    "parameters": [
+      {
+        "name": "key",
+        "type": "string",
+        "optional": false,
+        "description": "key"
+      }
+    ],
+    "returns": "FormaLocalizationGetResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "missing_key",
+      "permission_denied",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "localization.read",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Look up a resource string in active locale then English. Return plain text without interpolation.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  },
+  "Debug.Trace": {
+    "parameters": [
+      {
+        "name": "label",
+        "type": "string",
+        "optional": false,
+        "description": "label"
+      },
+      {
+        "name": "value",
+        "type": "FormaPayload",
+        "optional": false,
+        "description": "value"
+      }
+    ],
+    "returns": "FormaResult",
+    "errors": [
+      "budget_exceeded",
+      "invalid_arguments",
+      "invalid_payload",
+      "permission_denied",
+      "resource_stopping",
+      "unavailable",
+      "unsupported_environment"
+    ],
+    "failureMode": "result",
+    "returnArity": 1,
+    "capability": "debug.trace",
+    "ownership": "calling resource",
+    "cleanup": "release owned registrations and handles on stop, discard snapshots",
+    "behaviour": "Append a copied value to the development trace ring. Disabled on production hosts.",
+    "environments": [
+      "standalone"
+    ],
+    "authority": "local",
+    "feature": "core"
+  }
+}

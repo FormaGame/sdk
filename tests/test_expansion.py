@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "proposals/v1"
+BASE = ROOT / "contract/v1"
 sys.path.insert(0, str(ROOT / "scripts"))
 import contract
 import requirements as req_mod
@@ -113,7 +113,7 @@ class ExpansionTests(unittest.TestCase):
                     f["parameters"][1]["type"] = "table"
             (temp_base / "schemas/gameplay.json").write_text(json.dumps(gameplay), encoding="utf8")
             with self.assertRaisesRegex(SystemExit, "Unbounded generic config"):
-                contract.compile_api(temp_base, contract.read(ROOT / "schemas/api.json"))
+                contract.compile_api(temp_base, contract.read(BASE / "foundation.json"))
 
     def test_backlog_packs_replaceable_and_experiences(self):
         backlog = contract.read(BASE / "handoffs/backlog.json")

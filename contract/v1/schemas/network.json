@@ -1,0 +1,1497 @@
+{
+  "namespaces": {
+    "Network": [
+      {
+        "name": "On",
+        "capability": "network.receive",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "topic",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "schema",
+            "type": "FormaSchema",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaMessageCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "duplicate_registration"
+        ],
+        "description": "Register one destination handler for a declared incoming route. Validate fields before invoking it with native context.",
+        "example": "local hook = Forma.Network.On(\"ping\",{fields={n=\"integer\"}},function(ctx,p) return {success=true,code=\"ok\",message=\"\"} end)",
+        "milestone": "1.0.0",
+        "feature": "network",
+        "status": "public",
+        "nativeStatus": "pending",
+        "cleanup": "Remove handler on explicit release or owner stop. Drop queued deliveries to retired generations."
+      },
+      {
+        "name": "Send",
+        "capability": "network.client",
+        "environments": [
+          "client"
+        ],
+        "authority": "client",
+        "parameters": [
+          {
+            "name": "topic",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "payload",
+            "type": "FormaPayload",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "disconnected"
+        ],
+        "description": "Enqueue a one-way message to the current authority. Acceptance only confirms local queueing.",
+        "example": "Forma.Network.Send(\"ping\",{n=1})",
+        "milestone": "1.0.0",
+        "feature": "network",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "SendTo",
+        "capability": "network.server",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "topic",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "payload",
+            "type": "FormaPayload",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "disconnected"
+        ],
+        "description": "Queue a validated message for one authenticated session in the caller's instance.",
+        "example": "Forma.Network.SendTo(id,\"score\",{points=1})",
+        "milestone": "1.0.0",
+        "feature": "network",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Broadcast",
+        "capability": "network.server",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "topic",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "payload",
+            "type": "FormaPayload",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "disconnected"
+        ],
+        "description": "Enqueue to a snapshot of all instance participants. Reject the whole batch if queue capacity is insufficient.",
+        "example": "Forma.Network.Broadcast(\"round\",{active=true})",
+        "milestone": "1.0.0",
+        "feature": "network",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Request",
+        "capability": "network.client",
+        "environments": [
+          "client"
+        ],
+        "authority": "client",
+        "parameters": [
+          {
+            "name": "topic",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "payload",
+            "type": "FormaPayload",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "disconnected",
+          "timeout",
+          "callback_error"
+        ],
+        "description": "Send to the paired server resource. Deliver its validated handler result once or fail after five seconds.",
+        "example": "Forma.Network.Request(\"buy\",{sku=\"hat\"},function(r) Forma.Log.Info(r.code) end)",
+        "milestone": "1.0.0",
+        "feature": "network",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "table|nil"
+      },
+      {
+        "name": "SendUnreliable",
+        "parameters": [
+          {
+            "name": "topic",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "payload",
+            "type": "FormaPayload",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "network.client",
+        "authority": "client",
+        "environments": [
+          "client"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Send an unreliable schema-validated client-to-server message for high-frequency telemetry.",
+        "example": "local r = Forma.Network.SendUnreliable(\"aim.hint\", {yaw=45})"
+      },
+      {
+        "name": "SendToGroup",
+        "parameters": [
+          {
+            "name": "group",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "topic",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "payload",
+            "type": "FormaPayload",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "network.server",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Send a reliable server message to all players currently assigned to a named group.",
+        "example": "local r = Forma.Network.SendToGroup(\"alpha\", \"squad.ping\", {x=1,y=2})"
+      },
+      {
+        "name": "SendToInstance",
+        "parameters": [
+          {
+            "name": "instance",
+            "type": "FormaInstanceHandle",
+            "optional": false
+          },
+          {
+            "name": "topic",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "payload",
+            "type": "FormaPayload",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "network.server",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Send a reliable server message to all players currently in the specified instance.",
+        "example": "local r = Forma.Network.SendToInstance(inst, \"race.lap\", {lap=1})"
+      },
+      {
+        "name": "SendToProximity",
+        "parameters": [
+          {
+            "name": "center",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "radius",
+            "type": "number",
+            "optional": false
+          },
+          {
+            "name": "topic",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "payload",
+            "type": "FormaPayload",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "network.server",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Send a reliable server message to all relevant players within radius metres of center.",
+        "example": "local r = Forma.Network.SendToProximity(pos, 30, \"horn.cue\", {on=true})"
+      },
+      {
+        "name": "RequestClient",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "topic",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "payload",
+            "type": "FormaPayload",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "not_found",
+          "disconnected"
+        ],
+        "capability": "network.server",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Send a correlated request from server to a single authenticated client with timeout and cancellation.",
+        "example": "local r = Forma.Network.RequestClient(playerId, \"ui.confirm\", {id=1}, onReply)",
+        "completion": "FormaPayload"
+      },
+      {
+        "name": "GetStats",
+        "parameters": [],
+        "returns": "FormaNetworkStats",
+        "errors": [],
+        "capability": "network.receive",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Read non-sensitive network throughput, RTT, and dropped message telemetry for the local link.",
+        "example": "local r = Forma.Network.GetStats()"
+      }
+    ],
+    "Server": [
+      {
+        "name": "GetInfo",
+        "capability": "server.read",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [],
+        "returns": "FormaServerInfo",
+        "errors": [],
+        "description": "Read the public server descriptor and connected count without transport addresses.",
+        "example": "local server = Forma.Server.GetInfo()",
+        "milestone": "1.0.0",
+        "feature": "network",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "OnConnection",
+        "capability": "server.read",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "callback",
+            "type": "FormaConnectionCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [],
+        "description": "Observe admitted joins and final disconnects in authority order with stable IDs.",
+        "example": "local hook = Forma.Server.OnConnection(function(id,online) Forma.Log.Info(id) end)",
+        "milestone": "1.0.0",
+        "feature": "network",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "GetConfig",
+        "parameters": [],
+        "returns": "FormaServerConfig",
+        "errors": [],
+        "capability": "server.read",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Read non-secret server configuration, capacity, tags, region, and maintenance flag.",
+        "example": "local r = Forma.Server.GetConfig()"
+      },
+      {
+        "name": "SetConfig",
+        "parameters": [
+          {
+            "name": "config",
+            "type": "FormaServerConfig",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "server.admin",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Update authorized server metadata, capacity ceiling, tags, or maintenance state.",
+        "example": "local r = Forma.Server.SetConfig(srvCfg)"
+      },
+      {
+        "name": "Announce",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "blocked"
+        ],
+        "capability": "server.admin",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Broadcast an authoritative administrative announcement to all connected players.",
+        "example": "local r = Forma.Server.Announce(\"Restart in 5 minutes\", \"system\")"
+      },
+      {
+        "name": "Kick",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found",
+          "blocked"
+        ],
+        "capability": "server.admin",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Disconnect an online player with an audited moderation reason.",
+        "example": "local r = Forma.Server.Kick(playerId, \"Rule violation\")"
+      },
+      {
+        "name": "Ban",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "durationSeconds",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "FormaModerationRecord",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "server.admin",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Record an authorized timed or permanent server ban and disconnect the player.",
+        "example": "local r = Forma.Server.Ban(playerId, \"Exploit\", 86400)"
+      },
+      {
+        "name": "Unban",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "server.admin",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Lift an active server ban and append an audit entry.",
+        "example": "local r = Forma.Server.Unban(playerId, \"Appeal approved\")"
+      },
+      {
+        "name": "GetModerationRecords",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaModerationRecord[]",
+        "errors": [],
+        "capability": "server.admin",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Inspect server-side moderation records for a player ID.",
+        "example": "local r = Forma.Server.GetModerationRecords(playerId)"
+      },
+      {
+        "name": "SetMaintenance",
+        "parameters": [
+          {
+            "name": "enabled",
+            "type": "boolean",
+            "optional": false
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "server.admin",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Toggle server maintenance mode, blocking new non-staff admissions.",
+        "example": "local r = Forma.Server.SetMaintenance(true, \"Scheduled upgrade\")"
+      },
+      {
+        "name": "Shutdown",
+        "parameters": [
+          {
+            "name": "countdownSeconds",
+            "type": "integer",
+            "optional": false
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "server.admin",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Schedule an audited graceful server shutdown with countdown notice and durable flush.",
+        "example": "local r = Forma.Server.Shutdown(60, \"Deploying update\")"
+      },
+      {
+        "name": "Audit",
+        "parameters": [
+          {
+            "name": "action",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "subject",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "details",
+            "type": "FormaPayload",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "server.admin",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Append a structured entry to the server's immutable operator audit log.",
+        "example": "local r = Forma.Server.Audit(\"grant.role\", playerId, {role=\"moderator\"})"
+      }
+    ],
+    "Session": [
+      {
+        "name": "Get",
+        "capability": "session.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [],
+        "returns": "FormaSessionInfo",
+        "errors": [],
+        "description": "Snapshot the current session identity, host mode and active flag.",
+        "example": "local session = Forma.Session.Get()",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "OnChange",
+        "capability": "session.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "callback",
+            "type": "FormaSessionCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [],
+        "description": "Observe activation and deactivation transitions after subscribing. Read initial status separately.",
+        "example": "local hook = Forma.Session.OnChange(function(s) Forma.Log.Info(s.id) end)",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Search",
+        "parameters": [
+          {
+            "name": "query",
+            "optional": false,
+            "type": "FormaLobbyQuery"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Return up to 32 operator-listed compatible lobbies sorted by measured ping then public ID. Never expose endpoints or private lobbies.",
+        "errors": [
+          "disconnected"
+        ],
+        "capability": "session.search",
+        "authority": "client",
+        "environments": [
+          "client"
+        ],
+        "feature": "admission",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "FormaLobby[]",
+        "example": "local result = Forma.Session.Search({mode=\"race\",region=\"eu\",maxPingMs=120}, function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "Join",
+        "parameters": [
+          {
+            "name": "lobby",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Request a user-confirmed host-managed join by listed ID. Revalidate compatibility, admission and capacity before leaving the lobby. Exclude live character transfers.",
+        "errors": [
+          "blocked",
+          "disconnected",
+          "conflict"
+        ],
+        "capability": "session.join",
+        "authority": "client",
+        "environments": [
+          "client"
+        ],
+        "feature": "admission",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "FormaSessionInfo",
+        "example": "local result = Forma.Session.Join(listing.id, function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "Leave",
+        "parameters": [
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Ask the native menu to confirm leaving the active session and return to the local lobby. Denial keeps the peer connected.",
+        "errors": [
+          "blocked",
+          "conflict"
+        ],
+        "capability": "session.join",
+        "authority": "client",
+        "environments": [
+          "client"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "nil",
+        "example": "local result = Forma.Session.Leave(function(result) if result.success then accept(result.data) end end)"
+      }
+    ],
+    "Replication": [
+      {
+        "name": "SetVisible",
+        "capability": "replication.control",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "players",
+            "type": "FormaPlayerId[]",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_owned"
+        ],
+        "description": "Replace visibility allowlist for an owned entity. An empty list hides it from every remote peer.",
+        "example": "Forma.Replication.SetVisible(crate,{id})",
+        "milestone": "1.0.0",
+        "feature": "network",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "GetAuthority",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaAuthorityInfo",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "entities.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Read the visible simulation owner and control lease epoch. The snapshot grants no command privileges.",
+        "example": "local result = Forma.Replication.GetAuthority(car)"
+      },
+      {
+        "name": "GetAudience",
+        "parameters": [
+          {
+            "name": "entity",
+            "optional": false,
+            "type": "FormaEntityHandle"
+          }
+        ],
+        "returns": "FormaAudience",
+        "description": "List current eligible peers for an owned entity after instance, interest and visibility filtering, with audience revision.",
+        "errors": [
+          "not_owned"
+        ],
+        "capability": "replication.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Replication.GetAudience(car)"
+      },
+      {
+        "name": "SetPolicy",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "policy",
+            "type": "FormaReplicationPolicy",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "replication.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Configure relevancy distance, replication frequency Hz, and dormancy mode for a replicated entity.",
+        "example": "local r = Forma.Replication.SetPolicy(entity, repPolicy)"
+      },
+      {
+        "name": "SetDormancy",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "dormancy",
+            "type": "FormaDormancyMode",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "replication.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Set explicit network dormancy state on a static or sleeping replicated entity.",
+        "example": "local r = Forma.Replication.SetDormancy(entity, \"dormantAll\")"
+      }
+    ],
+    "State": [
+      {
+        "name": "Set",
+        "capability": "state.write",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "type": "FormaPayload",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "invalid_payload"
+        ],
+        "description": "Publish a resource key to its instance replicas with increasing server revision. Values are public to those peers.",
+        "example": "Forma.State.Set(\"round.score\",5)",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Subscribe",
+        "capability": "state.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaStateCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [],
+        "description": "Receive the current value next tick if present then newer snapshots. Intermediate changes may coalesce.",
+        "example": "local hook = Forma.State.Subscribe(\"round.score\",function(k,v) Forma.Log.Info(tostring(v)) end)",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Get",
+        "parameters": [
+          {
+            "name": "key",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "FormaStateRecord",
+        "description": "Read the latest visible replicated value with its revision. Reject absent or withdrawn keys.",
+        "errors": [
+          "missing_key"
+        ],
+        "capability": "state.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.State.Get(\"round.score\")"
+      },
+      {
+        "name": "Delete",
+        "parameters": [
+          {
+            "name": "key",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "revision",
+            "optional": false,
+            "type": "integer"
+          }
+        ],
+        "returns": "-",
+        "description": "Compare revision and publish a tombstone at the next revision. Retain the revision fence until the instance ends.",
+        "errors": [
+          "missing_key",
+          "conflict"
+        ],
+        "capability": "state.write",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.State.Delete(\"round.score\",score.revision)"
+      },
+      {
+        "name": "SetScoped",
+        "parameters": [
+          {
+            "name": "address",
+            "type": "FormaStateAddress",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "type": "FormaPayload",
+            "optional": false
+          }
+        ],
+        "returns": "FormaStateRecord",
+        "errors": [],
+        "capability": "state.write",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Set a replicated state value in any of the 9 supported scopes (global, experience, server, instance, player, character, entity, vehicle, resource).",
+        "example": "local r = Forma.State.SetScoped({scope=\"vehicle\",subject=vehId,key=\"fuel\"}, 0.75)"
+      },
+      {
+        "name": "GetScoped",
+        "parameters": [
+          {
+            "name": "address",
+            "type": "FormaStateAddress",
+            "optional": false
+          }
+        ],
+        "returns": "FormaStateRecord",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "state.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Read a replicated state value and revision from a typed scope address.",
+        "example": "local r = Forma.State.GetScoped({scope=\"vehicle\",subject=vehId,key=\"fuel\"})"
+      },
+      {
+        "name": "CompareAndSet",
+        "parameters": [
+          {
+            "name": "address",
+            "type": "FormaStateAddress",
+            "optional": false
+          },
+          {
+            "name": "expectedRevision",
+            "type": "integer",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "type": "FormaPayload",
+            "optional": false
+          }
+        ],
+        "returns": "FormaStateRecord",
+        "errors": [
+          "conflict"
+        ],
+        "capability": "state.write",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Conditionally update a scoped replicated state entry only if its revision matches expectedRevision.",
+        "example": "local r = Forma.State.CompareAndSet({scope=\"global\",key=\"phase\"}, 1, \"active\")"
+      },
+      {
+        "name": "BatchSet",
+        "parameters": [
+          {
+            "name": "entries",
+            "type": "FormaStateBatchEntry[]",
+            "optional": false
+          }
+        ],
+        "returns": "integer",
+        "errors": [
+          "conflict"
+        ],
+        "capability": "state.write",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Atomically commit up to 64 revision-checked scoped replicated state entries in one delta.",
+        "example": "local r = Forma.State.BatchSet(stateEntries)"
+      },
+      {
+        "name": "SubscribeScoped",
+        "parameters": [
+          {
+            "name": "address",
+            "type": "FormaStateAddress",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaStateCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [],
+        "capability": "state.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Observe changes and late-join snapshots for a specific scoped state key.",
+        "example": "local r = Forma.State.SubscribeScoped({scope=\"instance\",subject=\"main\",key=\"alarm\"}, onAlarm)"
+      },
+      {
+        "name": "ListKeys",
+        "parameters": [
+          {
+            "name": "scope",
+            "type": "FormaStateScope",
+            "optional": false
+          },
+          {
+            "name": "subject",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "string[]",
+        "errors": [],
+        "capability": "state.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "List visible replicated state keys stored under a scope and subject identifier.",
+        "example": "local r = Forma.State.ListKeys(\"instance\", \"main\")"
+      }
+    ],
+    "Instances": [
+      {
+        "name": "Create",
+        "capability": "instances.create",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "map",
+            "type": "FormaMapId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaInstanceHandle",
+        "errors": [
+          "quota_exceeded"
+        ],
+        "description": "Allocate an isolated simulation of a preloaded map with no initial members.",
+        "example": "local arena = Forma.Instances.Create(\"demo.arena\")",
+        "milestone": "1.0.0",
+        "feature": "instances",
+        "status": "public",
+        "nativeStatus": "pending",
+        "cleanup": "Evacuate participants before owner teardown and invalidate all instance tokens."
+      },
+      {
+        "name": "Move",
+        "capability": "instances.control",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "instance",
+            "type": "FormaInstanceHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "blocked"
+        ],
+        "description": "Move an admitted player to a free default spawn and reset old replication visibility atomically.",
+        "example": "Forma.Instances.Move(id,arena.data)",
+        "milestone": "1.0.0",
+        "feature": "instances",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Get",
+        "parameters": [
+          {
+            "name": "instance",
+            "optional": false,
+            "type": "FormaInstanceHandle"
+          }
+        ],
+        "returns": "FormaInstanceInfo",
+        "description": "Read the owned isolated instance, authorized occupants and capacity before admitting players.",
+        "errors": [
+          "not_owned"
+        ],
+        "capability": "instances.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "instances",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Instances.Get(room)"
+      },
+      {
+        "name": "Destroy",
+        "parameters": [
+          {
+            "name": "instance",
+            "optional": false,
+            "type": "FormaInstanceHandle"
+          }
+        ],
+        "returns": "-",
+        "description": "Retire an empty owned instance after pending movement drains. Reject occupied instances and invalidate its handle on success.",
+        "errors": [
+          "conflict",
+          "not_owned"
+        ],
+        "capability": "instances.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "instances",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Instances.Destroy(room)"
+      },
+      {
+        "name": "List",
+        "parameters": [],
+        "returns": "FormaInstanceInfo[]",
+        "errors": [],
+        "capability": "instances.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "instances",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "List all active server routing instances and their current maps and memberships.",
+        "example": "local r = Forma.Instances.List()"
+      },
+      {
+        "name": "RemovePlayer",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "instances.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "instances",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Return a player from a custom routing instance back to the server's default instance.",
+        "example": "local r = Forma.Instances.RemovePlayer(playerId)"
+      },
+      {
+        "name": "AssignEntity",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "instance",
+            "type": "FormaInstanceHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "instances.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "instances",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Assign a replicated entity to a specific server routing instance.",
+        "example": "local r = Forma.Instances.AssignEntity(entity, inst)"
+      },
+      {
+        "name": "Configure",
+        "parameters": [
+          {
+            "name": "instance",
+            "type": "FormaInstanceHandle",
+            "optional": false
+          },
+          {
+            "name": "config",
+            "type": "FormaInstanceConfig",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "instances.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "instances",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Configure instance visibility, population, local weather, clock, and entry permission.",
+        "example": "local r = Forma.Instances.Configure(inst, instCfg)"
+      },
+      {
+        "name": "GetOccupancy",
+        "parameters": [
+          {
+            "name": "instance",
+            "type": "FormaInstanceHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaInstanceOccupancy",
+        "errors": [],
+        "capability": "instances.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "instances",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Read live player count, entity count, and capacity of a routing instance.",
+        "example": "local r = Forma.Instances.GetOccupancy(inst)"
+      }
+    ]
+  }
+}

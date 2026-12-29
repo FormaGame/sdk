@@ -1,4 +1,4 @@
-"""Proposal-only local value checks. Cooked compatibility and authorization stay native."""
+"""Framework local value checks. Cooked compatibility and authorization stay native."""
 import math
 import re
 

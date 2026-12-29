@@ -1,0 +1,11 @@
+schema = 1
+[package]
+id = "demo.banking"
+name = "Inventory and Banking Persistence"
+type = "resource"
+version = "1.0.0"
+runtime = "^1.0.0"
+capabilities = ["commands", "log", "resources", "storage.read", "storage.write", "subscriptions.remove"]
+
+[scripts]
+server = ["server/main.lua"]

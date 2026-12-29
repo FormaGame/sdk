@@ -1,4 +1,4 @@
-"""Compile proposal-only discriminated contracts. No engine discovery or registration."""
+"""Compile public discriminated contracts. No engine discovery or registration."""
 import re
 from contract import ROLES, distinct, read, require, dump
 from development import PKG, validate
@@ -127,7 +127,7 @@ def compile_registry(base, api, catalog):
                         re.fullmatch('[a-z][A-Za-z]*', e['default']), name)
             e.setdefault('authority', 'authority' if group=='components' else gate['authority'])
             e.update(id='forma.'+group+'.'+name, environments=ROLES[e['authority']],
-                     capability=gate['capability'], feature=gate['feature'], status='proposed')
+                     capability=gate['capability'], feature=gate['feature'], status='public')
     api['aliases']['FormaComponentConfig'] = '|'.join(e['config'] for e in reg['components'].values())
     api['enums']['FormaHookAction'] = ['pass','cancel','patch']
     types['FormaHookDecision'] = {'action':'FormaHookAction','patch?':'|'.join(patches)}
@@ -206,7 +206,7 @@ def outputs(api, catalog, cases, docs, inventory):
     require(adapters.keys()==api['namespaces'].keys(),'Unclassified native namespace')
     bindings = {}
     pages = docs['pages']
-    lines = ['# Creator registries', '', 'Proposal only. See [dispatch rules](../platform/interception.md) and [binding handoff](../handoffs/unreal-creator.md). The grant below is additional to the registration grant. Exact floors and role dependencies are in [registry.json](registry.json).','']
+    lines = ['# Creator registries', '', 'See [dispatch rules](../platform/interception.md) and [binding handoff](../handoffs/framework.md). The grant below is additional to the registration grant. Exact floors and role dependencies are in [registry.json](registry.json).','']
     for group, entries in reg.items():
         lines += ['## '+group.title(), '']
         for name,e in entries.items():
@@ -265,14 +265,14 @@ def outputs(api, catalog, cases, docs, inventory):
                  callbacks={p['name']:api['callbacks'][p['type']] for p in f['parameters'] if p['type'] in api['callbacks']},
                  limits=dict(ownerInstructionsPerTick=500000, simultaneousTasks=32 if task else 0,
                              perSecond={'Log':20,'Network':20,'HTTP':4}.get(ns),
-                             profile='strict', policy='../handoffs/security.md'),
+                             profile='strict', policy='../handoffs/framework.md'),
                  tests=tests, evidence=f.get('evidence', []), probes=['signature','grant','generation']+
                      (['role'] if len(f['environments'])<3 else [])+(['completion','cancel'] if task else [])+
                      (['missingModule'] if f['feature']!='core' else []))
         bindings[key]=d
     import runtime_contract
     runtime = runtime_contract.bundle(api, catalog, cases, bindings)
-    data = dict(schema=1,target=api['version'],status='proposal',types='api.json',registry='registry.json',
+    data = dict(schema=1,target=api['version'],status='public',types='api.json',registry='registry.json',
                 errors=api['errors'],features=api['features'],bindings=bindings)
     scenarios = list(runtime_contract.role_scenarios(bindings, api['registry'], cases))
     return {'role-scenarios.json':dump(scenarios), 'runtime.json':dump(runtime),'bindings.json':dump(data),'registry.json':dump(reg),'registries.md':'\n'.join(lines)+'\n'}

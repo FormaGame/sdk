@@ -1,0 +1,253 @@
+{
+  "version": "0.1.0",
+  "lua": "5.4",
+  "environments": [
+    "shared",
+    "client"
+  ],
+  "enums": {
+    "FormaResourceState": [
+      "discovered",
+      "validating",
+      "ready",
+      "starting",
+      "running",
+      "stopping",
+      "stopped",
+      "disabled",
+      "failed"
+    ],
+    "FormaArgumentType": [
+      "string",
+      "integer",
+      "float",
+      "boolean",
+      "enum",
+      "vector3",
+      "text"
+    ],
+    "FormaResultCode": [
+      "ok",
+      "error",
+      "invalid_arguments",
+      "unknown_command",
+      "permission_denied",
+      "unavailable",
+      "duplicate_command"
+    ],
+    "FormaEnvironment": [
+      "shared",
+      "client"
+    ]
+  },
+  "aliases": {
+    "FormaCommandCallback": "fun(ctx: FormaCommandContext): FormaResult",
+    "FormaLifecycleCallback": "fun()",
+    "FormaValue": "string|number|boolean|FormaVector3"
+  },
+  "types": {
+    "FormaVector3": {
+      "x": "number",
+      "y": "number",
+      "z": "number"
+    },
+    "FormaResourceInfo": {
+      "id": "string",
+      "name": "string",
+      "version": "string",
+      "environment": "FormaEnvironment"
+    },
+    "FormaResult": {
+      "success": "boolean",
+      "code": "FormaResultCode|string",
+      "message": "string",
+      "data?": "table"
+    },
+    "FormaCommandContext": {
+      "command": "string",
+      "resource": "string",
+      "args": "table<string, FormaValue>",
+      "source": "string"
+    },
+    "FormaArgument": {
+      "name": "string",
+      "type": "FormaArgumentType",
+      "optional?": "boolean",
+      "default?": "FormaValue",
+      "choices?": "string[]"
+    },
+    "FormaCommandDefinition": {
+      "description": "string",
+      "arguments?": "FormaArgument[]",
+      "execute?": "FormaCommandCallback",
+      "subcommands?": "table<string, FormaCommandDefinition>"
+    }
+  },
+  "namespaces": {
+    "Log": [
+      {
+        "name": "Info",
+        "description": "Write a resource-scoped info message",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "string",
+            "description": "Plain text without secrets",
+            "optional": false
+          }
+        ],
+        "returns": "nil",
+        "capability": "log"
+      },
+      {
+        "name": "Warn",
+        "description": "Write a resource-scoped warn message",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "string",
+            "description": "Plain text without secrets",
+            "optional": false
+          }
+        ],
+        "returns": "nil",
+        "capability": "log"
+      },
+      {
+        "name": "Error",
+        "description": "Write a resource-scoped error message",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "string",
+            "description": "Plain text without secrets",
+            "optional": false
+          }
+        ],
+        "returns": "nil",
+        "capability": "log"
+      }
+    ],
+    "Commands": [
+      {
+        "name": "Register",
+        "description": "Register a command owned by this resource",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Command name without a slash",
+            "optional": false
+          },
+          {
+            "name": "definition",
+            "type": "FormaCommandDefinition",
+            "description": "Leaf handler or subcommand tree",
+            "optional": false
+          }
+        ],
+        "returns": "FormaResult",
+        "capability": "commands"
+      },
+      {
+        "name": "Unregister",
+        "description": "Remove an owned command",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Command name without a slash",
+            "optional": false
+          }
+        ],
+        "returns": "FormaResult",
+        "capability": "commands"
+      },
+      {
+        "name": "Execute",
+        "description": "Invoke a command through normal validation and permissions",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Space-separated command path",
+            "optional": false
+          },
+          {
+            "name": "arguments",
+            "type": "FormaValue[]",
+            "description": "Positional arguments in declaration order",
+            "optional": true
+          }
+        ],
+        "returns": "FormaResult",
+        "capability": "commands"
+      }
+    ],
+    "Resources": [
+      {
+        "name": "GetCurrent",
+        "description": "Read current resource metadata",
+        "parameters": [],
+        "returns": "FormaResourceInfo",
+        "capability": "resources"
+      },
+      {
+        "name": "GetState",
+        "description": "Read lifecycle state or nil for an unknown ID",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Dotted package ID",
+            "optional": false
+          }
+        ],
+        "returns": "FormaResourceState|nil",
+        "capability": "resources"
+      },
+      {
+        "name": "IsRunning",
+        "description": "Test whether the resource is running",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Dotted package ID",
+            "optional": false
+          }
+        ],
+        "returns": "boolean",
+        "capability": "resources"
+      },
+      {
+        "name": "OnStart",
+        "description": "Register a start callback",
+        "parameters": [
+          {
+            "name": "callback",
+            "type": "FormaLifecycleCallback",
+            "description": "Resource-local notification",
+            "optional": false
+          }
+        ],
+        "returns": "FormaResult",
+        "capability": "resources"
+      },
+      {
+        "name": "OnStop",
+        "description": "Register a stop callback",
+        "parameters": [
+          {
+            "name": "callback",
+            "type": "FormaLifecycleCallback",
+            "description": "Resource-local notification",
+            "optional": false
+          }
+        ],
+        "returns": "FormaResult",
+        "capability": "resources"
+      }
+    ]
+  }
+}

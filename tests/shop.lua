@@ -1,5 +1,5 @@
 -- Control flow test only. Does not certify isolation, authority or scheduling.
-local path="candidates/0.2.0/examples/"
+local path="examples/commerce/"
 local function ok(data) return {success=true,code="ok",message="",data=data} end
 local catalog, command, start, stop, event, timer, allowed
 local log={}
@@ -43,4 +43,4 @@ assert(log[3]=="Quote expired")
 assert(command().success)
 stop()
 assert(not timer and not event and log[5]=="Shop closed")
-print("Candidate shop mock passed")
+print("Commerce shop mock passed")

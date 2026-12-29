@@ -1,0 +1,22 @@
+/** Forma 1.0.0 host injection for trusted packaged pages only. */
+export type Payload = string | number | boolean | Payload[] | { [key: string]: Payload }
+export type Data = Payload[] | { [key: string]: Payload }
+export type Result<T extends Data = Data> =
+  | { success: true, code: "ok", message: string, data?: T }
+  | { success: false, code: string, message: string, data?: never }
+export interface RequestOptions {
+  readonly timeoutMs?: number
+  readonly requestId?: string
+}
+export interface BridgeError {
+  readonly code: string
+  readonly message: string
+  readonly topic?: string
+}
+export type Routes = Record<string, {input: Payload, output: Data}>
+export interface FormaBridge<R extends Routes = Routes> {
+  /* methods */
+}
+declare global {
+  interface Window { readonly forma: FormaBridge }
+}

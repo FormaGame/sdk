@@ -1,0 +1,12 @@
+schema = 1
+[package]
+id = "demo.haunt"
+name = "Haunt"
+type = "resource"
+version = "1.0.0"
+runtime = "^1.0.0"
+capabilities = ["ai.control", "ai.read", "audio.play", "spawns.read", "state.read", "state.write", "timers"]
+
+[scripts]
+server = ["server/main.lua"]
+client = ["client/main.lua"]

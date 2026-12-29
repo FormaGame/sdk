@@ -1,0 +1,1163 @@
+{
+  "namespaces": {
+    "Storage": [
+      {
+        "name": "Read",
+        "capability": "storage.read",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "FormaKey",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "missing_key"
+        ],
+        "description": "Read a committed record. Never-created keys have revision zero. Deleted keys have an absent value and retain the tombstone revision.",
+        "example": "Forma.Storage.Read(key,function(r) if r.success then Forma.Log.Info(tostring(r.data.revision)) end end)",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "FormaRecord"
+      },
+      {
+        "name": "Write",
+        "capability": "storage.write",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "write",
+            "type": "FormaWrite",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "conflict"
+        ],
+        "description": "Compare the expected revision and replace the value atomically. Return the new record.",
+        "example": "Forma.Storage.Write({key=key,revision=0,value=1},function(r) if not r.success then Forma.Log.Warn(r.code) end end)",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "FormaRecord"
+      },
+      {
+        "name": "Transaction",
+        "capability": "storage.write",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "writes",
+            "type": "FormaWrite[]",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "conflict"
+        ],
+        "description": "Commit distinct keys in this partition together if every revision matches. Return new records in input order.",
+        "example": "Forma.Storage.Transaction(changes,function(r) if r.success then Forma.Log.Info(\"Committed\") end end)",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "FormaRecord[]"
+      },
+      {
+        "name": "Migrate",
+        "capability": "storage.migrate",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "version",
+            "type": "integer",
+            "optional": false
+          },
+          {
+            "name": "writes",
+            "type": "FormaWrite[]",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "conflict"
+        ],
+        "description": "Advance the partition schema by exactly one with conditional writes under an exclusive migration lock.",
+        "example": "Forma.Storage.Migrate(2,changes,function(r) if r.success then Forma.Log.Info(\"Upgraded\") end end)",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "nil"
+      },
+      {
+        "name": "List",
+        "parameters": [
+          {
+            "name": "query",
+            "optional": false,
+            "type": "FormaPageRequest"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Page live key names and revisions by exact scope, subject and prefix. Reject stale cursors without leaking private values.",
+        "errors": [
+          "conflict",
+          "invalid_payload"
+        ],
+        "capability": "storage.read",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "FormaKeyPage",
+        "example": "local result = Forma.Storage.List({scope=\"resource\",prefix=\"plot.\",limit=16}, function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "Delete",
+        "parameters": [
+          {
+            "name": "key",
+            "optional": false,
+            "type": "FormaKey"
+          },
+          {
+            "name": "revision",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Atomically tombstone a live key at its expected revision and return the new revision. Never reuse a deleted revision.",
+        "errors": [
+          "missing_key",
+          "conflict"
+        ],
+        "capability": "storage.write",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "integer",
+        "example": "local result = Forma.Storage.Delete(plotKey,4, function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "Checkpoint",
+        "parameters": [
+          {
+            "name": "scope",
+            "optional": false,
+            "type": "FormaScope"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Snapshot one authorized package partition at a consistent revision under an operator backup grant. No raw bytes or host paths leave the service.",
+        "errors": [
+          "blocked",
+          "conflict"
+        ],
+        "capability": "storage.backup",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "FormaCheckpoint",
+        "example": "local result = Forma.Storage.Checkpoint(\"resource\", function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "Restore",
+        "parameters": [
+          {
+            "name": "checkpoint",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "revision",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Restore a same-schema checkpoint under exclusive maintenance and host confirmation. Compare partition revision, advance every affected key and return the new partition revision.",
+        "errors": [
+          "conflict",
+          "blocked",
+          "not_found"
+        ],
+        "capability": "storage.restore",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "integer",
+        "example": "local result = Forma.Storage.Restore(backup.id,currentRevision, function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "GetRevision",
+        "parameters": [
+          {
+            "name": "scope",
+            "optional": false,
+            "type": "FormaScope"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Read the monotonic package partition commit revision for coordinated maintenance without listing subjects.",
+        "errors": [
+          "blocked"
+        ],
+        "capability": "storage.read",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "integer",
+        "example": "local result = Forma.Storage.GetRevision(\"resource\", function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "Exists",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "FormaKey",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [],
+        "capability": "storage.read",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Check whether a scoped storage key currently exists without transferring its full payload.",
+        "example": "local r = Forma.Storage.Exists(key, onExists)",
+        "completion": "boolean"
+      },
+      {
+        "name": "BatchRead",
+        "parameters": [
+          {
+            "name": "keys",
+            "type": "FormaKey[]",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [],
+        "capability": "storage.read",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Read up to 64 scoped storage keys in a single bounded batch.",
+        "example": "local r = Forma.Storage.BatchRead(keyList, onBatch)",
+        "completion": "FormaBatchReadResult[]"
+      },
+      {
+        "name": "BatchWrite",
+        "parameters": [
+          {
+            "name": "writes",
+            "type": "FormaWrite[]",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "conflict"
+        ],
+        "capability": "storage.write",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Write up to 64 revision-checked scoped storage entries in one batch.",
+        "example": "local r = Forma.Storage.BatchWrite(writeList, onWritten)",
+        "completion": "integer[]"
+      },
+      {
+        "name": "Increment",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "FormaKey",
+            "optional": false
+          },
+          {
+            "name": "delta",
+            "type": "number",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "type_mismatch",
+          "conflict"
+        ],
+        "capability": "storage.write",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Atomically add a finite numeric delta to a numeric storage key and return the updated record.",
+        "example": "local r = Forma.Storage.Increment(balKey, 100, onInc)",
+        "completion": "FormaRecord"
+      },
+      {
+        "name": "CompareAndSwap",
+        "parameters": [
+          {
+            "name": "write",
+            "type": "FormaWrite",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "conflict"
+        ],
+        "capability": "storage.write",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Atomically replace a storage key only when its stored revision equals write.revision.",
+        "example": "local r = Forma.Storage.CompareAndSwap(writeOp, onCas)",
+        "completion": "FormaRecord"
+      },
+      {
+        "name": "SetExpiry",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "FormaKey",
+            "optional": false
+          },
+          {
+            "name": "ttlSeconds",
+            "type": "integer",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "storage.write",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Attach a time-to-live expiration in seconds to a session or temporary storage key.",
+        "example": "local r = Forma.Storage.SetExpiry(tempKey, 3600, onTtl)",
+        "completion": "nil"
+      },
+      {
+        "name": "Watch",
+        "parameters": [
+          {
+            "name": "scope",
+            "type": "FormaScope",
+            "optional": false
+          },
+          {
+            "name": "prefix",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaStorageWatchCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [],
+        "capability": "storage.read",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Subscribe to revision change notifications under a storage scope and key prefix.",
+        "example": "local r = Forma.Storage.Watch(\"experience\", \"bank.\", onBankChange)"
+      }
+    ],
+    "Database": [
+      {
+        "name": "Execute",
+        "capability": "database.execute",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "statement",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "arguments",
+            "type": "FormaPayload",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "conflict"
+        ],
+        "description": "Bind named values to an operator-approved prepared transaction. Return an array of row maps without credentials.",
+        "example": "Forma.Database.Execute(\"scores.top\",{limit=5},function(r) if r.success then Forma.Log.Info(\"Loaded\") end end)",
+        "milestone": "1.0.0",
+        "feature": "database",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "table[]"
+      },
+      {
+        "name": "Query",
+        "parameters": [
+          {
+            "name": "query",
+            "type": "FormaDbQuery",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [],
+        "capability": "database.execute",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "database",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Execute a server-side parameterized database query with named parameter bindings and bounded row count.",
+        "example": "local r = Forma.Database.Query(dbQuery, onRows)",
+        "completion": "FormaDbRow[]"
+      },
+      {
+        "name": "Transaction",
+        "parameters": [
+          {
+            "name": "queries",
+            "type": "FormaDbQuery[]",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "conflict"
+        ],
+        "capability": "database.execute",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "database",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Execute up to 32 parameterized server database statements inside a single atomic transaction.",
+        "example": "local r = Forma.Database.Transaction(txQueries, onTx)",
+        "completion": "integer"
+      }
+    ],
+    "Files": [
+      {
+        "name": "Read",
+        "capability": "files.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "path",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Read bounded UTF-8 text below private data storage for the current role.",
+        "example": "Forma.Files.Read(\"notes.txt\",function(r) if r.success then Forma.Log.Info(r.data) end end)",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "string"
+      },
+      {
+        "name": "Write",
+        "capability": "files.write",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "path",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "quota_exceeded"
+        ],
+        "description": "Atomically replace private text via a same-directory temporary file. Retain old data on failure.",
+        "example": "Forma.Files.Write(\"notes.txt\",\"ready\",function(_) end)",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "nil"
+      },
+      {
+        "name": "List",
+        "parameters": [
+          {
+            "name": "prefix",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Return at most 256 visible private file names matching a relative prefix in byte order. Fail on overflow or unsafe entries.",
+        "errors": [
+          "quota_exceeded"
+        ],
+        "capability": "files.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "string[]",
+        "example": "local result = Forma.Files.List(\"cache/\", function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "Delete",
+        "parameters": [
+          {
+            "name": "path",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Remove one owned private data file under the same no-follow rules as Write. Never remove directories or loaded scripts.",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "files.write",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "nil",
+        "example": "local result = Forma.Files.Delete(\"cache/old.json\", function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "Exists",
+        "parameters": [
+          {
+            "name": "path",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [],
+        "capability": "files.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Check whether a relative path exists inside the resource's private or packaged file scope.",
+        "example": "local r = Forma.Files.Exists(\"data/items.json\", onExists)",
+        "completion": "boolean"
+      },
+      {
+        "name": "ReadPackaged",
+        "parameters": [
+          {
+            "name": "path",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "files.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Read an immutable UTF-8 file bundled inside the calling resource archive.",
+        "example": "local r = Forma.Files.ReadPackaged(\"config/catalog.json\", onData)",
+        "completion": "string"
+      },
+      {
+        "name": "ReadBinary",
+        "parameters": [
+          {
+            "name": "path",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "files.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Read a bounded base64-encoded binary payload from the resource-private data partition.",
+        "example": "local r = Forma.Files.ReadBinary(\"cache/thumb.bin\", onBin)",
+        "completion": "string"
+      },
+      {
+        "name": "WriteBinary",
+        "parameters": [
+          {
+            "name": "path",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "base64Data",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [],
+        "capability": "files.write",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Atomically write a bounded base64-encoded binary file into the resource-private data partition.",
+        "example": "local r = Forma.Files.WriteBinary(\"cache/thumb.bin\", b64, onSaved)",
+        "completion": "integer"
+      },
+      {
+        "name": "DecodeToml",
+        "parameters": [
+          {
+            "name": "text",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaPayload",
+        "errors": [
+          "invalid_payload"
+        ],
+        "capability": "files.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Decode a bounded UTF-8 TOML document into a portable Lua table.",
+        "example": "local r = Forma.Files.DecodeToml(\"title = \\\"Forma\\\"\")"
+      },
+      {
+        "name": "GetQuota",
+        "parameters": [],
+        "returns": "FormaFileQuota",
+        "errors": [],
+        "capability": "files.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Inspect byte usage, file count, and configured quota for this resource's private storage.",
+        "example": "local r = Forma.Files.GetQuota()"
+      }
+    ],
+    "Secrets": [
+      {
+        "name": "Get",
+        "capability": "secrets.read",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSecretHandle",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Resolve an operator vault binding to a non-readable endpoint-scoped credential token.",
+        "example": "local auth = Forma.Secrets.Get(\"catalog\")",
+        "milestone": "1.0.0",
+        "feature": "vault",
+        "status": "public",
+        "nativeStatus": "pending"
+      }
+    ],
+    "HTTP": [
+      {
+        "name": "Request",
+        "capability": "http.request",
+        "environments": [
+          "server"
+        ],
+        "authority": "server",
+        "parameters": [
+          {
+            "name": "endpoint",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "body",
+            "type": "FormaPayload",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          },
+          {
+            "name": "secret",
+            "type": "FormaSecretHandle",
+            "optional": true,
+            "default": null
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "timeout",
+          "blocked"
+        ],
+        "description": "POST a JSON value to a configured HTTPS endpoint. Return status and bounded response text even for HTTP errors.",
+        "example": "Forma.HTTP.Request(\"catalog\",{sku=\"hat\"},function(r) if r.success then Forma.Log.Info(tostring(r.data.status)) end end,auth.data)",
+        "milestone": "1.0.0",
+        "feature": "http",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "FormaResponse"
+      },
+      {
+        "name": "Send",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "FormaHttpRequest",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          },
+          {
+            "name": "secret",
+            "type": "FormaSecretHandle",
+            "optional": true
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "blocked"
+        ],
+        "capability": "http.request",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "http",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Send a typed server-side HTTP GET/POST/PUT/PATCH/DELETE request to an operator-allowlisted destination with headers, query params, retry policy, and size limits.",
+        "example": "local r = Forma.HTTP.Send(httpReq, onResp)",
+        "completion": "FormaResponse"
+      },
+      {
+        "name": "SendWebhook",
+        "parameters": [
+          {
+            "name": "webhook",
+            "type": "FormaWebhookRequest",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          },
+          {
+            "name": "secret",
+            "type": "FormaSecretHandle",
+            "optional": true
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "blocked"
+        ],
+        "capability": "http.request",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "http",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Deliver a signed structured webhook payload to an operator-approved webhook endpoint.",
+        "example": "local r = Forma.HTTP.SendWebhook(hookReq, onSent)",
+        "completion": "FormaResponse"
+      }
+    ],
+    "JSON": [
+      {
+        "name": "Encode",
+        "capability": "json.encode",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "value",
+            "type": "FormaPayload",
+            "optional": false
+          }
+        ],
+        "returns": "string",
+        "errors": [
+          "invalid_payload"
+        ],
+        "description": "Encode a transferable value as compact UTF-8 JSON with sorted object keys.",
+        "example": "local text = Forma.JSON.Encode({coins=3})",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Decode",
+        "capability": "json.decode",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "text",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaPayload",
+        "errors": [
+          "invalid_payload"
+        ],
+        "description": "Parse one JSON value with duplicate-key rejection and portable value limits.",
+        "example": "local record = Forma.JSON.Decode('{\"coins\":3}')",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending"
+      }
+    ]
+  }
+}

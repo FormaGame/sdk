@@ -1,0 +1,11 @@
+schema = 1
+[package]
+id = "demo.workshop"
+name = "Workshop"
+type = "resource"
+version = "1.0.0"
+runtime = "^1.0.0"
+capabilities = ["input.bind", "notifications.show", "storage.read", "storage.write"]
+
+[scripts]
+client = ["client/main.lua"]

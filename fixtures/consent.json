@@ -1,0 +1,398 @@
+[
+  {
+    "id": "denied",
+    "result": "closed",
+    "messages": [
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 1,
+        "method": "session.hello",
+        "body": {
+          "versions": [
+            2,
+            1
+          ],
+          "contract": "1.0.0",
+          "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 1,
+        "method": "session.pending",
+        "body": {
+          "deadlineMs": 120000,
+          "packages": [
+            {
+              "resource": "demo.hello",
+              "capabilities": [
+                "commands",
+                "log",
+                "resources"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 2,
+        "method": "session.denied",
+        "body": {
+          "reason": "consent"
+        }
+      }
+    ]
+  },
+  {
+    "id": "timeout",
+    "result": "closed",
+    "messages": [
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 1,
+        "method": "session.hello",
+        "body": {
+          "versions": [
+            2,
+            1
+          ],
+          "contract": "1.0.0",
+          "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 1,
+        "method": "session.pending",
+        "body": {
+          "deadlineMs": 120000,
+          "packages": [
+            {
+              "resource": "demo.hello",
+              "capabilities": [
+                "commands",
+                "log",
+                "resources"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 2,
+        "method": "session.timeout",
+        "body": {
+          "afterMs": 120000
+        }
+      }
+    ]
+  },
+  {
+    "id": "failure",
+    "result": "closed",
+    "messages": [
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 1,
+        "method": "session.hello",
+        "body": {
+          "versions": [
+            2,
+            1
+          ],
+          "contract": "1.0.0",
+          "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 1,
+        "method": "session.failure",
+        "body": {
+          "code": "wrong_experience",
+          "message": "Lock changed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "revocation",
+    "result": "closed",
+    "messages": [
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 1,
+        "method": "session.hello",
+        "body": {
+          "versions": [
+            2,
+            1
+          ],
+          "contract": "1.0.0",
+          "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 1,
+        "method": "session.pending",
+        "body": {
+          "deadlineMs": 120000,
+          "packages": [
+            {
+              "resource": "demo.hello",
+              "capabilities": [
+                "commands",
+                "log",
+                "resources"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 2,
+        "method": "session.ready",
+        "body": {
+          "selected": 2,
+          "contract": "1.0.0",
+          "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 3,
+        "method": "session.revoked",
+        "body": {
+          "reason": "disabled"
+        }
+      }
+    ]
+  },
+  {
+    "id": "reload",
+    "result": "ready",
+    "messages": [
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 1,
+        "method": "session.hello",
+        "body": {
+          "versions": [
+            2,
+            1
+          ],
+          "contract": "1.0.0",
+          "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 1,
+        "method": "session.pending",
+        "body": {
+          "deadlineMs": 120000,
+          "packages": [
+            {
+              "resource": "demo.hello",
+              "capabilities": [
+                "commands",
+                "log",
+                "resources"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 2,
+        "method": "session.ready",
+        "body": {
+          "selected": 2,
+          "contract": "1.0.0",
+          "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 2,
+        "method": "resource.inspect",
+        "body": {
+          "resource": "demo.hello"
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 3,
+        "method": "resource.inspected",
+        "body": {
+          "resource": "demo.hello",
+          "generation": 1,
+          "checksum": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 3,
+        "method": "resource.reload",
+        "body": {
+          "resource": "demo.hello",
+          "generation": 1,
+          "checksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lock": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 4,
+        "method": "resource.reloaded",
+        "body": {
+          "resource": "demo.hello",
+          "generation": 2,
+          "checksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      }
+    ]
+  },
+  {
+    "id": "rollback",
+    "result": "ready",
+    "messages": [
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 1,
+        "method": "session.hello",
+        "body": {
+          "versions": [
+            2,
+            1
+          ],
+          "contract": "1.0.0",
+          "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 1,
+        "method": "session.ready",
+        "body": {
+          "selected": 2,
+          "contract": "1.0.0",
+          "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 2,
+        "method": "resource.inspect",
+        "body": {
+          "resource": "demo.hello"
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 2,
+        "method": "resource.inspected",
+        "body": {
+          "resource": "demo.hello",
+          "generation": 1,
+          "checksum": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 3,
+        "method": "resource.reload",
+        "body": {
+          "resource": "demo.hello",
+          "generation": 1,
+          "checksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "lock": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 3,
+        "method": "resource.failed",
+        "body": {
+          "code": "reload_failed",
+          "message": "main.lua line 3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "stop",
+    "result": "closed",
+    "messages": [
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 1,
+        "method": "session.hello",
+        "body": {
+          "versions": [
+            2,
+            1
+          ],
+          "contract": "1.0.0",
+          "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 1,
+        "method": "session.ready",
+        "body": {
+          "selected": 2,
+          "contract": "1.0.0",
+          "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 2,
+        "method": "session.stop",
+        "body": {}
+      },
+      {
+        "v": 2,
+        "session": "11111111111111111111111111111111",
+        "seq": 2,
+        "method": "session.stopped",
+        "body": {}
+      }
+    ]
+  }
+]

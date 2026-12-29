@@ -1,0 +1,11 @@
+schema = 1
+[package]
+id = "demo.housing"
+name = "Housing"
+type = "resource"
+version = "1.0.0"
+runtime = "^1.0.0"
+capabilities = ["instances.control", "instances.create", "interactions.register", "log", "maps.read", "permissions.check"]
+
+[scripts]
+server = ["server/main.lua"]

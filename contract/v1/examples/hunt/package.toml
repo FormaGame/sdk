@@ -1,0 +1,11 @@
+schema = 1
+[package]
+id = "demo.hunt"
+name = "Hunt"
+type = "resource"
+version = "1.0.0"
+runtime = "^1.0.0"
+capabilities = ["commands", "entities.create", "entities.destroy", "entities.read", "interactions.register", "log", "maps.read", "notifications.show", "player.read", "resources", "storage.read", "storage.write", "timers"]
+
+[scripts]
+client = ["client/main.lua"]

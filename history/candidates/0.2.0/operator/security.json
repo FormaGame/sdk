@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "profile": "strict",
+  "deny": [
+    "debug.trace"
+  ],
+  "session": {
+    "frameUs": 6000
+  },
+  "resources": {
+    "demo.catalog": {
+      "standalone": {
+        "allow": [
+          "exports.register"
+        ]
+      }
+    },
+    "demo.shop": {
+      "standalone": {
+        "allow": [
+          "commands",
+          "config.read",
+          "events.emit",
+          "events.subscribe",
+          "exports.call",
+          "log",
+          "permissions.check",
+          "resources",
+          "timers"
+        ],
+        "limits": {
+          "timers": 4
+        }
+      }
+    }
+  }
+}

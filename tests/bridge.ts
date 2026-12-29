@@ -1,4 +1,4 @@
-import type {FormaBridge} from "../proposals/v1/generated/forma"
+import type {FormaBridge} from "../contract/v1/generated/forma"
 type Shop = { buy: { input: {sku: string}, output: {receipt: number} } }
 declare const bridge: FormaBridge<Shop>
 bridge.request("buy",{sku:"cap"}).then(r => { if (r.success) r.data?.receipt.toFixed() })

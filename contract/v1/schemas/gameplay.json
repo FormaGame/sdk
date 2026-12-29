@@ -1,0 +1,3547 @@
+{
+  "namespaces": {
+    "Vehicles": [
+      {
+        "name": "Create",
+        "capability": "vehicles.create",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "asset",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "pose",
+            "type": "FormaTransform",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityHandle",
+        "errors": [
+          "blocked",
+          "callback_error",
+          "incompatible",
+          "recursion_limit"
+        ],
+        "description": "Spawn an owned vehicle prefab with vacant indexed seats and engine off after clearance checks.",
+        "example": "local car = Forma.Vehicles.Create(\"myvehicles.sedan\",pose)",
+        "milestone": "1.0.0",
+        "feature": "vehicles",
+        "status": "public",
+        "nativeStatus": "pending",
+        "ownership": "spawning resource",
+        "cleanup": "Destroy on owner stop or map exit and invalidate all observing handles."
+      },
+      {
+        "name": "GetState",
+        "capability": "vehicles.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaVehicleState",
+        "errors": [
+          "streamed_out"
+        ],
+        "description": "Read ordered seats, engine flag and scalar speed in metres per second.",
+        "example": "local state = Forma.Vehicles.GetState(car.data)",
+        "milestone": "1.0.0",
+        "feature": "vehicles",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Enter",
+        "capability": "vehicles.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "seat",
+            "type": "integer",
+            "optional": false
+          },
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "blocked",
+          "callback_error",
+          "conflict",
+          "recursion_limit"
+        ],
+        "description": "Reserve and occupy a free one-based seat for a nearby unseated participant atomically.",
+        "example": "Forma.Vehicles.Enter(car.data,1,id)",
+        "milestone": "1.0.0",
+        "feature": "vehicles",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Exit",
+        "capability": "vehicles.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "blocked",
+          "callback_error",
+          "recursion_limit"
+        ],
+        "description": "Release the occupied seat only after locating a clear adjacent exit point.",
+        "example": "Forma.Vehicles.Exit(id)",
+        "milestone": "1.0.0",
+        "feature": "vehicles",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "SetEngine",
+        "capability": "vehicles.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "running",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "blocked",
+          "callback_error",
+          "not_owned",
+          "recursion_limit"
+        ],
+        "description": "Change propulsion availability on an owned vehicle without assigning a driver.",
+        "example": "Forma.Vehicles.SetEngine(car.data,true)",
+        "milestone": "1.0.0",
+        "feature": "vehicles",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Configure",
+        "capability": "vehicles.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "controls",
+            "type": "FormaVehicleControls",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_owned",
+          "incompatible"
+        ],
+        "description": "Replace lights, door set and approved paint on an owned vehicle. Reject invalid door indices as one transaction.",
+        "example": "Forma.Vehicles.Configure(car,{lights=true,openDoors={1},paint=tint})",
+        "milestone": "1.0.0",
+        "feature": "vehicles",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "GetSpec",
+        "parameters": [
+          {
+            "name": "asset",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaVehicleSpec",
+        "errors": [
+          "not_found",
+          "incompatible"
+        ],
+        "capability": "vehicles.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Discover a vehicle class, compatible control keys, drive type, seat and wheel counts before spawning.",
+        "example": "local result = Forma.Vehicles.GetSpec(\"demo.ferry\")"
+      },
+      {
+        "name": "Telemetry",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTelemetry",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "vehicles.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Read the latest published RPM, gear, normalized integrity and per-wheel contact samples for supported systems.",
+        "example": "local result = Forma.Vehicles.Telemetry(taxi)"
+      },
+      {
+        "name": "SetEquipment",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "patch",
+            "type": "FormaEquipmentPatch",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible",
+          "not_owned"
+        ],
+        "capability": "vehicles.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Apply window indices, indicator state, bounded horn, siren and livery changes as one driver-authorized patch. Reject unsupported fields.",
+        "example": "local result = Forma.Vehicles.SetEquipment(taxi,{indicators=\"hazards\",hornMs=250})"
+      },
+      {
+        "name": "Repair",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "amount",
+            "type": "number",
+            "optional": false
+          },
+          {
+            "name": "wheel",
+            "type": "integer",
+            "optional": true
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "vehicles.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Restore a normalized fraction of body or indexed wheel integrity capped at one. Costs belong to the caller.",
+        "example": "local result = Forma.Vehicles.Repair(taxi,0.25)"
+      },
+      {
+        "name": "GetSystems",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "optional": false,
+            "type": "FormaEntityHandle"
+          }
+        ],
+        "returns": "FormaVehicleSystems",
+        "description": "Snapshot switchable equipment and class controls from the last published vehicle revision. Unsupported class records are absent.",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "vehicles.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Vehicles.GetSystems(taxi)"
+      },
+      {
+        "name": "SetSystems",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "optional": false,
+            "type": "FormaEntityHandle"
+          },
+          {
+            "name": "patch",
+            "optional": false,
+            "type": "FormaVehicleSystemsPatch"
+          }
+        ],
+        "returns": "-",
+        "description": "Apply one compatible class patch to an authorized vehicle. Validate installed option keys and safety interlocks before committing any field.",
+        "errors": [
+          "blocked",
+          "incompatible",
+          "not_owned"
+        ],
+        "capability": "vehicles.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Vehicles.SetSystems(plane,{flight={gearDown=true,flaps=0.5}})"
+      },
+      {
+        "name": "RegisterDefinition",
+        "parameters": [
+          {
+            "name": "definition",
+            "type": "FormaVehicleDefinition",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "duplicate_registration",
+          "incompatible"
+        ],
+        "capability": "vehicles.create",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Register a custom vehicle definition binding a cooked asset, vehicle class, and seat layout.",
+        "example": "local r = Forma.Vehicles.RegisterDefinition(customBus)"
+      },
+      {
+        "name": "SwitchSeat",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "seat",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found",
+          "conflict"
+        ],
+        "capability": "vehicles.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Move an occupied player to another available seat inside their current vehicle.",
+        "example": "local r = Forma.Vehicles.SwitchSeat(playerId, 2)"
+      },
+      {
+        "name": "ReserveSeat",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "seat",
+            "type": "integer",
+            "optional": false
+          },
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaReservationHandle",
+        "errors": [
+          "conflict"
+        ],
+        "capability": "vehicles.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Temporarily reserve a specific vehicle seat for an authorized player.",
+        "example": "local r = Forma.Vehicles.ReserveSeat(veh, 1, playerId)"
+      },
+      {
+        "name": "GetOccupants",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaVehicleSeat[]",
+        "errors": [],
+        "capability": "vehicles.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Inspect all seats, states, and current occupant player IDs of a vehicle.",
+        "example": "local r = Forma.Vehicles.GetOccupants(veh)"
+      },
+      {
+        "name": "SetLock",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "locked",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "vehicles.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Lock or unlock vehicle door entry.",
+        "example": "local r = Forma.Vehicles.SetLock(veh, true)"
+      },
+      {
+        "name": "SetDoor",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "part",
+            "type": "FormaDoorPart",
+            "optional": false
+          },
+          {
+            "name": "action",
+            "type": "FormaPartAction",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "vehicles.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Open, close, or break an individual vehicle door, hood, or trunk.",
+        "example": "local r = Forma.Vehicles.SetDoor(veh, \"trunk\", \"open\")"
+      },
+      {
+        "name": "SetWindow",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "index",
+            "type": "integer",
+            "optional": false
+          },
+          {
+            "name": "action",
+            "type": "FormaPartAction",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "vehicles.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Open, close, or break an indexed vehicle window.",
+        "example": "local r = Forma.Vehicles.SetWindow(veh, 1, \"open\")"
+      },
+      {
+        "name": "SetLights",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "lights",
+            "type": "FormaVehicleLights",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "vehicles.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Control headlights, high beams, indicators, hazards, brake, reverse, emergency lights, and siren.",
+        "example": "local r = Forma.Vehicles.SetLights(veh, lightState)"
+      },
+      {
+        "name": "SetPlate",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "style",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "vehicles.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Set validated registration plate text and plate background style.",
+        "example": "local r = Forma.Vehicles.SetPlate(veh, \"FORMA01\", \"standard\")"
+      },
+      {
+        "name": "Recover",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "upright",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "blocked"
+        ],
+        "capability": "vehicles.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Recover, flip upright, or reset a stuck vehicle at the nearest clear surface.",
+        "example": "local r = Forma.Vehicles.Recover(veh, true)"
+      },
+      {
+        "name": "AttachTrailer",
+        "parameters": [
+          {
+            "name": "tractor",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "trailer",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible",
+          "conflict"
+        ],
+        "capability": "vehicles.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Couple a compatible trailer or towed vehicle to a tractor hitch socket.",
+        "example": "local r = Forma.Vehicles.AttachTrailer(truck, trailer)"
+      },
+      {
+        "name": "DetachTrailer",
+        "parameters": [
+          {
+            "name": "tractor",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "vehicles.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Decouple the currently attached trailer or towed vehicle safely.",
+        "example": "local r = Forma.Vehicles.DetachTrailer(truck)"
+      },
+      {
+        "name": "GetVisuals",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaVehicleVisuals",
+        "errors": [],
+        "capability": "vehicles.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Read current paint finishes, tints, wheels, body kits, liveries, decals, dirt, and hidden parts.",
+        "example": "local r = Forma.Vehicles.GetVisuals(veh)"
+      },
+      {
+        "name": "SetVisuals",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "visuals",
+            "type": "FormaVehicleVisuals",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "vehicles.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Apply validated visual customization (paints, finishes, wheels, body kits, spoilers, exhausts, lights, liveries, decals, dirt, part visibility).",
+        "example": "local r = Forma.Vehicles.SetVisuals(veh, visualCfg)"
+      },
+      {
+        "name": "PreviewVisuals",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "visuals",
+            "type": "FormaVehicleVisuals",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "vehicles.read",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Locally preview vehicle visual modifications on the client without committing authoritative state.",
+        "example": "local r = Forma.Vehicles.PreviewVisuals(veh, draftVisuals)"
+      },
+      {
+        "name": "RestoreVisuals",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "vehicles.read",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Discard local visual customization preview and restore authoritative vehicle appearance.",
+        "example": "local r = Forma.Vehicles.RestoreVisuals(veh)"
+      },
+      {
+        "name": "GetCustomizationCatalog",
+        "parameters": [
+          {
+            "name": "asset",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaVehicleCustomizationCatalog",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "vehicles.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Discover compatible wheels, body kits, spoilers, liveries, and toggleable parts for a vehicle asset.",
+        "example": "local r = Forma.Vehicles.GetCustomizationCatalog(\"demo.coupe\")"
+      },
+      {
+        "name": "SelectGear",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "gear",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible",
+          "conflict"
+        ],
+        "capability": "vehicles.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Schedule one shift for a controlled ground vehicle. Reverse is -1, neutral 0, forward gears 1 through the configured count. Reject reverse above 0.5 m/s, skipped sequential gears or overlapping shifts with conflict. Automatic supports only -1, 0 and 1 (drive).",
+        "example": "local result = Forma.Vehicles.SelectGear(veh, 1)"
+      },
+      {
+        "name": "SetWheelCondition",
+        "parameters": [
+          {
+            "name": "vehicle",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "index",
+            "type": "integer",
+            "optional": false
+          },
+          {
+            "name": "condition",
+            "type": "FormaWheelCondition",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible",
+          "conflict"
+        ],
+        "capability": "vehicles.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "vehicles",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Replace wear, damage and brake wear fractions on one zero-based wheel at rest. Reject moving vehicles with conflict. Preserve all other wheels and replicate the next physics snapshot.",
+        "example": "local result = Forma.Vehicles.SetWheelCondition(veh, 0, {wear=0.2, damage=0, brakeWear=0.1})"
+      }
+    ],
+    "Weapons": [
+      {
+        "name": "Equip",
+        "capability": "weapons.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "weapon",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "blocked",
+          "callback_error",
+          "not_owned",
+          "recursion_limit"
+        ],
+        "description": "Check entitlement and restore the retained ammo snapshot for a holstered item. Use authored initial ammo only on first equip.",
+        "example": "Forma.Weapons.Equip(id,\"demo.launcher\")",
+        "milestone": "1.0.0",
+        "feature": "weapons",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Fire",
+        "capability": "weapons.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "direction",
+            "type": "FormaVector3",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "blocked",
+          "callback_error",
+          "recursion_limit"
+        ],
+        "description": "Validate cooldown, aim cone and ammo before tracing a normalized direction from the authoritative muzzle. Emit authored damage on hit.",
+        "example": "Forma.Weapons.Fire(id,forward)",
+        "milestone": "1.0.0",
+        "feature": "weapons",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "GetState",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaWeaponState",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "weapons.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "weapons",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Read the equipped game item and visible magazine, reserve, reload and selected mode state.",
+        "example": "local result = Forma.Weapons.GetState(pawn)"
+      },
+      {
+        "name": "Configure",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "options",
+            "type": "FormaWeaponOptions",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "weapons.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "weapons",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Resolve compatible projectile, recoil and spread game assets plus attachment slots, mode and cosmetic skin before equipping the patch.",
+        "example": "local result = Forma.Weapons.Configure(pawn,arcadeLoadout)"
+      },
+      {
+        "name": "Reload",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "blocked",
+          "callback_error",
+          "conflict",
+          "recursion_limit"
+        ],
+        "capability": "weapons.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "weapons",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Reserve available game ammo, fill at the authored cue and return the committed state. Interrupted precommit reload returns the reservation.",
+        "example": "local result = Forma.Weapons.Reload(pawn, function(r) if not r.success then return end end)",
+        "completion": "FormaWeaponState"
+      },
+      {
+        "name": "SetReserve",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "count",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "conflict"
+        ],
+        "capability": "weapons.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "weapons",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Set reserve units within the equipped asset capacity. Refuse changes during a pending reload.",
+        "example": "local result = Forma.Weapons.SetReserve(pawn,12)"
+      },
+      {
+        "name": "Unequip",
+        "parameters": [
+          {
+            "name": "entity",
+            "optional": false,
+            "type": "FormaEntityHandle"
+          }
+        ],
+        "returns": "-",
+        "description": "Holster an owned equipped weapon, stop firing and retain its inventory-independent ammo snapshot for the next equip of the same asset.",
+        "errors": [
+          "not_owned",
+          "conflict"
+        ],
+        "capability": "weapons.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "weapons",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Weapons.Unequip(pawn)"
+      },
+      {
+        "name": "GetCombat",
+        "parameters": [
+          {
+            "name": "entity",
+            "optional": false,
+            "type": "FormaEntityHandle"
+          }
+        ],
+        "returns": "FormaCombatState",
+        "description": "Read audience-visible equipped asset, aiming state and remaining cooldown in simulation milliseconds. Omit weapon when empty.",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "weapons.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "weapons",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Weapons.GetCombat(pawn)"
+      },
+      {
+        "name": "RegisterDefinition",
+        "parameters": [
+          {
+            "name": "definition",
+            "type": "FormaWeaponDefinition",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "duplicate_registration",
+          "incompatible"
+        ],
+        "capability": "weapons.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "weapons",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Register a custom weapon or non-combat equipment definition with slots and fire modes.",
+        "example": "local r = Forma.Weapons.RegisterDefinition(tagBlaster)"
+      },
+      {
+        "name": "Holster",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "weapons.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "weapons",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Holster the entity's currently drawn weapon or equipment.",
+        "example": "local r = Forma.Weapons.Holster(entity)"
+      },
+      {
+        "name": "Draw",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "slot",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "weapons.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "weapons",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Draw the weapon or equipment assigned to the named slot.",
+        "example": "local r = Forma.Weapons.Draw(entity, \"primary\")"
+      },
+      {
+        "name": "CancelReload",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "conflict"
+        ],
+        "capability": "weapons.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "weapons",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Cancel an in-progress weapon reload before completion.",
+        "example": "local r = Forma.Weapons.CancelReload(entity)"
+      },
+      {
+        "name": "SetAim",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "aim",
+            "type": "FormaAimConfig",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "weapons.control",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "weapons",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Configure aim state, scope zoom, and crosshair visibility/style.",
+        "example": "local r = Forma.Weapons.SetAim(entity, aimCfg)"
+      },
+      {
+        "name": "SetDurability",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "fraction",
+            "type": "number",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "weapons.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "weapons",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Set normalized durability [0, 1] on the active weapon or equipment.",
+        "example": "local r = Forma.Weapons.SetDurability(entity, 0.85)"
+      },
+      {
+        "name": "SpawnProjectile",
+        "parameters": [
+          {
+            "name": "owner",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "projectile",
+            "type": "FormaProjectileRequest",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityHandle",
+        "errors": [
+          "not_found",
+          "incompatible"
+        ],
+        "capability": "weapons.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "weapons",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Spawn an authoritative simulated projectile with ballistics, lifetime, and impact attribution.",
+        "example": "local r = Forma.Weapons.SpawnProjectile(entity, projReq)"
+      },
+      {
+        "name": "MeleeAttack",
+        "parameters": [
+          {
+            "name": "attacker",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "attack",
+            "type": "FormaMeleeRequest",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityId[]",
+        "errors": [],
+        "capability": "weapons.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "weapons",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Execute an authoritative melee sweep returning hit entity IDs within range and arc.",
+        "example": "local r = Forma.Weapons.MeleeAttack(entity, meleeReq)"
+      },
+      {
+        "name": "SetBlocking",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "blocking",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "weapons.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "weapons",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Toggle defensive melee blocking stance on an entity.",
+        "example": "local r = Forma.Weapons.SetBlocking(entity, true)"
+      },
+      {
+        "capability": "weapons.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "milestone": "1.0.0",
+        "nativeStatus": "pending",
+        "feature": "weapons",
+        "status": "public",
+        "name": "RegisterEquipment",
+        "parameters": [
+          {
+            "name": "definition",
+            "type": "FormaEquipmentDefinition",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "description": "Register a unique resource-scoped equipment ID and compatible cooked asset, slot and socket for this generation. Remove definitions after dependent items on stop.",
+        "example": "local result = Forma.Weapons.RegisterEquipment({id=\"field.radio\",asset=\"demo.radio\",slot=\"belt\",socket=\"hip\",offset=pose,droppable=true})",
+        "errors": [
+          "not_owned",
+          "conflict",
+          "not_found",
+          "incompatible"
+        ]
+      },
+      {
+        "capability": "weapons.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "milestone": "1.0.0",
+        "nativeStatus": "pending",
+        "feature": "weapons",
+        "status": "public",
+        "name": "EquipItem",
+        "parameters": [
+          {
+            "name": "actor",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "definition",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEquippedItem",
+        "description": "Equip one registered item in its empty declared slot on a controlled actor. Attach at the approved socket and return a detached snapshot.",
+        "example": "local result = Forma.Weapons.EquipItem(pawn, \"field.radio\")",
+        "errors": [
+          "not_owned",
+          "conflict",
+          "not_found",
+          "incompatible"
+        ]
+      },
+      {
+        "capability": "weapons.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "milestone": "1.0.0",
+        "nativeStatus": "pending",
+        "feature": "weapons",
+        "status": "public",
+        "name": "GetEquipment",
+        "parameters": [
+          {
+            "name": "actor",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEquippedItem[]",
+        "description": "Read equipment on a controlled actor in ascending slot order. Return a detached empty array when unequipped.",
+        "example": "local result = Forma.Weapons.GetEquipment(pawn)",
+        "errors": [
+          "not_owned",
+          "conflict",
+          "not_found",
+          "incompatible"
+        ]
+      },
+      {
+        "capability": "weapons.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "milestone": "1.0.0",
+        "nativeStatus": "pending",
+        "feature": "weapons",
+        "status": "public",
+        "name": "Drop",
+        "parameters": [
+          {
+            "name": "actor",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "slot",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityHandle",
+        "description": "Detach a droppable equipped item into one owned pickup at the actor feet. Preserve durability. Fail atomically if no safe ground or the slot is empty.",
+        "example": "local result = Forma.Weapons.Drop(pawn, \"belt\")",
+        "errors": [
+          "not_owned",
+          "conflict",
+          "not_found",
+          "incompatible"
+        ]
+      },
+      {
+        "capability": "weapons.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "milestone": "1.0.0",
+        "nativeStatus": "pending",
+        "feature": "weapons",
+        "status": "public",
+        "name": "Pickup",
+        "parameters": [
+          {
+            "name": "actor",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "pickup",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEquippedItem",
+        "description": "Consume a same-resource pickup within two metres and clear sight into its empty compatible slot. Serialize competing attempts, invalidate the pickup handle on commit.",
+        "example": "local result = Forma.Weapons.Pickup(pawn, pickup)",
+        "errors": [
+          "not_owned",
+          "conflict",
+          "not_found",
+          "incompatible"
+        ]
+      },
+      {
+        "capability": "weapons.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "milestone": "1.0.0",
+        "nativeStatus": "pending",
+        "feature": "weapons",
+        "status": "public",
+        "name": "UnequipItem",
+        "parameters": [
+          {
+            "name": "actor",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "slot",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "description": "Remove the owned equipped item and attachment without a world drop. Persistent inventory is separate and must commit before disposal.",
+        "example": "local result = Forma.Weapons.UnequipItem(pawn, \"belt\")",
+        "errors": [
+          "not_owned",
+          "conflict",
+          "not_found",
+          "incompatible"
+        ]
+      }
+    ],
+    "Damage": [
+      {
+        "name": "OnHit",
+        "capability": "damage.read",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "callback",
+            "type": "FormaDamageCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [],
+        "description": "Observe validated damage amounts and native source attribution before gameplay health policy.",
+        "example": "local hook = Forma.Damage.OnHit(function(hit) Forma.Log.Info(hit.target) end)",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Apply",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "request",
+            "type": "FormaDamageRequest",
+            "optional": false
+          }
+        ],
+        "returns": "FormaDamageInfo",
+        "errors": [
+          "blocked",
+          "callback_error",
+          "incompatible",
+          "recursion_limit"
+        ],
+        "capability": "damage.apply",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Apply one finite nonnegative gameplay hit after modifiers. Derive source and hit region from trusted context. Never accept a supplied attacker ID.",
+        "example": "local result = Forma.Damage.Apply(target,{kind=\"demo.frost\",amount=8})"
+      },
+      {
+        "name": "Resolve",
+        "parameters": [
+          {
+            "name": "entity",
+            "optional": false,
+            "type": "FormaEntityHandle"
+          },
+          {
+            "name": "request",
+            "optional": false,
+            "type": "FormaDamageRequest"
+          }
+        ],
+        "returns": "FormaDamageOutcome",
+        "description": "Require health.control as well. Validate the hit and health plans together, subtract final accepted points once and publish one receipt. Skip Damage.OnHit on this path to avoid a second health debit.",
+        "errors": [
+          "blocked",
+          "callback_error",
+          "incompatible",
+          "recursion_limit"
+        ],
+        "capability": "damage.apply",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Damage.Resolve(robot,{kind=\"demo.cold\",amount=8})"
+      }
+    ],
+    "AI": [
+      {
+        "name": "Move",
+        "capability": "ai.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "npc",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "goal",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "blocked",
+          "not_owned"
+        ],
+        "description": "Drive an owned NPC via navigation until within 0.25 metres. Cancellation halts steering.",
+        "example": "local path = Forma.AI.Move(npc,goal,function(r) Forma.Log.Info(r.code) end)",
+        "milestone": "1.0.0",
+        "feature": "ai",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "nil"
+      },
+      {
+        "name": "SetBehaviour",
+        "capability": "ai.control",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "npc",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "behaviour",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible",
+          "not_owned"
+        ],
+        "description": "Replace the approved behaviour graph on an owned NPC after cancelling active movement.",
+        "example": "Forma.AI.SetBehaviour(npc,\"demo.patrol\")",
+        "milestone": "1.0.0",
+        "feature": "ai",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Spawn",
+        "parameters": [
+          {
+            "name": "asset",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "pose",
+            "type": "FormaTransform",
+            "optional": false
+          },
+          {
+            "name": "profile",
+            "type": "FormaAgentProfile",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityHandle",
+        "errors": [
+          "blocked",
+          "callback_error",
+          "incompatible",
+          "recursion_limit"
+        ],
+        "capability": "ai.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "ai",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Spawn one owned agent using a compatible navigation, crowd, perception and behaviour profile. Reject occupied starts.",
+        "example": "local result = Forma.AI.Spawn(\"demo.guide\",pose,guideProfile)"
+      },
+      {
+        "name": "Order",
+        "parameters": [
+          {
+            "name": "agent",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "order",
+            "type": "FormaBehaviourOrder",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "blocked",
+          "callback_error",
+          "conflict",
+          "incompatible",
+          "recursion_limit"
+        ],
+        "capability": "ai.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "ai",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Schedule one exclusive native follow, patrol, pursue or interaction order. Cancellation returns the agent to its previous behaviour.",
+        "example": "local result = Forma.AI.Order(guide,{kind=\"follow\",target=heroId,distance=3}, function(r) if not r.success then return end end)",
+        "completion": "nil"
+      },
+      {
+        "name": "Perception",
+        "parameters": [
+          {
+            "name": "agent",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSense[]",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "ai.read",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "ai",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Read up to 32 recent permitted stimuli ordered by strength then source ID. Exclude hidden actors.",
+        "example": "local result = Forma.AI.Perception(guard)"
+      },
+      {
+        "name": "SetRelation",
+        "parameters": [
+          {
+            "name": "faction",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "other",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "relation",
+            "type": "FormaRelation",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "conflict"
+        ],
+        "capability": "ai.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "ai",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Lease a directional relationship between registered factions in this instance. Restore the base relationship at release.",
+        "example": "local result = Forma.AI.SetRelation(\"demo.red\",\"demo.blue\",\"hostile\")",
+        "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
+      },
+      {
+        "name": "GetState",
+        "parameters": [
+          {
+            "name": "agent",
+            "optional": false,
+            "type": "FormaEntityHandle"
+          }
+        ],
+        "returns": "FormaAgentState",
+        "description": "Read current behaviour, faction, order and permitted target from an owned agent. Hide a lost target immediately.",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "ai.read",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "ai",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.AI.GetState(guard)"
+      },
+      {
+        "name": "OrderGroup",
+        "parameters": [
+          {
+            "name": "group",
+            "optional": false,
+            "type": "FormaSquadOrder"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Start a coordinated order for one to sixteen distinct owned agents in caller order. Reserve paths as a group and cancel remaining orders on first loss.",
+        "errors": [
+          "blocked",
+          "callback_error",
+          "conflict",
+          "incompatible",
+          "recursion_limit"
+        ],
+        "capability": "ai.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "ai",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "completion": "nil",
+        "example": "local result = Forma.AI.OrderGroup({agents={leftId,rightId},order=patrol,spacing=2}, function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "RegisterProfile",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "profile",
+            "type": "FormaAgentProfile",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "duplicate_registration",
+          "not_found"
+        ],
+        "capability": "ai.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "ai",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Register a reusable native NPC behaviour, faction, perception, and crowd profile.",
+        "example": "local r = Forma.AI.RegisterProfile(\"shopkeeper\", shopProfile)"
+      },
+      {
+        "name": "Despawn",
+        "parameters": [
+          {
+            "name": "agent",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "ai.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "ai",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Cancel active tasks and cleanly remove an owned NPC agent.",
+        "example": "local r = Forma.AI.Despawn(npc)"
+      },
+      {
+        "name": "QueueSequence",
+        "parameters": [
+          {
+            "name": "agent",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "orders",
+            "type": "FormaBehaviourOrder[]",
+            "optional": false
+          },
+          {
+            "name": "priority",
+            "type": "integer",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [],
+        "capability": "ai.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "ai",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Execute an ordered sequence of NPC tasks with priority and interruption handling.",
+        "example": "local r = Forma.AI.QueueSequence(npc, patrolSteps, 10, onSeqDone)",
+        "completion": "boolean"
+      },
+      {
+        "name": "CancelOrder",
+        "parameters": [
+          {
+            "name": "agent",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "ai.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "ai",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Interrupt and clear the NPC's currently running task or sequence.",
+        "example": "local r = Forma.AI.CancelOrder(npc)"
+      },
+      {
+        "name": "SetPerceptionConfig",
+        "parameters": [
+          {
+            "name": "agent",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "config",
+            "type": "FormaPerceptionConfig",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "ai.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "ai",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Configure NPC sight range, FOV, hearing range, memory duration, and alertness decay.",
+        "example": "local r = Forma.AI.SetPerceptionConfig(npc, senseCfg)"
+      },
+      {
+        "name": "SetPopulation",
+        "parameters": [
+          {
+            "name": "config",
+            "type": "FormaPopulationConfig",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "ai.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "ai",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Configure global or zone-scoped ambient pedestrian and vehicle traffic density caps.",
+        "example": "local r = Forma.AI.SetPopulation(popCfg)"
+      }
+    ],
+    "Audio": [
+      {
+        "name": "Play",
+        "capability": "audio.play",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "clip",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "position",
+            "type": "FormaVector3",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSoundHandle",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Start a spatial one-shot at world position and expire the token at natural end.",
+        "example": "local chime = Forma.Audio.Play(\"demo.bell\",point)",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "SetVolume",
+        "capability": "audio.play",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "sound",
+            "type": "FormaSoundHandle",
+            "optional": false
+          },
+          {
+            "name": "gain",
+            "type": "number",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "invalid_handle"
+        ],
+        "description": "Set linear gain between zero and one on this playback.",
+        "example": "Forma.Audio.SetVolume(chime.data,0.5)",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Stop",
+        "capability": "audio.play",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "sound",
+            "type": "FormaSoundHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "invalid_handle"
+        ],
+        "description": "Stop playback immediately and release its voice.",
+        "example": "Forma.Audio.Stop(chime.data)",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "PlayLoop",
+        "capability": "audio.play",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "clip",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "position",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "options",
+            "type": "FormaAudioOptions",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSoundHandle",
+        "errors": [
+          "incompatible"
+        ],
+        "description": "Start spatial audio with an approved mixer category, pitch and fade. Stop on owner teardown or through Audio.Stop.",
+        "example": "local motor = Forma.Audio.PlayLoop(clip,point,options)",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "PlayLocal",
+        "parameters": [
+          {
+            "name": "clip",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "options",
+            "type": "FormaAudioOptions",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSoundHandle",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "audio.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Start an approved non-spatial cue on a permitted gameplay bus using the local listener.",
+        "example": "local result = Forma.Audio.PlayLocal(\"demo.bell\",options)"
+      },
+      {
+        "name": "Attach",
+        "parameters": [
+          {
+            "name": "clip",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "socket",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "options",
+            "type": "FormaAudioOptions",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSoundHandle",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "audio.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Track a visible socket with a spatial source. Stop when its target disappears.",
+        "example": "local result = Forma.Audio.Attach(\"demo.motor\",drone,\"hub\",options)"
+      },
+      {
+        "name": "Control",
+        "parameters": [
+          {
+            "name": "sound",
+            "type": "FormaSoundHandle",
+            "optional": false
+          },
+          {
+            "name": "patch",
+            "type": "FormaAudioPatch",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "audio.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Apply pause, pitch, gain envelope and optional spatial attenuation as one change. Reject attenuation on non-spatial voices.",
+        "example": "local result = Forma.Audio.Control(motor,{gain=0.2,fadeMs=300})"
+      },
+      {
+        "name": "SetGroup",
+        "parameters": [
+          {
+            "name": "category",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "gain",
+            "type": "number",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "blocked"
+        ],
+        "capability": "audio.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Multiply owned gameplay bus gain by a factor in zero through one. Exclude voice and system buses.",
+        "example": "local result = Forma.Audio.SetGroup(\"effects\",0.6)",
+        "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
+      },
+      {
+        "name": "GetState",
+        "parameters": [
+          {
+            "name": "sound",
+            "optional": false,
+            "type": "FormaSoundHandle"
+          }
+        ],
+        "returns": "FormaSoundState",
+        "description": "Snapshot current clip seconds, duration, pause, looping, pitch and pre-bus gain of an owned source.",
+        "errors": [],
+        "capability": "audio.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Audio.GetState(music)"
+      },
+      {
+        "name": "Playlist",
+        "parameters": [
+          {
+            "name": "playlist",
+            "optional": false,
+            "type": "FormaPlaylist"
+          }
+        ],
+        "returns": "FormaSoundHandle",
+        "description": "Queue one to 32 approved local cues in order under one sound handle, with optional looping and bounded crossfade. Stop releases every queued pin.",
+        "errors": [
+          "not_found",
+          "incompatible"
+        ],
+        "capability": "audio.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Audio.Playlist({clips={\"demo.rain\",\"demo.wind\"},loop=true,crossfadeMs=400,category=\"ambience\"})",
+        "cleanup": "Stop playback and release all pins on end, explicit stop or teardown."
+      },
+      {
+        "name": "Seek",
+        "parameters": [
+          {
+            "name": "sound",
+            "optional": false,
+            "type": "FormaSoundHandle"
+          },
+          {
+            "name": "seconds",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "-",
+        "description": "Seek within the current seekable clip in seconds without changing the pause flag. Reject live or crossfading sources.",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "audio.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Audio.Seek(music,2.5)"
+      },
+      {
+        "name": "RegisterSound",
+        "parameters": [
+          {
+            "name": "definition",
+            "type": "FormaSoundDef",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "duplicate_registration",
+          "not_found"
+        ],
+        "capability": "audio.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Register a named sound alias with default bus category and attenuation profile.",
+        "example": "local r = Forma.Audio.RegisterSound(bellDef)"
+      },
+      {
+        "name": "SetOcclusion",
+        "parameters": [
+          {
+            "name": "sound",
+            "type": "FormaSoundHandle",
+            "optional": false
+          },
+          {
+            "name": "enabled",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "audio.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Enable or disable physical geometry occlusion filtering on a spatial sound.",
+        "example": "local r = Forma.Audio.SetOcclusion(snd, true)"
+      },
+      {
+        "name": "RegisterZone",
+        "parameters": [
+          {
+            "name": "zone",
+            "type": "FormaAudioZone",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "duplicate_registration",
+          "not_found"
+        ],
+        "capability": "audio.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Register a spatial audio and reverb volume with priority.",
+        "example": "local r = Forma.Audio.RegisterZone(hallReverb)"
+      }
+    ],
+    "Effects": [
+      {
+        "name": "Play",
+        "capability": "effects.play",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "effect",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "pose",
+            "type": "FormaTransform",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "not_found"
+        ],
+        "description": "Start a local approved particle effect until natural end or unsubscribe.",
+        "example": "local sparks = Forma.Effects.Play(\"demo.spark\",pose)",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Attach",
+        "capability": "effects.play",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "socket",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "effect",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "incompatible"
+        ],
+        "description": "Attach local particles to a permitted socket until unsubscribe or stream exit.",
+        "example": "local trail = Forma.Effects.Attach(car,\"rear\",\"demo.smoke\")",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "SetParameter",
+        "parameters": [
+          {
+            "name": "effect",
+            "type": "FormaSubscriptionHandle",
+            "optional": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "effects.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Update a scalar Niagara particle parameter on an active spawned effect.",
+        "example": "local r = Forma.Effects.SetParameter(fxHandle, \"SpawnRate\", 40)"
+      },
+      {
+        "name": "Stop",
+        "parameters": [
+          {
+            "name": "effect",
+            "type": "FormaSubscriptionHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "effects.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Stop and release an active particle or Niagara effect immediately.",
+        "example": "local r = Forma.Effects.Stop(fxHandle)"
+      },
+      {
+        "name": "SpawnDecal",
+        "parameters": [
+          {
+            "name": "config",
+            "type": "FormaDecalConfig",
+            "optional": false
+          }
+        ],
+        "returns": "FormaDecalHandle",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "effects.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Project a bounded decal material onto world geometry with automatic lifetime cleanup.",
+        "example": "local r = Forma.Effects.SpawnDecal(decalCfg)"
+      },
+      {
+        "name": "RemoveDecal",
+        "parameters": [
+          {
+            "name": "decal",
+            "type": "FormaDecalHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "effects.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Remove an active projected decal handle.",
+        "example": "local r = Forma.Effects.RemoveDecal(decalHandle)"
+      }
+    ],
+    "Materials": [
+      {
+        "name": "SetColor",
+        "capability": "materials.edit",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "parameter",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "color",
+            "type": "FormaColor",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible",
+          "conflict"
+        ],
+        "description": "Override an exposed tint on this client until stream exit or cleanup. Reject hidden parameters.",
+        "example": "Forma.Materials.SetColor(prop,\"Tint\",{r=1,g=0,b=0,a=1})",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "SetTexture",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "slot",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "parameter",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "texture",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "materials.edit",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Pin an approved texture on a declared dynamic material parameter until release. Reject unexposed slots.",
+        "example": "local result = Forma.Materials.SetTexture(sign,\"panel\",\"Logo\",\"demo.badge\")",
+        "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
+      },
+      {
+        "name": "SetScalar",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "slot",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "parameter",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found",
+          "incompatible"
+        ],
+        "capability": "materials.edit",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Set a scalar parameter on an approved dynamic material instance slot.",
+        "example": "local r = Forma.Materials.SetScalar(entity, \"body\", \"Roughness\", 0.25)"
+      },
+      {
+        "name": "SetVector",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "slot",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "parameter",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "type": "FormaVector4",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found",
+          "incompatible"
+        ],
+        "capability": "materials.edit",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Set a 4-component vector parameter on an approved dynamic material instance slot.",
+        "example": "local r = Forma.Materials.SetVector(entity, \"body\", \"Emissive\", {x=1,y=0.5,z=0,w=2})"
+      },
+      {
+        "name": "Replace",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "slot",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "material",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found",
+          "incompatible"
+        ],
+        "capability": "materials.edit",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Replace a mesh slot's material with an approved catalog material asset.",
+        "example": "local r = Forma.Materials.Replace(entity, \"body\", \"demo.carbon\")"
+      },
+      {
+        "name": "Restore",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "slot",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "materials.edit",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Restore a mesh slot's original cooked material and release dynamic overrides.",
+        "example": "local r = Forma.Materials.Restore(entity, \"body\")"
+      }
+    ],
+    "Textures": [
+      {
+        "name": "Compose",
+        "capability": "textures.create",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "authority": "presentation",
+        "parameters": [
+          {
+            "name": "layers",
+            "type": "FormaAssetId[]",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTextureHandle",
+        "errors": [
+          "incompatible"
+        ],
+        "description": "Composite one to eight loaded approved equal-size images bottom to top using source-over into a transient texture.",
+        "example": "local design = Forma.Textures.Compose({\"demo.base\",\"mybrand.logo\"})",
+        "milestone": "1.0.0",
+        "feature": "composition",
+        "status": "public",
+        "nativeStatus": "pending",
+        "cleanup": "Release on owner stop. Live previews retain a reference until destroyed."
+      },
+      {
+        "name": "Release",
+        "parameters": [
+          {
+            "name": "texture",
+            "optional": false,
+            "type": "FormaTextureHandle"
+          }
+        ],
+        "returns": "-",
+        "description": "Drop one owned composition handle. Existing preview uses retain internal pins until disposal and render fence completion.",
+        "errors": [
+          "not_owned"
+        ],
+        "capability": "textures.create",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "composition",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Textures.Release(logo)"
+      }
+    ],
+    "Attachments": [
+      {
+        "name": "Attach",
+        "capability": "attachments.edit",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "child",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "parent",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "socket",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "conflict",
+          "not_owned"
+        ],
+        "description": "Snap owned child to an approved parent bone or socket. Reject cycles and cross-instance links.",
+        "example": "Forma.Attachments.Attach(hat,avatar,\"head\")",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "Detach",
+        "capability": "attachments.edit",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "authority": "authority",
+        "parameters": [
+          {
+            "name": "child",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_owned"
+        ],
+        "description": "Unparent an owned child preserving world pose and zeroing relative velocity.",
+        "example": "Forma.Attachments.Detach(hat)",
+        "milestone": "1.0.0",
+        "feature": "core",
+        "status": "public",
+        "nativeStatus": "pending"
+      },
+      {
+        "name": "GetParent",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityLink",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "entities.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Return the visible parent ID, bone or socket and relative pose. Root entities report not_found.",
+        "example": "local result = Forma.Attachments.GetParent(prop)"
+      },
+      {
+        "name": "Bind",
+        "parameters": [
+          {
+            "name": "child",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "parent",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "socket",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "offset",
+            "type": "FormaTransform",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "blocked",
+          "incompatible"
+        ],
+        "capability": "attachments.edit",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Attach a prop with an offset in socket space until release. Reject cycles and retain world pose on detach.",
+        "example": "local result = Forma.Attachments.Bind(tool,robot,\"grip\",offset)",
+        "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
+      },
+      {
+        "name": "GetChildren",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityId[]",
+        "errors": [],
+        "capability": "entities.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "List entity IDs directly attached as children of the given parent entity.",
+        "example": "local r = Forma.Attachments.GetChildren(parentEntity)"
+      },
+      {
+        "name": "GetSockets",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSocketInfo[]",
+        "errors": [],
+        "capability": "entities.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Enumerate named attachment sockets and bones exposed by an entity's mesh.",
+        "example": "local r = Forma.Attachments.GetSockets(entity)"
+      },
+      {
+        "name": "GetSocketTransform",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "socket",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "space",
+            "type": "FormaFrameDirection",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTransform",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "entities.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Read the world or local transform of a named socket or bone on an entity.",
+        "example": "local r = Forma.Attachments.GetSocketTransform(entity, \"hand_r\", \"world\")"
+      },
+      {
+        "capability": "attachments.edit",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "milestone": "1.0.0",
+        "nativeStatus": "pending",
+        "feature": "core",
+        "status": "public",
+        "name": "BindRelative",
+        "parameters": [
+          {
+            "name": "child",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "parent",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "rule",
+            "type": "FormaAttachmentRule",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "description": "Bind owned child to an owned parent at a local offset. Select at most one cooked bone or socket. Reject cycles. Parent loss detaches at world pose unless destroyWithParent is set.",
+        "example": "local result = Forma.Attachments.BindRelative(child, parent, {offset=pose, bone=\"hand_r\", inheritScale=false, destroyWithParent=false})",
+        "errors": [
+          "not_owned",
+          "conflict",
+          "not_found",
+          "incompatible"
+        ]
+      }
+    ],
+    "StatusEffects": [
+      {
+        "name": "Register",
+        "parameters": [
+          {
+            "name": "definition",
+            "type": "FormaStatusEffectDef",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "duplicate_registration"
+        ],
+        "capability": "status.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Register a reusable status effect definition with stacking, periodic ticks, and tags.",
+        "example": "local r = Forma.StatusEffects.Register(burnDef)"
+      },
+      {
+        "name": "Apply",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "effectId",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "stacks",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "FormaActiveStatusEffect",
+        "errors": [
+          "not_found",
+          "blocked"
+        ],
+        "capability": "status.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Apply or stack a registered status effect on an entity.",
+        "example": "local r = Forma.StatusEffects.Apply(entity, \"bleed\", 1)"
+      },
+      {
+        "name": "Remove",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "effectId",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "status.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Remove an active status effect from an entity.",
+        "example": "local r = Forma.StatusEffects.Remove(entity, \"bleed\")"
+      },
+      {
+        "name": "Refresh",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "effectId",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaActiveStatusEffect",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "status.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Refresh the remaining duration of an active status effect on an entity.",
+        "example": "local r = Forma.StatusEffects.Refresh(entity, \"bleed\")"
+      },
+      {
+        "name": "List",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaActiveStatusEffect[]",
+        "errors": [],
+        "capability": "status.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Inspect all active status effects, stack counts, and remaining durations on an entity.",
+        "example": "local r = Forma.StatusEffects.List(entity)"
+      },
+      {
+        "name": "SetImmunity",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "tag",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "immune",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "status.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "1.0.0",
+        "status": "public",
+        "nativeStatus": "pending",
+        "description": "Grant or remove immunity to status effects matching a tag.",
+        "example": "local r = Forma.StatusEffects.SetImmunity(entity, \"poison\", true)"
+      }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-"""Implementation gates shared by proposal compilation and native report review."""
+"""Implementation gates shared by contract compilation and native report review."""
 import argparse
 import hashlib
 import math
@@ -7,7 +7,7 @@ import re
 
 from contract import ROLES, distinct, dump, read, require, version
 
-BASE = Path(__file__).resolve().parents[1] / 'proposals/v1'
+BASE = Path(__file__).resolve().parents[1] / 'contract/v1'
 EXTRA = {'Damage.Resolve': ['health.control']}
 OMISSION = {
     'Commands.Execute.arguments':'empty argument list',
@@ -223,7 +223,7 @@ def bundle(api, catalog, cases, bindings):
         d['acceptance']=index['accept-'+key]['expected']
         d['example']=f['example']
         d['rejection']=index['reject-'+key]['input']
-    return dict(schema=1,version=api['version'],status='proposal',recordRanges=RECORD_LIMITS,
+    return dict(schema=1,version=api['version'],status='public',recordRanges=RECORD_LIMITS,
                 recordCounts=RECORD_LENGTHS,roles=ROLES,registry='registry.json',
                 bindings='bindings.json',cases='../conformance/cases.json',
                 instructions='../handoffs/claude-code.md')
@@ -307,8 +307,8 @@ def matrix(bindings, registry, cases, properties=None):
 
 
 def digest(base):
-    files=['generated/'+n+'.json' for n in ('api','bindings','runtime','registry','properties','role-scenarios')]+['conformance/cases.json','conformance/property-values.json']
-    return hashlib.sha256(b''.join((base/p).read_bytes().replace(b'\r\n', b'\n') for p in files)).hexdigest()
+    from framework import fingerprint, public
+    return fingerprint(public(base))
 
 
 def verify(report, expected, fingerprint, platform='Win64'):

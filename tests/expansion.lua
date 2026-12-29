@@ -1,4 +1,4 @@
-local m = dofile("proposals/v1/lua/forma_math.lua")
+local m = dofile("contract/v1/lua/forma_math.lua")
 local T = m.Transform
 local point = {x=1,y=-3,z=4}
 local function same(a,b)
@@ -26,7 +26,7 @@ assert(not T.WorldToLocal(t,point) and not T.Invert(t))
 
 local function run(name, api)
     local env=setmetatable({Forma=api},{__index=_G})
-    assert(loadfile("proposals/v1/examples/"..name.."/main.lua","t",env))()
+    assert(loadfile("contract/v1/examples/"..name.."/main.lua","t",env))()
 end
 local function ok(data) return {success=true, code="ok", message="", data=data} end
 local function pass() return ok() end

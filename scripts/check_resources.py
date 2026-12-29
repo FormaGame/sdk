@@ -23,10 +23,8 @@ def check(binary, compiler):
         def run(*args, cwd=root):
             subprocess.run([str(binary),*args], cwd=cwd, env=env, check=True, stdout=subprocess.DEVNULL)
 
-        run('sdk','install','--path',str(ROOT))
-        run('sdk','info')
         packages=archives=0
-        for folder,source in [('proposal','proposals/v1/examples'),('candidate','candidates/0.2.0/examples')]:
+        for folder,source in [('contract','contract/v1/examples'),('commerce','examples/commerce')]:
             copy = root/folder
             for project in sorted((ROOT/source).iterdir()):
                 if not project.is_dir():
@@ -43,10 +41,17 @@ def check(binary, compiler):
                     run('inspect',str(file))
                 packages+=1
                 archives+=len(files)
-        experience=root/'candidate/experience'
+        experience=root/'commerce/experience'
         run('install','--offline',cwd=experience)
         run('tree',cwd=experience)
         run('install','--frozen',cwd=experience)
+        first=root/'first'
+        shutil.copytree(ROOT/'examples/first-project',first)
+        run('install','--offline',cwd=first)
+        run('install','--frozen',cwd=first)
+        print(packages,'packages,',archives,'archives, offline and frozen installs passed', flush=True)
+        run('sdk','install','--path',str(ROOT))
+        run('sdk','info')
         run('new','hello','--namespace','demo','--template','command')
         hello=root/'hello'
         run('sdk','link',cwd=hello)
@@ -54,7 +59,7 @@ def check(binary, compiler):
                 'Unexpected SDK projection')
         run('check',cwd=hello)
         run('build','.',cwd=hello)
-        print(packages,'packages,',archives,'archives, offline and frozen installs, stable editor link passed')
+        print(packages,'packages,',archives,'archives, offline and frozen installs, editor link passed')
 
 
 if __name__=='__main__':
