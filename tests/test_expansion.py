@@ -81,7 +81,7 @@ class ExpansionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             temp_base = Path(tmp) / "v1"
             shutil.copytree(BASE, temp_base, ignore=shutil.ignore_patterns("generated"))
-            # Copy root-relative resolution by using real BASE for compile_requirements negative checks
+            (ROOT / "dist").mkdir(exist_ok=True)
             orig = (BASE / "requirements/inventory.json").read_text(encoding="utf8")
             props_by_id = {p["id"]: p for p in self.props}
             for mutation in (
