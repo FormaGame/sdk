@@ -790,5 +790,263 @@
       "events.publish"
     ],
     "cleanup": "Zero reservations, timers, queued messages and callbacks after stop"
+  },
+  {
+    "id": "creator-veto",
+    "api": "Damage.Apply",
+    "environment": "server",
+    "setup": "Two planners in priority order on frost damage",
+    "input": "First halves eight, second sees four and cancels",
+    "expected": "No vitality change, hit notification, observer or charge",
+    "capabilities": [
+      "damage.apply"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline",
+    "error": "blocked"
+  },
+  {
+    "id": "creator-immutable",
+    "api": "Damage.Apply",
+    "environment": "server",
+    "setup": "Planner tries to overwrite source",
+    "input": "Apply a hit with verified attribution",
+    "expected": "No state change even after an earlier valid patch",
+    "capabilities": [
+      "damage.apply"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline",
+    "error": "callback_error"
+  },
+  {
+    "id": "creator-after",
+    "api": "Hooks.After",
+    "environment": "standalone",
+    "setup": "Two seat observers, first throws",
+    "input": "Enter free seat one",
+    "expected": "Second receives final seat once and no duplicate entry",
+    "capabilities": [
+      "hooks.after",
+      "vehicles.control"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline",
+    "registry": "forma.hooks.vehicle.enter"
+  },
+  {
+    "id": "creator-replace",
+    "api": "Hooks.Replace",
+    "environment": "standalone",
+    "setup": "One selected clinic planner is live",
+    "input": "Install a second replacement",
+    "expected": "Original planner remains active",
+    "capabilities": [
+      "character.control",
+      "hooks.replace"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline",
+    "registry": "forma.hooks.character.respawn",
+    "error": "conflict"
+  },
+  {
+    "id": "creator-protected",
+    "api": "Hooks.Before",
+    "environment": "server",
+    "setup": "Server state with hook grant",
+    "input": "Subscribe to presentation camera changes",
+    "expected": "No callback reference allocated",
+    "capabilities": [
+      "camera.control",
+      "hooks.before"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline",
+    "registry": "forma.hooks.camera.change",
+    "error": "unsupported_environment"
+  },
+  {
+    "id": "creator-revoke",
+    "api": "NativeEvents.Subscribe",
+    "environment": "standalone",
+    "setup": "Filter on pawn A, observe A and B",
+    "input": "Revoke health.read after enqueue before dispatch",
+    "expected": "No callback or remaining registration",
+    "capabilities": [
+      "health.read",
+      "native.observe"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline",
+    "registry": "forma.events.health.changed"
+  },
+  {
+    "id": "creator-sample",
+    "api": "NativeEvents.Subscribe",
+    "environment": "client",
+    "setup": "Registered digital action",
+    "input": "Subscribe with empty filter",
+    "expected": "No wildcard sample stream",
+    "capabilities": [
+      "input.bind",
+      "native.observe"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline",
+    "registry": "forma.events.input.action",
+    "error": "invalid_definition"
+  },
+  {
+    "id": "creator-fallback",
+    "api": "Features.Register",
+    "environment": "client",
+    "setup": "Selected provider stages an overlay",
+    "input": "Activation throws after creating view",
+    "expected": "No leaked overlay, native HUD restored",
+    "capabilities": [
+      "features.provide",
+      "hud.control"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline",
+    "registry": "forma.slots.hud",
+    "error": "callback_error"
+  },
+  {
+    "id": "creator-composition",
+    "api": "Components.Add",
+    "environment": "server",
+    "setup": "Owned entity without scene trait",
+    "input": "Attach light with valid config",
+    "expected": "No partial component or retained asset",
+    "capabilities": [
+      "components.add",
+      "environment.control"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline",
+    "registry": "forma.components.light",
+    "error": "incompatible"
+  },
+  {
+    "id": "creator-possession",
+    "api": "Player.Possess",
+    "environment": "server",
+    "setup": "Two leased pilots claim one empty pawn at same tick",
+    "input": "Process in server order",
+    "expected": "One winner, loser retains former pawn and input",
+    "capabilities": [
+      "player.possess"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline",
+    "error": "conflict"
+  },
+  {
+    "id": "creator-layer",
+    "api": "Clothing.SetLayer",
+    "environment": "standalone",
+    "setup": "Known garment requires a different rig",
+    "input": "Equip outer layer",
+    "expected": "Previous appearance revision unchanged",
+    "capabilities": [
+      "clothing.edit"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline",
+    "error": "incompatible"
+  },
+  {
+    "id": "creator-traversal",
+    "api": "Movement.ApplyProfile",
+    "environment": "server",
+    "setup": "Pawn without vault traversal",
+    "input": "Request vault profile",
+    "expected": "No velocity change or prediction epoch increment",
+    "capabilities": [
+      "movement.control"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline",
+    "error": "incompatible"
+  },
+  {
+    "id": "creator-pair",
+    "api": "Interactions.Synchronize",
+    "environment": "server",
+    "setup": "Two reserved compatible slots",
+    "input": "Block second actor before commit",
+    "expected": "Neither moves and both reservations are released",
+    "capabilities": [
+      "interactions.register"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline",
+    "error": "blocked"
+  },
+  {
+    "id": "creator-physics",
+    "api": "Physics.Sweep",
+    "environment": "standalone",
+    "setup": "Two equidistant boxes, reversed insertion order",
+    "input": "Sweep a sphere twice at fixed pose",
+    "expected": "Same world distance in metres, ties sorted by entity ID",
+    "capabilities": [
+      "physics.read"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline"
+  },
+  {
+    "id": "creator-handling",
+    "api": "VehicleHandling.Apply",
+    "environment": "server",
+    "setup": "Driver accelerates during tuning",
+    "input": "Apply approved parked profile at speed",
+    "expected": "Original tuning and prediction epoch survive",
+    "capabilities": [
+      "vehicles.tune"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline",
+    "error": "blocked"
+  },
+  {
+    "id": "creator-look",
+    "api": "Animation.PlayOn",
+    "environment": "client",
+    "setup": "Streamed wolf playing one cosmetic clip",
+    "input": "Lose visibility before normal end",
+    "expected": "One cancellation and no cues after stream exit",
+    "capabilities": [
+      "animation.play"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline",
+    "error": "cancelled"
+  },
+  {
+    "id": "creator-private",
+    "api": "Settings.Set",
+    "environment": "standalone",
+    "setup": "Two writes read revision one",
+    "input": "Commit both in order",
+    "expected": "Only first stored at revision two",
+    "capabilities": [
+      "settings.private"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline",
+    "error": "conflict"
+  },
+  {
+    "id": "creator-voice",
+    "api": "Voice.Activity",
+    "environment": "client",
+    "setup": "Shared channel and muted peer",
+    "input": "Query muted peer while speaking",
+    "expected": "No activity or channel details returned",
+    "capabilities": [
+      "voice.activity"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline",
+    "error": "blocked"
+  },
+  {
+    "id": "creator-destination",
+    "api": "Travel.Resolve",
+    "environment": "client",
+    "setup": "Remote client knows a destination alias",
+    "input": "Attempt server directory lookup",
+    "expected": "No service request or admission token",
+    "capabilities": [
+      "travel.transfer"
+    ],
+    "cleanup": "Stop both generations, compare owner handles, queued deliveries and asset pins with the starting baseline",
+    "error": "unsupported_environment"
   }
 ]

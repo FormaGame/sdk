@@ -16,6 +16,10 @@ Start with [local events](examples/04-events.lua). The first emit should report 
 
 ## Reading path
 
+Start the expanded design with [creator architecture](platform/README.md), [registry rules](platform/interception.md), [experience analysis](platform/experiences.md) and [review status](platform/STATUS.md). The [catalogues](generated/registries.md), [binding inventory](generated/bindings.json) and [Unreal handoff](handoffs/unreal-creator.md) describe the proposal. The separate [IPC protocol](../../protocols/development/v1/README.md) can advance independently.
+
+Edit platform/registry.json to change event payloads, approved component profiles, hooks and provider slots. Regenerate the proposal and candidate deferred index. The compiler checks target gates and generates narrowed LuaLS calls. Selection is an example experience sidecar. Never include either file in current release ZIPs.
+
 - [Values, naming, lifecycle, roles, character, world and interactions](specs/runtime.md)
 - [Events, exports, timers, config and permissions](handoffs/windows-runtime-v0.2.md)
 - [Security, grants and budgets](handoffs/security.md), [grant index](generated/capabilities.md), [network and authority](handoffs/networking.md), [persistence](specs/data.md)

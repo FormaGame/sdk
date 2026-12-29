@@ -732,6 +732,34 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "Defer",
+        "parameters": [
+          {
+            "name": "callback",
+            "type": "FormaDeferredCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "quota_exceeded"
+        ],
+        "capability": "tasks",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.3.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Queue one non-yielding invocation on the next scheduler turn. Retire before calling and suppress on release.",
+        "example": "local result = Forma.Tasks.Defer(function() startRound() end)",
+        "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
       }
     ],
     "Localization": [

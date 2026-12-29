@@ -1,0 +1,10 @@
+{
+  "slots": {
+    "hud": {"provider":"demo.instruments","version":"1.0.0"},
+    "selection":"off",
+    "camera":"native"
+  },
+  "replacements": {
+    "character.respawn":{"provider":"demo.clinic","version":"1.0.0"}
+  }
+}

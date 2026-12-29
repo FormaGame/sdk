@@ -52,7 +52,12 @@
       "name": "string",
       "body": "FormaAssetId",
       "sliders": "table<string,number>",
-      "slots": "table<string,FormaAssetId>"
+      "slots": "table<string,FormaAssetId>",
+      "revision?": "integer",
+      "layers?": "FormaWearable[]",
+      "hair?": "FormaAssetId",
+      "skin?": "FormaAssetId",
+      "eyes?": "FormaAssetId"
     },
     "FormaBodySchema": {
       "ranges": "table<string,FormaVector2>",
@@ -65,7 +70,10 @@
       "transform": "FormaTransform",
       "metadata?": "FormaPayload",
       "visible": "boolean",
-      "collision": "boolean"
+      "collision": "boolean",
+      "persistentId?": "string",
+      "parent?": "FormaEntityLink",
+      "velocity?": "FormaVector3"
     },
     "FormaLocation": {
       "id": "string",
@@ -77,7 +85,9 @@
       "map": "FormaMapId",
       "epoch": "integer",
       "time": "number",
-      "weather": "string"
+      "weather": "string",
+      "bounds?": "FormaBounds",
+      "gravity?": "FormaVector3"
     },
     "FormaMapInfo": {
       "id": "FormaMapId",
@@ -88,7 +98,9 @@
     "FormaInteractionContext": {
       "player": "FormaPlayerId",
       "phase": "FormaPhase",
-      "target": "FormaEntityId"
+      "target": "FormaEntityId",
+      "slot?": "integer",
+      "reservation?": "string"
     },
     "FormaVehicleSeat": {
       "index": "integer",
@@ -104,7 +116,10 @@
       "target": "FormaEntityId",
       "amount": "number",
       "source?": "FormaPlayerId",
-      "weapon?": "FormaAssetId"
+      "weapon?": "FormaAssetId",
+      "region?": "string",
+      "kind?": "string",
+      "instigator?": "FormaEntityId"
     },
     "FormaScreenPoint": {
       "pixel": "FormaVector2",
@@ -204,7 +219,9 @@
       "holdMs": "integer",
       "radius": "number",
       "slots": "integer",
-      "defaultAction": "boolean"
+      "defaultAction": "boolean",
+      "lineOfSight?": "boolean",
+      "participants?": "integer"
     },
     "FormaDecal": {
       "image": "FormaAssetId",
@@ -243,6 +260,417 @@
       "visible": "boolean",
       "collision": "boolean",
       "metadata": "FormaPayload"
+    },
+    "FormaGameState": {
+      "phase": "string",
+      "revision": "integer",
+      "paused": "boolean"
+    },
+    "FormaExperienceInfo": {
+      "id": "string",
+      "version": "string",
+      "rootResources": "FormaResourceId[]",
+      "epoch": "integer"
+    },
+    "FormaTimeInfo": {
+      "monotonicMs": "integer",
+      "simulationMs": "integer",
+      "scale": "number"
+    },
+    "FormaFeatureInfo": {
+      "active": "boolean",
+      "provider?": "FormaResourceId",
+      "interfaceVersion": "string",
+      "fallback": "boolean"
+    },
+    "FormaFeatureOffer": {
+      "interfaceVersion": "string",
+      "profile?": "FormaAssetId"
+    },
+    "FormaHookFilter": {
+      "entity?": "FormaEntityId",
+      "player?": "FormaPlayerId"
+    },
+    "FormaEventFilter": {
+      "entity?": "FormaEntityId",
+      "player?": "FormaPlayerId",
+      "resource?": "FormaResourceId",
+      "zone?": "string",
+      "action?": "string"
+    },
+    "FormaAvatarDraft": {
+      "name": "string",
+      "body": "FormaAssetId",
+      "outfit?": "FormaAssetId"
+    },
+    "FormaAvatarSave": {
+      "id": "FormaCharacterId",
+      "revision": "integer",
+      "name": "string",
+      "outfit?": "FormaAssetId"
+    },
+    "FormaLookPatch": {
+      "hair?": "FormaAssetId",
+      "skin?": "FormaAssetId",
+      "eyes?": "FormaAssetId",
+      "sliders?": "table<string,number>",
+      "outfit?": "FormaAssetId"
+    },
+    "FormaWearable": {
+      "layer": "integer",
+      "slot": "string",
+      "item": "FormaAssetId",
+      "compatibleBodies": "FormaAssetId[]"
+    },
+    "FormaAppearanceProfile": {
+      "body": "FormaAssetId",
+      "rig": "string",
+      "hair": "FormaAssetId[]",
+      "skin": "FormaAssetId[]",
+      "eyes": "FormaAssetId[]",
+      "wearables": "FormaWearable[]",
+      "fallback": "FormaAssetId",
+      "outfits": "FormaAssetId[]",
+      "templates": "FormaAssetId[]"
+    },
+    "FormaAttribute": {
+      "base": "number",
+      "effective": "number",
+      "minimum": "number",
+      "maximum": "number",
+      "revision": "integer"
+    },
+    "FormaAttributeChange": {
+      "key": "string",
+      "operation": "FormaModifierOp",
+      "value": "number",
+      "durationMs": "integer"
+    },
+    "FormaMotionProfile": {
+      "mode": "FormaMovementMode",
+      "walk": "number",
+      "run": "number",
+      "sprint": "number",
+      "jumpSpeed": "number",
+      "acceleration": "number",
+      "braking": "number",
+      "gravityScale": "number",
+      "airControl": "number",
+      "friction": "number",
+      "stepHeight": "number",
+      "slopeDegrees": "number",
+      "facing": "FormaFacing",
+      "custom?": "FormaAssetId"
+    },
+    "FormaPlaybackPatch": {
+      "paused?": "boolean",
+      "rate?": "number",
+      "seconds?": "number",
+      "section?": "string",
+      "weight?": "number"
+    },
+    "FormaPlaybackState": {
+      "seconds": "number",
+      "duration": "number",
+      "paused": "boolean",
+      "layer": "string",
+      "rate": "number"
+    },
+    "FormaIKGoal": {
+      "chain": "FormaIKChain",
+      "target": "FormaVector3",
+      "weight": "number"
+    },
+    "FormaBodyState": {
+      "velocity": "FormaVector3",
+      "angularVelocity": "FormaVector3",
+      "mass": "number",
+      "linearDamping": "number",
+      "angularDamping": "number",
+      "simulated": "boolean",
+      "surface": "FormaAssetId",
+      "collisionProfile": "FormaAssetId"
+    },
+    "FormaBodyOptions": {
+      "mass": "number",
+      "linearDamping": "number",
+      "angularDamping": "number",
+      "simulated": "boolean",
+      "collisionProfile": "FormaAssetId"
+    },
+    "FormaEntityLink": {
+      "parent": "FormaEntityId",
+      "socket": "string",
+      "relative": "FormaTransform"
+    },
+    "FormaMapRegion": {
+      "id": "string",
+      "available": "boolean",
+      "bounds": "FormaBounds"
+    },
+    "FormaWorldClock": {
+      "hour": "number",
+      "daySeconds": "number"
+    },
+    "FormaWeatherState": {
+      "profile": "FormaAssetId",
+      "rain": "number",
+      "snow": "number",
+      "fog": "number",
+      "wind": "FormaVector3"
+    },
+    "FormaLightState": {
+      "exposure": "number",
+      "sun": "FormaColor",
+      "intensity": "number",
+      "ambient": "FormaColor"
+    },
+    "FormaSweep": {
+      "shape": "FormaSweepKind",
+      "origin": "FormaVector3",
+      "destination": "FormaVector3",
+      "rotation": "FormaRotation",
+      "halfExtents": "FormaVector3",
+      "profile": "FormaAssetId",
+      "ignore": "FormaEntityId[]",
+      "limit": "integer"
+    },
+    "FormaSurfaceHit": {
+      "hit": "FormaRaycastHit",
+      "surface": "FormaAssetId",
+      "blocking": "boolean"
+    },
+    "FormaSpatialQuery": {
+      "target": "FormaEntityId",
+      "action": "string"
+    },
+    "FormaSlot": {
+      "index": "integer",
+      "state": "FormaSeatState",
+      "occupant?": "FormaPlayerId",
+      "progress": "number"
+    },
+    "FormaJointAction": {
+      "asset": "FormaAssetId",
+      "participants": "FormaPlayerId[]",
+      "props": "FormaEntityId[]",
+      "rootMotion?": "FormaRootMotion"
+    },
+    "FormaPrompt": {
+      "label": "string",
+      "icon?": "FormaAssetId",
+      "progress": "number"
+    },
+    "FormaVehicleSpec": {
+      "class": "FormaVehicleClass",
+      "options": "string[]",
+      "seatCount": "integer",
+      "wheels": "integer",
+      "drive": "FormaDriveKind"
+    },
+    "FormaWheelState": {
+      "index": "integer",
+      "contact": "boolean",
+      "compression": "number",
+      "wear": "number"
+    },
+    "FormaTelemetry": {
+      "rpm": "number",
+      "gear": "integer",
+      "wheels": "FormaWheelState[]",
+      "integrity": "number"
+    },
+    "FormaEquipmentPatch": {
+      "windows?": "integer[]",
+      "indicators?": "FormaIndicator",
+      "hornMs?": "integer",
+      "siren?": "boolean",
+      "livery?": "FormaAssetId"
+    },
+    "FormaHandling": {
+      "mass": "number",
+      "torque": "number",
+      "steering": "number",
+      "brakeForce": "number",
+      "suspension": "number",
+      "tyreFriction": "number",
+      "traction": "number",
+      "drive": "FormaDriveKind",
+      "gears": "number[]",
+      "centerOfMass": "FormaVector3"
+    },
+    "FormaWeaponState": {
+      "asset": "FormaAssetId",
+      "magazine": "integer",
+      "capacity": "integer",
+      "reserve": "integer",
+      "mode": "string",
+      "reloading": "boolean",
+      "projectile?": "FormaAssetId"
+    },
+    "FormaWeaponOptions": {
+      "mode": "string",
+      "recoil": "FormaAssetId",
+      "spread": "FormaAssetId",
+      "projectile?": "FormaAssetId",
+      "attachments": "FormaAssetId[]",
+      "skin?": "FormaAssetId"
+    },
+    "FormaDamageRequest": {
+      "amount": "number",
+      "kind": "string",
+      "hit?": "FormaVector3"
+    },
+    "FormaVitalState": {
+      "current": "number",
+      "maximum": "number",
+      "life": "FormaLifeState"
+    },
+    "FormaBehaviourOrder": {
+      "kind": "FormaOrderKind",
+      "target?": "FormaEntityId",
+      "route?": "FormaVector3[]",
+      "action?": "string",
+      "distance?": "number"
+    },
+    "FormaSense": {
+      "source": "FormaEntityId",
+      "point": "FormaVector3",
+      "strength": "number",
+      "sense": "string"
+    },
+    "FormaAgentProfile": {
+      "behaviour": "FormaAssetId",
+      "faction": "string",
+      "perception": "FormaAssetId",
+      "crowd": "FormaAssetId"
+    },
+    "FormaDrawText": {
+      "text": "string",
+      "point": "FormaVector2",
+      "color": "FormaColor",
+      "size": "number"
+    },
+    "FormaDrawLine": {
+      "start": "FormaVector2",
+      "finish": "FormaVector2",
+      "color": "FormaColor",
+      "width": "number"
+    },
+    "FormaDrawRect": {
+      "origin": "FormaVector2",
+      "size": "FormaVector2",
+      "color": "FormaColor"
+    },
+    "FormaDrawSprite": {
+      "asset": "FormaAssetId",
+      "origin": "FormaVector2",
+      "size": "FormaVector2",
+      "tint": "FormaColor"
+    },
+    "FormaWorldLabel": {
+      "text": "string",
+      "position": "FormaVector3",
+      "range": "number"
+    },
+    "FormaMapPin": {
+      "point": "FormaVector3",
+      "icon": "FormaAssetId",
+      "label": "string"
+    },
+    "FormaDisplaySurface": {
+      "entity": "FormaEntityId",
+      "socket": "string",
+      "size": "FormaVector2",
+      "interactive": "boolean"
+    },
+    "FormaCameraKey": {
+      "pose": "FormaTransform",
+      "fov": "number",
+      "timeMs": "integer"
+    },
+    "FormaAudioPatch": {
+      "paused?": "boolean",
+      "pitch?": "number",
+      "gain?": "number",
+      "fadeMs?": "integer",
+      "attenuation?": "FormaAssetId"
+    },
+    "FormaChannelState": {
+      "channel": "string",
+      "speaking": "boolean"
+    },
+    "FormaMediaTarget": {
+      "surface?": "FormaDisplaySurface",
+      "view?": "FormaUIHandle"
+    },
+    "FormaLocalSetting": {
+      "key": "string",
+      "value": "FormaPayload",
+      "revision": "integer"
+    },
+    "FormaLightComponent": {
+      "color": "FormaColor",
+      "intensity": "number",
+      "range": "number"
+    },
+    "FormaMeshComponent": {
+      "mesh": "FormaAssetId",
+      "material?": "FormaAssetId"
+    },
+    "FormaRigComponent": {
+      "mesh": "FormaAssetId",
+      "rig": "FormaAssetId",
+      "pose": "FormaAssetId"
+    },
+    "FormaSourceComponent": {
+      "clip": "FormaAssetId",
+      "attenuation": "FormaAssetId"
+    },
+    "FormaLensComponent": {
+      "fov": "number",
+      "offset": "FormaTransform"
+    },
+    "FormaVolumeComponent": {
+      "halfExtents": "FormaVector3",
+      "profile": "FormaAssetId"
+    },
+    "FormaTriggerComponent": {
+      "radius": "number",
+      "tag": "string"
+    },
+    "FormaInteractionComponent": {
+      "profile": "FormaAssetId",
+      "action": "string"
+    },
+    "FormaParticleComponent": {
+      "effect": "FormaAssetId",
+      "loop": "boolean"
+    },
+    "FormaMotionComponent": {
+      "profile": "FormaAssetId"
+    },
+    "FormaStatsComponent": {
+      "schema": "FormaAssetId"
+    },
+    "FormaVitalComponent": {
+      "maximum": "number",
+      "initial": "number"
+    },
+    "FormaObstacleComponent": {
+      "extent": "FormaVector3",
+      "cost": "number"
+    },
+    "FormaAuthorityInfo": {
+      "controller?": "FormaPlayerId",
+      "epoch": "integer",
+      "authoritative": "boolean"
+    },
+    "FormaRouteInfo": {
+      "destination": "FormaDestination",
+      "map": "FormaMapId",
+      "revision": "string",
+      "accepting": "boolean"
     }
   },
   "aliases": {
@@ -253,7 +681,8 @@
     "FormaMapId": "string",
     "FormaResourceId": "string",
     "FormaPayload": "string|boolean|number|table",
-    "FormaDestination": "string"
+    "FormaDestination": "string",
+    "FormaDrawItem": "FormaDrawText|FormaDrawRect|FormaDrawLine|FormaDrawSprite|FormaWorldLabel"
   },
   "enums": {
     "FormaMode": [
@@ -266,7 +695,17 @@
       "walk",
       "swim",
       "fly",
-      "locked"
+      "locked",
+      "sprint",
+      "crouch",
+      "prone",
+      "slide",
+      "climb",
+      "mantle",
+      "vault",
+      "crawl",
+      "zeroGravity",
+      "custom"
     ],
     "FormaPhase": [
       "begin",
@@ -306,6 +745,85 @@
       "integer",
       "number",
       "boolean"
+    ],
+    "FormaModifierOp": [
+      "add",
+      "multiply"
+    ],
+    "FormaFacing": [
+      "velocity",
+      "input",
+      "fixed"
+    ],
+    "FormaIKChain": [
+      "gaze",
+      "leftHand",
+      "rightHand",
+      "leftFoot",
+      "rightFoot"
+    ],
+    "FormaSweepKind": [
+      "ray",
+      "sphere",
+      "box",
+      "capsule"
+    ],
+    "FormaVehicleClass": [
+      "car",
+      "motorcycle",
+      "truck",
+      "boat",
+      "aircraft",
+      "helicopter",
+      "bicycle",
+      "registered"
+    ],
+    "FormaDriveKind": [
+      "front",
+      "rear",
+      "all",
+      "tracked",
+      "marine",
+      "flight",
+      "pedal",
+      "custom"
+    ],
+    "FormaIndicator": [
+      "off",
+      "left",
+      "right",
+      "hazards"
+    ],
+    "FormaLifeState": [
+      "alive",
+      "down",
+      "dead"
+    ],
+    "FormaOrderKind": [
+      "follow",
+      "patrol",
+      "pursue",
+      "interact"
+    ],
+    "FormaControl": [
+      "move",
+      "look",
+      "jump",
+      "action",
+      "fire"
+    ],
+    "FormaRelation": [
+      "hostile",
+      "neutral",
+      "friendly"
+    ],
+    "FormaFrameDirection": [
+      "world",
+      "local"
+    ],
+    "FormaRootMotion": [
+      "ignore",
+      "authored"
     ]
   },
   "handles": [
@@ -321,7 +839,10 @@
     "FormaSoundHandle",
     "FormaTextureHandle",
     "FormaSecretHandle",
-    "FormaInstanceHandle"
+    "FormaInstanceHandle",
+    "FormaComponentHandle",
+    "FormaHookHandle",
+    "FormaReservationHandle"
   ],
   "callbacks": {
     "FormaEventCallback": "fun(payload: FormaPayload)",
@@ -342,6 +863,8 @@
     "FormaAsyncExport": "fun(consumer: FormaResourceId, payload: FormaPayload, reply: FormaReplyCallback)",
     "FormaReplyCallback": "fun(result: FormaResult)",
     "FormaCueCallback": "fun(name: string)",
-    "FormaDependencyCallback": "fun(resource: FormaResourceSummary)"
+    "FormaDependencyCallback": "fun(resource: FormaResourceSummary)",
+    "FormaDeferredCallback": "fun()",
+    "FormaProviderCallback": "fun(active: boolean, epoch: integer): FormaResult"
   }
 }

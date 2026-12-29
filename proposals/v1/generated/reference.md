@@ -67,6 +67,10 @@ Handlers may also return documented business failures. Match codes, never transl
 
 **FormaDestination** `string`
 
+**FormaDrawItem** `FormaDrawText|FormaDrawRect|FormaDrawLine|FormaDrawSprite|FormaWorldLabel`
+
+**FormaComponentConfig** `FormaMeshComponent|FormaRigComponent|FormaLightComponent|FormaSourceComponent|FormaLensComponent|FormaVolumeComponent|FormaTriggerComponent|FormaInteractionComponent|FormaParticleComponent|FormaBodyOptions|FormaMotionComponent|FormaStatsComponent|FormaVitalComponent|FormaObstacleComponent`
+
 **FormaResourceState** `"discovered"|"validating"|"ready"|"starting"|"running"|"stopping"|"stopped"|"disabled"|"failed"`
 
 **FormaArgumentType** `"string"|"integer"|"float"|"boolean"|"enum"|"vector3"|"text"`
@@ -77,7 +81,7 @@ Handlers may also return documented business failures. Match codes, never transl
 
 **FormaMode** `"standalone"|"listen"|"dedicated"|"remote"`
 
-**FormaMovementMode** `"walk"|"swim"|"fly"|"locked"`
+**FormaMovementMode** `"walk"|"swim"|"fly"|"locked"|"sprint"|"crouch"|"prone"|"slide"|"climb"|"mantle"|"vault"|"crawl"|"zeroGravity"|"custom"`
 
 **FormaPhase** `"begin"|"complete"|"cancel"`
 
@@ -92,6 +96,42 @@ Handlers may also return documented business failures. Match codes, never transl
 **FormaRole** `"standalone"|"client"|"server"`
 
 **FormaFieldKind** `"string"|"integer"|"number"|"boolean"`
+
+**FormaModifierOp** `"add"|"multiply"`
+
+**FormaFacing** `"velocity"|"input"|"fixed"`
+
+**FormaIKChain** `"gaze"|"leftHand"|"rightHand"|"leftFoot"|"rightFoot"`
+
+**FormaSweepKind** `"ray"|"sphere"|"box"|"capsule"`
+
+**FormaVehicleClass** `"car"|"motorcycle"|"truck"|"boat"|"aircraft"|"helicopter"|"bicycle"|"registered"`
+
+**FormaDriveKind** `"front"|"rear"|"all"|"tracked"|"marine"|"flight"|"pedal"|"custom"`
+
+**FormaIndicator** `"off"|"left"|"right"|"hazards"`
+
+**FormaLifeState** `"alive"|"down"|"dead"`
+
+**FormaOrderKind** `"follow"|"patrol"|"pursue"|"interact"`
+
+**FormaControl** `"move"|"look"|"jump"|"action"|"fire"`
+
+**FormaRelation** `"hostile"|"neutral"|"friendly"`
+
+**FormaFrameDirection** `"world"|"local"`
+
+**FormaRootMotion** `"ignore"|"authored"`
+
+**FormaNativeName** `"application.suspending"|"experience.loaded"|"resource.changed"|"dependency.changed"|"world.ready"|"map.changed"|"player.joined"|"player.left"|"character.selected"|"character.spawned"|"movement.changed"|"animation.notify"|"clothing.changed"|"health.changed"|"damage.applied"|"health.died"|"entity.created"|"entity.destroyed"|"streaming.changed"|"physics.contact"|"interaction.changed"|"zone.entered"|"zone.exited"|"vehicle.seat"|"weapon.fired"|"input.action"|"camera.changed"|"ui.focus"|"session.changed"|"connection.changed"|"storage.committed"|"travel.completed"|"ai.finished"|"experience.stopping"|"resource.failed"|"character.removed"|"animation.ended"|"vehicle.damaged"|"weapon.reloaded"|"interaction.progress"|"ui.ready"|"travel.failed"`
+
+**FormaHookTarget** `"character.spawn"|"character.respawn"|"damage.apply"|"health.change"|"vehicle.enter"|"vehicle.exit"|"interaction.begin"|"interaction.complete"|"entity.create"|"entity.destroy"|"weapon.equip"|"movement.change"|"camera.change"`
+
+**FormaComponentKind** `"staticMesh"|"skeletalMesh"|"light"|"audioSource"|"camera"|"collision"|"trigger"|"interaction"|"particle"|"physics"|"movement"|"attributes"|"health"|"navigationObstacle"`
+
+**FormaFeatureSlot** `"hud"|"interaction"|"respawn"|"camera"|"selection"|"movement"|"map"|"input"|"controller"`
+
+**FormaHookAction** `"pass"|"cancel"|"patch"`
 
 **FormaCommandCallback** `fun(ctx: FormaCommandContext): FormaResult`
 
@@ -135,9 +175,165 @@ Handlers may also return documented business failures. Match codes, never transl
 
 **FormaDependencyCallback** `fun(resource: FormaResourceSummary)`
 
+**FormaDeferredCallback** `fun()`
+
+**FormaProviderCallback** `fun(active: boolean, epoch: integer): FormaResult`
+
+**FormaApplicationSuspendingEventCallback** `fun(event: FormaApplicationSuspendingEvent)`
+
+**FormaExperienceLoadedEventCallback** `fun(event: FormaExperienceLoadedEvent)`
+
+**FormaResourceChangedEventCallback** `fun(event: FormaResourceChangedEvent)`
+
+**FormaDependencyChangedEventCallback** `fun(event: FormaDependencyChangedEvent)`
+
+**FormaWorldReadyEventCallback** `fun(event: FormaWorldReadyEvent)`
+
+**FormaMapChangedEventCallback** `fun(event: FormaMapChangedEvent)`
+
+**FormaPlayerJoinedEventCallback** `fun(event: FormaPlayerJoinedEvent)`
+
+**FormaPlayerLeftEventCallback** `fun(event: FormaPlayerLeftEvent)`
+
+**FormaCharacterSelectedEventCallback** `fun(event: FormaCharacterSelectedEvent)`
+
+**FormaCharacterSpawnedEventCallback** `fun(event: FormaCharacterSpawnedEvent)`
+
+**FormaMovementChangedEventCallback** `fun(event: FormaMovementChangedEvent)`
+
+**FormaAnimationNotifyEventCallback** `fun(event: FormaAnimationNotifyEvent)`
+
+**FormaClothingChangedEventCallback** `fun(event: FormaClothingChangedEvent)`
+
+**FormaHealthChangedEventCallback** `fun(event: FormaHealthChangedEvent)`
+
+**FormaDamageAppliedEventCallback** `fun(event: FormaDamageAppliedEvent)`
+
+**FormaHealthDiedEventCallback** `fun(event: FormaHealthDiedEvent)`
+
+**FormaEntityCreatedEventCallback** `fun(event: FormaEntityCreatedEvent)`
+
+**FormaEntityDestroyedEventCallback** `fun(event: FormaEntityDestroyedEvent)`
+
+**FormaStreamingChangedEventCallback** `fun(event: FormaStreamingChangedEvent)`
+
+**FormaPhysicsContactEventCallback** `fun(event: FormaPhysicsContactEvent)`
+
+**FormaInteractionChangedEventCallback** `fun(event: FormaInteractionChangedEvent)`
+
+**FormaZoneEnteredEventCallback** `fun(event: FormaZoneEnteredEvent)`
+
+**FormaZoneExitedEventCallback** `fun(event: FormaZoneExitedEvent)`
+
+**FormaVehicleSeatEventCallback** `fun(event: FormaVehicleSeatEvent)`
+
+**FormaWeaponFiredEventCallback** `fun(event: FormaWeaponFiredEvent)`
+
+**FormaInputActionEventCallback** `fun(event: FormaInputActionEvent)`
+
+**FormaCameraChangedEventCallback** `fun(event: FormaCameraChangedEvent)`
+
+**FormaUiFocusEventCallback** `fun(event: FormaUiFocusEvent)`
+
+**FormaSessionChangedEventCallback** `fun(event: FormaSessionChangedEvent)`
+
+**FormaConnectionChangedEventCallback** `fun(event: FormaConnectionChangedEvent)`
+
+**FormaStorageCommittedEventCallback** `fun(event: FormaStorageCommittedEvent)`
+
+**FormaTravelCompletedEventCallback** `fun(event: FormaTravelCompletedEvent)`
+
+**FormaAiFinishedEventCallback** `fun(event: FormaAiFinishedEvent)`
+
+**FormaExperienceStoppingEventCallback** `fun(event: FormaExperienceStoppingEvent)`
+
+**FormaResourceFailedEventCallback** `fun(event: FormaResourceFailedEvent)`
+
+**FormaCharacterRemovedEventCallback** `fun(event: FormaCharacterRemovedEvent)`
+
+**FormaAnimationEndedEventCallback** `fun(event: FormaAnimationEndedEvent)`
+
+**FormaVehicleDamagedEventCallback** `fun(event: FormaVehicleDamagedEvent)`
+
+**FormaWeaponReloadedEventCallback** `fun(event: FormaWeaponReloadedEvent)`
+
+**FormaInteractionProgressEventCallback** `fun(event: FormaInteractionProgressEvent)`
+
+**FormaUiReadyEventCallback** `fun(event: FormaUiReadyEvent)`
+
+**FormaTravelFailedEventCallback** `fun(event: FormaTravelFailedEvent)`
+
+**FormaCharacterSpawnPlanner** `fun(ctx: FormaCharacterSpawnInput): FormaCharacterSpawnDecision`
+
+**FormaCharacterSpawnObserver** `fun(ctx: FormaCharacterSpawnInput)`
+
+**FormaCharacterRespawnPlanner** `fun(ctx: FormaCharacterRespawnInput): FormaCharacterRespawnDecision`
+
+**FormaCharacterRespawnObserver** `fun(ctx: FormaCharacterRespawnInput)`
+
+**FormaDamageApplyPlanner** `fun(ctx: FormaDamageApplyInput): FormaDamageApplyDecision`
+
+**FormaDamageApplyObserver** `fun(ctx: FormaDamageApplyInput)`
+
+**FormaHealthChangePlanner** `fun(ctx: FormaHealthChangeInput): FormaHealthChangeDecision`
+
+**FormaHealthChangeObserver** `fun(ctx: FormaHealthChangeInput)`
+
+**FormaVehicleEnterPlanner** `fun(ctx: FormaVehicleEnterInput): FormaVehicleEnterDecision`
+
+**FormaVehicleEnterObserver** `fun(ctx: FormaVehicleEnterInput)`
+
+**FormaVehicleExitPlanner** `fun(ctx: FormaVehicleExitInput): FormaVehicleExitDecision`
+
+**FormaVehicleExitObserver** `fun(ctx: FormaVehicleExitInput)`
+
+**FormaInteractionBeginPlanner** `fun(ctx: FormaInteractionBeginInput): FormaInteractionBeginDecision`
+
+**FormaInteractionBeginObserver** `fun(ctx: FormaInteractionBeginInput)`
+
+**FormaInteractionCompletePlanner** `fun(ctx: FormaInteractionCompleteInput): FormaInteractionCompleteDecision`
+
+**FormaInteractionCompleteObserver** `fun(ctx: FormaInteractionCompleteInput)`
+
+**FormaEntityCreatePlanner** `fun(ctx: FormaEntityCreateInput): FormaEntityCreateDecision`
+
+**FormaEntityCreateObserver** `fun(ctx: FormaEntityCreateInput)`
+
+**FormaEntityDestroyPlanner** `fun(ctx: FormaEntityDestroyInput): FormaEntityDestroyDecision`
+
+**FormaEntityDestroyObserver** `fun(ctx: FormaEntityDestroyInput)`
+
+**FormaWeaponEquipPlanner** `fun(ctx: FormaWeaponEquipInput): FormaWeaponEquipDecision`
+
+**FormaWeaponEquipObserver** `fun(ctx: FormaWeaponEquipInput)`
+
+**FormaMovementChangePlanner** `fun(ctx: FormaMovementChangeInput): FormaMovementChangeDecision`
+
+**FormaMovementChangeObserver** `fun(ctx: FormaMovementChangeInput)`
+
+**FormaCameraChangePlanner** `fun(ctx: FormaCameraChangeInput): FormaCameraChangeDecision`
+
+**FormaCameraChangeObserver** `fun(ctx: FormaCameraChangeInput)`
+
+**FormaNativeCallback** `fun(event: FormaApplicationSuspendingEvent|FormaExperienceLoadedEvent|FormaResourceChangedEvent|FormaDependencyChangedEvent|FormaWorldReadyEvent|FormaMapChangedEvent|FormaPlayerJoinedEvent|FormaPlayerLeftEvent|FormaCharacterSelectedEvent|FormaCharacterSpawnedEvent|FormaMovementChangedEvent|FormaAnimationNotifyEvent|FormaClothingChangedEvent|FormaHealthChangedEvent|FormaDamageAppliedEvent|FormaHealthDiedEvent|FormaEntityCreatedEvent|FormaEntityDestroyedEvent|FormaStreamingChangedEvent|FormaPhysicsContactEvent|FormaInteractionChangedEvent|FormaZoneEnteredEvent|FormaZoneExitedEvent|FormaVehicleSeatEvent|FormaWeaponFiredEvent|FormaInputActionEvent|FormaCameraChangedEvent|FormaUiFocusEvent|FormaSessionChangedEvent|FormaConnectionChangedEvent|FormaStorageCommittedEvent|FormaTravelCompletedEvent|FormaAiFinishedEvent|FormaExperienceStoppingEvent|FormaResourceFailedEvent|FormaCharacterRemovedEvent|FormaAnimationEndedEvent|FormaVehicleDamagedEvent|FormaWeaponReloadedEvent|FormaInteractionProgressEvent|FormaUiReadyEvent|FormaTravelFailedEvent)`
+
+**FormaHookObserver** `fun(ctx: FormaCharacterSpawnInput|FormaCharacterRespawnInput|FormaDamageApplyInput|FormaHealthChangeInput|FormaVehicleEnterInput|FormaVehicleExitInput|FormaInteractionBeginInput|FormaInteractionCompleteInput|FormaEntityCreateInput|FormaEntityDestroyInput|FormaWeaponEquipInput|FormaMovementChangeInput|FormaCameraChangeInput)`
+
+**FormaHookDecisionCallback** `fun(ctx: FormaCharacterSpawnInput|FormaCharacterRespawnInput|FormaDamageApplyInput|FormaHealthChangeInput|FormaVehicleEnterInput|FormaVehicleExitInput|FormaInteractionBeginInput|FormaInteractionCompleteInput|FormaEntityCreateInput|FormaEntityDestroyInput|FormaWeaponEquipInput|FormaMovementChangeInput|FormaCameraChangeInput): FormaHookDecision`
+
 **FormaAssetsLoadCallback** `fun(result: FormaAssetsLoadCompletion)`
 
 **FormaExportsRequestCallback** `fun(result: FormaExportsRequestCompletion)`
+
+**FormaRagdollRecoverCallback** `fun(result: FormaRagdollRecoverCompletion)`
+
+**FormaStreamingRequestCallback** `fun(result: FormaStreamingRequestCompletion)`
+
+**FormaInteriorsEnterCallback** `fun(result: FormaInteriorsEnterCompletion)`
+
+**FormaCinematicsPlayCallback** `fun(result: FormaCinematicsPlayCompletion)`
+
+**FormaMediaPlayCallback** `fun(result: FormaMediaPlayCompletion)`
 
 **FormaStorageReadCallback** `fun(result: FormaStorageReadCompletion)`
 
@@ -155,17 +351,33 @@ Handlers may also return documented business failures. Match codes, never transl
 
 **FormaHTTPRequestCallback** `fun(result: FormaHTTPRequestCompletion)`
 
+**FormaWeaponsReloadCallback** `fun(result: FormaWeaponsReloadCompletion)`
+
 **FormaAIMoveCallback** `fun(result: FormaAIMoveCompletion)`
 
+**FormaAIOrderCallback** `fun(result: FormaAIOrderCompletion)`
+
 **FormaNetworkRequestCallback** `fun(result: FormaNetworkRequestCompletion)`
+
+**FormaPlayerPossessCallback** `fun(result: FormaPlayerPossessCompletion)`
 
 **FormaCharacterSelectCallback** `fun(result: FormaCharacterSelectCompletion)`
 
 **FormaCharacterRespawnCallback** `fun(result: FormaCharacterRespawnCompletion)`
 
+**FormaCharacterCreateCallback** `fun(result: FormaCharacterCreateCompletion)`
+
+**FormaCharacterListCallback** `fun(result: FormaCharacterListCompletion)`
+
+**FormaCharacterSaveCallback** `fun(result: FormaCharacterSaveCompletion)`
+
+**FormaAppearanceApplyCallback** `fun(result: FormaAppearanceApplyCompletion)`
+
 **FormaAnimationPlayCallback** `fun(result: FormaAnimationPlayCompletion)`
 
 **FormaAnimationPlayMontageCallback** `fun(result: FormaAnimationPlayMontageCompletion)`
+
+**FormaAnimationPlayOnCallback** `fun(result: FormaAnimationPlayOnCompletion)`
 
 **FormaConnectionsIsAllowedCallback** `fun(result: FormaConnectionsIsAllowedCompletion)`
 
@@ -173,11 +385,17 @@ Handlers may also return documented business failures. Match codes, never transl
 
 **FormaTravelTransferCallback** `fun(result: FormaTravelTransferCompletion)`
 
+**FormaTravelResolveCallback** `fun(result: FormaTravelResolveCompletion)`
+
 **FormaUIConfirmCallback** `fun(result: FormaUIConfirmCompletion)`
 
 **FormaUISelectCallback** `fun(result: FormaUISelectCompletion)`
 
 **FormaWebUIRequestCallback** `fun(result: FormaWebUIRequestCompletion)`
+
+**FormaWorldTransitionCallback** `fun(result: FormaWorldTransitionCompletion)`
+
+**FormaInteractionsSynchronizeCallback** `fun(result: FormaInteractionsSynchronizeCompletion)`
 
 **FormaNavigationRequestPathCallback** `fun(result: FormaNavigationRequestPathCompletion)`
 
@@ -294,6 +512,11 @@ Handlers may also return documented business failures. Match codes, never transl
 - `body` → `FormaAssetId`
 - `sliders` → `table<string,number>`
 - `slots` → `table<string,FormaAssetId>`
+- `revision?` → `integer`
+- `layers?` → `FormaWearable[]`
+- `hair?` → `FormaAssetId`
+- `skin?` → `FormaAssetId`
+- `eyes?` → `FormaAssetId`
 
 ### FormaBodySchema
 
@@ -309,6 +532,9 @@ Handlers may also return documented business failures. Match codes, never transl
 - `metadata?` → `FormaPayload`
 - `visible` → `boolean`
 - `collision` → `boolean`
+- `persistentId?` → `string`
+- `parent?` → `FormaEntityLink`
+- `velocity?` → `FormaVector3`
 
 ### FormaLocation
 
@@ -323,6 +549,8 @@ Handlers may also return documented business failures. Match codes, never transl
 - `epoch` → `integer`
 - `time` → `number`
 - `weather` → `string`
+- `bounds?` → `FormaBounds`
+- `gravity?` → `FormaVector3`
 
 ### FormaMapInfo
 
@@ -336,6 +564,8 @@ Handlers may also return documented business failures. Match codes, never transl
 - `player` → `FormaPlayerId`
 - `phase` → `FormaPhase`
 - `target` → `FormaEntityId`
+- `slot?` → `integer`
+- `reservation?` → `string`
 
 ### FormaVehicleSeat
 
@@ -355,6 +585,9 @@ Handlers may also return documented business failures. Match codes, never transl
 - `amount` → `number`
 - `source?` → `FormaPlayerId`
 - `weapon?` → `FormaAssetId`
+- `region?` → `string`
+- `kind?` → `string`
+- `instigator?` → `FormaEntityId`
 
 ### FormaScreenPoint
 
@@ -474,6 +707,8 @@ Handlers may also return documented business failures. Match codes, never transl
 - `radius` → `number`
 - `slots` → `integer`
 - `defaultAction` → `boolean`
+- `lineOfSight?` → `boolean`
+- `participants?` → `integer`
 
 ### FormaDecal
 
@@ -519,6 +754,873 @@ Handlers may also return documented business failures. Match codes, never transl
 - `visible` → `boolean`
 - `collision` → `boolean`
 - `metadata` → `FormaPayload`
+
+### FormaGameState
+
+- `phase` → `string`
+- `revision` → `integer`
+- `paused` → `boolean`
+
+### FormaExperienceInfo
+
+- `id` → `string`
+- `version` → `string`
+- `rootResources` → `FormaResourceId[]`
+- `epoch` → `integer`
+
+### FormaTimeInfo
+
+- `monotonicMs` → `integer`
+- `simulationMs` → `integer`
+- `scale` → `number`
+
+### FormaFeatureInfo
+
+- `active` → `boolean`
+- `provider?` → `FormaResourceId`
+- `interfaceVersion` → `string`
+- `fallback` → `boolean`
+
+### FormaFeatureOffer
+
+- `interfaceVersion` → `string`
+- `profile?` → `FormaAssetId`
+
+### FormaHookFilter
+
+- `entity?` → `FormaEntityId`
+- `player?` → `FormaPlayerId`
+
+### FormaEventFilter
+
+- `entity?` → `FormaEntityId`
+- `player?` → `FormaPlayerId`
+- `resource?` → `FormaResourceId`
+- `zone?` → `string`
+- `action?` → `string`
+
+### FormaAvatarDraft
+
+- `name` → `string`
+- `body` → `FormaAssetId`
+- `outfit?` → `FormaAssetId`
+
+### FormaAvatarSave
+
+- `id` → `FormaCharacterId`
+- `revision` → `integer`
+- `name` → `string`
+- `outfit?` → `FormaAssetId`
+
+### FormaLookPatch
+
+- `hair?` → `FormaAssetId`
+- `skin?` → `FormaAssetId`
+- `eyes?` → `FormaAssetId`
+- `sliders?` → `table<string,number>`
+- `outfit?` → `FormaAssetId`
+
+### FormaWearable
+
+- `layer` → `integer`
+- `slot` → `string`
+- `item` → `FormaAssetId`
+- `compatibleBodies` → `FormaAssetId[]`
+
+### FormaAppearanceProfile
+
+- `body` → `FormaAssetId`
+- `rig` → `string`
+- `hair` → `FormaAssetId[]`
+- `skin` → `FormaAssetId[]`
+- `eyes` → `FormaAssetId[]`
+- `wearables` → `FormaWearable[]`
+- `fallback` → `FormaAssetId`
+- `outfits` → `FormaAssetId[]`
+- `templates` → `FormaAssetId[]`
+
+### FormaAttribute
+
+- `base` → `number`
+- `effective` → `number`
+- `minimum` → `number`
+- `maximum` → `number`
+- `revision` → `integer`
+
+### FormaAttributeChange
+
+- `key` → `string`
+- `operation` → `FormaModifierOp`
+- `value` → `number`
+- `durationMs` → `integer`
+
+### FormaMotionProfile
+
+- `mode` → `FormaMovementMode`
+- `walk` → `number`
+- `run` → `number`
+- `sprint` → `number`
+- `jumpSpeed` → `number`
+- `acceleration` → `number`
+- `braking` → `number`
+- `gravityScale` → `number`
+- `airControl` → `number`
+- `friction` → `number`
+- `stepHeight` → `number`
+- `slopeDegrees` → `number`
+- `facing` → `FormaFacing`
+- `custom?` → `FormaAssetId`
+
+### FormaPlaybackPatch
+
+- `paused?` → `boolean`
+- `rate?` → `number`
+- `seconds?` → `number`
+- `section?` → `string`
+- `weight?` → `number`
+
+### FormaPlaybackState
+
+- `seconds` → `number`
+- `duration` → `number`
+- `paused` → `boolean`
+- `layer` → `string`
+- `rate` → `number`
+
+### FormaIKGoal
+
+- `chain` → `FormaIKChain`
+- `target` → `FormaVector3`
+- `weight` → `number`
+
+### FormaBodyState
+
+- `velocity` → `FormaVector3`
+- `angularVelocity` → `FormaVector3`
+- `mass` → `number`
+- `linearDamping` → `number`
+- `angularDamping` → `number`
+- `simulated` → `boolean`
+- `surface` → `FormaAssetId`
+- `collisionProfile` → `FormaAssetId`
+
+### FormaBodyOptions
+
+- `mass` → `number`
+- `linearDamping` → `number`
+- `angularDamping` → `number`
+- `simulated` → `boolean`
+- `collisionProfile` → `FormaAssetId`
+
+### FormaEntityLink
+
+- `parent` → `FormaEntityId`
+- `socket` → `string`
+- `relative` → `FormaTransform`
+
+### FormaMapRegion
+
+- `id` → `string`
+- `available` → `boolean`
+- `bounds` → `FormaBounds`
+
+### FormaWorldClock
+
+- `hour` → `number`
+- `daySeconds` → `number`
+
+### FormaWeatherState
+
+- `profile` → `FormaAssetId`
+- `rain` → `number`
+- `snow` → `number`
+- `fog` → `number`
+- `wind` → `FormaVector3`
+
+### FormaLightState
+
+- `exposure` → `number`
+- `sun` → `FormaColor`
+- `intensity` → `number`
+- `ambient` → `FormaColor`
+
+### FormaSweep
+
+- `shape` → `FormaSweepKind`
+- `origin` → `FormaVector3`
+- `destination` → `FormaVector3`
+- `rotation` → `FormaRotation`
+- `halfExtents` → `FormaVector3`
+- `profile` → `FormaAssetId`
+- `ignore` → `FormaEntityId[]`
+- `limit` → `integer`
+
+### FormaSurfaceHit
+
+- `hit` → `FormaRaycastHit`
+- `surface` → `FormaAssetId`
+- `blocking` → `boolean`
+
+### FormaSpatialQuery
+
+- `target` → `FormaEntityId`
+- `action` → `string`
+
+### FormaSlot
+
+- `index` → `integer`
+- `state` → `FormaSeatState`
+- `occupant?` → `FormaPlayerId`
+- `progress` → `number`
+
+### FormaJointAction
+
+- `asset` → `FormaAssetId`
+- `participants` → `FormaPlayerId[]`
+- `props` → `FormaEntityId[]`
+- `rootMotion?` → `FormaRootMotion`
+
+### FormaPrompt
+
+- `label` → `string`
+- `icon?` → `FormaAssetId`
+- `progress` → `number`
+
+### FormaVehicleSpec
+
+- `class` → `FormaVehicleClass`
+- `options` → `string[]`
+- `seatCount` → `integer`
+- `wheels` → `integer`
+- `drive` → `FormaDriveKind`
+
+### FormaWheelState
+
+- `index` → `integer`
+- `contact` → `boolean`
+- `compression` → `number`
+- `wear` → `number`
+
+### FormaTelemetry
+
+- `rpm` → `number`
+- `gear` → `integer`
+- `wheels` → `FormaWheelState[]`
+- `integrity` → `number`
+
+### FormaEquipmentPatch
+
+- `windows?` → `integer[]`
+- `indicators?` → `FormaIndicator`
+- `hornMs?` → `integer`
+- `siren?` → `boolean`
+- `livery?` → `FormaAssetId`
+
+### FormaHandling
+
+- `mass` → `number`
+- `torque` → `number`
+- `steering` → `number`
+- `brakeForce` → `number`
+- `suspension` → `number`
+- `tyreFriction` → `number`
+- `traction` → `number`
+- `drive` → `FormaDriveKind`
+- `gears` → `number[]`
+- `centerOfMass` → `FormaVector3`
+
+### FormaWeaponState
+
+- `asset` → `FormaAssetId`
+- `magazine` → `integer`
+- `capacity` → `integer`
+- `reserve` → `integer`
+- `mode` → `string`
+- `reloading` → `boolean`
+- `projectile?` → `FormaAssetId`
+
+### FormaWeaponOptions
+
+- `mode` → `string`
+- `recoil` → `FormaAssetId`
+- `spread` → `FormaAssetId`
+- `projectile?` → `FormaAssetId`
+- `attachments` → `FormaAssetId[]`
+- `skin?` → `FormaAssetId`
+
+### FormaDamageRequest
+
+- `amount` → `number`
+- `kind` → `string`
+- `hit?` → `FormaVector3`
+
+### FormaVitalState
+
+- `current` → `number`
+- `maximum` → `number`
+- `life` → `FormaLifeState`
+
+### FormaBehaviourOrder
+
+- `kind` → `FormaOrderKind`
+- `target?` → `FormaEntityId`
+- `route?` → `FormaVector3[]`
+- `action?` → `string`
+- `distance?` → `number`
+
+### FormaSense
+
+- `source` → `FormaEntityId`
+- `point` → `FormaVector3`
+- `strength` → `number`
+- `sense` → `string`
+
+### FormaAgentProfile
+
+- `behaviour` → `FormaAssetId`
+- `faction` → `string`
+- `perception` → `FormaAssetId`
+- `crowd` → `FormaAssetId`
+
+### FormaDrawText
+
+- `text` → `string`
+- `point` → `FormaVector2`
+- `color` → `FormaColor`
+- `size` → `number`
+
+### FormaDrawLine
+
+- `start` → `FormaVector2`
+- `finish` → `FormaVector2`
+- `color` → `FormaColor`
+- `width` → `number`
+
+### FormaDrawRect
+
+- `origin` → `FormaVector2`
+- `size` → `FormaVector2`
+- `color` → `FormaColor`
+
+### FormaDrawSprite
+
+- `asset` → `FormaAssetId`
+- `origin` → `FormaVector2`
+- `size` → `FormaVector2`
+- `tint` → `FormaColor`
+
+### FormaWorldLabel
+
+- `text` → `string`
+- `position` → `FormaVector3`
+- `range` → `number`
+
+### FormaMapPin
+
+- `point` → `FormaVector3`
+- `icon` → `FormaAssetId`
+- `label` → `string`
+
+### FormaDisplaySurface
+
+- `entity` → `FormaEntityId`
+- `socket` → `string`
+- `size` → `FormaVector2`
+- `interactive` → `boolean`
+
+### FormaCameraKey
+
+- `pose` → `FormaTransform`
+- `fov` → `number`
+- `timeMs` → `integer`
+
+### FormaAudioPatch
+
+- `paused?` → `boolean`
+- `pitch?` → `number`
+- `gain?` → `number`
+- `fadeMs?` → `integer`
+- `attenuation?` → `FormaAssetId`
+
+### FormaChannelState
+
+- `channel` → `string`
+- `speaking` → `boolean`
+
+### FormaMediaTarget
+
+- `surface?` → `FormaDisplaySurface`
+- `view?` → `FormaUIHandle`
+
+### FormaLocalSetting
+
+- `key` → `string`
+- `value` → `FormaPayload`
+- `revision` → `integer`
+
+### FormaLightComponent
+
+- `color` → `FormaColor`
+- `intensity` → `number`
+- `range` → `number`
+
+### FormaMeshComponent
+
+- `mesh` → `FormaAssetId`
+- `material?` → `FormaAssetId`
+
+### FormaRigComponent
+
+- `mesh` → `FormaAssetId`
+- `rig` → `FormaAssetId`
+- `pose` → `FormaAssetId`
+
+### FormaSourceComponent
+
+- `clip` → `FormaAssetId`
+- `attenuation` → `FormaAssetId`
+
+### FormaLensComponent
+
+- `fov` → `number`
+- `offset` → `FormaTransform`
+
+### FormaVolumeComponent
+
+- `halfExtents` → `FormaVector3`
+- `profile` → `FormaAssetId`
+
+### FormaTriggerComponent
+
+- `radius` → `number`
+- `tag` → `string`
+
+### FormaInteractionComponent
+
+- `profile` → `FormaAssetId`
+- `action` → `string`
+
+### FormaParticleComponent
+
+- `effect` → `FormaAssetId`
+- `loop` → `boolean`
+
+### FormaMotionComponent
+
+- `profile` → `FormaAssetId`
+
+### FormaStatsComponent
+
+- `schema` → `FormaAssetId`
+
+### FormaVitalComponent
+
+- `maximum` → `number`
+- `initial` → `number`
+
+### FormaObstacleComponent
+
+- `extent` → `FormaVector3`
+- `cost` → `number`
+
+### FormaAuthorityInfo
+
+- `controller?` → `FormaPlayerId`
+- `epoch` → `integer`
+- `authoritative` → `boolean`
+
+### FormaRouteInfo
+
+- `destination` → `FormaDestination`
+- `map` → `FormaMapId`
+- `revision` → `string`
+- `accepting` → `boolean`
+
+### FormaApplicationSuspendingEvent
+
+- `state` → `string`
+
+### FormaExperienceLoadedEvent
+
+- `experience` → `string`
+- `epoch` → `integer`
+
+### FormaResourceChangedEvent
+
+- `resource` → `FormaResourceId`
+- `state` → `FormaResourceState`
+
+### FormaDependencyChangedEvent
+
+- `resource` → `FormaResourceId`
+- `state` → `FormaResourceState`
+
+### FormaWorldReadyEvent
+
+- `map` → `FormaMapId`
+- `epoch` → `integer`
+
+### FormaMapChangedEvent
+
+- `map` → `FormaMapId`
+- `epoch` → `integer`
+
+### FormaPlayerJoinedEvent
+
+- `player` → `FormaPlayerId`
+
+### FormaPlayerLeftEvent
+
+- `player` → `FormaPlayerId`
+- `reason` → `string`
+
+### FormaCharacterSelectedEvent
+
+- `player` → `FormaPlayerId`
+- `character` → `FormaCharacterId`
+
+### FormaCharacterSpawnedEvent
+
+- `player` → `FormaPlayerId`
+- `entity` → `FormaEntityId`
+
+### FormaMovementChangedEvent
+
+- `entity` → `FormaEntityId`
+- `mode` → `FormaMovementMode`
+
+### FormaAnimationNotifyEvent
+
+- `entity` → `FormaEntityId`
+- `clip` → `FormaAssetId`
+- `cue` → `string`
+
+### FormaClothingChangedEvent
+
+- `player` → `FormaPlayerId`
+- `slot` → `string`
+- `revision` → `integer`
+
+### FormaHealthChangedEvent
+
+- `entity` → `FormaEntityId`
+- `current` → `number`
+- `maximum` → `number`
+
+### FormaDamageAppliedEvent
+
+- `entity` → `FormaEntityId`
+- `hit` → `FormaDamageInfo`
+
+### FormaHealthDiedEvent
+
+- `entity` → `FormaEntityId`
+- `source?` → `FormaEntityId`
+
+### FormaEntityCreatedEvent
+
+- `entity` → `FormaEntityId`
+- `asset` → `FormaAssetId`
+
+### FormaEntityDestroyedEvent
+
+- `entity` → `FormaEntityId`
+
+### FormaStreamingChangedEvent
+
+- `region` → `string`
+- `available` → `boolean`
+
+### FormaPhysicsContactEvent
+
+- `entity` → `FormaEntityId`
+- `other?` → `FormaEntityId`
+- `point` → `FormaVector3`
+
+### FormaInteractionChangedEvent
+
+- `entity` → `FormaEntityId`
+- `player` → `FormaPlayerId`
+- `phase` → `FormaPhase`
+- `slot` → `integer`
+
+### FormaZoneEnteredEvent
+
+- `zone` → `string`
+- `player` → `FormaPlayerId`
+
+### FormaZoneExitedEvent
+
+- `zone` → `string`
+- `player` → `FormaPlayerId`
+
+### FormaVehicleSeatEvent
+
+- `entity` → `FormaEntityId`
+- `seat` → `integer`
+- `state` → `FormaSeatState`
+
+### FormaWeaponFiredEvent
+
+- `entity` → `FormaEntityId`
+- `asset` → `FormaAssetId`
+
+### FormaInputActionEvent
+
+- `action` → `string`
+- `phase` → `FormaInputPhase`
+- `value` → `number`
+
+### FormaCameraChangedEvent
+
+- `active` → `boolean`
+
+### FormaUiFocusEvent
+
+- `focused` → `boolean`
+- `view` → `string`
+
+### FormaSessionChangedEvent
+
+- `active` → `boolean`
+- `mode` → `FormaMode`
+
+### FormaConnectionChangedEvent
+
+- `status` → `FormaAdmission`
+
+### FormaStorageCommittedEvent
+
+- `key` → `FormaKey`
+- `revision` → `integer`
+
+### FormaTravelCompletedEvent
+
+- `player` → `FormaPlayerId`
+- `destination` → `FormaDestination`
+
+### FormaAiFinishedEvent
+
+- `entity` → `FormaEntityId`
+- `order` → `FormaOrderKind`
+- `reached` → `boolean`
+
+### FormaExperienceStoppingEvent
+
+- `experience` → `string`
+- `epoch` → `integer`
+
+### FormaResourceFailedEvent
+
+- `resource` → `FormaResourceId`
+- `code` → `string`
+
+### FormaCharacterRemovedEvent
+
+- `player` → `FormaPlayerId`
+- `character` → `FormaCharacterId`
+
+### FormaAnimationEndedEvent
+
+- `entity` → `FormaEntityId`
+- `clip` → `FormaAssetId`
+- `cancelled` → `boolean`
+
+### FormaVehicleDamagedEvent
+
+- `entity` → `FormaEntityId`
+- `integrity` → `number`
+
+### FormaWeaponReloadedEvent
+
+- `entity` → `FormaEntityId`
+- `magazine` → `integer`
+
+### FormaInteractionProgressEvent
+
+- `entity` → `FormaEntityId`
+- `progress` → `number`
+
+### FormaUiReadyEvent
+
+- `view` → `string`
+
+### FormaTravelFailedEvent
+
+- `player` → `FormaPlayerId`
+- `code` → `string`
+
+### FormaCharacterSpawnInput
+
+- `player` → `FormaPlayerId`
+- `character` → `FormaCharacterId`
+- `profile` → `FormaAssetId`
+
+### FormaCharacterSpawnDecision
+
+- `action` → `FormaHookAction`
+- `patch?` → `FormaCharacterSpawnPatch`
+
+### FormaCharacterSpawnPatch
+
+- `profile?` → `FormaAssetId`
+
+### FormaCharacterRespawnInput
+
+- `player` → `FormaPlayerId`
+- `spawn` → `string`
+
+### FormaCharacterRespawnDecision
+
+- `action` → `FormaHookAction`
+- `patch?` → `FormaCharacterRespawnPatch`
+
+### FormaCharacterRespawnPatch
+
+- `spawn?` → `string`
+
+### FormaDamageApplyInput
+
+- `entity` → `FormaEntityId`
+- `source?` → `FormaEntityId`
+- `amount` → `number`
+- `kind` → `string`
+
+### FormaDamageApplyDecision
+
+- `action` → `FormaHookAction`
+- `patch?` → `FormaDamageApplyPatch`
+
+### FormaDamageApplyPatch
+
+- `amount?` → `number`
+
+### FormaHealthChangeInput
+
+- `player` → `FormaPlayerId`
+- `value` → `number`
+
+### FormaHealthChangeDecision
+
+- `action` → `FormaHookAction`
+- `patch?` → `FormaHealthChangePatch`
+
+### FormaHealthChangePatch
+
+- `value?` → `number`
+
+### FormaVehicleEnterInput
+
+- `player` → `FormaPlayerId`
+- `entity` → `FormaEntityId`
+- `seat` → `integer`
+
+### FormaVehicleEnterDecision
+
+- `action` → `FormaHookAction`
+- `patch?` → `FormaVehicleEnterPatch`
+
+### FormaVehicleEnterPatch
+
+- `seat?` → `integer`
+
+### FormaVehicleExitInput
+
+- `player` → `FormaPlayerId`
+- `entity` → `FormaEntityId`
+
+### FormaVehicleExitDecision
+
+- `action` → `FormaHookAction`
+
+### FormaInteractionBeginInput
+
+- `entity` → `FormaEntityId`
+- `player` → `FormaPlayerId`
+- `action` → `string`
+
+### FormaInteractionBeginDecision
+
+- `action` → `FormaHookAction`
+
+### FormaInteractionCompleteInput
+
+- `entity` → `FormaEntityId`
+- `player` → `FormaPlayerId`
+- `action` → `string`
+
+### FormaInteractionCompleteDecision
+
+- `action` → `FormaHookAction`
+
+### FormaEntityCreateInput
+
+- `asset` → `FormaAssetId`
+- `transform` → `FormaTransform`
+
+### FormaEntityCreateDecision
+
+- `action` → `FormaHookAction`
+- `patch?` → `FormaEntityCreatePatch`
+
+### FormaEntityCreatePatch
+
+- `transform?` → `FormaTransform`
+
+### FormaEntityDestroyInput
+
+- `entity` → `FormaEntityId`
+
+### FormaEntityDestroyDecision
+
+- `action` → `FormaHookAction`
+
+### FormaWeaponEquipInput
+
+- `player` → `FormaPlayerId`
+- `asset` → `FormaAssetId`
+
+### FormaWeaponEquipDecision
+
+- `action` → `FormaHookAction`
+- `patch?` → `FormaWeaponEquipPatch`
+
+### FormaWeaponEquipPatch
+
+- `asset?` → `FormaAssetId`
+
+### FormaMovementChangeInput
+
+- `player` → `FormaPlayerId`
+- `mode` → `FormaMovementMode`
+
+### FormaMovementChangeDecision
+
+- `action` → `FormaHookAction`
+- `patch?` → `FormaMovementChangePatch`
+
+### FormaMovementChangePatch
+
+- `mode?` → `FormaMovementMode`
+
+### FormaCameraChangeInput
+
+- `durationMs` → `integer`
+- `camera` → `FormaCameraHandle`
+
+### FormaCameraChangeDecision
+
+- `action` → `FormaHookAction`
+- `patch?` → `FormaCameraChangePatch`
+
+### FormaCameraChangePatch
+
+- `durationMs?` → `integer`
+
+### FormaHookDecision
+
+- `action` → `FormaHookAction`
+- `patch?` → `FormaCharacterSpawnPatch|FormaCharacterRespawnPatch|FormaDamageApplyPatch|FormaHealthChangePatch|FormaVehicleEnterPatch|FormaEntityCreatePatch|FormaWeaponEquipPatch|FormaMovementChangePatch|FormaCameraChangePatch`
 
 ### FormaResourcesGetDependenciesResult
 
@@ -688,12 +1790,330 @@ Handlers may also return documented business failures. Match codes, never transl
 - `message` → `string`
 - `data?` → `FormaSubscriptionHandle`
 
+### FormaTasksDeferResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
 ### FormaLocalizationGetResult
 
 - `success` → `boolean`
 - `code` → `FormaResultCode|string`
 - `message` → `string`
 - `data?` → `string`
+
+### FormaGameGetStateResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaGameState`
+
+### FormaGameSetPhaseResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaGameState`
+
+### FormaExperienceGetInfoResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaExperienceInfo`
+
+### FormaTimeGetResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTimeInfo`
+
+### FormaTimeSetScaleResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaFeaturesGetResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaFeatureInfo`
+
+### FormaFeaturesRegisterResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaNativeEventsSubscribeResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaHooksBeforeResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaHookHandle`
+
+### FormaHooksAfterResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaHookHandle`
+
+### FormaHooksReplaceResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaHookHandle`
+
+### FormaControlsRestrictResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaAttributesGetResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaAttribute`
+
+### FormaAttributesSetResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaAttribute`
+
+### FormaAttributesModifyResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaIKSetTargetResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaRagdollRecoverCompletion
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+
+### FormaRagdollRecoverResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTaskHandle`
+
+### FormaComponentsAddResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaComponentHandle`
+
+### FormaTagsGetResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `string[]`
+
+### FormaTagsAddResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaWeatherTransitionResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaLightingApplyResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaStreamingGetRegionResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaMapRegion`
+
+### FormaStreamingRequestCompletion
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaStreamingRequestResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTaskHandle`
+
+### FormaInteriorsEnterCompletion
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+
+### FormaInteriorsEnterResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTaskHandle`
+
+### FormaMathDistanceResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `number`
+
+### FormaMathNormalizeResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaVector3`
+
+### FormaMathConvertResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaVector3`
+
+### FormaMathInterpolateResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTransform`
+
+### FormaMathDirectionResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaVector3`
+
+### FormaPromptsShowResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaVehicleHandlingGetResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaHandling`
+
+### FormaVehicleHandlingApplyResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaDrawingSubmitResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaMapUIPinResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaMapUIRouteResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaCinematicsPlayCompletion
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+
+### FormaCinematicsPlayResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTaskHandle`
+
+### FormaMediaPlayCompletion
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+
+### FormaMediaPlayResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTaskHandle`
+
+### FormaSettingsGetResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaLocalSetting`
+
+### FormaSettingsSetResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaLocalSetting`
 
 ### FormaStorageReadCompletion
 
@@ -840,12 +2260,54 @@ Handlers may also return documented business failures. Match codes, never transl
 - `message` → `string`
 - `data?` → `FormaVehicleState`
 
+### FormaVehiclesGetSpecResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaVehicleSpec`
+
+### FormaVehiclesTelemetryResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTelemetry`
+
+### FormaWeaponsGetStateResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaWeaponState`
+
+### FormaWeaponsReloadCompletion
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaWeaponState`
+
+### FormaWeaponsReloadResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTaskHandle`
+
 ### FormaDamageOnHitResult
 
 - `success` → `boolean`
 - `code` → `FormaResultCode|string`
 - `message` → `string`
 - `data?` → `FormaSubscriptionHandle`
+
+### FormaDamageApplyResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaDamageInfo`
 
 ### FormaAIMoveCompletion
 
@@ -859,6 +2321,40 @@ Handlers may also return documented business failures. Match codes, never transl
 - `code` → `FormaResultCode|string`
 - `message` → `string`
 - `data?` → `FormaTaskHandle`
+
+### FormaAISpawnResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaEntityHandle`
+
+### FormaAIOrderCompletion
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+
+### FormaAIOrderResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTaskHandle`
+
+### FormaAIPerceptionResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSense[]`
+
+### FormaAISetRelationResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
 
 ### FormaAudioPlayResult
 
@@ -874,6 +2370,27 @@ Handlers may also return documented business failures. Match codes, never transl
 - `message` → `string`
 - `data?` → `FormaSoundHandle`
 
+### FormaAudioPlayLocalResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSoundHandle`
+
+### FormaAudioAttachResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSoundHandle`
+
+### FormaAudioSetGroupResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
 ### FormaEffectsPlayResult
 
 - `success` → `boolean`
@@ -888,12 +2405,33 @@ Handlers may also return documented business failures. Match codes, never transl
 - `message` → `string`
 - `data?` → `FormaSubscriptionHandle`
 
+### FormaMaterialsSetTextureResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
 ### FormaTexturesComposeResult
 
 - `success` → `boolean`
 - `code` → `FormaResultCode|string`
 - `message` → `string`
 - `data?` → `FormaTextureHandle`
+
+### FormaAttachmentsGetParentResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaEntityLink`
+
+### FormaAttachmentsBindResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
 
 ### FormaNetworkOnResult
 
@@ -944,6 +2482,13 @@ Handlers may also return documented business failures. Match codes, never transl
 - `message` → `string`
 - `data?` → `FormaSubscriptionHandle`
 
+### FormaReplicationGetAuthorityResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaAuthorityInfo`
+
 ### FormaStateSubscribeResult
 
 - `success` → `boolean`
@@ -971,6 +2516,33 @@ Handlers may also return documented business failures. Match codes, never transl
 - `code` → `FormaResultCode|string`
 - `message` → `string`
 - `data?` → `FormaPlayerInfo`
+
+### FormaPlayerGetPawnResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaEntityHandle`
+
+### FormaPlayerPossessCompletion
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+
+### FormaPlayerPossessResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTaskHandle`
+
+### FormaPlayerSpectateResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
 
 ### FormaPlayersListResult
 
@@ -1021,12 +2593,74 @@ Handlers may also return documented business failures. Match codes, never transl
 - `message` → `string`
 - `data?` → `FormaTaskHandle`
 
+### FormaCharacterCreateCompletion
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaCharacterInfo`
+
+### FormaCharacterCreateResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTaskHandle`
+
+### FormaCharacterListCompletion
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaCharacterInfo[]`
+
+### FormaCharacterListResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTaskHandle`
+
+### FormaCharacterSaveCompletion
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaCharacterInfo`
+
+### FormaCharacterSaveResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTaskHandle`
+
 ### FormaAppearanceGetSchemaResult
 
 - `success` → `boolean`
 - `code` → `FormaResultCode|string`
 - `message` → `string`
 - `data?` → `FormaBodySchema`
+
+### FormaAppearanceGetProfileResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaAppearanceProfile`
+
+### FormaAppearanceApplyCompletion
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+
+### FormaAppearanceApplyResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTaskHandle`
 
 ### FormaClothingIsCompatibleResult
 
@@ -1068,7 +2702,55 @@ Handlers may also return documented business failures. Match codes, never transl
 - `message` → `string`
 - `data?` → `FormaTaskHandle`
 
+### FormaAnimationControlResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaPlaybackState`
+
+### FormaAnimationGetStateResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaPlaybackState`
+
+### FormaAnimationSetPoseResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaAnimationPlayOnCompletion
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+
+### FormaAnimationPlayOnResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTaskHandle`
+
 ### FormaMovementModifyResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaMovementGetProfileResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaMotionProfile`
+
+### FormaMovementApplyProfileResult
 
 - `success` → `boolean`
 - `code` → `FormaResultCode|string`
@@ -1081,6 +2763,13 @@ Handlers may also return documented business failures. Match codes, never transl
 - `code` → `FormaResultCode|string`
 - `message` → `string`
 - `data?` → `number`
+
+### FormaHealthGetStateResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaVitalState`
 
 ### FormaInputRegisterResult
 
@@ -1102,6 +2791,34 @@ Handlers may also return documented business failures. Match codes, never transl
 - `code` → `FormaResultCode|string`
 - `message` → `string`
 - `data?` → `FormaCameraHandle`
+
+### FormaCameraAttachResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaCameraEffectResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaVoiceActivityResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaChannelState`
+
+### FormaVoiceEffectResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
 
 ### FormaIdentityResolveResult
 
@@ -1158,6 +2875,20 @@ Handlers may also return documented business failures. Match codes, never transl
 - `message` → `string`
 - `data?` → `FormaTaskHandle`
 
+### FormaTravelResolveCompletion
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaRouteInfo`
+
+### FormaTravelResolveResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTaskHandle`
+
 ### FormaUIConfirmCompletion
 
 - `success` → `boolean`
@@ -1192,6 +2923,13 @@ Handlers may also return documented business failures. Match codes, never transl
 - `code` → `FormaResultCode|string`
 - `message` → `string`
 - `data?` → `FormaUIHandle`
+
+### FormaUIFocusResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
 
 ### FormaScreenGetSizeResult
 
@@ -1249,6 +2987,13 @@ Handlers may also return documented business failures. Match codes, never transl
 - `message` → `string`
 - `data?` → `FormaSubscriptionHandle`
 
+### FormaWebUIMountResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
 ### FormaPreviewsCreateResult
 
 - `success` → `boolean`
@@ -1262,6 +3007,34 @@ Handlers may also return documented business failures. Match codes, never transl
 - `code` → `FormaResultCode|string`
 - `message` → `string`
 - `data?` → `FormaWorldInfo`
+
+### FormaWorldTransitionCompletion
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaWorldInfo`
+
+### FormaWorldTransitionResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTaskHandle`
+
+### FormaWorldSetGravityResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaWorldSetClockResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
 
 ### FormaMapsGetInfoResult
 
@@ -1319,6 +3092,27 @@ Handlers may also return documented business failures. Match codes, never transl
 - `message` → `string`
 - `data?` → `FormaEntityId[]`
 
+### FormaEntitiesRequestControlResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaEntitiesResolvePersistentResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaEntityHandle`
+
+### FormaEntitiesCreatePersistentResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaEntityHandle`
+
 ### FormaInteractionsRegisterResult
 
 - `success` → `boolean`
@@ -1332,6 +3126,33 @@ Handlers may also return documented business failures. Match codes, never transl
 - `code` → `FormaResultCode|string`
 - `message` → `string`
 - `data?` → `FormaInteractionHandle`
+
+### FormaInteractionsGetSlotsResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSlot[]`
+
+### FormaInteractionsReserveResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaReservationHandle`
+
+### FormaInteractionsSynchronizeCompletion
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+
+### FormaInteractionsSynchronizeResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaTaskHandle`
 
 ### FormaZonesRegisterResult
 
@@ -1354,6 +3175,34 @@ Handlers may also return documented business failures. Match codes, never transl
 - `message` → `string`
 - `data?` → `FormaEntityId[]`
 
+### FormaPhysicsSweepResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSurfaceHit[]`
+
+### FormaPhysicsGetStateResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaBodyState`
+
+### FormaPhysicsConfigureResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
+### FormaEnvironmentSetSurfaceResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaSubscriptionHandle`
+
 ### FormaSpawnsFindResult
 
 - `success` → `boolean`
@@ -1374,6 +3223,13 @@ Handlers may also return documented business failures. Match codes, never transl
 - `code` → `FormaResultCode|string`
 - `message` → `string`
 - `data?` → `FormaTaskHandle`
+
+### FormaNavigationProjectResult
+
+- `success` → `boolean`
+- `code` → `FormaResultCode|string`
+- `message` → `string`
+- `data?` → `FormaVector3`
 
 ### FormaMarkersCreateResult
 
@@ -1431,6 +3287,18 @@ Opaque state-local token. Never serialize.
 Opaque state-local token. Never serialize.
 
 ### FormaInstanceHandle
+
+Opaque state-local token. Never serialize.
+
+### FormaComponentHandle
+
+Opaque state-local token. Never serialize.
+
+### FormaHookHandle
+
+Opaque state-local token. Never serialize.
+
+### FormaReservationHandle
 
 Opaque state-local token. Never serialize.
 
@@ -2215,10 +4083,28 @@ Minimum runtime by role — standalone 0.2.0, client 0.2.0, server 0.7.0
 - Returns `FormaResult`
 - Failures already_committed, budget_exceeded, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related none
+- Related Tasks.Defer
 
 ```lua
 Forma.Tasks.Cancel(pending.data)
+```
+
+## `Forma.Tasks.Defer(callback)`
+
+Proposal · proposed · native pending · core · 0.3.0 · standalone, client, server · local · tasks
+
+Queue one non-yielding invocation on the next scheduler turn. Retire before calling and suppress on release.
+
+Minimum runtime by role — standalone 0.3.0, client 0.3.0, server 0.7.0
+
+- `callback` → `FormaDeferredCallback` Non-yielding handler retained by this resource
+- Returns `FormaTasksDeferResult`
+- Failures budget_exceeded, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related Tasks.Cancel
+
+```lua
+local result = Forma.Tasks.Defer(function() startRound() end)
 ```
 
 ## `Forma.Localization.Get(key)`
@@ -2256,6 +4142,916 @@ Minimum runtime by role — standalone 0.2.0, client 0.2.0, server 0.7.0
 
 ```lua
 Forma.Debug.Trace("round.score",42)
+```
+
+## `Forma.Game.GetState()`
+
+Proposal · proposed · native pending · core · 0.3.0 · standalone, client, server · local · game.read
+
+Read the last committed experience phase and revision for this instance.
+
+Minimum runtime by role — standalone 0.3.0, client 0.3.0, server 0.7.0
+
+- Returns `FormaGameGetStateResult`
+- Failures budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Game.SetPhase
+
+```lua
+local result = Forma.Game.GetState()
+```
+
+## `Forma.Game.SetPhase(phase, revision)`
+
+Proposal · proposed · native pending · core · 0.3.0 · standalone, server · authority · game.control
+
+Compare phase revision and advance one allowed edge of the selected game profile. Reject stale writes.
+
+Minimum runtime by role — standalone 0.3.0, server 0.7.0
+
+- `phase` → `string` phase
+- `revision` → `integer` revision
+- Returns `FormaGameSetPhaseResult`
+- Failures budget_exceeded, conflict, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Game.GetState
+
+```lua
+local result = Forma.Game.SetPhase("playing",snapshot.revision)
+```
+
+## `Forma.Experience.GetInfo()`
+
+Proposal · proposed · native pending · core · 0.3.0 · standalone, client, server · local · experience.read
+
+Read immutable launch identity and visible direct root IDs without filesystem paths.
+
+Minimum runtime by role — standalone 0.3.0, client 0.3.0, server 0.7.0
+
+- Returns `FormaExperienceGetInfoResult`
+- Failures budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related none
+
+```lua
+local result = Forma.Experience.GetInfo()
+```
+
+## `Forma.Time.Get()`
+
+Proposal · proposed · native pending · core · 0.3.0 · standalone, client, server · local · time.read
+
+Snapshot monotonic and simulation clocks since session start in milliseconds. Simulation pauses independently.
+
+Minimum runtime by role — standalone 0.3.0, client 0.3.0, server 0.7.0
+
+- Returns `FormaTimeGetResult`
+- Failures budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Time.SetScale
+
+```lua
+local result = Forma.Time.Get()
+```
+
+## `Forma.Time.SetScale(scale)`
+
+Proposal · proposed · native pending · core · 0.3.0 · standalone, server · authority · time.control
+
+Lease simulation speed from zero (pause) through four. Timers and network deadlines remain real time.
+
+Minimum runtime by role — standalone 0.3.0, server 0.7.0
+
+- `scale` → `number` scale
+- Returns `FormaTimeSetScaleResult`
+- Failures budget_exceeded, conflict, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related Time.Get
+
+```lua
+local result = Forma.Time.SetScale(0.5)
+```
+
+## `Forma.Features.Get(slot)`
+
+Proposal · proposed · native pending · core · 0.3.0 · standalone, client, server · local · features.read
+
+Inspect the selected implementation and interface version of a role-visible replacement slot.
+
+Minimum runtime by role — standalone 0.3.0, client 0.3.0, server 0.7.0
+
+- `slot` → `FormaFeatureSlot` Exact replaceable gameplay slot
+- Returns `FormaFeaturesGetResult`
+- Failures budget_exceeded, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Features.Register
+
+```lua
+local result = Forma.Features.Get("hud")
+```
+
+## `Forma.Features.Register(slot, offer, callback)`
+
+Proposal · proposed · native pending · core · 0.3.0 · standalone, client, server · local · features.provide
+
+Offer a controller for the selected slot during startup. Commit only after activation returns success.
+
+Minimum runtime by role — standalone 0.3.0, client 0.3.0, server 0.7.0
+
+- `slot` → `FormaFeatureSlot` Exact replaceable gameplay slot
+- `offer` → `FormaFeatureOffer` offer
+- `callback` → `FormaProviderCallback` Non-yielding handler retained by this resource
+- Returns `FormaFeaturesRegisterResult`
+- Failures budget_exceeded, callback_error, conflict, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related Features.Get
+
+```lua
+local result = Forma.Features.Register("hud",{interfaceVersion="1.0.0"},activateHud)
+```
+
+## `Forma.NativeEvents.Subscribe(event, filter, callback)`
+
+Proposal · proposed · native pending · core · 0.3.0 · standalone, client, server · local · native.observe
+
+Subscribe to a registry-defined native post-commit notification. Enforce the topic grant and scope before delivery.
+
+Minimum runtime by role — standalone 0.3.0, client 0.3.0, server 0.7.0
+
+Overload `fun(event: "application.suspending", filter: FormaEventFilter, callback: FormaApplicationSuspendingEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "experience.loaded", filter: FormaEventFilter, callback: FormaExperienceLoadedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "resource.changed", filter: FormaEventFilter, callback: FormaResourceChangedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "dependency.changed", filter: FormaEventFilter, callback: FormaDependencyChangedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "world.ready", filter: FormaEventFilter, callback: FormaWorldReadyEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "map.changed", filter: FormaEventFilter, callback: FormaMapChangedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "player.joined", filter: FormaEventFilter, callback: FormaPlayerJoinedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "player.left", filter: FormaEventFilter, callback: FormaPlayerLeftEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "character.selected", filter: FormaEventFilter, callback: FormaCharacterSelectedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "character.spawned", filter: FormaEventFilter, callback: FormaCharacterSpawnedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "movement.changed", filter: FormaEventFilter, callback: FormaMovementChangedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "animation.notify", filter: FormaEventFilter, callback: FormaAnimationNotifyEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "clothing.changed", filter: FormaEventFilter, callback: FormaClothingChangedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "health.changed", filter: FormaEventFilter, callback: FormaHealthChangedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "damage.applied", filter: FormaEventFilter, callback: FormaDamageAppliedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "health.died", filter: FormaEventFilter, callback: FormaHealthDiedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "entity.created", filter: FormaEventFilter, callback: FormaEntityCreatedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "entity.destroyed", filter: FormaEventFilter, callback: FormaEntityDestroyedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "streaming.changed", filter: FormaEventFilter, callback: FormaStreamingChangedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "physics.contact", filter: FormaEventFilter, callback: FormaPhysicsContactEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "interaction.changed", filter: FormaEventFilter, callback: FormaInteractionChangedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "zone.entered", filter: FormaEventFilter, callback: FormaZoneEnteredEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "zone.exited", filter: FormaEventFilter, callback: FormaZoneExitedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "vehicle.seat", filter: FormaEventFilter, callback: FormaVehicleSeatEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "weapon.fired", filter: FormaEventFilter, callback: FormaWeaponFiredEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "input.action", filter: FormaEventFilter, callback: FormaInputActionEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "camera.changed", filter: FormaEventFilter, callback: FormaCameraChangedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "ui.focus", filter: FormaEventFilter, callback: FormaUiFocusEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "session.changed", filter: FormaEventFilter, callback: FormaSessionChangedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "connection.changed", filter: FormaEventFilter, callback: FormaConnectionChangedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "storage.committed", filter: FormaEventFilter, callback: FormaStorageCommittedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "travel.completed", filter: FormaEventFilter, callback: FormaTravelCompletedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "ai.finished", filter: FormaEventFilter, callback: FormaAiFinishedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "experience.stopping", filter: FormaEventFilter, callback: FormaExperienceStoppingEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "resource.failed", filter: FormaEventFilter, callback: FormaResourceFailedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "character.removed", filter: FormaEventFilter, callback: FormaCharacterRemovedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "animation.ended", filter: FormaEventFilter, callback: FormaAnimationEndedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "vehicle.damaged", filter: FormaEventFilter, callback: FormaVehicleDamagedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "weapon.reloaded", filter: FormaEventFilter, callback: FormaWeaponReloadedEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "interaction.progress", filter: FormaEventFilter, callback: FormaInteractionProgressEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "ui.ready", filter: FormaEventFilter, callback: FormaUiReadyEventCallback): FormaNativeEventsSubscribeResult`
+Overload `fun(event: "travel.failed", filter: FormaEventFilter, callback: FormaTravelFailedEventCallback): FormaNativeEventsSubscribeResult`
+- `event` → `FormaNativeName` Exact native registry topic
+- `filter` → `FormaEventFilter` Exact registry filter or empty when unfiltered
+- `callback` → `FormaNativeCallback` Non-yielding handler retained by this resource
+- Returns `FormaNativeEventsSubscribeResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_definition, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related none
+
+```lua
+local result = Forma.NativeEvents.Subscribe("health.changed",{entity=heroId},function(e) updateBar(e.current) end)
+```
+
+## `Forma.Hooks.Before(target, priority, filter, callback)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · hooks.before
+
+Attach a pure validator returning a bounded patch or permitted veto before native commit.
+
+Minimum runtime by role — standalone 0.4.0, client 0.4.0, server 0.7.0
+
+Overload `fun(target: "character.spawn", priority: integer, filter: FormaHookFilter, callback: FormaCharacterSpawnPlanner): FormaHooksBeforeResult`
+Overload `fun(target: "character.respawn", priority: integer, filter: FormaHookFilter, callback: FormaCharacterRespawnPlanner): FormaHooksBeforeResult`
+Overload `fun(target: "damage.apply", priority: integer, filter: FormaHookFilter, callback: FormaDamageApplyPlanner): FormaHooksBeforeResult`
+Overload `fun(target: "health.change", priority: integer, filter: FormaHookFilter, callback: FormaHealthChangePlanner): FormaHooksBeforeResult`
+Overload `fun(target: "vehicle.enter", priority: integer, filter: FormaHookFilter, callback: FormaVehicleEnterPlanner): FormaHooksBeforeResult`
+Overload `fun(target: "vehicle.exit", priority: integer, filter: FormaHookFilter, callback: FormaVehicleExitPlanner): FormaHooksBeforeResult`
+Overload `fun(target: "interaction.begin", priority: integer, filter: FormaHookFilter, callback: FormaInteractionBeginPlanner): FormaHooksBeforeResult`
+Overload `fun(target: "interaction.complete", priority: integer, filter: FormaHookFilter, callback: FormaInteractionCompletePlanner): FormaHooksBeforeResult`
+Overload `fun(target: "entity.create", priority: integer, filter: FormaHookFilter, callback: FormaEntityCreatePlanner): FormaHooksBeforeResult`
+Overload `fun(target: "entity.destroy", priority: integer, filter: FormaHookFilter, callback: FormaEntityDestroyPlanner): FormaHooksBeforeResult`
+Overload `fun(target: "weapon.equip", priority: integer, filter: FormaHookFilter, callback: FormaWeaponEquipPlanner): FormaHooksBeforeResult`
+Overload `fun(target: "movement.change", priority: integer, filter: FormaHookFilter, callback: FormaMovementChangePlanner): FormaHooksBeforeResult`
+Overload `fun(target: "camera.change", priority: integer, filter: FormaHookFilter, callback: FormaCameraChangePlanner): FormaHooksBeforeResult`
+- `target` → `FormaHookTarget` Approved native interception point
+- `priority` → `integer` Integer from -100 to 100, higher runs first
+- `filter` → `FormaHookFilter` Only subject IDs present in this target
+- `callback` → `FormaHookDecisionCallback` Non-yielding handler retained by this resource
+- Returns `FormaHooksBeforeResult`
+- Failures budget_exceeded, conflict, invalid_arguments, invalid_definition, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Remove by owner token. Tombstone on revocation before the next dispatch.
+- Related Hooks.After, Hooks.Replace, Hooks.Remove
+
+```lua
+local result = Forma.Hooks.Before("damage.apply",10,{entity=heroId},function(ctx) return {action="patch",patch={amount=ctx.amount*0.8}} end)
+```
+
+## `Forma.Hooks.After(target, priority, filter, callback)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · hooks.after
+
+Observe immutable committed data once after successful validation. The observer cannot amend the outcome.
+
+Minimum runtime by role — standalone 0.4.0, client 0.4.0, server 0.7.0
+
+Overload `fun(target: "character.spawn", priority: integer, filter: FormaHookFilter, callback: FormaCharacterSpawnObserver): FormaHooksAfterResult`
+Overload `fun(target: "character.respawn", priority: integer, filter: FormaHookFilter, callback: FormaCharacterRespawnObserver): FormaHooksAfterResult`
+Overload `fun(target: "damage.apply", priority: integer, filter: FormaHookFilter, callback: FormaDamageApplyObserver): FormaHooksAfterResult`
+Overload `fun(target: "health.change", priority: integer, filter: FormaHookFilter, callback: FormaHealthChangeObserver): FormaHooksAfterResult`
+Overload `fun(target: "vehicle.enter", priority: integer, filter: FormaHookFilter, callback: FormaVehicleEnterObserver): FormaHooksAfterResult`
+Overload `fun(target: "vehicle.exit", priority: integer, filter: FormaHookFilter, callback: FormaVehicleExitObserver): FormaHooksAfterResult`
+Overload `fun(target: "interaction.begin", priority: integer, filter: FormaHookFilter, callback: FormaInteractionBeginObserver): FormaHooksAfterResult`
+Overload `fun(target: "interaction.complete", priority: integer, filter: FormaHookFilter, callback: FormaInteractionCompleteObserver): FormaHooksAfterResult`
+Overload `fun(target: "entity.create", priority: integer, filter: FormaHookFilter, callback: FormaEntityCreateObserver): FormaHooksAfterResult`
+Overload `fun(target: "entity.destroy", priority: integer, filter: FormaHookFilter, callback: FormaEntityDestroyObserver): FormaHooksAfterResult`
+Overload `fun(target: "weapon.equip", priority: integer, filter: FormaHookFilter, callback: FormaWeaponEquipObserver): FormaHooksAfterResult`
+Overload `fun(target: "movement.change", priority: integer, filter: FormaHookFilter, callback: FormaMovementChangeObserver): FormaHooksAfterResult`
+Overload `fun(target: "camera.change", priority: integer, filter: FormaHookFilter, callback: FormaCameraChangeObserver): FormaHooksAfterResult`
+- `target` → `FormaHookTarget` Approved native interception point
+- `priority` → `integer` Integer from -100 to 100, higher runs first
+- `filter` → `FormaHookFilter` Only subject IDs present in this target
+- `callback` → `FormaHookObserver` Non-yielding handler retained by this resource
+- Returns `FormaHooksAfterResult`
+- Failures budget_exceeded, conflict, invalid_arguments, invalid_definition, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Remove by owner token. Tombstone on revocation before the next dispatch.
+- Related Hooks.Before, Hooks.Replace, Hooks.Remove
+
+```lua
+local result = Forma.Hooks.After("vehicle.enter",0,{},function(ctx) recordSeat(ctx.seat) end)
+```
+
+## `Forma.Hooks.Replace(target, filter, callback)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · hooks.replace
+
+Install the single selected pure replacement planner. Return a replacement field patch for native validation. Fall back to native planning on pass.
+
+Minimum runtime by role — standalone 0.4.0, client 0.4.0, server 0.7.0
+
+Overload `fun(target: "character.spawn", filter: FormaHookFilter, callback: FormaCharacterSpawnPlanner): FormaHooksReplaceResult`
+Overload `fun(target: "character.respawn", filter: FormaHookFilter, callback: FormaCharacterRespawnPlanner): FormaHooksReplaceResult`
+Overload `fun(target: "damage.apply", filter: FormaHookFilter, callback: FormaDamageApplyPlanner): FormaHooksReplaceResult`
+Overload `fun(target: "health.change", filter: FormaHookFilter, callback: FormaHealthChangePlanner): FormaHooksReplaceResult`
+Overload `fun(target: "vehicle.enter", filter: FormaHookFilter, callback: FormaVehicleEnterPlanner): FormaHooksReplaceResult`
+Overload `fun(target: "entity.create", filter: FormaHookFilter, callback: FormaEntityCreatePlanner): FormaHooksReplaceResult`
+Overload `fun(target: "weapon.equip", filter: FormaHookFilter, callback: FormaWeaponEquipPlanner): FormaHooksReplaceResult`
+Overload `fun(target: "movement.change", filter: FormaHookFilter, callback: FormaMovementChangePlanner): FormaHooksReplaceResult`
+Overload `fun(target: "camera.change", filter: FormaHookFilter, callback: FormaCameraChangePlanner): FormaHooksReplaceResult`
+- `target` → `FormaHookTarget` Approved native interception point
+- `filter` → `FormaHookFilter` Only subject IDs present in this target
+- `callback` → `FormaHookDecisionCallback` Non-yielding handler retained by this resource
+- Returns `FormaHooksReplaceResult`
+- Failures budget_exceeded, conflict, incompatible, invalid_arguments, invalid_definition, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Remove by owner token. Tombstone on revocation before the next dispatch.
+- Related Hooks.Before, Hooks.After, Hooks.Remove
+
+```lua
+local result = Forma.Hooks.Replace("character.respawn",{},function(ctx) return {action="patch",patch={spawn="clinic.entry"}} end)
+```
+
+## `Forma.Hooks.Remove(hook)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · hooks.remove
+
+Tombstone an owned before, after or replacement registration. Removing a retired token fails.
+
+Minimum runtime by role — standalone 0.4.0, client 0.4.0, server 0.7.0
+
+- `hook` → `FormaHookHandle` hook
+- Returns `FormaResult`
+- Failures budget_exceeded, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Hooks.Before, Hooks.After, Hooks.Replace
+
+```lua
+local result = Forma.Hooks.Remove(registered.data)
+```
+
+## `Forma.Controls.Restrict(player, controls)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · controls.limit
+
+Union restrictions on gameplay actions only. Never suppress system menus, reporting or accessibility.
+
+Minimum runtime by role — standalone 0.4.0, server 0.7.0
+
+- `player` → `FormaPlayerId` Participant in the current instance
+- `controls` → `FormaControl[]` controls
+- Returns `FormaControlsRestrictResult`
+- Failures budget_exceeded, conflict, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related none
+
+```lua
+local result = Forma.Controls.Restrict(actor,{"jump","fire"})
+```
+
+## `Forma.Attributes.Get(entity, key)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · attributes.read
+
+Read the visible base, clamped effective value, limits and revision of a declared numeric attribute.
+
+Minimum runtime by role — standalone 0.4.0, client 0.4.0, server 0.7.0
+
+- `entity` → `FormaEntityHandle` entity
+- `key` → `string` key
+- Returns `FormaAttributesGetResult`
+- Failures budget_exceeded, invalid_arguments, invalid_handle, missing_key, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Attributes.Set, Attributes.Modify
+
+```lua
+local result = Forma.Attributes.Get(drone,"battery")
+```
+
+## `Forma.Attributes.Set(entity, key, base, revision)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · attributes.edit
+
+Compare revision and set a finite in-range base value before recalculating modifiers.
+
+Minimum runtime by role — standalone 0.4.0, server 0.7.0
+
+- `entity` → `FormaEntityHandle` entity
+- `key` → `string` key
+- `base` → `number` base
+- `revision` → `integer` revision
+- Returns `FormaAttributesSetResult`
+- Failures budget_exceeded, conflict, invalid_arguments, invalid_handle, missing_key, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Attributes.Get, Attributes.Modify
+
+```lua
+local result = Forma.Attributes.Set(drone,"battery",80,previous.revision)
+```
+
+## `Forma.Attributes.Modify(entity, modifier)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · attributes.edit
+
+Apply additions before products, ordered by registration within each class. Clamp once. Zero duration lasts until release.
+
+Minimum runtime by role — standalone 0.4.0, server 0.7.0
+
+- `entity` → `FormaEntityHandle` entity
+- `modifier` → `FormaAttributeChange` modifier
+- Returns `FormaAttributesModifyResult`
+- Failures budget_exceeded, invalid_arguments, invalid_handle, missing_key, permission_denied, quota_exceeded, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related Attributes.Get, Attributes.Set
+
+```lua
+local result = Forma.Attributes.Modify(drone,{key="thrust",operation="multiply",value=1.1,durationMs=5000})
+```
+
+## `Forma.IK.SetTarget(entity, goal)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · ik.control
+
+Set a world-space goal on one exposed rig chain with weight in [0,1]. Releasing blends back to authored defaults.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0
+
+- `entity` → `FormaEntityHandle` entity
+- `goal` → `FormaIKGoal` goal
+- Returns `FormaIKSetTargetResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related none
+
+```lua
+local result = Forma.IK.SetTarget(bot,{chain="gaze",target=point,weight=0.7})
+```
+
+## `Forma.Ragdoll.Activate(entity, impulse)`
+
+Proposal · proposed · native pending · ragdoll · 0.8.0 · standalone, server · authority · ragdoll.control
+
+Enter replicated physical pose with a bounded initial impulse in newton seconds. Suspend authored movement.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `entity` → `FormaEntityHandle` entity
+- `impulse` → `FormaVector3` impulse
+- Returns `FormaResult`
+- Failures budget_exceeded, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Ragdoll.Recover
+
+```lua
+local result = Forma.Ragdoll.Activate(body,impact)
+```
+
+## `Forma.Ragdoll.Recover(entity, done)`
+
+Proposal · proposed · native pending · ragdoll · 0.8.0 · standalone, server · authority · ragdoll.control
+
+Sweep the recovery capsule and start a rig-compatible get-up. Remain physical if obstructed.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `entity` → `FormaEntityHandle` entity
+- `done` → `FormaRagdollRecoverCallback` One completion on the owning game thread unless the state stops
+- Returns `FormaRagdollRecoverResult`
+- Completion data `nil`
+- Failures blocked, budget_exceeded, cancelled, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, timeout, unavailable, unsupported_environment
+- Owner calling resource, cancel outstanding task on stop and discard late completion
+- Related Ragdoll.Activate
+
+```lua
+local result = Forma.Ragdoll.Recover(body, function(r) if not r.success then return end end)
+```
+
+## `Forma.Components.Add(entity, kind, config)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · components.add
+
+Validate a registered component against parent policy and reserve its entire budget before attaching. A failure leaves no child.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+Overload `fun(entity: FormaEntityHandle, kind: "staticMesh", config: FormaMeshComponent): FormaComponentsAddResult`
+Overload `fun(entity: FormaEntityHandle, kind: "skeletalMesh", config: FormaRigComponent): FormaComponentsAddResult`
+Overload `fun(entity: FormaEntityHandle, kind: "light", config: FormaLightComponent): FormaComponentsAddResult`
+Overload `fun(entity: FormaEntityHandle, kind: "audioSource", config: FormaSourceComponent): FormaComponentsAddResult`
+Overload `fun(entity: FormaEntityHandle, kind: "camera", config: FormaLensComponent): FormaComponentsAddResult`
+Overload `fun(entity: FormaEntityHandle, kind: "collision", config: FormaVolumeComponent): FormaComponentsAddResult`
+Overload `fun(entity: FormaEntityHandle, kind: "trigger", config: FormaTriggerComponent): FormaComponentsAddResult`
+Overload `fun(entity: FormaEntityHandle, kind: "interaction", config: FormaInteractionComponent): FormaComponentsAddResult`
+Overload `fun(entity: FormaEntityHandle, kind: "particle", config: FormaParticleComponent): FormaComponentsAddResult`
+Overload `fun(entity: FormaEntityHandle, kind: "physics", config: FormaBodyOptions): FormaComponentsAddResult`
+Overload `fun(entity: FormaEntityHandle, kind: "movement", config: FormaMotionComponent): FormaComponentsAddResult`
+Overload `fun(entity: FormaEntityHandle, kind: "attributes", config: FormaStatsComponent): FormaComponentsAddResult`
+Overload `fun(entity: FormaEntityHandle, kind: "health", config: FormaVitalComponent): FormaComponentsAddResult`
+Overload `fun(entity: FormaEntityHandle, kind: "navigationObstacle", config: FormaObstacleComponent): FormaComponentsAddResult`
+- `entity` → `FormaEntityHandle` entity
+- `kind` → `FormaComponentKind` Registered component discriminant
+- `config` → `FormaComponentConfig` Closed record matching the selected component kind
+- Returns `FormaComponentsAddResult`
+- Failures budget_exceeded, conflict, incompatible, invalid_arguments, invalid_handle, not_owned, permission_denied, quota_exceeded, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, Detach owned component on removal, parent loss or resource shutdown.
+- Related Components.Remove
+
+```lua
+local result = Forma.Components.Add(lamp,"light",{color=white,intensity=400,range=6})
+```
+
+## `Forma.Components.Remove(component)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · components.add
+
+Remove one owned dynamic component after detaching dependents in reverse order. Base prefab components cannot be removed.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `component` → `FormaComponentHandle` component
+- Returns `FormaResult`
+- Failures budget_exceeded, conflict, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Components.Add
+
+```lua
+local result = Forma.Components.Remove(light.data)
+```
+
+## `Forma.Tags.Get(entity)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · entities.read
+
+List visible registered tags without duplicates in lexical order.
+
+Minimum runtime by role — standalone 0.4.0, client 0.4.0, server 0.7.0
+
+- `entity` → `FormaEntityHandle` entity
+- Returns `FormaTagsGetResult`
+- Failures budget_exceeded, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Tags.Add
+
+```lua
+local result = Forma.Tags.Get(gate)
+```
+
+## `Forma.Tags.Add(entity, tag)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · entities.edit
+
+Add a registered gameplay label until the last lease ends. Reject protected identity and access tags.
+
+Minimum runtime by role — standalone 0.4.0, server 0.7.0
+
+- `entity` → `FormaEntityHandle` entity
+- `tag` → `string` tag
+- Returns `FormaTagsAddResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, not_owned, permission_denied, quota_exceeded, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related Tags.Get
+
+```lua
+local result = Forma.Tags.Add(gate,"demo.open")
+```
+
+## `Forma.Weather.Transition(state, blendMs)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · environment.control
+
+Blend normalized rain, snow and fog with a cooked weather profile and wind in m/s. Replicate the target and start tick.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `state` → `FormaWeatherState` state
+- `blendMs` → `integer` blend ms
+- Returns `FormaWeatherTransitionResult`
+- Failures budget_exceeded, conflict, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related none
+
+```lua
+local result = Forma.Weather.Transition(storm,3000)
+```
+
+## `Forma.Lighting.Apply(state)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · environment.control
+
+Lease ambient and sun controls within authored limits. Local accessibility luminance limits remain effective.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `state` → `FormaLightState` state
+- Returns `FormaLightingApplyResult`
+- Failures budget_exceeded, conflict, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related none
+
+```lua
+local result = Forma.Lighting.Apply(dusk)
+```
+
+## `Forma.Streaming.GetRegion(region)`
+
+Proposal · proposed · native pending · streaming · 0.9.0 · standalone, client, server · local · world.read
+
+Return availability and bounds for a visible region in the current epoch without requesting content.
+
+Minimum runtime by role — standalone 0.9.0, client 0.9.0, server 0.9.0
+
+- `region` → `string` region
+- Returns `FormaStreamingGetRegionResult`
+- Failures budget_exceeded, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Streaming.Request
+
+```lua
+local result = Forma.Streaming.GetRegion("dock")
+```
+
+## `Forma.Streaming.Request(region, done)`
+
+Proposal · proposed · native pending · streaming · 0.9.0 · standalone, client, server · local · streaming.load
+
+Asynchronously pin a visible region on this role within the memory budget. Unsubscribe the returned pin to allow eviction.
+
+Minimum runtime by role — standalone 0.9.0, client 0.9.0, server 0.9.0
+
+- `region` → `string` region
+- `done` → `FormaStreamingRequestCallback` One completion on the owning game thread unless the state stops
+- Returns `FormaStreamingRequestResult`
+- Completion data `FormaSubscriptionHandle`
+- Failures budget_exceeded, cancelled, invalid_arguments, not_found, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+- Owner calling resource, cancel outstanding task on stop and discard late completion
+- Related Streaming.GetRegion
+
+```lua
+local result = Forma.Streaming.Request("dock", function(r) if not r.success then return end end)
+```
+
+## `Forma.Interiors.Enter(player, interior, entrance, done)`
+
+Proposal · proposed · native pending · streaming · 0.9.0 · standalone, server · authority · interiors.control
+
+Reserve and stream an authorized interior then move through its semantic entrance. Release the reservation on cancellation before commit.
+
+Minimum runtime by role — standalone 0.9.0, server 0.9.0
+
+- `player` → `FormaPlayerId` Participant in the current instance
+- `interior` → `string` interior
+- `entrance` → `string` entrance
+- `done` → `FormaInteriorsEnterCallback` One completion on the owning game thread unless the state stops
+- Returns `FormaInteriorsEnterResult`
+- Completion data `nil`
+- Failures blocked, budget_exceeded, cancelled, invalid_arguments, not_found, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+- Owner calling resource, cancel outstanding task on stop and discard late completion
+- Related none
+
+```lua
+local result = Forma.Interiors.Enter(actor,"museum","entry", function(r) if not r.success then return end end)
+```
+
+## `Forma.Math.Distance(a, b)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · math.read
+
+Compute Euclidean distance between two finite world points in metres.
+
+Minimum runtime by role — standalone 0.4.0, client 0.4.0, server 0.7.0
+
+- `a` → `FormaVector3` a
+- `b` → `FormaVector3` b
+- Returns `FormaMathDistanceResult`
+- Failures budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Math.Normalize, Math.Convert, Math.Interpolate
+
+```lua
+local result = Forma.Math.Distance(start,finish)
+```
+
+## `Forma.Math.Normalize(value)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · math.read
+
+Return the unit direction. Reject magnitudes below 0.000001 instead of selecting an axis.
+
+Minimum runtime by role — standalone 0.4.0, client 0.4.0, server 0.7.0
+
+- `value` → `FormaVector3` value
+- Returns `FormaMathNormalizeResult`
+- Failures budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Math.Distance, Math.Convert, Math.Interpolate
+
+```lua
+local result = Forma.Math.Normalize(direction)
+```
+
+## `Forma.Math.Convert(pose, point, space)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · math.read
+
+Map a point into world or inverse local space. Reject zero scale.
+
+Minimum runtime by role — standalone 0.4.0, client 0.4.0, server 0.7.0
+
+- `pose` → `FormaTransform` World transform in metres and degrees
+- `point` → `FormaVector3` point
+- `space` → `FormaFrameDirection` space
+- Returns `FormaMathConvertResult`
+- Failures budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Math.Distance, Math.Normalize, Math.Interpolate
+
+```lua
+local result = Forma.Math.Convert(pose,offset,"world")
+```
+
+## `Forma.Math.Interpolate(a, b, alpha)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · math.read
+
+Interpolate position and scale linearly, rotation by shortest arc slerp. Reject alpha outside [0,1].
+
+Minimum runtime by role — standalone 0.4.0, client 0.4.0, server 0.7.0
+
+- `a` → `FormaTransform` a
+- `b` → `FormaTransform` b
+- `alpha` → `number` alpha
+- Returns `FormaMathInterpolateResult`
+- Failures budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Math.Distance, Math.Normalize, Math.Convert
+
+```lua
+local result = Forma.Math.Interpolate(startPose,endPose,0.5)
+```
+
+## `Forma.Math.Direction(rotation)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · math.read
+
+Rotate the forward unit vector by a world rotation without applying translation or scale.
+
+Minimum runtime by role — standalone 0.4.0, client 0.4.0, server 0.7.0
+
+- `rotation` → `FormaRotation` rotation
+- Returns `FormaMathDirectionResult`
+- Failures budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Math.Distance, Math.Normalize, Math.Convert
+
+```lua
+local result = Forma.Math.Direction(pose.rotation)
+```
+
+## `Forma.Prompts.Show(target, prompt)`
+
+Proposal · proposed · native pending · core · 0.5.0 · standalone, client · presentation · prompts.show
+
+Attach a cosmetic contextual prompt with normalized progress until release or loss of the target. No action authority.
+
+Minimum runtime by role — standalone 0.5.0, client 0.5.0
+
+- `target` → `FormaEntityId` target
+- `prompt` → `FormaPrompt` prompt
+- Returns `FormaPromptsShowResult`
+- Failures budget_exceeded, invalid_arguments, not_found, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related none
+
+```lua
+local result = Forma.Prompts.Show(doorId,{label="Hold to open",progress=0.5})
+```
+
+## `Forma.VehicleHandling.Get(vehicle)`
+
+Proposal · proposed · native pending · vehicles · 0.8.0 · standalone, client, server · local · vehicles.read
+
+Return effective ground drivetrain tuning when the class declares handling support.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0, server 0.8.0
+
+- `vehicle` → `FormaEntityHandle` vehicle
+- Returns `FormaVehicleHandlingGetResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related VehicleHandling.Apply
+
+```lua
+local result = Forma.VehicleHandling.Get(taxi)
+```
+
+## `Forma.VehicleHandling.Apply(vehicle, profile, tuning)`
+
+Proposal · proposed · native pending · vehicles · 0.8.0 · standalone, server · authority · vehicles.tune
+
+At rest validate a signed handling envelope and atomically install tuning for the active drive type. Rebuild prediction before releasing the brake.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `vehicle` → `FormaEntityHandle` vehicle
+- `profile` → `FormaAssetId` profile
+- `tuning` → `FormaHandling` tuning
+- Returns `FormaVehicleHandlingApplyResult`
+- Failures blocked, budget_exceeded, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related VehicleHandling.Get
+
+```lua
+local result = Forma.VehicleHandling.Apply(taxi,"demo.touring",tune)
+```
+
+## `Forma.Drawing.Submit(items, durationMs)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · drawing.submit
+
+Retain up to 128 ordered draw commands for 1 to 10000 ms. Use logical pixels except for world labels and clip outside safe bounds.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0
+
+- `items` → `FormaDrawItem[]` items
+- `durationMs` → `integer` Duration in integer milliseconds
+- Returns `FormaDrawingSubmitResult`
+- Failures budget_exceeded, invalid_arguments, invalid_payload, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related none
+
+```lua
+local result = Forma.Drawing.Submit({caption,icon},500)
+```
+
+## `Forma.MapUI.Pin(pin)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · map.markers
+
+Place a private map marker inside the current map bounds until removed or the map changes.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0
+
+- `pin` → `FormaMapPin` pin
+- Returns `FormaMapUIPinResult`
+- Failures budget_exceeded, invalid_arguments, not_found, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related MapUI.Route
+
+```lua
+local result = Forma.MapUI.Pin({point=finish,icon="demo.flag",label="Finish"})
+```
+
+## `Forma.MapUI.Route(points)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · map.markers
+
+Draw one ordered route of two to 128 visible map points with a waypoint at the last point. Release to restore the previous route.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0
+
+- `points` → `FormaVector3[]` points
+- Returns `FormaMapUIRouteResult`
+- Failures budget_exceeded, conflict, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related MapUI.Pin
+
+```lua
+local result = Forma.MapUI.Route({gate,terminal})
+```
+
+## `Forma.Cinematics.Play(camera, sequence, done)`
+
+Proposal · proposed · native pending · cinematics · 0.9.0 · standalone, client · presentation · cinematics.play
+
+Lease an approved presentation sequence or 2 to 128 strictly increasing millisecond keys starting at zero. Restore on skip, completion or cancellation.
+
+Minimum runtime by role — standalone 0.9.0, client 0.9.0
+
+- `camera` → `FormaCameraHandle` View returned by Camera.Create
+- `sequence` → `FormaAssetId|FormaCameraKey[]` sequence
+- `done` → `FormaCinematicsPlayCallback` One completion on the owning game thread unless the state stops
+- Returns `FormaCinematicsPlayResult`
+- Completion data `nil`
+- Failures blocked, budget_exceeded, cancelled, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+- Owner calling resource, cancel outstanding task on stop and discard late completion
+- Related none
+
+```lua
+local result = Forma.Cinematics.Play(shot,"demo.intro", function(r) if not r.success then return end end)
+```
+
+## `Forma.Media.Play(clip, target, done)`
+
+Proposal · proposed · native pending · media · 0.9.0 · standalone, client · presentation · media.play
+
+Render an approved packaged stream to exactly one owned view or world surface with user playback controls. End on focus policy loss.
+
+Minimum runtime by role — standalone 0.9.0, client 0.9.0
+
+- `clip` → `FormaAssetId` clip
+- `target` → `FormaMediaTarget` target
+- `done` → `FormaMediaPlayCallback` One completion on the owning game thread unless the state stops
+- Returns `FormaMediaPlayResult`
+- Completion data `nil`
+- Failures blocked, budget_exceeded, cancelled, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+- Owner calling resource, cancel outstanding task on stop and discard late completion
+- Related none
+
+```lua
+local result = Forma.Media.Play("demo.trailer",{surface=display}, function(r) if not r.success then return end end)
+```
+
+## `Forma.Settings.Get(key)`
+
+Proposal · proposed · native pending · core · 0.5.0 · standalone, client · presentation · settings.private
+
+Read a private per-user resource preference and revision without enumerating other preferences.
+
+Minimum runtime by role — standalone 0.5.0, client 0.5.0
+
+- `key` → `string` key
+- Returns `FormaSettingsGetResult`
+- Failures budget_exceeded, invalid_arguments, missing_key, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Settings.Set
+
+```lua
+local result = Forma.Settings.Get("theme")
+```
+
+## `Forma.Settings.Set(change)`
+
+Proposal · proposed · native pending · core · 0.5.0 · standalone, client · presentation · settings.private
+
+Compare revision and atomically replace one private JSON preference up to 4096 bytes. Zero creates only.
+
+Minimum runtime by role — standalone 0.5.0, client 0.5.0
+
+- `change` → `FormaLocalSetting` change
+- Returns `FormaSettingsSetResult`
+- Failures budget_exceeded, conflict, invalid_arguments, invalid_payload, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Settings.Get
+
+```lua
+local result = Forma.Settings.Set({key="theme",value="dark",revision=0})
 ```
 
 ## `Forma.Storage.Read(key, done)`
@@ -2526,7 +5322,7 @@ Minimum runtime by role — standalone 0.8.0, server 0.8.0
 - `seat` → `integer` One-based seat index, with 1 reserved for the driver
 - `player` → `FormaPlayerId` Participant in the current instance
 - Returns `FormaResult`
-- Failures blocked, budget_exceeded, conflict, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Failures blocked, budget_exceeded, callback_error, conflict, invalid_arguments, invalid_handle, permission_denied, recursion_limit, resource_stopping, streamed_out, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
 - Related Vehicles.Create, Vehicles.GetState, Vehicles.Exit
 
@@ -2544,7 +5340,7 @@ Minimum runtime by role — standalone 0.8.0, server 0.8.0
 
 - `player` → `FormaPlayerId` Participant in the current instance
 - Returns `FormaResult`
-- Failures blocked, budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Failures blocked, budget_exceeded, callback_error, invalid_arguments, permission_denied, recursion_limit, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
 - Related Vehicles.Create, Vehicles.GetState, Vehicles.Enter
 
@@ -2590,6 +5386,81 @@ Minimum runtime by role — standalone 0.8.0, server 0.8.0
 Forma.Vehicles.Configure(car,{lights=true,openDoors={1},paint=tint})
 ```
 
+## `Forma.Vehicles.GetSpec(asset)`
+
+Proposal · proposed · native pending · vehicles · 0.8.0 · standalone, client, server · local · vehicles.read
+
+Discover a vehicle class, compatible control keys, drive type, seat and wheel counts before spawning.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0, server 0.8.0
+
+- `asset` → `FormaAssetId` asset
+- Returns `FormaVehiclesGetSpecResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Vehicles.Create, Vehicles.GetState, Vehicles.Enter
+
+```lua
+local result = Forma.Vehicles.GetSpec("demo.ferry")
+```
+
+## `Forma.Vehicles.Telemetry(vehicle)`
+
+Proposal · proposed · native pending · vehicles · 0.8.0 · standalone, client, server · local · vehicles.read
+
+Read the latest published RPM, gear, normalized integrity and per-wheel contact samples for supported systems.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0, server 0.8.0
+
+- `vehicle` → `FormaEntityHandle` vehicle
+- Returns `FormaVehiclesTelemetryResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Vehicles.Create, Vehicles.GetState, Vehicles.Enter
+
+```lua
+local result = Forma.Vehicles.Telemetry(taxi)
+```
+
+## `Forma.Vehicles.SetEquipment(vehicle, patch)`
+
+Proposal · proposed · native pending · vehicles · 0.8.0 · standalone, server · authority · vehicles.control
+
+Apply window indices, indicator state, bounded horn, siren and livery changes as one driver-authorized patch. Reject unsupported fields.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `vehicle` → `FormaEntityHandle` vehicle
+- `patch` → `FormaEquipmentPatch` patch
+- Returns `FormaResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Vehicles.Create, Vehicles.GetState, Vehicles.Enter
+
+```lua
+local result = Forma.Vehicles.SetEquipment(taxi,{indicators="hazards",hornMs=250})
+```
+
+## `Forma.Vehicles.Repair(vehicle, amount, wheel)`
+
+Proposal · proposed · native pending · vehicles · 0.8.0 · standalone, server · authority · vehicles.control
+
+Restore a normalized fraction of body or indexed wheel integrity capped at one. Costs belong to the caller.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `vehicle` → `FormaEntityHandle` vehicle
+- `amount` → `number` amount
+- `wheel?` → `integer` wheel (default nil)
+- Returns `FormaResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Vehicles.Create, Vehicles.GetState, Vehicles.Enter
+
+```lua
+local result = Forma.Vehicles.Repair(taxi,0.25)
+```
+
 ## `Forma.Weapons.Equip(player, weapon)`
 
 Proposal · proposed · native pending · weapons · 0.8.0 · standalone, server · authority · weapons.control
@@ -2601,9 +5472,9 @@ Minimum runtime by role — standalone 0.8.0, server 0.8.0
 - `player` → `FormaPlayerId` Participant in the current instance
 - `weapon` → `FormaAssetId` weapon
 - Returns `FormaResult`
-- Failures budget_exceeded, invalid_arguments, not_owned, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Failures blocked, budget_exceeded, callback_error, invalid_arguments, not_owned, permission_denied, recursion_limit, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related Weapons.Fire
+- Related Weapons.Fire, Weapons.GetState, Weapons.Configure
 
 ```lua
 Forma.Weapons.Equip(id,"demo.launcher")
@@ -2622,10 +5493,86 @@ Minimum runtime by role — standalone 0.8.0, server 0.8.0
 - Returns `FormaResult`
 - Failures blocked, budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related Weapons.Equip
+- Related Weapons.Equip, Weapons.GetState, Weapons.Configure
 
 ```lua
 Forma.Weapons.Fire(id,forward)
+```
+
+## `Forma.Weapons.GetState(entity)`
+
+Proposal · proposed · native pending · weapons · 0.8.0 · standalone, client, server · local · weapons.read
+
+Read the equipped game item and visible magazine, reserve, reload and selected mode state.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0, server 0.8.0
+
+- `entity` → `FormaEntityHandle` entity
+- Returns `FormaWeaponsGetStateResult`
+- Failures budget_exceeded, invalid_arguments, invalid_handle, not_found, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Weapons.Equip, Weapons.Fire, Weapons.Configure
+
+```lua
+local result = Forma.Weapons.GetState(pawn)
+```
+
+## `Forma.Weapons.Configure(entity, options)`
+
+Proposal · proposed · native pending · weapons · 0.8.0 · standalone, server · authority · weapons.control
+
+Resolve compatible projectile, recoil and spread game assets plus attachment slots, mode and cosmetic skin before equipping the patch.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `entity` → `FormaEntityHandle` entity
+- `options` → `FormaWeaponOptions` options
+- Returns `FormaResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Weapons.Equip, Weapons.Fire, Weapons.GetState
+
+```lua
+local result = Forma.Weapons.Configure(pawn,arcadeLoadout)
+```
+
+## `Forma.Weapons.Reload(entity, done)`
+
+Proposal · proposed · native pending · weapons · 0.8.0 · standalone, server · authority · weapons.control
+
+Reserve available game ammo, fill at the authored cue and return the committed state. Interrupted precommit reload returns the reservation.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `entity` → `FormaEntityHandle` entity
+- `done` → `FormaWeaponsReloadCallback` One completion on the owning game thread unless the state stops
+- Returns `FormaWeaponsReloadResult`
+- Completion data `FormaWeaponState`
+- Failures blocked, budget_exceeded, cancelled, conflict, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, timeout, unavailable, unsupported_environment
+- Owner calling resource, cancel outstanding task on stop and discard late completion
+- Related Weapons.Equip, Weapons.Fire, Weapons.GetState
+
+```lua
+local result = Forma.Weapons.Reload(pawn, function(r) if not r.success then return end end)
+```
+
+## `Forma.Weapons.SetReserve(entity, count)`
+
+Proposal · proposed · native pending · weapons · 0.8.0 · standalone, server · authority · weapons.control
+
+Set reserve units within the equipped asset capacity. Refuse changes during a pending reload.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `entity` → `FormaEntityHandle` entity
+- `count` → `integer` count
+- Returns `FormaResult`
+- Failures budget_exceeded, conflict, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Weapons.Equip, Weapons.Fire, Weapons.GetState
+
+```lua
+local result = Forma.Weapons.SetReserve(pawn,12)
 ```
 
 ## `Forma.Damage.OnHit(callback)`
@@ -2640,10 +5587,29 @@ Minimum runtime by role — standalone 0.8.0, server 0.8.0
 - Returns `FormaDamageOnHitResult`
 - Failures budget_exceeded, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related none
+- Related Damage.Apply
 
 ```lua
 local hook = Forma.Damage.OnHit(function(hit) Forma.Log.Info(hit.target) end)
+```
+
+## `Forma.Damage.Apply(entity, request)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · damage.apply
+
+Apply one finite nonnegative gameplay hit after modifiers. Derive source and hit region from trusted context. Never accept a supplied attacker ID.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `entity` → `FormaEntityHandle` entity
+- `request` → `FormaDamageRequest` request
+- Returns `FormaDamageApplyResult`
+- Failures blocked, budget_exceeded, callback_error, incompatible, invalid_arguments, invalid_handle, permission_denied, recursion_limit, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Damage.OnHit
+
+```lua
+local result = Forma.Damage.Apply(target,{kind="demo.frost",amount=8})
 ```
 
 ## `Forma.AI.Move(npc, goal, done)`
@@ -2661,7 +5627,7 @@ Minimum runtime by role — standalone 0.8.0, server 0.8.0
 - Completion data `nil`
 - Failures blocked, budget_exceeded, cancelled, invalid_arguments, invalid_handle, not_owned, permission_denied, quota_exceeded, resource_stopping, streamed_out, timeout, unavailable, unsupported_environment
 - Owner calling resource, cancel outstanding task on stop and discard late completion
-- Related AI.SetBehaviour
+- Related AI.SetBehaviour, AI.Spawn, AI.Order
 
 ```lua
 local path = Forma.AI.Move(npc,goal,function(r) Forma.Log.Info(r.code) end)
@@ -2680,10 +5646,89 @@ Minimum runtime by role — standalone 0.8.0, server 0.8.0
 - Returns `FormaResult`
 - Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related AI.Move
+- Related AI.Move, AI.Spawn, AI.Order
 
 ```lua
 Forma.AI.SetBehaviour(npc,"demo.patrol")
+```
+
+## `Forma.AI.Spawn(asset, pose, profile)`
+
+Proposal · proposed · native pending · ai · 0.8.0 · standalone, server · authority · ai.control
+
+Spawn one owned agent using a compatible navigation, crowd, perception and behaviour profile. Reject occupied starts.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `asset` → `FormaAssetId` asset
+- `pose` → `FormaTransform` World transform in metres and degrees
+- `profile` → `FormaAgentProfile` profile
+- Returns `FormaAISpawnResult`
+- Failures blocked, budget_exceeded, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related AI.Move, AI.SetBehaviour, AI.Order
+
+```lua
+local result = Forma.AI.Spawn("demo.guide",pose,guideProfile)
+```
+
+## `Forma.AI.Order(agent, order, done)`
+
+Proposal · proposed · native pending · ai · 0.8.0 · standalone, server · authority · ai.control
+
+Schedule one exclusive native follow, patrol, pursue or interaction order. Cancellation returns the agent to its previous behaviour.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `agent` → `FormaEntityHandle` agent
+- `order` → `FormaBehaviourOrder` order
+- `done` → `FormaAIOrderCallback` One completion on the owning game thread unless the state stops
+- Returns `FormaAIOrderResult`
+- Completion data `nil`
+- Failures blocked, budget_exceeded, cancelled, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, timeout, unavailable, unsupported_environment
+- Owner calling resource, cancel outstanding task on stop and discard late completion
+- Related AI.Move, AI.SetBehaviour, AI.Spawn
+
+```lua
+local result = Forma.AI.Order(guide,{kind="follow",target=heroId,distance=3}, function(r) if not r.success then return end end)
+```
+
+## `Forma.AI.Perception(agent)`
+
+Proposal · proposed · native pending · ai · 0.8.0 · standalone, server · authority · ai.read
+
+Read up to 32 recent permitted stimuli ordered by strength then source ID. Exclude hidden actors.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `agent` → `FormaEntityHandle` agent
+- Returns `FormaAIPerceptionResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related AI.Move, AI.SetBehaviour, AI.Spawn
+
+```lua
+local result = Forma.AI.Perception(guard)
+```
+
+## `Forma.AI.SetRelation(faction, other, relation)`
+
+Proposal · proposed · native pending · ai · 0.8.0 · standalone, server · authority · ai.control
+
+Lease a directional relationship between registered factions in this instance. Restore the base relationship at release.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `faction` → `string` faction
+- `other` → `string` other
+- `relation` → `FormaRelation` relation
+- Returns `FormaAISetRelationResult`
+- Failures budget_exceeded, conflict, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related AI.Move, AI.SetBehaviour, AI.Spawn
+
+```lua
+local result = Forma.AI.SetRelation("demo.red","demo.blue","hostile")
 ```
 
 ## `Forma.Audio.Play(clip, position)`
@@ -2762,6 +5807,84 @@ Minimum runtime by role — standalone 0.8.0, client 0.8.0
 local motor = Forma.Audio.PlayLoop(clip,point,options)
 ```
 
+## `Forma.Audio.PlayLocal(clip, options)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · audio.play
+
+Start an approved non-spatial cue on a permitted gameplay bus using the local listener.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0
+
+- `clip` → `FormaAssetId` clip
+- `options` → `FormaAudioOptions` options
+- Returns `FormaAudioPlayLocalResult`
+- Failures budget_exceeded, invalid_arguments, not_found, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Audio.Play, Audio.SetVolume, Audio.Stop
+
+```lua
+local result = Forma.Audio.PlayLocal("demo.bell",options)
+```
+
+## `Forma.Audio.Attach(clip, entity, socket, options)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · audio.play
+
+Track a visible socket with a spatial source. Stop when its target disappears.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0
+
+- `clip` → `FormaAssetId` clip
+- `entity` → `FormaEntityHandle` entity
+- `socket` → `string` socket
+- `options` → `FormaAudioOptions` options
+- Returns `FormaAudioAttachResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Audio.Play, Audio.SetVolume, Audio.Stop
+
+```lua
+local result = Forma.Audio.Attach("demo.motor",drone,"hub",options)
+```
+
+## `Forma.Audio.Control(sound, patch)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · audio.play
+
+Apply pause, pitch, gain envelope and optional spatial attenuation as one change. Reject attenuation on non-spatial voices.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0
+
+- `sound` → `FormaSoundHandle` sound
+- `patch` → `FormaAudioPatch` patch
+- Returns `FormaResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Audio.Play, Audio.SetVolume, Audio.Stop
+
+```lua
+local result = Forma.Audio.Control(motor,{gain=0.2,fadeMs=300})
+```
+
+## `Forma.Audio.SetGroup(category, gain)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · audio.play
+
+Multiply owned gameplay bus gain by a factor in zero through one. Exclude voice and system buses.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0
+
+- `category` → `string` category
+- `gain` → `number` Linear volume from zero through one
+- Returns `FormaAudioSetGroupResult`
+- Failures blocked, budget_exceeded, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related Audio.Play, Audio.SetVolume, Audio.Stop
+
+```lua
+local result = Forma.Audio.SetGroup("effects",0.6)
+```
+
 ## `Forma.Effects.Play(effect, pose)`
 
 Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · effects.play
@@ -2815,10 +5938,31 @@ Minimum runtime by role — standalone 0.8.0, client 0.8.0
 - Returns `FormaResult`
 - Failures budget_exceeded, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
 - Owner calling resource, restore previous presentation or movement state on release or stop
-- Related none
+- Related Materials.SetTexture
 
 ```lua
 Forma.Materials.SetColor(prop,"Tint",{r=1,g=0,b=0,a=1})
+```
+
+## `Forma.Materials.SetTexture(entity, slot, parameter, texture)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · materials.edit
+
+Pin an approved texture on a declared dynamic material parameter until release. Reject unexposed slots.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0
+
+- `entity` → `FormaEntityHandle` entity
+- `slot` → `string` Exact named slot exposed by the asset
+- `parameter` → `string` parameter
+- `texture` → `FormaAssetId` texture
+- Returns `FormaMaterialsSetTextureResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, restore previous presentation or movement state on release or stop
+- Related Materials.SetColor
+
+```lua
+local result = Forma.Materials.SetTexture(sign,"panel","Logo","demo.badge")
 ```
 
 ## `Forma.Textures.Compose(layers)`
@@ -2853,7 +5997,7 @@ Minimum runtime by role — standalone 0.8.0, server 0.8.0
 - Returns `FormaResult`
 - Failures budget_exceeded, conflict, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related Attachments.Detach
+- Related Attachments.Detach, Attachments.GetParent, Attachments.Bind
 
 ```lua
 Forma.Attachments.Attach(hat,avatar,"head")
@@ -2871,10 +6015,49 @@ Minimum runtime by role — standalone 0.8.0, server 0.8.0
 - Returns `FormaResult`
 - Failures budget_exceeded, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related Attachments.Attach
+- Related Attachments.Attach, Attachments.GetParent, Attachments.Bind
 
 ```lua
 Forma.Attachments.Detach(hat)
+```
+
+## `Forma.Attachments.GetParent(entity)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · entities.read
+
+Return the visible parent ID, bone or socket and relative pose. Root entities report not_found.
+
+Minimum runtime by role — standalone 0.4.0, client 0.4.0, server 0.7.0
+
+- `entity` → `FormaEntityHandle` entity
+- Returns `FormaAttachmentsGetParentResult`
+- Failures budget_exceeded, invalid_arguments, invalid_handle, not_found, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Attachments.Attach, Attachments.Detach, Attachments.Bind
+
+```lua
+local result = Forma.Attachments.GetParent(prop)
+```
+
+## `Forma.Attachments.Bind(child, parent, socket, offset)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · attachments.edit
+
+Attach a prop with an offset in socket space until release. Reject cycles and retain world pose on detach.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `child` → `FormaEntityHandle` child
+- `parent` → `FormaEntityHandle` parent
+- `socket` → `string` socket
+- `offset` → `FormaTransform` offset
+- Returns `FormaAttachmentsBindResult`
+- Failures blocked, budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related Attachments.Attach, Attachments.Detach, Attachments.GetParent
+
+```lua
+local result = Forma.Attachments.Bind(tool,robot,"grip",offset)
 ```
 
 ## `Forma.Network.On(topic, schema, callback)`
@@ -3059,10 +6242,28 @@ Minimum runtime by role — server 0.7.0
 - Returns `FormaResult`
 - Failures budget_exceeded, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related none
+- Related Replication.GetAuthority
 
 ```lua
 Forma.Replication.SetVisible(crate,{id})
+```
+
+## `Forma.Replication.GetAuthority(entity)`
+
+Proposal · proposed · native pending · network · 0.7.0 · standalone, client, server · local · entities.read
+
+Read the visible simulation owner and control lease epoch. The snapshot grants no command privileges.
+
+Minimum runtime by role — standalone 0.7.0, client 0.7.0, server 0.7.0
+
+- `entity` → `FormaEntityHandle` entity
+- Returns `FormaReplicationGetAuthorityResult`
+- Failures budget_exceeded, invalid_arguments, invalid_handle, not_found, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Replication.SetVisible
+
+```lua
+local result = Forma.Replication.GetAuthority(car)
 ```
 
 ## `Forma.State.Set(key, value)`
@@ -3151,7 +6352,7 @@ Minimum runtime by role — standalone 0.3.0, client 0.3.0
 - Returns `FormaPlayerGetLocalResult`
 - Failures budget_exceeded, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
 - Owner host owns participant, caller owns lookup token, Invalidate on disconnect, instance exit or stop.
-- Related Player.GetInfo, Player.RequestTeleport
+- Related Player.GetInfo, Player.RequestTeleport, Player.GetPawn
 
 ```lua
 local me = Forma.Player.GetLocal()
@@ -3169,7 +6370,7 @@ Minimum runtime by role — standalone 0.3.0, client 0.3.0, server 0.7.0
 - Returns `FormaPlayerGetInfoResult`
 - Failures budget_exceeded, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related Player.GetLocal, Player.RequestTeleport
+- Related Player.GetLocal, Player.RequestTeleport, Player.GetPawn
 
 ```lua
 local info = Forma.Player.GetInfo(me.data)
@@ -3188,10 +6389,69 @@ Minimum runtime by role — standalone 0.3.0, server 0.7.0
 - Returns `FormaResult`
 - Failures blocked, budget_exceeded, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related Player.GetLocal, Player.GetInfo
+- Related Player.GetLocal, Player.GetInfo, Player.GetPawn
 
 ```lua
 Forma.Player.RequestTeleport(player, spawn.transform)
+```
+
+## `Forma.Player.GetPawn(player)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · player.read
+
+Resolve the currently possessed entity without assuming a humanoid rig. Fail in menus or during unpossession.
+
+Minimum runtime by role — standalone 0.4.0, client 0.4.0, server 0.7.0
+
+- `player` → `FormaPlayerHandle` Participant in the current instance
+- Returns `FormaPlayerGetPawnResult`
+- Failures budget_exceeded, invalid_arguments, invalid_handle, not_found, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Player.GetLocal, Player.GetInfo, Player.RequestTeleport
+
+```lua
+local result = Forma.Player.GetPawn(pilot)
+```
+
+## `Forma.Player.Possess(player, pawn, controller, done)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · player.possess
+
+Transfer control at a simulation boundary after checking driver lease, controller compatibility and vacant possession. Release the former pawn atomically.
+
+Minimum runtime by role — standalone 0.4.0, server 0.7.0
+
+- `player` → `FormaPlayerId` Participant in the current instance
+- `pawn` → `FormaEntityHandle` pawn
+- `controller` → `FormaAssetId` controller
+- `done` → `FormaPlayerPossessCallback` One completion on the owning game thread unless the state stops
+- Returns `FormaPlayerPossessResult`
+- Completion data `nil`
+- Failures blocked, budget_exceeded, cancelled, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, timeout, unavailable, unsupported_environment
+- Owner calling resource, cancel outstanding task on stop and discard late completion
+- Related Player.GetLocal, Player.GetInfo, Player.RequestTeleport
+
+```lua
+local result = Forma.Player.Possess(pilotId,drone,"demo.flight", function(r) if not r.success then return end end)
+```
+
+## `Forma.Player.Spectate(player, target)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · player.possess
+
+Grant an audience-checked spectator view without control. Revoke immediately on loss of visibility.
+
+Minimum runtime by role — standalone 0.4.0, server 0.7.0
+
+- `player` → `FormaPlayerId` Participant in the current instance
+- `target` → `FormaEntityId` target
+- Returns `FormaPlayerSpectateResult`
+- Failures blocked, budget_exceeded, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related Player.GetLocal, Player.GetInfo, Player.RequestTeleport
+
+```lua
+local result = Forma.Player.Spectate(viewerId,racerId)
 ```
 
 ## `Forma.Players.List()`
@@ -3242,9 +6502,9 @@ Minimum runtime by role — standalone 0.3.0, server 0.7.0
 - `done` → `FormaCharacterSelectCallback` One completion on the owning game thread unless the state stops
 - Returns `FormaCharacterSelectResult`
 - Completion data `FormaCharacterInfo`
-- Failures budget_exceeded, cancelled, invalid_arguments, invalid_handle, not_found, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+- Failures blocked, budget_exceeded, callback_error, cancelled, invalid_arguments, invalid_handle, not_found, permission_denied, quota_exceeded, recursion_limit, resource_stopping, timeout, unavailable, unsupported_environment
 - Owner calling resource, cancel outstanding task on stop and discard late completion
-- Related Character.Get, Character.Respawn
+- Related Character.Get, Character.Respawn, Character.Create
 
 ```lua
 Forma.Character.Select(player,id,function(r) if r.success then Forma.Log.Info("Selected") end end)
@@ -3262,7 +6522,7 @@ Minimum runtime by role — standalone 0.3.0, client 0.3.0, server 0.7.0
 - Returns `FormaCharacterGetResult`
 - Failures budget_exceeded, invalid_arguments, invalid_handle, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related Character.Select, Character.Respawn
+- Related Character.Select, Character.Respawn, Character.Create
 
 ```lua
 local avatar = Forma.Character.Get(player)
@@ -3281,12 +6541,74 @@ Minimum runtime by role — standalone 0.4.0, server 0.7.0
 - `done` → `FormaCharacterRespawnCallback` One completion on the owning game thread unless the state stops
 - Returns `FormaCharacterRespawnResult`
 - Completion data `FormaPlayerHandle`
-- Failures blocked, budget_exceeded, cancelled, invalid_arguments, not_found, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+- Failures blocked, budget_exceeded, callback_error, cancelled, invalid_arguments, not_found, permission_denied, quota_exceeded, recursion_limit, resource_stopping, timeout, unavailable, unsupported_environment
 - Owner calling resource, cancel outstanding task on stop and discard late completion
-- Related Character.Select, Character.Get
+- Related Character.Select, Character.Get, Character.Create
 
 ```lua
 Forma.Character.Respawn(id,"spawn.default",function(r) Forma.Log.Info(r.code) end)
+```
+
+## `Forma.Character.Create(player, draft, done)`
+
+Proposal · proposed · native pending · core · 0.6.0 · standalone, server · authority · character.control
+
+Reserve an owner-scoped character ID and persist a validated initial look with revision one. Selection remains separate.
+
+Minimum runtime by role — standalone 0.6.0, server 0.7.0
+
+- `player` → `FormaPlayerId` Participant in the current instance
+- `draft` → `FormaAvatarDraft` draft
+- `done` → `FormaCharacterCreateCallback` One completion on the owning game thread unless the state stops
+- Returns `FormaCharacterCreateResult`
+- Completion data `FormaCharacterInfo`
+- Failures budget_exceeded, cancelled, conflict, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+- Owner calling resource, cancel outstanding task on stop and discard late completion
+- Related Character.Select, Character.Get, Character.Respawn
+
+```lua
+local result = Forma.Character.Create(actor,{name="Mira",body="demo.robot"}, function(r) if not r.success then return end end)
+```
+
+## `Forma.Character.List(player, done)`
+
+Proposal · proposed · native pending · core · 0.6.0 · standalone, server · authority · character.read
+
+List at most 32 saved profiles for the authenticated owner in ID order, excluding previews.
+
+Minimum runtime by role — standalone 0.6.0, server 0.7.0
+
+- `player` → `FormaPlayerId` Participant in the current instance
+- `done` → `FormaCharacterListCallback` One completion on the owning game thread unless the state stops
+- Returns `FormaCharacterListResult`
+- Completion data `FormaCharacterInfo[]`
+- Failures budget_exceeded, cancelled, invalid_arguments, not_found, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+- Owner calling resource, cancel outstanding task on stop and discard late completion
+- Related Character.Select, Character.Get, Character.Respawn
+
+```lua
+local result = Forma.Character.List(actor, function(r) if not r.success then return end end)
+```
+
+## `Forma.Character.Save(player, change, done)`
+
+Proposal · proposed · native pending · core · 0.6.0 · standalone, server · authority · character.control
+
+Commit name and optional outfit using the expected revision and current validated look. A conflict preserves both snapshots.
+
+Minimum runtime by role — standalone 0.6.0, server 0.7.0
+
+- `player` → `FormaPlayerId` Participant in the current instance
+- `change` → `FormaAvatarSave` change
+- `done` → `FormaCharacterSaveCallback` One completion on the owning game thread unless the state stops
+- Returns `FormaCharacterSaveResult`
+- Completion data `FormaCharacterInfo`
+- Failures budget_exceeded, cancelled, conflict, invalid_arguments, not_owned, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+- Owner calling resource, cancel outstanding task on stop and discard late completion
+- Related Character.Select, Character.Get, Character.Respawn
+
+```lua
+local result = Forma.Character.Save(actor,{id=hero.id,revision=rev,name="Mira"}, function(r) if not r.success then return end end)
 ```
 
 ## `Forma.Appearance.GetSchema(body)`
@@ -3301,7 +6623,7 @@ Minimum runtime by role — standalone 0.3.0, client 0.3.0, server 0.7.0
 - Returns `FormaAppearanceGetSchemaResult`
 - Failures budget_exceeded, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related Appearance.Set
+- Related Appearance.Set, Appearance.GetProfile, Appearance.Apply
 
 ```lua
 local limits = Forma.Appearance.GetSchema(avatar.data.body)
@@ -3320,10 +6642,49 @@ Minimum runtime by role — standalone 0.3.0, server 0.7.0
 - Returns `FormaResult`
 - Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related Appearance.GetSchema
+- Related Appearance.GetSchema, Appearance.GetProfile, Appearance.Apply
 
 ```lua
 Forma.Appearance.Set(player,{height=0.5})
+```
+
+## `Forma.Appearance.GetProfile(body)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client, server · local · appearance.read
+
+Return the cooked rig, compatible hair, skin, eyes, wearable layers and fallback IDs for a body.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0, server 0.8.0
+
+- `body` → `FormaAssetId` body
+- Returns `FormaAppearanceGetProfileResult`
+- Failures budget_exceeded, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Appearance.GetSchema, Appearance.Set, Appearance.Apply
+
+```lua
+local result = Forma.Appearance.GetProfile("demo.robot")
+```
+
+## `Forma.Appearance.Apply(player, patch, done)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · appearance.edit
+
+Resolve all supplied catalog IDs and approved sliders before swapping the look. Replicate one revision or leave the previous look intact.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `player` → `FormaPlayerId` Participant in the current instance
+- `patch` → `FormaLookPatch` patch
+- `done` → `FormaAppearanceApplyCallback` One completion on the owning game thread unless the state stops
+- Returns `FormaAppearanceApplyResult`
+- Completion data `nil`
+- Failures blocked, budget_exceeded, cancelled, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+- Owner calling resource, cancel outstanding task on stop and discard late completion
+- Related Appearance.GetSchema, Appearance.Set, Appearance.GetProfile
+
+```lua
+local result = Forma.Appearance.Apply(actor,{eyes="demo.amber",hair="demo.crop"}, function(r) if not r.success then return end end)
 ```
 
 ## `Forma.Clothing.IsCompatible(body, slot, wearable)`
@@ -3350,7 +6711,7 @@ local fits = Forma.Clothing.IsCompatible(body,"head","demo.cap")
 
 Proposal · proposed · native pending · core · 0.3.0 · standalone, server · authority · clothing.edit
 
-Require authoritative entitlement and compatibility. Replace one slot and replicate the resulting outfit.
+Replace the default layer of one slot after entitlement and compatibility checks. Preserve compatible additional layers.
 
 Minimum runtime by role — standalone 0.3.0, server 0.7.0
 
@@ -3404,6 +6765,47 @@ Minimum runtime by role — standalone 0.8.0, server 0.8.0
 Forma.Clothing.ApplyDesign(player,design)
 ```
 
+## `Forma.Clothing.Unequip(player, slot, layer)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · clothing.edit
+
+Remove one wearable layer and validate required coverage and underlying compatibility before publishing.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `player` → `FormaPlayerId` Participant in the current instance
+- `slot` → `string` Exact named slot exposed by the asset
+- `layer` → `integer` layer
+- Returns `FormaResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Clothing.IsCompatible, Clothing.Equip, Clothing.ValidateDesign
+
+```lua
+local result = Forma.Clothing.Unequip(actor,"outer",2)
+```
+
+## `Forma.Clothing.SetLayer(player, slot, layer, item)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · clothing.edit
+
+Replace a declared wearable layer on the active body. Check entitlement, occlusion masks and required underlayers before publishing one outfit revision.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `player` → `FormaPlayerId` Participant in the current instance
+- `slot` → `string` Exact named slot exposed by the asset
+- `layer` → `integer` layer
+- `item` → `FormaAssetId` item
+- Returns `FormaResult`
+- Failures blocked, budget_exceeded, incompatible, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Clothing.IsCompatible, Clothing.Equip, Clothing.ValidateDesign
+
+```lua
+local result = Forma.Clothing.SetLayer(actor,"outer",2,"demo.coat")
+```
+
 ## `Forma.Animation.Play(player, clip, done)`
 
 Proposal · proposed · native pending · core · 0.3.0 · standalone, client · presentation · animation.play
@@ -3419,7 +6821,7 @@ Minimum runtime by role — standalone 0.3.0, client 0.3.0
 - Completion data `nil`
 - Failures budget_exceeded, cancelled, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
 - Owner calling resource, cancel outstanding task on stop and discard late completion
-- Related Animation.PlayMontage
+- Related Animation.PlayMontage, Animation.Control, Animation.GetState
 
 ```lua
 local dance = Forma.Animation.Play(player,"demo.wave",function(_) end)
@@ -3442,10 +6844,88 @@ Minimum runtime by role — standalone 0.4.0, client 0.4.0
 - Completion data `nil`
 - Failures budget_exceeded, cancelled, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
 - Owner calling resource, cancel outstanding task on stop and discard late completion
-- Related Animation.Play
+- Related Animation.Play, Animation.Control, Animation.GetState
 
 ```lua
 Forma.Animation.PlayMontage(player,clip,options,function(cue) Forma.Log.Info(cue) end,function(r) Forma.Log.Info(r.code) end)
+```
+
+## `Forma.Animation.Control(task, patch)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · animation.play
+
+Atomically adjust an owned motion task. Reject conflicting section and absolute seek, missing sections and authoritative root motion changes.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0
+
+- `task` → `FormaTaskHandle` Outstanding operation owned by the caller
+- `patch` → `FormaPlaybackPatch` patch
+- Returns `FormaAnimationControlResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Animation.Play, Animation.PlayMontage, Animation.GetState
+
+```lua
+local result = Forma.Animation.Control(dance,{paused=false,rate=1.2,weight=0.8})
+```
+
+## `Forma.Animation.GetState(task)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · animation.play
+
+Read current section-local playback in seconds, duration and layer on a live animation task.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0
+
+- `task` → `FormaTaskHandle` Outstanding operation owned by the caller
+- Returns `FormaAnimationGetStateResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Animation.Play, Animation.PlayMontage, Animation.Control
+
+```lua
+local result = Forma.Animation.GetState(dance)
+```
+
+## `Forma.Animation.SetPose(entity, profile)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · animation.play
+
+Apply a cooked pose layer compatible with the skeleton. Do not replace the animation graph.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0
+
+- `entity` → `FormaEntityHandle` entity
+- `profile` → `FormaAssetId` profile
+- Returns `FormaAnimationSetPoseResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related Animation.Play, Animation.PlayMontage, Animation.Control
+
+```lua
+local result = Forma.Animation.SetPose(bot,"demo.alert")
+```
+
+## `Forma.Animation.PlayOn(entity, clip, options, done)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · animation.play
+
+Play a cosmetic animation on an exposed skeletal component of a visible entity with no motion authority. Stream loss cancels playback.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0
+
+- `entity` → `FormaEntityHandle` entity
+- `clip` → `FormaAssetId` clip
+- `options` → `FormaMotionOptions` options
+- `done` → `FormaAnimationPlayOnCallback` One completion on the owning game thread unless the state stops
+- Returns `FormaAnimationPlayOnResult`
+- Completion data `nil`
+- Failures budget_exceeded, cancelled, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, timeout, unavailable, unsupported_environment
+- Owner calling resource, cancel outstanding task on stop and discard late completion
+- Related Animation.Play, Animation.PlayMontage, Animation.Control
+
+```lua
+local result = Forma.Animation.PlayOn(wolf,"demo.howl",options, function(r) if not r.success then return end end)
 ```
 
 ## `Forma.Movement.SetMode(player, mode)`
@@ -3459,9 +6939,9 @@ Minimum runtime by role — standalone 0.3.0, server 0.7.0
 - `player` → `FormaPlayerHandle` Participant in the current instance
 - `mode` → `FormaMovementMode` mode
 - Returns `FormaResult`
-- Failures blocked, budget_exceeded, conflict, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Failures blocked, budget_exceeded, callback_error, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, recursion_limit, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, restore previous presentation or movement state on release or stop
-- Related Movement.Modify
+- Related Movement.Modify, Movement.GetProfile, Movement.ApplyProfile
 
 ```lua
 Forma.Movement.SetMode(player,"locked")
@@ -3480,10 +6960,66 @@ Minimum runtime by role — standalone 0.3.0, server 0.7.0
 - Returns `FormaMovementModifyResult`
 - Failures budget_exceeded, conflict, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, restore previous presentation or movement state on release or stop
-- Related Movement.SetMode
+- Related Movement.SetMode, Movement.GetProfile, Movement.ApplyProfile
 
 ```lua
 local slow = Forma.Movement.Modify(player,0.5)
+```
+
+## `Forma.Movement.GetProfile(pawn)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client, server · local · movement.read
+
+Copy effective movement tuning and registered mode from a compatible controller.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0, server 0.8.0
+
+- `pawn` → `FormaEntityHandle` pawn
+- Returns `FormaMovementGetProfileResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, restore previous presentation or movement state on release or stop
+- Related Movement.SetMode, Movement.Modify, Movement.ApplyProfile
+
+```lua
+local result = Forma.Movement.GetProfile(runner)
+```
+
+## `Forma.Movement.ApplyProfile(pawn, profile)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · movement.control
+
+Install exclusive validated locomotion tuning at the next prediction boundary. Unsupported modes cannot fall through to walking.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `pawn` → `FormaEntityHandle` pawn
+- `profile` → `FormaMotionProfile` profile
+- Returns `FormaMovementApplyProfileResult`
+- Failures budget_exceeded, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, restore previous presentation or movement state on release or stop
+- Related Movement.SetMode, Movement.Modify, Movement.GetProfile
+
+```lua
+local result = Forma.Movement.ApplyProfile(runner,sprintProfile)
+```
+
+## `Forma.Movement.SetVelocity(pawn, velocity)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · movement.control
+
+Set a finite metres-per-second target inside the active movement envelope. Native collision and reconciliation remain active.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `pawn` → `FormaEntityHandle` pawn
+- `velocity` → `FormaVector3` velocity
+- Returns `FormaResult`
+- Failures blocked, budget_exceeded, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, restore previous presentation or movement state on release or stop
+- Related Movement.SetMode, Movement.Modify, Movement.GetProfile
+
+```lua
+local result = Forma.Movement.SetVelocity(drone,{x=0,y=0,z=3})
 ```
 
 ## `Forma.Health.Get(player)`
@@ -3498,7 +7034,7 @@ Minimum runtime by role — standalone 0.3.0, client 0.3.0, server 0.7.0
 - Returns `FormaHealthGetResult`
 - Failures budget_exceeded, invalid_arguments, invalid_handle, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related Health.Set
+- Related Health.Set, Health.GetState, Health.Recover
 
 ```lua
 local hp = Forma.Health.Get(player)
@@ -3515,12 +7051,49 @@ Minimum runtime by role — standalone 0.3.0, server 0.7.0
 - `player` → `FormaPlayerHandle` Participant in the current instance
 - `points` → `number` points
 - Returns `FormaResult`
-- Failures budget_exceeded, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Failures blocked, budget_exceeded, callback_error, invalid_arguments, invalid_handle, permission_denied, recursion_limit, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related Health.Get
+- Related Health.Get, Health.GetState, Health.Recover
 
 ```lua
 Forma.Health.Set(player,100)
+```
+
+## `Forma.Health.GetState(entity)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client, server · local · health.read
+
+Read normalized life phase and numeric limits for a registered vitality component.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0, server 0.8.0
+
+- `entity` → `FormaEntityHandle` entity
+- Returns `FormaHealthGetStateResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Health.Get, Health.Set, Health.Recover
+
+```lua
+local result = Forma.Health.GetState(robot)
+```
+
+## `Forma.Health.Recover(entity, amount)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · health.control
+
+Restore positive health up to maximum and lift downed state. Death requires the selected respawn policy.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `entity` → `FormaEntityHandle` entity
+- `amount` → `number` amount
+- Returns `FormaResult`
+- Failures blocked, budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Health.Get, Health.Set, Health.GetState
+
+```lua
+local result = Forma.Health.Recover(robot,10)
 ```
 
 ## `Forma.Input.Register(name, defaults, callback)`
@@ -3584,14 +7157,14 @@ local menu = Forma.Input.PushContext({"select","back"})
 
 Proposal · proposed · native pending · core · 0.3.0 · standalone, client · presentation · camera.control
 
-Allocate an inactive view with horizontal field of view strictly between 1 and 179 degrees.
+Allocate an inactive view with horizontal field of view strictly between 1 and 179 degrees. Enforce the same user comfort limits as SetFov.
 
 Minimum runtime by role — standalone 0.3.0, client 0.3.0
 
 - `pose` → `FormaTransform` World transform in metres and degrees
 - `fov` → `number` Horizontal viewing angle in degrees, strictly between 1 and 179
 - Returns `FormaCameraCreateResult`
-- Failures budget_exceeded, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Failures blocked, budget_exceeded, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, restore previous presentation or movement state on release or stop
 - Related Camera.Blend, Camera.Restore, Camera.Follow
 
@@ -3610,7 +7183,7 @@ Minimum runtime by role — standalone 0.3.0, client 0.3.0
 - `camera` → `FormaCameraHandle` View returned by Camera.Create
 - `durationMs` → `integer` Duration in integer milliseconds
 - Returns `FormaResult`
-- Failures budget_exceeded, conflict, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Failures blocked, budget_exceeded, callback_error, conflict, invalid_arguments, invalid_handle, permission_denied, recursion_limit, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, restore previous presentation or movement state on release or stop
 - Related Camera.Create, Camera.Restore, Camera.Follow
 
@@ -3622,7 +7195,7 @@ Forma.Camera.Blend(view.data,300)
 
 Proposal · proposed · native pending · core · 0.3.0 · standalone, client · presentation · camera.control
 
-Release the owned view and reveal the most recent surviving view when active.
+Pop the owned active view and reveal the most recent surviving view. Keep the camera available for another blend.
 
 Minimum runtime by role — standalone 0.3.0, client 0.3.0
 
@@ -3656,6 +7229,84 @@ Minimum runtime by role — standalone 0.3.0, client 0.3.0
 Forma.Camera.Follow(view,me,"third")
 ```
 
+## `Forma.Camera.Attach(camera, entity, socket, offset)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · camera.control
+
+Track a visible socket in local space until detached. Reject simultaneous follow controllers.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0
+
+- `camera` → `FormaCameraHandle` View returned by Camera.Create
+- `entity` → `FormaEntityHandle` entity
+- `socket` → `string` socket
+- `offset` → `FormaTransform` offset
+- Returns `FormaCameraAttachResult`
+- Failures budget_exceeded, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, restore previous presentation or movement state on release or stop
+- Related Camera.Create, Camera.Blend, Camera.Restore
+
+```lua
+local result = Forma.Camera.Attach(shot,drone,"lens",offset)
+```
+
+## `Forma.Camera.SetFov(camera, degrees)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · camera.control
+
+Set horizontal field of view strictly between 1 and 179 degrees within the player comfort envelope.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0
+
+- `camera` → `FormaCameraHandle` View returned by Camera.Create
+- `degrees` → `number` degrees
+- Returns `FormaResult`
+- Failures blocked, budget_exceeded, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, restore previous presentation or movement state on release or stop
+- Related Camera.Create, Camera.Blend, Camera.Restore
+
+```lua
+local result = Forma.Camera.SetFov(shot,75)
+```
+
+## `Forma.Camera.Effect(camera, effect, weight)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · camera.control
+
+Layer a cooked post-process preset with normalized weight under accessibility limits.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0
+
+- `camera` → `FormaCameraHandle` View returned by Camera.Create
+- `effect` → `FormaAssetId` effect
+- `weight` → `number` weight
+- Returns `FormaCameraEffectResult`
+- Failures blocked, budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, restore previous presentation or movement state on release or stop
+- Related Camera.Create, Camera.Blend, Camera.Restore
+
+```lua
+local result = Forma.Camera.Effect(shot,"demo.night",0.4)
+```
+
+## `Forma.Camera.Destroy(camera)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · camera.control
+
+Cancel camera tracks and restore the preceding live view before freeing the owned camera.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0
+
+- `camera` → `FormaCameraHandle` View returned by Camera.Create
+- Returns `FormaResult`
+- Failures budget_exceeded, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, restore previous presentation or movement state on release or stop
+- Related Camera.Create, Camera.Blend, Camera.Restore
+
+```lua
+local result = Forma.Camera.Destroy(shot)
+```
+
 ## `Forma.Voice.SetProximity(metres)`
 
 Proposal · proposed · native pending · voice · 0.11.0 · server · server · voice.control
@@ -3668,7 +7319,7 @@ Minimum runtime by role — server 0.11.0
 - Returns `FormaResult`
 - Failures budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related Voice.SetChannel
+- Related Voice.SetChannel, Voice.Activity, Voice.Effect
 
 ```lua
 Forma.Voice.SetProximity(15)
@@ -3687,10 +7338,47 @@ Minimum runtime by role — server 0.11.0
 - Returns `FormaResult`
 - Failures budget_exceeded, disconnected, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related Voice.SetProximity
+- Related Voice.SetProximity, Voice.Activity, Voice.Effect
 
 ```lua
 Forma.Voice.SetChannel(id,"team.blue")
+```
+
+## `Forma.Voice.Activity(player)`
+
+Proposal · proposed · native pending · voice · 0.11.0 · standalone, client · presentation · voice.activity
+
+Return consent-filtered activity for one audible peer in a shared channel without exposing samples.
+
+Minimum runtime by role — standalone 0.11.0, client 0.11.0
+
+- `player` → `FormaPlayerId` Participant in the current instance
+- Returns `FormaVoiceActivityResult`
+- Failures blocked, budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Voice.SetProximity, Voice.SetChannel, Voice.Effect
+
+```lua
+local result = Forma.Voice.Activity(peer)
+```
+
+## `Forma.Voice.Effect(channel, preset)`
+
+Proposal · proposed · native pending · voice · 0.11.0 · standalone, client · presentation · voice.effects
+
+Apply an approved local receive filter to an opted-in channel after mute checks. Never expose raw audio.
+
+Minimum runtime by role — standalone 0.11.0, client 0.11.0
+
+- `channel` → `string` channel
+- `preset` → `FormaAssetId` preset
+- Returns `FormaVoiceEffectResult`
+- Failures blocked, budget_exceeded, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related Voice.SetProximity, Voice.SetChannel, Voice.Activity
+
+```lua
+local result = Forma.Voice.Effect("squad","demo.radio")
 ```
 
 ## `Forma.Identity.Resolve(player)`
@@ -3807,10 +7495,30 @@ Minimum runtime by role — server 0.11.0
 - Completion data `nil`
 - Failures blocked, budget_exceeded, cancelled, conflict, disconnected, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
 - Owner calling resource, cancel outstanding task on stop and discard late completion
-- Related none
+- Related Travel.Resolve
 
 ```lua
 Forma.Travel.Transfer(id,character,token,"airport.arrival",function(r) Forma.Log.Info(r.code) end)
+```
+
+## `Forma.Travel.Resolve(destination, done)`
+
+Proposal · proposed · native pending · travel · 0.11.0 · server · server · travel.transfer
+
+Resolve a registry destination into a public map and compatibility revision. Keep endpoints and admission secrets server-side.
+
+Minimum runtime by role — server 0.11.0
+
+- `destination` → `FormaDestination` Registered travel alias
+- `done` → `FormaTravelResolveCallback` One completion on the owning game thread unless the state stops
+- Returns `FormaTravelResolveResult`
+- Completion data `FormaRouteInfo`
+- Failures blocked, budget_exceeded, cancelled, invalid_arguments, not_found, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+- Owner calling resource, cancel outstanding task on stop and discard late completion
+- Related Travel.Transfer
+
+```lua
+local result = Forma.Travel.Resolve("hub.north", function(r) if not r.success then return end end)
 ```
 
 ## `Forma.Notifications.Show(message, durationMs)`
@@ -3927,6 +7635,25 @@ Minimum runtime by role — standalone 0.5.0, client 0.5.0
 
 ```lua
 Forma.UI.Destroy(bar.data)
+```
+
+## `Forma.UI.Focus(view, capturePointer)`
+
+Proposal · proposed · native pending · core · 0.5.0 · standalone, client · presentation · ui.focus
+
+Push a focus context for an owned ready view. Pop to the nearest live predecessor when hidden or released.
+
+Minimum runtime by role — standalone 0.5.0, client 0.5.0
+
+- `view` → `FormaUIHandle` Surface owned by the current state
+- `capturePointer` → `boolean` capture pointer
+- Returns `FormaUIFocusResult`
+- Failures blocked, budget_exceeded, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related UI.Confirm, UI.Select, UI.Progress
+
+```lua
+local result = Forma.UI.Focus(panel,true)
 ```
 
 ## `Forma.HUD.SetVisible(visible)`
@@ -4153,6 +7880,25 @@ Minimum runtime by role — standalone 0.5.0, client 0.5.0
 local ready = Forma.WebUI.OnReady(view,function() Forma.Log.Info("Loaded") end)
 ```
 
+## `Forma.WebUI.Mount(view, surface)`
+
+Proposal · proposed · native pending · webui · 0.8.0 · standalone, client · presentation · webui.mount
+
+Map a ready owned browser to one approved mesh slot with optional native hit testing. Clear focus on stream loss.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0
+
+- `view` → `FormaUIHandle` Surface owned by the current state
+- `surface` → `FormaDisplaySurface` surface
+- Returns `FormaWebUIMountResult`
+- Failures budget_exceeded, conflict, incompatible, invalid_arguments, invalid_handle, invalid_payload, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state., discard pending messages
+- Related WebUI.Create, WebUI.Open, WebUI.Close
+
+```lua
+local result = Forma.WebUI.Mount(phone,screen)
+```
+
 ## `Forma.Previews.Create(subject, appearance)`
 
 Proposal · proposed · native pending · core · 0.5.0 · standalone, client · presentation · previews.create
@@ -4222,10 +7968,67 @@ Minimum runtime by role — standalone 0.4.0, client 0.4.0, server 0.7.0
 - Returns `FormaWorldGetInfoResult`
 - Failures budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related none
+- Related World.Transition, World.SetGravity, World.SetClock
 
 ```lua
 local world = Forma.World.GetInfo()
+```
+
+## `Forma.World.Transition(map, spawn, done)`
+
+Proposal · proposed · native pending · core · 0.9.0 · standalone, server · authority · world.transition
+
+Preflight the selected experience map, catalog and semantic spawn before switching the instance epoch. Keep the old world on preflight failure.
+
+Minimum runtime by role — standalone 0.9.0, server 0.9.0
+
+- `map` → `FormaMapId` map
+- `spawn` → `string` spawn
+- `done` → `FormaWorldTransitionCallback` One completion on the owning game thread unless the state stops
+- Returns `FormaWorldTransitionResult`
+- Completion data `FormaWorldInfo`
+- Failures blocked, budget_exceeded, cancelled, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+- Owner calling resource, cancel outstanding task on stop and discard late completion
+- Related World.GetInfo, World.SetGravity, World.SetClock
+
+```lua
+local result = Forma.World.Transition("demo.ridge","race.start", function(r) if not r.success then return end end)
+```
+
+## `Forma.World.SetGravity(gravity)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · environment.control
+
+Lease a finite instance gravity vector in metres per second squared and update prediction settings in one tick.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `gravity` → `FormaVector3` gravity
+- Returns `FormaWorldSetGravityResult`
+- Failures budget_exceeded, conflict, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related World.GetInfo, World.Transition, World.SetClock
+
+```lua
+local result = Forma.World.SetGravity({x=0,y=0,z=-1.62})
+```
+
+## `Forma.World.SetClock(clock)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · environment.control
+
+Set the starting hour in [0,24) and simulated seconds per day. Zero freezes daylight only.
+
+Minimum runtime by role — standalone 0.4.0, server 0.7.0
+
+- `clock` → `FormaWorldClock` clock
+- Returns `FormaWorldSetClockResult`
+- Failures budget_exceeded, conflict, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related World.GetInfo, World.Transition, World.SetGravity
+
+```lua
+local result = Forma.World.SetClock({hour=18,daySeconds=1200})
 ```
 
 ## `Forma.Maps.GetInfo(map)`
@@ -4294,7 +8097,7 @@ Minimum runtime by role — standalone 0.4.0, server 0.7.0
 - `asset` → `FormaAssetId` asset
 - `pose` → `FormaTransform` World transform in metres and degrees
 - Returns `FormaEntitiesCreateResult`
-- Failures blocked, budget_exceeded, incompatible, invalid_arguments, not_found, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Failures blocked, budget_exceeded, callback_error, incompatible, invalid_arguments, not_found, permission_denied, quota_exceeded, recursion_limit, resource_stopping, unavailable, unsupported_environment
 - Owner spawning resource, Destroy on owner stop or map exit and invalidate all observing handles.
 - Related Entities.Find, Entities.GetInfo, Entities.SetTransform
 
@@ -4367,7 +8170,7 @@ Minimum runtime by role — standalone 0.4.0, server 0.7.0
 
 - `entity` → `FormaEntityHandle` entity
 - Returns `FormaResult`
-- Failures budget_exceeded, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Failures blocked, budget_exceeded, callback_error, invalid_arguments, invalid_handle, not_owned, permission_denied, recursion_limit, resource_stopping, streamed_out, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
 - Related Entities.Create, Entities.Find, Entities.GetInfo
 
@@ -4451,6 +8254,63 @@ Minimum runtime by role — standalone 0.4.0, server 0.7.0
 Forma.Entities.Configure(prop,{visible=true,collision=false,metadata={label="Gate"}})
 ```
 
+## `Forma.Entities.RequestControl(entity, durationMs)`
+
+Proposal · proposed · native pending · core · 0.7.0 · standalone, server · authority · entities.control
+
+Lease transform input for 1–10000 ms subject to the owner allowlist. Ownership and deletion rights remain with the creator.
+
+Minimum runtime by role — standalone 0.7.0, server 0.7.0
+
+- `entity` → `FormaEntityHandle` entity
+- `durationMs` → `integer` Duration in integer milliseconds
+- Returns `FormaEntitiesRequestControlResult`
+- Failures budget_exceeded, conflict, invalid_arguments, invalid_handle, not_owned, permission_denied, quota_exceeded, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related Entities.Create, Entities.Find, Entities.GetInfo
+
+```lua
+local result = Forma.Entities.RequestControl(crane,2500)
+```
+
+## `Forma.Entities.ResolvePersistent(persistentId)`
+
+Proposal · proposed · native pending · core · 0.6.0 · standalone, server · authority · entities.read
+
+Look up an active owned persistent instance within the current save and map. Never spawn or cross save boundaries.
+
+Minimum runtime by role — standalone 0.6.0, server 0.7.0
+
+- `persistentId` → `string` persistent id
+- Returns `FormaEntitiesResolvePersistentResult`
+- Failures budget_exceeded, invalid_arguments, not_found, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Entities.Create, Entities.Find, Entities.GetInfo
+
+```lua
+local result = Forma.Entities.ResolvePersistent(saved.id)
+```
+
+## `Forma.Entities.CreatePersistent(asset, pose, key)`
+
+Proposal · proposed · native pending · core · 0.6.0 · standalone, server · authority · entities.create
+
+Bind one spawn to a unique owner and save scoped key. Return persistentId through GetInfo. Reload requires explicit rehydration by the owner.
+
+Minimum runtime by role — standalone 0.6.0, server 0.7.0
+
+- `asset` → `FormaAssetId` asset
+- `pose` → `FormaTransform` World transform in metres and degrees
+- `key` → `string` key
+- Returns `FormaEntitiesCreatePersistentResult`
+- Failures budget_exceeded, conflict, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Entities.Create, Entities.Find, Entities.GetInfo
+
+```lua
+local result = Forma.Entities.CreatePersistent("demo.fence",pose,"plot.east")
+```
+
 ## `Forma.Interactions.Register(target, action, radius, callback)`
 
 Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · interactions.register
@@ -4502,7 +8362,7 @@ Minimum runtime by role — standalone 0.4.0, server 0.7.0
 - `interaction` → `FormaInteractionHandle` Active registration returned by Interactions.Register
 - `player` → `FormaPlayerId` Participant in the current instance
 - Returns `FormaResult`
-- Failures budget_exceeded, conflict, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Failures blocked, budget_exceeded, callback_error, conflict, invalid_arguments, invalid_handle, permission_denied, recursion_limit, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
 - Related Interactions.Register, Interactions.SetAvailable, Interactions.Cancel
 
@@ -4568,6 +8428,83 @@ Minimum runtime by role — standalone 0.4.0, server 0.7.0
 local action = Forma.Interactions.RegisterProfile(id,"demo.duet",options,handler)
 ```
 
+## `Forma.Interactions.GetSlots(target)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client, server · local · interactions.read
+
+Return visible slot occupancy and hold progress from the last simulation tick. Hide unauthorized occupant IDs.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0, server 0.8.0
+
+- `target` → `FormaSpatialQuery` target
+- Returns `FormaInteractionsGetSlotsResult`
+- Failures budget_exceeded, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Interactions.Register, Interactions.SetAvailable, Interactions.Complete
+
+```lua
+local result = Forma.Interactions.GetSlots({target=benchId,action="sit"})
+```
+
+## `Forma.Interactions.Reserve(interaction, player, index)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · interactions.register
+
+Reserve one free slot for the active authenticated participant after reach and visibility tests. Expire after five real seconds.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `interaction` → `FormaInteractionHandle` Active registration returned by Interactions.Register
+- `player` → `FormaPlayerId` Participant in the current instance
+- `index` → `integer` index
+- Returns `FormaInteractionsReserveResult`
+- Failures blocked, budget_exceeded, conflict, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, Release on cancellation, completion, expiry, disconnect or target loss.
+- Related Interactions.Register, Interactions.SetAvailable, Interactions.Complete
+
+```lua
+local result = Forma.Interactions.Reserve(bench,actor,1)
+```
+
+## `Forma.Interactions.Synchronize(reservations, scene, done)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · interactions.register
+
+Commit all reserved actors and props at a common native tick after final reach, skeleton and clip checks. Abort the entire group on loss.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `reservations` → `FormaReservationHandle[]` reservations
+- `scene` → `FormaJointAction` scene
+- `done` → `FormaInteractionsSynchronizeCallback` One completion on the owning game thread unless the state stops
+- Returns `FormaInteractionsSynchronizeResult`
+- Completion data `nil`
+- Failures blocked, budget_exceeded, cancelled, conflict, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+- Owner calling resource, cancel outstanding task on stop and discard late completion
+- Related Interactions.Register, Interactions.SetAvailable, Interactions.Complete
+
+```lua
+local result = Forma.Interactions.Synchronize({left,right},handshake, function(r) if not r.success then return end end)
+```
+
+## `Forma.Interactions.Release(reservation)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · interactions.register
+
+Release an owned uncommitted slot immediately. An occupied slot requires normal interaction cancellation.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `reservation` → `FormaReservationHandle` reservation
+- Returns `FormaResult`
+- Failures budget_exceeded, conflict, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Interactions.Register, Interactions.SetAvailable, Interactions.Complete
+
+```lua
+local result = Forma.Interactions.Release(ticket)
+```
+
 ## `Forma.Zones.Register(bounds, callback)`
 
 Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · zones.register
@@ -4600,7 +8537,7 @@ Minimum runtime by role — standalone 0.4.0, client 0.4.0, server 0.7.0
 - Returns `FormaPhysicsRaycastResult`
 - Failures budget_exceeded, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related Physics.Overlap, Physics.ApplyForce
+- Related Physics.Overlap, Physics.ApplyForce, Physics.Sweep
 
 ```lua
 local hit = Forma.Physics.Raycast(eye,aim)
@@ -4618,7 +8555,7 @@ Minimum runtime by role — standalone 0.4.0, client 0.4.0, server 0.7.0
 - Returns `FormaPhysicsOverlapResult`
 - Failures budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related Physics.Raycast, Physics.ApplyForce
+- Related Physics.Raycast, Physics.ApplyForce, Physics.Sweep
 
 ```lua
 local nearby = Forma.Physics.Overlap(bounds)
@@ -4637,10 +8574,104 @@ Minimum runtime by role — standalone 0.4.0, server 0.7.0
 - Returns `FormaResult`
 - Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related Physics.Raycast, Physics.Overlap
+- Related Physics.Raycast, Physics.Overlap, Physics.Sweep
 
 ```lua
 Forma.Physics.ApplyForce(crate,{x=0,y=0,z=50})
+```
+
+## `Forma.Physics.Sweep(query)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · physics.read
+
+Sweep a ray, sphere, box or capsule. Return up to 64 hits sorted by distance then entity ID. Empty means clear.
+
+Minimum runtime by role — standalone 0.4.0, client 0.4.0, server 0.7.0
+
+- `query` → `FormaSweep` query
+- Returns `FormaPhysicsSweepResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Physics.Raycast, Physics.Overlap, Physics.ApplyForce
+
+```lua
+local result = Forma.Physics.Sweep({shape="sphere",origin=a,destination=b,rotation=rotation,halfExtents=radius,profile="demo.solid",ignore={},limit=5})
+```
+
+## `Forma.Physics.GetState(entity)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · physics.read
+
+Read a body snapshot at the last completed physics tick. Angular velocity uses degrees per second.
+
+Minimum runtime by role — standalone 0.4.0, client 0.4.0, server 0.7.0
+
+- `entity` → `FormaEntityHandle` entity
+- Returns `FormaPhysicsGetStateResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Physics.Raycast, Physics.Overlap, Physics.ApplyForce
+
+```lua
+local result = Forma.Physics.GetState(ball)
+```
+
+## `Forma.Physics.Configure(entity, options)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · physics.control
+
+Lease mass in kg, nonnegative damping and a registered collision profile within prefab limits.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `entity` → `FormaEntityHandle` entity
+- `options` → `FormaBodyOptions` options
+- Returns `FormaPhysicsConfigureResult`
+- Failures budget_exceeded, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related Physics.Raycast, Physics.Overlap, Physics.ApplyForce
+
+```lua
+local result = Forma.Physics.Configure(ball,heavy)
+```
+
+## `Forma.Physics.ApplyImpulse(entity, impulse, point)`
+
+Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · physics.control
+
+Queue one bounded world impulse in newton seconds at a world point or centre of mass at the next physics step.
+
+Minimum runtime by role — standalone 0.4.0, server 0.7.0
+
+- `entity` → `FormaEntityHandle` entity
+- `impulse` → `FormaVector3` impulse
+- `point?` → `FormaVector3` point (default nil)
+- Returns `FormaResult`
+- Failures blocked, budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Physics.Raycast, Physics.Overlap, Physics.ApplyForce
+
+```lua
+local result = Forma.Physics.ApplyImpulse(ball,kick,contact)
+```
+
+## `Forma.Physics.ApplyTorque(entity, torque)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · physics.control
+
+Apply a bounded world torque in newton metres over one physics step. Reject kinematic bodies.
+
+Minimum runtime by role — standalone 0.8.0, server 0.8.0
+
+- `entity` → `FormaEntityHandle` entity
+- `torque` → `FormaVector3` torque
+- Returns `FormaResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Physics.Raycast, Physics.Overlap, Physics.ApplyForce
+
+```lua
+local result = Forma.Physics.ApplyTorque(wheel,turn)
 ```
 
 ## `Forma.Environment.Set(hour, weather)`
@@ -4656,10 +8687,30 @@ Minimum runtime by role — standalone 0.4.0, server 0.7.0
 - Returns `FormaResult`
 - Failures budget_exceeded, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
-- Related none
+- Related Environment.SetSurface
 
 ```lua
 Forma.Environment.Set(12,"clear")
+```
+
+## `Forma.Environment.SetSurface(entity, slot, surface)`
+
+Proposal · proposed · native pending · core · 0.9.0 · standalone, server · authority · environment.control
+
+Lease an authored physical and visual surface pair on a mutable slot. Replicate the approved asset ID only.
+
+Minimum runtime by role — standalone 0.9.0, server 0.9.0
+
+- `entity` → `FormaEntityHandle` entity
+- `slot` → `string` Exact named slot exposed by the asset
+- `surface` → `FormaAssetId` surface
+- Returns `FormaEnvironmentSetSurfaceResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, unavailable, unsupported_environment
+- Owner calling resource, Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state.
+- Related Environment.Set
+
+```lua
+local result = Forma.Environment.SetSurface(road,"lane","demo.ice")
 ```
 
 ## `Forma.Spawns.Find(semantic)`
@@ -4695,10 +8746,30 @@ Minimum runtime by role — standalone 0.4.0, server 0.7.0
 - Completion data `FormaVector3[]`
 - Failures blocked, budget_exceeded, cancelled, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
 - Owner calling resource, cancel outstanding task on stop and discard late completion
-- Related none
+- Related Navigation.Project
 
 ```lua
 local route = Forma.Navigation.RequestPath(a,b,function(r) if r.success then Forma.Log.Info("Route ready") end end)
+```
+
+## `Forma.Navigation.Project(point, radius, profile)`
+
+Proposal · proposed · native pending · core · 0.8.0 · standalone, client, server · local · navigation.read
+
+Find the nearest traversable point in the radius on a loaded navigation layer for this agent shape.
+
+Minimum runtime by role — standalone 0.8.0, client 0.8.0, server 0.8.0
+
+- `point` → `FormaVector3` point
+- `radius` → `number` Interaction range in metres, greater than zero and at most ten
+- `profile` → `FormaAssetId` profile
+- Returns `FormaNavigationProjectResult`
+- Failures budget_exceeded, incompatible, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Owner calling resource, release owned registrations and handles on stop, discard snapshots
+- Related Navigation.RequestPath
+
+```lua
+local result = Forma.Navigation.Project(goal,2,"demo.small")
 ```
 
 ## `Forma.Markers.Create(position, label)`

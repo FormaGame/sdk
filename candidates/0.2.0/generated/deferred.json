@@ -39,6 +39,182 @@
     "milestone": "0.3.0",
     "reason": "later milestone, optional module or unavailable role"
   },
+  "Tasks.Defer": {
+    "milestone": "0.3.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Game.GetState": {
+    "milestone": "0.3.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Game.SetPhase": {
+    "milestone": "0.3.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Experience.GetInfo": {
+    "milestone": "0.3.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Time.Get": {
+    "milestone": "0.3.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Time.SetScale": {
+    "milestone": "0.3.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Features.Get": {
+    "milestone": "0.3.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Features.Register": {
+    "milestone": "0.3.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "NativeEvents.Subscribe": {
+    "milestone": "0.3.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Hooks.Before": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Hooks.After": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Hooks.Replace": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Hooks.Remove": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Controls.Restrict": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Attributes.Get": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Attributes.Set": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Attributes.Modify": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "IK.SetTarget": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Ragdoll.Activate": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Ragdoll.Recover": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Components.Add": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Components.Remove": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Tags.Get": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Tags.Add": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Weather.Transition": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Lighting.Apply": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Streaming.GetRegion": {
+    "milestone": "0.9.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Streaming.Request": {
+    "milestone": "0.9.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Interiors.Enter": {
+    "milestone": "0.9.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Math.Distance": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Math.Normalize": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Math.Convert": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Math.Interpolate": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Math.Direction": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Prompts.Show": {
+    "milestone": "0.5.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "VehicleHandling.Get": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "VehicleHandling.Apply": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Drawing.Submit": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "MapUI.Pin": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "MapUI.Route": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Cinematics.Play": {
+    "milestone": "0.9.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Media.Play": {
+    "milestone": "0.9.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Settings.Get": {
+    "milestone": "0.5.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Settings.Set": {
+    "milestone": "0.5.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
   "Storage.Read": {
     "milestone": "0.6.0",
     "reason": "later milestone, optional module or unavailable role"
@@ -107,6 +283,22 @@
     "milestone": "0.8.0",
     "reason": "later milestone, optional module or unavailable role"
   },
+  "Vehicles.GetSpec": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Vehicles.Telemetry": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Vehicles.SetEquipment": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Vehicles.Repair": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
   "Weapons.Equip": {
     "milestone": "0.8.0",
     "reason": "later milestone, optional module or unavailable role"
@@ -115,7 +307,27 @@
     "milestone": "0.8.0",
     "reason": "later milestone, optional module or unavailable role"
   },
+  "Weapons.GetState": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Weapons.Configure": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Weapons.Reload": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Weapons.SetReserve": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
   "Damage.OnHit": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Damage.Apply": {
     "milestone": "0.8.0",
     "reason": "later milestone, optional module or unavailable role"
   },
@@ -124,6 +336,22 @@
     "reason": "later milestone, optional module or unavailable role"
   },
   "AI.SetBehaviour": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "AI.Spawn": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "AI.Order": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "AI.Perception": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "AI.SetRelation": {
     "milestone": "0.8.0",
     "reason": "later milestone, optional module or unavailable role"
   },
@@ -143,6 +371,22 @@
     "milestone": "0.8.0",
     "reason": "later milestone, optional module or unavailable role"
   },
+  "Audio.PlayLocal": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Audio.Attach": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Audio.Control": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Audio.SetGroup": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
   "Effects.Play": {
     "milestone": "0.8.0",
     "reason": "later milestone, optional module or unavailable role"
@@ -155,6 +399,10 @@
     "milestone": "0.8.0",
     "reason": "later milestone, optional module or unavailable role"
   },
+  "Materials.SetTexture": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
   "Textures.Compose": {
     "milestone": "0.8.0",
     "reason": "later milestone, optional module or unavailable role"
@@ -164,6 +412,14 @@
     "reason": "later milestone, optional module or unavailable role"
   },
   "Attachments.Detach": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Attachments.GetParent": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Attachments.Bind": {
     "milestone": "0.8.0",
     "reason": "later milestone, optional module or unavailable role"
   },
@@ -207,6 +463,10 @@
     "milestone": "0.7.0",
     "reason": "later milestone, optional module or unavailable role"
   },
+  "Replication.GetAuthority": {
+    "milestone": "0.7.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
   "State.Set": {
     "milestone": "0.7.0",
     "reason": "later milestone, optional module or unavailable role"
@@ -235,6 +495,18 @@
     "milestone": "0.3.0",
     "reason": "later milestone, optional module or unavailable role"
   },
+  "Player.GetPawn": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Player.Possess": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Player.Spectate": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
   "Players.List": {
     "milestone": "0.3.0",
     "reason": "later milestone, optional module or unavailable role"
@@ -255,12 +527,32 @@
     "milestone": "0.4.0",
     "reason": "later milestone, optional module or unavailable role"
   },
+  "Character.Create": {
+    "milestone": "0.6.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Character.List": {
+    "milestone": "0.6.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Character.Save": {
+    "milestone": "0.6.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
   "Appearance.GetSchema": {
     "milestone": "0.3.0",
     "reason": "later milestone, optional module or unavailable role"
   },
   "Appearance.Set": {
     "milestone": "0.3.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Appearance.GetProfile": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Appearance.Apply": {
+    "milestone": "0.8.0",
     "reason": "later milestone, optional module or unavailable role"
   },
   "Clothing.IsCompatible": {
@@ -279,12 +571,36 @@
     "milestone": "0.8.0",
     "reason": "later milestone, optional module or unavailable role"
   },
+  "Clothing.Unequip": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Clothing.SetLayer": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
   "Animation.Play": {
     "milestone": "0.3.0",
     "reason": "later milestone, optional module or unavailable role"
   },
   "Animation.PlayMontage": {
     "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Animation.Control": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Animation.GetState": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Animation.SetPose": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Animation.PlayOn": {
+    "milestone": "0.8.0",
     "reason": "later milestone, optional module or unavailable role"
   },
   "Movement.SetMode": {
@@ -295,12 +611,32 @@
     "milestone": "0.3.0",
     "reason": "later milestone, optional module or unavailable role"
   },
+  "Movement.GetProfile": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Movement.ApplyProfile": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Movement.SetVelocity": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
   "Health.Get": {
     "milestone": "0.3.0",
     "reason": "later milestone, optional module or unavailable role"
   },
   "Health.Set": {
     "milestone": "0.3.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Health.GetState": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Health.Recover": {
+    "milestone": "0.8.0",
     "reason": "later milestone, optional module or unavailable role"
   },
   "Input.Register": {
@@ -331,11 +667,35 @@
     "milestone": "0.3.0",
     "reason": "later milestone, optional module or unavailable role"
   },
+  "Camera.Attach": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Camera.SetFov": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Camera.Effect": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Camera.Destroy": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
   "Voice.SetProximity": {
     "milestone": "0.11.0",
     "reason": "later milestone, optional module or unavailable role"
   },
   "Voice.SetChannel": {
+    "milestone": "0.11.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Voice.Activity": {
+    "milestone": "0.11.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Voice.Effect": {
     "milestone": "0.11.0",
     "reason": "later milestone, optional module or unavailable role"
   },
@@ -363,6 +723,10 @@
     "milestone": "0.11.0",
     "reason": "later milestone, optional module or unavailable role"
   },
+  "Travel.Resolve": {
+    "milestone": "0.11.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
   "Notifications.Show": {
     "milestone": "0.5.0",
     "reason": "later milestone, optional module or unavailable role"
@@ -384,6 +748,10 @@
     "reason": "later milestone, optional module or unavailable role"
   },
   "UI.Destroy": {
+    "milestone": "0.5.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "UI.Focus": {
     "milestone": "0.5.0",
     "reason": "later milestone, optional module or unavailable role"
   },
@@ -435,6 +803,10 @@
     "milestone": "0.5.0",
     "reason": "later milestone, optional module or unavailable role"
   },
+  "WebUI.Mount": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
   "Previews.Create": {
     "milestone": "0.5.0",
     "reason": "later milestone, optional module or unavailable role"
@@ -448,6 +820,18 @@
     "reason": "later milestone, optional module or unavailable role"
   },
   "World.GetInfo": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "World.Transition": {
+    "milestone": "0.9.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "World.SetGravity": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "World.SetClock": {
     "milestone": "0.4.0",
     "reason": "later milestone, optional module or unavailable role"
   },
@@ -499,6 +883,18 @@
     "milestone": "0.4.0",
     "reason": "later milestone, optional module or unavailable role"
   },
+  "Entities.RequestControl": {
+    "milestone": "0.7.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Entities.ResolvePersistent": {
+    "milestone": "0.6.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Entities.CreatePersistent": {
+    "milestone": "0.6.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
   "Interactions.Register": {
     "milestone": "0.4.0",
     "reason": "later milestone, optional module or unavailable role"
@@ -523,6 +919,22 @@
     "milestone": "0.4.0",
     "reason": "later milestone, optional module or unavailable role"
   },
+  "Interactions.GetSlots": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Interactions.Reserve": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Interactions.Synchronize": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Interactions.Release": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
   "Zones.Register": {
     "milestone": "0.4.0",
     "reason": "later milestone, optional module or unavailable role"
@@ -539,8 +951,32 @@
     "milestone": "0.4.0",
     "reason": "later milestone, optional module or unavailable role"
   },
+  "Physics.Sweep": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Physics.GetState": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Physics.Configure": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Physics.ApplyImpulse": {
+    "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Physics.ApplyTorque": {
+    "milestone": "0.8.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
   "Environment.Set": {
     "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Environment.SetSurface": {
+    "milestone": "0.9.0",
     "reason": "later milestone, optional module or unavailable role"
   },
   "Spawns.Find": {
@@ -549,6 +985,10 @@
   },
   "Navigation.RequestPath": {
     "milestone": "0.4.0",
+    "reason": "later milestone, optional module or unavailable role"
+  },
+  "Navigation.Project": {
+    "milestone": "0.8.0",
     "reason": "later milestone, optional module or unavailable role"
   },
   "Markers.Create": {

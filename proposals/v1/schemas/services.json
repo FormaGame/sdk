@@ -55,6 +55,65 @@
         "feature": "voice",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "Activity",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaChannelState",
+        "errors": [
+          "blocked"
+        ],
+        "capability": "voice.activity",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "voice",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Return consent-filtered activity for one audible peer in a shared channel without exposing samples.",
+        "example": "local result = Forma.Voice.Activity(peer)"
+      },
+      {
+        "name": "Effect",
+        "parameters": [
+          {
+            "name": "channel",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "preset",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "blocked",
+          "incompatible"
+        ],
+        "capability": "voice.effects",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "voice",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Apply an approved local receive filter to an opted-in channel after mute checks. Never expose raw audio.",
+        "example": "local result = Forma.Voice.Effect(\"squad\",\"demo.radio\")",
+        "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
       }
     ],
     "Identity": [
@@ -260,6 +319,38 @@
         "status": "proposed",
         "nativeStatus": "pending",
         "completion": "nil"
+      },
+      {
+        "name": "Resolve",
+        "parameters": [
+          {
+            "name": "destination",
+            "type": "FormaDestination",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "not_found",
+          "blocked"
+        ],
+        "capability": "travel.transfer",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "travel",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Resolve a registry destination into a public map and compatibility revision. Keep endpoints and admission secrets server-side.",
+        "example": "local result = Forma.Travel.Resolve(\"hub.north\", function(r) if not r.success then return end end)",
+        "completion": "FormaRouteInfo"
       }
     ]
   }

@@ -378,6 +378,7 @@
     "calls": [
       "Camera.Blend",
       "Camera.Create",
+      "Camera.Destroy",
       "Camera.Restore",
       "Maps.Find",
       "Timers.SetTimeout"
@@ -387,7 +388,7 @@
       "maps.read",
       "timers"
     ],
-    "minimumRuntime": "0.4.0",
+    "minimumRuntime": "0.8.0",
     "features": [
       "core"
     ]
@@ -455,6 +456,69 @@
       "resources"
     ],
     "minimumRuntime": "0.2.0",
+    "features": [
+      "core"
+    ]
+  },
+  "26-shield.lua": {
+    "role": "standalone",
+    "calls": [
+      "Entities.GetInfo",
+      "Hooks.Before",
+      "Hooks.Remove",
+      "Log.Info",
+      "NativeEvents.Subscribe",
+      "Player.GetLocal",
+      "Player.GetPawn",
+      "Resources.OnStop",
+      "Subscriptions.Unsubscribe"
+    ],
+    "capabilities": [
+      "damage.apply",
+      "entities.read",
+      "health.read",
+      "hooks.before",
+      "hooks.remove",
+      "log",
+      "native.observe",
+      "player.read",
+      "resources",
+      "subscriptions.remove"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "core"
+    ]
+  },
+  "27-hud.lua": {
+    "role": "standalone",
+    "calls": [
+      "Features.Register",
+      "UI.Destroy",
+      "UI.Progress"
+    ],
+    "capabilities": [
+      "features.provide",
+      "hud.control",
+      "ui.create"
+    ],
+    "minimumRuntime": "0.5.0",
+    "features": [
+      "core"
+    ]
+  },
+  "28-clinic.lua": {
+    "role": "standalone",
+    "calls": [
+      "Hooks.Replace",
+      "Maps.Find"
+    ],
+    "capabilities": [
+      "character.control",
+      "hooks.replace",
+      "maps.read"
+    ],
+    "minimumRuntime": "0.4.0",
     "features": [
       "core"
     ]

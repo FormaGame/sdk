@@ -1,0 +1,2633 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "value0": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "value1": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "value2": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "value3": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)$"
+    },
+    "value4": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "value5": {
+      "type": "string",
+      "enum": [
+        "unsupported_version",
+        "unauthorized",
+        "invalid_request",
+        "wrong_experience",
+        "not_found",
+        "incompatible",
+        "integrity",
+        "stale",
+        "busy",
+        "denied",
+        "timeout",
+        "cancelled",
+        "already_committed",
+        "reload_failed",
+        "restart_required",
+        "internal"
+      ]
+    },
+    "value6": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "value7": {
+      "type": "string",
+      "enum": [
+        "ready",
+        "loading",
+        "running",
+        "closing"
+      ]
+    },
+    "value8": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16
+    },
+    "value9": {
+      "type": "string",
+      "enum": [
+        "5.4"
+      ]
+    },
+    "value10": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "maxItems": 64
+    },
+    "value11": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "value12": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-z0-9]+(-+[a-z0-9]+)*([.][a-z0-9]+(-+[a-z0-9]+)*)+$"
+          },
+          "generation": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "discovered",
+              "validating",
+              "ready",
+              "starting",
+              "running",
+              "stopping",
+              "stopped",
+              "disabled",
+              "failed"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "resource",
+          "generation",
+          "state"
+        ]
+      },
+      "maxItems": 64
+    },
+    "value13": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(-+[a-z0-9]+)*([.][a-z0-9]+(-+[a-z0-9]+)*)+$"
+    },
+    "value14": {
+      "type": "string",
+      "enum": [
+        "discovered",
+        "validating",
+        "ready",
+        "starting",
+        "running",
+        "stopping",
+        "stopped",
+        "disabled",
+        "failed"
+      ]
+    },
+    "value15": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[a-z0-9]+(-+[a-z0-9]+)*([.][a-z0-9]+(-+[a-z0-9]+)*)+$"
+      },
+      "maxItems": 64
+    },
+    "value16": {
+      "type": "string",
+      "enum": [
+        "info",
+        "warn",
+        "error"
+      ]
+    },
+    "value17": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[a-z0-9]+(-+[a-z0-9]+)*([.][a-z0-9]+(-+[a-z0-9]+)*)+$"
+      },
+      "maxItems": 32
+    },
+    "value18": {
+      "type": "boolean"
+    },
+    "value19": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-z0-9]+(-+[a-z0-9]+)*([.][a-z0-9]+(-+[a-z0-9]+)*)+$"
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "resource",
+          "code",
+          "message"
+        ]
+      },
+      "maxItems": 16
+    },
+    "value20": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "value21": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "value22": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "value23": {
+      "type": "string",
+      "enum": [
+        "stop",
+        "exit",
+        "revoked",
+        "timeout"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "session.hello"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "versions": {
+              "$ref": "#/$defs/value2"
+            },
+            "contract": {
+              "$ref": "#/$defs/value3"
+            },
+            "lock": {
+              "$ref": "#/$defs/value4"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "versions",
+            "contract",
+            "lock"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "session.hello"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "selected": {
+              "const": 1
+            },
+            "runtime": {
+              "$ref": "#/$defs/value3"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "selected",
+            "runtime"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "session.hello"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value5"
+            },
+            "message": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "session.status"
+        },
+        "body": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "session.status"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "state": {
+              "$ref": "#/$defs/value7"
+            },
+            "pending": {
+              "$ref": "#/$defs/value8"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "pending"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "session.status"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value5"
+            },
+            "message": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "runtime.info"
+        },
+        "body": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "runtime.info"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "runtime": {
+              "$ref": "#/$defs/value3"
+            },
+            "contract": {
+              "$ref": "#/$defs/value3"
+            },
+            "lua": {
+              "$ref": "#/$defs/value9"
+            },
+            "features": {
+              "$ref": "#/$defs/value10"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "runtime",
+            "contract",
+            "lua",
+            "features"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "runtime.info"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value5"
+            },
+            "message": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "experience.status"
+        },
+        "body": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "experience.status"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "lock": {
+              "$ref": "#/$defs/value4"
+            },
+            "epoch": {
+              "$ref": "#/$defs/value11"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "lock",
+            "epoch"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "experience.status"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value5"
+            },
+            "message": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resources.list"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "cursor": {
+              "$ref": "#/$defs/value11"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "cursor"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resources.list"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resources": {
+              "$ref": "#/$defs/value12"
+            },
+            "next": {
+              "$ref": "#/$defs/value11"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resources",
+            "next"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resources.list"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value5"
+            },
+            "message": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.inspect"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value13"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.inspect"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "object",
+              "properties": {
+                "resource": {
+                  "$ref": "#/$defs/value13"
+                },
+                "generation": {
+                  "$ref": "#/$defs/value11"
+                },
+                "state": {
+                  "$ref": "#/$defs/value14"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "resource",
+                "generation",
+                "state"
+              ]
+            },
+            "checksum": {
+              "$ref": "#/$defs/value4"
+            },
+            "dependencies": {
+              "$ref": "#/$defs/value15"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "summary",
+            "checksum",
+            "dependencies"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.inspect"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value5"
+            },
+            "message": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.reload"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value13"
+            },
+            "generation": {
+              "$ref": "#/$defs/value11"
+            },
+            "checksum": {
+              "$ref": "#/$defs/value4"
+            },
+            "lock": {
+              "$ref": "#/$defs/value4"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "generation",
+            "checksum",
+            "lock"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.reload"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value13"
+            },
+            "generation": {
+              "$ref": "#/$defs/value1"
+            },
+            "checksum": {
+              "$ref": "#/$defs/value4"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "generation",
+            "checksum"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.reload"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value5"
+            },
+            "message": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.restart"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value13"
+            },
+            "generation": {
+              "$ref": "#/$defs/value1"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "generation"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.restart"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value13"
+            },
+            "generation": {
+              "$ref": "#/$defs/value1"
+            },
+            "checksum": {
+              "$ref": "#/$defs/value4"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "generation",
+            "checksum"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.restart"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value5"
+            },
+            "message": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resources.rescan"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "lock": {
+              "$ref": "#/$defs/value4"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "lock"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resources.rescan"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "lock": {
+              "$ref": "#/$defs/value4"
+            },
+            "epoch": {
+              "$ref": "#/$defs/value11"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "lock",
+            "epoch"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resources.rescan"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value5"
+            },
+            "message": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "logs.subscribe"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "minimum": {
+              "$ref": "#/$defs/value16"
+            },
+            "resources": {
+              "$ref": "#/$defs/value17"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "minimum",
+            "resources"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "logs.subscribe"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "accepted": {
+              "$ref": "#/$defs/value18"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "accepted"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "logs.subscribe"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value5"
+            },
+            "message": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diagnostics.request"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value13"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diagnostics.request"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "findings": {
+              "$ref": "#/$defs/value19"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "findings"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diagnostics.request"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value5"
+            },
+            "message": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "session.cancel"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "$ref": "#/$defs/value1"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "session.cancel"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "accepted": {
+              "$ref": "#/$defs/value18"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "accepted"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "session.cancel"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value5"
+            },
+            "message": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "session.stop"
+        },
+        "body": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "session.stop"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "accepted": {
+              "$ref": "#/$defs/value18"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "accepted"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "session.stop"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value5"
+            },
+            "message": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "event"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "session.ready"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "state": {
+              "$ref": "#/$defs/value7"
+            },
+            "pending": {
+              "$ref": "#/$defs/value8"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "pending"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "event"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "session.rejected"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value5"
+            },
+            "message": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "event"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "runtime.compatibility"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "runtime": {
+              "$ref": "#/$defs/value3"
+            },
+            "contract": {
+              "$ref": "#/$defs/value3"
+            },
+            "lua": {
+              "$ref": "#/$defs/value9"
+            },
+            "features": {
+              "$ref": "#/$defs/value10"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "runtime",
+            "contract",
+            "lua",
+            "features"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "event"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "experience.loaded"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "lock": {
+              "$ref": "#/$defs/value4"
+            },
+            "epoch": {
+              "$ref": "#/$defs/value11"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "lock",
+            "epoch"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "event"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "experience.failed"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value5"
+            },
+            "message": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "event"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.started"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value13"
+            },
+            "generation": {
+              "$ref": "#/$defs/value1"
+            },
+            "checksum": {
+              "$ref": "#/$defs/value4"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "generation",
+            "checksum"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "event"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.stopped"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value13"
+            },
+            "generation": {
+              "$ref": "#/$defs/value11"
+            },
+            "state": {
+              "$ref": "#/$defs/value14"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "generation",
+            "state"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "event"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.reloaded"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value13"
+            },
+            "generation": {
+              "$ref": "#/$defs/value1"
+            },
+            "checksum": {
+              "$ref": "#/$defs/value4"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "generation",
+            "checksum"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "event"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.failed"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value13"
+            },
+            "code": {
+              "$ref": "#/$defs/value20"
+            },
+            "message": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "event"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.log"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value13"
+            },
+            "level": {
+              "$ref": "#/$defs/value16"
+            },
+            "message": {
+              "$ref": "#/$defs/value21"
+            },
+            "dropped": {
+              "$ref": "#/$defs/value11"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "level",
+            "message",
+            "dropped"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "event"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.error"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value13"
+            },
+            "code": {
+              "$ref": "#/$defs/value20"
+            },
+            "message": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "event"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "world.ready"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "$ref": "#/$defs/value1"
+            },
+            "map": {
+              "$ref": "#/$defs/value22"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "epoch",
+            "map"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "event"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "player.ready"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "$ref": "#/$defs/value1"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "epoch"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "event"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "session.closed"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/value23"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "reason"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "seq",
+        "method",
+        "body"
+      ]
+    }
+  ]
+}

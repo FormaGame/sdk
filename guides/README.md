@@ -2,7 +2,7 @@
 
 **Today** use SDK 0.1.0 with a compatible local development client. [Source evidence](../specs/native-compatibility.md) describes its restrictions. **Next** try [the standalone candidate](../candidates/0.2.0/README.md) in a separate editor folder. **Future** calls in [the proposal](../proposals/v1/README.md) are designs.
 
-With the CLI on PATH and the SDK beside your working directory run:
+For a published SDK use `forma sdk install` with a CLI that supports signed releases. The reviewed CLI automatically links supported projects. To test a local checkout and verify the link explicitly, put the CLI on PATH and run these commands beside the SDK directory.
 
 ```sh
 forma sdk install --path ../forma-sdk

@@ -9,6 +9,7 @@ GROUPS = ('types','enums','aliases','handles','callbacks')
 
 def project(api):
     result = copy.deepcopy(api)
+    result.pop("registry", None)
     result.update(version='0.2.0', status='candidate', environments=['standalone'],
                   features={'core':api['features']['core']})
     calls, deferred = {}, {}

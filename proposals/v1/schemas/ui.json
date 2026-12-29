@@ -190,6 +190,38 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "Focus",
+        "parameters": [
+          {
+            "name": "view",
+            "type": "FormaUIHandle",
+            "optional": false
+          },
+          {
+            "name": "capturePointer",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "blocked"
+        ],
+        "capability": "ui.focus",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Push a focus context for an owned ready view. Pop to the nearest live predecessor when hidden or released.",
+        "example": "local result = Forma.UI.Focus(panel,true)",
+        "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
       }
     ],
     "HUD": [
@@ -543,6 +575,39 @@
         "feature": "webui",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "Mount",
+        "parameters": [
+          {
+            "name": "view",
+            "type": "FormaUIHandle",
+            "optional": false
+          },
+          {
+            "name": "surface",
+            "type": "FormaDisplaySurface",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "incompatible",
+          "conflict"
+        ],
+        "capability": "webui.mount",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "webui",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Map a ready owned browser to one approved mesh slot with optional native hit testing. Clear focus on stream loss.",
+        "example": "local result = Forma.WebUI.Mount(phone,screen)",
+        "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
       }
     ],
     "Previews": [

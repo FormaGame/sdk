@@ -18,7 +18,11 @@
     "webui": "1.0.0",
     "composition": "1.0.0",
     "database": "1.0.0",
-    "network": "1.0.0"
+    "network": "1.0.0",
+    "media": "1.0.0",
+    "cinematics": "1.0.0",
+    "ragdoll": "1.0.0",
+    "streaming": "1.0.0"
   },
   "requirements": {
     "Log.Info": {
@@ -1484,6 +1488,41 @@
       "nativeStatus": "pending",
       "status": "proposed"
     },
+    "Tasks.Defer": {
+      "runtime": ">=0.3.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.3.0, <2.0.0",
+        "client": ">=0.3.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "tasks",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
     "Localization.Get": {
       "runtime": ">=0.2.0, <2.0.0",
       "runtimeByEnvironment": {
@@ -1550,6 +1589,1385 @@
         "standalone",
         "client",
         "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Game.GetState": {
+      "runtime": ">=0.3.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.3.0, <2.0.0",
+        "client": ">=0.3.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "game.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Game.SetPhase": {
+      "runtime": ">=0.3.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.3.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "game.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Experience.GetInfo": {
+      "runtime": ">=0.3.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.3.0, <2.0.0",
+        "client": ">=0.3.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "experience.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Time.Get": {
+      "runtime": ">=0.3.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.3.0, <2.0.0",
+        "client": ">=0.3.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "time.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Time.SetScale": {
+      "runtime": ">=0.3.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.3.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "time.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Features.Get": {
+      "runtime": ">=0.3.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.3.0, <2.0.0",
+        "client": ">=0.3.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "features.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Features.Register": {
+      "runtime": ">=0.3.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.3.0, <2.0.0",
+        "client": ">=0.3.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "features.provide",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "NativeEvents.Subscribe": {
+      "runtime": ">=0.3.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.3.0, <2.0.0",
+        "client": ">=0.3.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.3.0",
+        "client": "0.3.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "native.observe",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Hooks.Before": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "client": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "hooks.before",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Hooks.After": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "client": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "hooks.after",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Hooks.Replace": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "client": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "hooks.replace",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Hooks.Remove": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "client": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "hooks.remove",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Controls.Restrict": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "controls.limit",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Attributes.Get": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "client": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "attributes.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Attributes.Set": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "attributes.edit",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Attributes.Modify": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "attributes.edit",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "IK.SetTarget": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "ik.control",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Ragdoll.Activate": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "ragdoll",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "ragdoll"
+        ],
+        "server": [
+          "core",
+          "network",
+          "ragdoll"
+        ]
+      },
+      "authority": "authority",
+      "capability": "ragdoll.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Ragdoll.Recover": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "ragdoll",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "ragdoll"
+        ],
+        "server": [
+          "core",
+          "network",
+          "ragdoll"
+        ]
+      },
+      "authority": "authority",
+      "capability": "ragdoll.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Components.Add": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "components.add",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Components.Remove": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "components.add",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Tags.Get": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "client": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "entities.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Tags.Add": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "entities.edit",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Weather.Transition": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "environment.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Lighting.Apply": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "environment.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Streaming.GetRegion": {
+      "runtime": ">=0.9.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.9.0, <2.0.0",
+        "client": ">=0.9.0, <2.0.0",
+        "server": ">=0.9.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.9.0",
+        "client": "0.9.0",
+        "server": "0.9.0"
+      },
+      "feature": "streaming",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "streaming"
+        ],
+        "client": [
+          "core",
+          "streaming"
+        ],
+        "server": [
+          "core",
+          "network",
+          "streaming"
+        ]
+      },
+      "authority": "local",
+      "capability": "world.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Streaming.Request": {
+      "runtime": ">=0.9.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.9.0, <2.0.0",
+        "client": ">=0.9.0, <2.0.0",
+        "server": ">=0.9.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.9.0",
+        "client": "0.9.0",
+        "server": "0.9.0"
+      },
+      "feature": "streaming",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "streaming"
+        ],
+        "client": [
+          "core",
+          "streaming"
+        ],
+        "server": [
+          "core",
+          "network",
+          "streaming"
+        ]
+      },
+      "authority": "local",
+      "capability": "streaming.load",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Interiors.Enter": {
+      "runtime": ">=0.9.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.9.0, <2.0.0",
+        "server": ">=0.9.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.9.0",
+        "server": "0.9.0"
+      },
+      "feature": "streaming",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "streaming"
+        ],
+        "server": [
+          "core",
+          "network",
+          "streaming"
+        ]
+      },
+      "authority": "authority",
+      "capability": "interiors.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Math.Distance": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "client": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "math.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Math.Normalize": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "client": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "math.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Math.Convert": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "client": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "math.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Math.Interpolate": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "client": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "math.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Math.Direction": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "client": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "math.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Prompts.Show": {
+      "runtime": ">=0.5.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.5.0, <2.0.0",
+        "client": ">=0.5.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "prompts.show",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "VehicleHandling.Get": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "vehicles",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "vehicles"
+        ],
+        "client": [
+          "core",
+          "vehicles"
+        ],
+        "server": [
+          "core",
+          "network",
+          "vehicles"
+        ]
+      },
+      "authority": "local",
+      "capability": "vehicles.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "VehicleHandling.Apply": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "vehicles",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "vehicles"
+        ],
+        "server": [
+          "core",
+          "network",
+          "vehicles"
+        ]
+      },
+      "authority": "authority",
+      "capability": "vehicles.tune",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Drawing.Submit": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "drawing.submit",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "MapUI.Pin": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "map.markers",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "MapUI.Route": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "map.markers",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Cinematics.Play": {
+      "runtime": ">=0.9.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.9.0, <2.0.0",
+        "client": ">=0.9.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.9.0",
+        "client": "0.9.0"
+      },
+      "feature": "cinematics",
+      "requiredFeatures": {
+        "standalone": [
+          "cinematics",
+          "core"
+        ],
+        "client": [
+          "cinematics",
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "cinematics.play",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Media.Play": {
+      "runtime": ">=0.9.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.9.0, <2.0.0",
+        "client": ">=0.9.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.9.0",
+        "client": "0.9.0"
+      },
+      "feature": "media",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "media"
+        ],
+        "client": [
+          "core",
+          "media"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "media.play",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Settings.Get": {
+      "runtime": ">=0.5.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.5.0, <2.0.0",
+        "client": ">=0.5.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "settings.private",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Settings.Set": {
+      "runtime": ">=0.5.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.5.0, <2.0.0",
+        "client": ">=0.5.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "settings.private",
+      "environments": [
+        "standalone",
+        "client"
       ],
       "nativeStatus": "pending",
       "status": "proposed"
@@ -2075,6 +3493,144 @@
       "nativeStatus": "pending",
       "status": "proposed"
     },
+    "Vehicles.GetSpec": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "vehicles",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "vehicles"
+        ],
+        "client": [
+          "core",
+          "vehicles"
+        ],
+        "server": [
+          "core",
+          "network",
+          "vehicles"
+        ]
+      },
+      "authority": "local",
+      "capability": "vehicles.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Vehicles.Telemetry": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "vehicles",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "vehicles"
+        ],
+        "client": [
+          "core",
+          "vehicles"
+        ],
+        "server": [
+          "core",
+          "network",
+          "vehicles"
+        ]
+      },
+      "authority": "local",
+      "capability": "vehicles.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Vehicles.SetEquipment": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "vehicles",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "vehicles"
+        ],
+        "server": [
+          "core",
+          "network",
+          "vehicles"
+        ]
+      },
+      "authority": "authority",
+      "capability": "vehicles.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Vehicles.Repair": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "vehicles",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "vehicles"
+        ],
+        "server": [
+          "core",
+          "network",
+          "vehicles"
+        ]
+      },
+      "authority": "authority",
+      "capability": "vehicles.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
     "Weapons.Equip": {
       "runtime": ">=0.8.0, <2.0.0",
       "runtimeByEnvironment": {
@@ -2137,6 +3693,137 @@
       "nativeStatus": "pending",
       "status": "proposed"
     },
+    "Weapons.GetState": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "weapons",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "weapons"
+        ],
+        "client": [
+          "core",
+          "weapons"
+        ],
+        "server": [
+          "core",
+          "network",
+          "weapons"
+        ]
+      },
+      "authority": "local",
+      "capability": "weapons.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Weapons.Configure": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "weapons",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "weapons"
+        ],
+        "server": [
+          "core",
+          "network",
+          "weapons"
+        ]
+      },
+      "authority": "authority",
+      "capability": "weapons.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Weapons.Reload": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "weapons",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "weapons"
+        ],
+        "server": [
+          "core",
+          "network",
+          "weapons"
+        ]
+      },
+      "authority": "authority",
+      "capability": "weapons.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Weapons.SetReserve": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "weapons",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "weapons"
+        ],
+        "server": [
+          "core",
+          "network",
+          "weapons"
+        ]
+      },
+      "authority": "authority",
+      "capability": "weapons.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
     "Damage.OnHit": {
       "runtime": ">=0.8.0, <2.0.0",
       "runtimeByEnvironment": {
@@ -2159,6 +3846,35 @@
       },
       "authority": "authority",
       "capability": "damage.read",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Damage.Apply": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "damage.apply",
       "environments": [
         "standalone",
         "server"
@@ -2198,6 +3914,130 @@
       "status": "proposed"
     },
     "AI.SetBehaviour": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "ai",
+      "requiredFeatures": {
+        "standalone": [
+          "ai",
+          "core"
+        ],
+        "server": [
+          "ai",
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "ai.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "AI.Spawn": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "ai",
+      "requiredFeatures": {
+        "standalone": [
+          "ai",
+          "core"
+        ],
+        "server": [
+          "ai",
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "ai.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "AI.Order": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "ai",
+      "requiredFeatures": {
+        "standalone": [
+          "ai",
+          "core"
+        ],
+        "server": [
+          "ai",
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "ai.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "AI.Perception": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "ai",
+      "requiredFeatures": {
+        "standalone": [
+          "ai",
+          "core"
+        ],
+        "server": [
+          "ai",
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "ai.read",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "AI.SetRelation": {
       "runtime": ">=0.8.0, <2.0.0",
       "runtimeByEnvironment": {
         "standalone": ">=0.8.0, <2.0.0",
@@ -2340,6 +4180,118 @@
       "nativeStatus": "pending",
       "status": "proposed"
     },
+    "Audio.PlayLocal": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "audio.play",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Audio.Attach": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "audio.play",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Audio.Control": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "audio.play",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Audio.SetGroup": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "audio.play",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
     "Effects.Play": {
       "runtime": ">=0.8.0, <2.0.0",
       "runtimeByEnvironment": {
@@ -2397,6 +4349,34 @@
       "status": "proposed"
     },
     "Materials.SetColor": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "materials.edit",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Materials.SetTexture": {
       "runtime": ">=0.8.0, <2.0.0",
       "runtimeByEnvironment": {
         "standalone": ">=0.8.0, <2.0.0",
@@ -2484,6 +4464,70 @@
       "status": "proposed"
     },
     "Attachments.Detach": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "attachments.edit",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Attachments.GetParent": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "client": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "entities.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Attachments.Bind": {
       "runtime": ">=0.8.0, <2.0.0",
       "runtimeByEnvironment": {
         "standalone": ">=0.8.0, <2.0.0",
@@ -2780,6 +4824,43 @@
       "nativeStatus": "pending",
       "status": "proposed"
     },
+    "Replication.GetAuthority": {
+      "runtime": ">=0.7.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.7.0, <2.0.0",
+        "client": ">=0.7.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.7.0",
+        "client": "0.7.0",
+        "server": "0.7.0"
+      },
+      "feature": "network",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "network"
+        ],
+        "client": [
+          "core",
+          "network"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "entities.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
     "State.Set": {
       "runtime": ">=0.7.0, <2.0.0",
       "runtimeByEnvironment": {
@@ -2985,6 +5066,99 @@
       "nativeStatus": "pending",
       "status": "proposed"
     },
+    "Player.GetPawn": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "client": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "player.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Player.Possess": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "player.possess",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Player.Spectate": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "player.possess",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
     "Players.List": {
       "runtime": ">=0.3.0, <2.0.0",
       "runtimeByEnvironment": {
@@ -3142,6 +5316,93 @@
       "nativeStatus": "pending",
       "status": "proposed"
     },
+    "Character.Create": {
+      "runtime": ">=0.6.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.6.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.6.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "character.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Character.List": {
+      "runtime": ">=0.6.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.6.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.6.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "character.read",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Character.Save": {
+      "runtime": ">=0.6.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.6.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.6.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "character.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
     "Appearance.GetSchema": {
       "runtime": ">=0.3.0, <2.0.0",
       "runtimeByEnvironment": {
@@ -3186,6 +5447,70 @@
       "minimumRuntime": {
         "standalone": "0.3.0",
         "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "appearance.edit",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Appearance.GetProfile": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "appearance.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Appearance.Apply": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
       },
       "feature": "core",
       "requiredFeatures": {
@@ -3339,6 +5664,64 @@
       "nativeStatus": "pending",
       "status": "proposed"
     },
+    "Clothing.Unequip": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "clothing.edit",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Clothing.SetLayer": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "clothing.edit",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
     "Animation.Play": {
       "runtime": ">=0.3.0, <2.0.0",
       "runtimeByEnvironment": {
@@ -3376,6 +5759,118 @@
       "minimumRuntime": {
         "standalone": "0.4.0",
         "client": "0.4.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "animation.play",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Animation.Control": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "animation.play",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Animation.GetState": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "animation.play",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Animation.SetPose": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "animation.play",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Animation.PlayOn": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
       },
       "feature": "core",
       "requiredFeatures": {
@@ -3453,6 +5948,99 @@
       "nativeStatus": "pending",
       "status": "proposed"
     },
+    "Movement.GetProfile": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "movement.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Movement.ApplyProfile": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "movement.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Movement.SetVelocity": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "movement.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
     "Health.Get": {
       "runtime": ">=0.3.0, <2.0.0",
       "runtimeByEnvironment": {
@@ -3497,6 +6085,70 @@
       "minimumRuntime": {
         "standalone": "0.3.0",
         "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "health.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Health.GetState": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "health.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Health.Recover": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
       },
       "feature": "core",
       "requiredFeatures": {
@@ -3713,6 +6365,118 @@
       "nativeStatus": "pending",
       "status": "proposed"
     },
+    "Camera.Attach": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "camera.control",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Camera.SetFov": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "camera.control",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Camera.Effect": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "camera.control",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Camera.Destroy": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "camera.control",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
     "Voice.SetProximity": {
       "runtime": ">=0.11.0, <2.0.0",
       "runtimeByEnvironment": {
@@ -3757,6 +6521,70 @@
       "capability": "voice.control",
       "environments": [
         "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Voice.Activity": {
+      "runtime": ">=0.11.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.11.0, <2.0.0",
+        "client": ">=0.11.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.11.0",
+        "client": "0.11.0"
+      },
+      "feature": "voice",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "network",
+          "voice"
+        ],
+        "client": [
+          "core",
+          "network",
+          "voice"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "voice.activity",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Voice.Effect": {
+      "runtime": ">=0.11.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.11.0, <2.0.0",
+        "client": ">=0.11.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.11.0",
+        "client": "0.11.0"
+      },
+      "feature": "voice",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "network",
+          "voice"
+        ],
+        "client": [
+          "core",
+          "network",
+          "voice"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "voice.effects",
+      "environments": [
+        "standalone",
+        "client"
       ],
       "nativeStatus": "pending",
       "status": "proposed"
@@ -3882,6 +6710,32 @@
       "status": "proposed"
     },
     "Travel.Transfer": {
+      "runtime": ">=0.11.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "server": ">=0.11.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "server": "0.11.0"
+      },
+      "feature": "travel",
+      "requiredFeatures": {
+        "server": [
+          "admission",
+          "core",
+          "identity",
+          "network",
+          "travel"
+        ]
+      },
+      "authority": "server",
+      "capability": "travel.transfer",
+      "environments": [
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Travel.Resolve": {
       "runtime": ">=0.11.0, <2.0.0",
       "runtimeByEnvironment": {
         "server": ">=0.11.0, <2.0.0"
@@ -4068,6 +6922,34 @@
       },
       "authority": "presentation",
       "capability": "ui.create",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "UI.Focus": {
+      "runtime": ">=0.5.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.5.0, <2.0.0",
+        "client": ">=0.5.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.5.0",
+        "client": "0.5.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "ui.focus",
       "environments": [
         "standalone",
         "client"
@@ -4425,6 +7307,36 @@
       "nativeStatus": "pending",
       "status": "proposed"
     },
+    "WebUI.Mount": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0"
+      },
+      "feature": "webui",
+      "requiredFeatures": {
+        "standalone": [
+          "core",
+          "webui"
+        ],
+        "client": [
+          "core",
+          "webui"
+        ]
+      },
+      "authority": "presentation",
+      "capability": "webui.mount",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
     "Previews.Create": {
       "runtime": ">=0.5.0, <2.0.0",
       "runtimeByEnvironment": {
@@ -4543,6 +7455,93 @@
       "environments": [
         "standalone",
         "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "World.Transition": {
+      "runtime": ">=0.9.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.9.0, <2.0.0",
+        "server": ">=0.9.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.9.0",
+        "server": "0.9.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "world.transition",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "World.SetGravity": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "environment.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "World.SetClock": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "environment.control",
+      "environments": [
+        "standalone",
         "server"
       ],
       "nativeStatus": "pending",
@@ -4930,6 +7929,93 @@
       "nativeStatus": "pending",
       "status": "proposed"
     },
+    "Entities.RequestControl": {
+      "runtime": ">=0.7.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.7.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.7.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "entities.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Entities.ResolvePersistent": {
+      "runtime": ">=0.6.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.6.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.6.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "entities.read",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Entities.CreatePersistent": {
+      "runtime": ">=0.6.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.6.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.6.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "entities.create",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
     "Interactions.Register": {
       "runtime": ">=0.4.0, <2.0.0",
       "runtimeByEnvironment": {
@@ -5104,6 +8190,128 @@
       "nativeStatus": "pending",
       "status": "proposed"
     },
+    "Interactions.GetSlots": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "interactions.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Interactions.Reserve": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "interactions.register",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Interactions.Synchronize": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "interactions.register",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Interactions.Release": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "interactions.register",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
     "Zones.Register": {
       "runtime": ">=0.4.0, <2.0.0",
       "runtimeByEnvironment": {
@@ -5232,6 +8440,163 @@
       "nativeStatus": "pending",
       "status": "proposed"
     },
+    "Physics.Sweep": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "client": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "physics.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Physics.GetState": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "client": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "client": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "physics.read",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Physics.Configure": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "physics.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Physics.ApplyImpulse": {
+      "runtime": ">=0.4.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.4.0, <2.0.0",
+        "server": ">=0.7.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.4.0",
+        "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "physics.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Physics.ApplyTorque": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "physics.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
     "Environment.Set": {
       "runtime": ">=0.4.0, <2.0.0",
       "runtimeByEnvironment": {
@@ -5241,6 +8606,35 @@
       "minimumRuntime": {
         "standalone": "0.4.0",
         "server": "0.7.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "authority",
+      "capability": "environment.control",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Environment.SetSurface": {
+      "runtime": ">=0.9.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.9.0, <2.0.0",
+        "server": ">=0.9.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.9.0",
+        "server": "0.9.0"
       },
       "feature": "core",
       "requiredFeatures": {
@@ -5314,6 +8708,41 @@
       "capability": "navigation.read",
       "environments": [
         "standalone",
+        "server"
+      ],
+      "nativeStatus": "pending",
+      "status": "proposed"
+    },
+    "Navigation.Project": {
+      "runtime": ">=0.8.0, <2.0.0",
+      "runtimeByEnvironment": {
+        "standalone": ">=0.8.0, <2.0.0",
+        "client": ">=0.8.0, <2.0.0",
+        "server": ">=0.8.0, <2.0.0"
+      },
+      "minimumRuntime": {
+        "standalone": "0.8.0",
+        "client": "0.8.0",
+        "server": "0.8.0"
+      },
+      "feature": "core",
+      "requiredFeatures": {
+        "standalone": [
+          "core"
+        ],
+        "client": [
+          "core"
+        ],
+        "server": [
+          "core",
+          "network"
+        ]
+      },
+      "authority": "local",
+      "capability": "navigation.read",
+      "environments": [
+        "standalone",
+        "client",
         "server"
       ],
       "nativeStatus": "pending",

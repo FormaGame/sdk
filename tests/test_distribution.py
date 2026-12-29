@@ -138,7 +138,10 @@ Buffer.from(publicKey.export({format:'jwk'}).x,'base64url').toString('base64'))"
                 return entries[draft['assets'][int(endpoint.split('/')[-1])-2]['name']]
             if endpoint.startswith('https://uploads.'):
                 name=endpoint.split('=')[-1]
-                self.assertEqual(data,entries[name])
+                self.assertIsNone(data)
+                path=Path(args[args.index('--input')+1])
+                self.assertTrue(path.is_file())
+                self.assertEqual(path.read_bytes(),entries[name])
                 calls.append('upload')
                 draft['assets'].append(dict(name=name,size=1,state='uploaded',id=len(draft['assets'])+2))
             elif '/commits/' in endpoint:

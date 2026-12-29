@@ -1,0 +1,103 @@
+[
+  {
+    "v": 1,
+    "session": "0123456789abcdef0123456789abcdef",
+    "kind": "request",
+    "method": "session.hello",
+    "body": {
+      "versions": [
+        1
+      ],
+      "contract": "0.1.0",
+      "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "id": 1
+  },
+  {
+    "v": 1,
+    "session": "0123456789abcdef0123456789abcdef",
+    "kind": "result",
+    "method": "session.hello",
+    "body": {
+      "selected": 1,
+      "runtime": "0.1.0"
+    },
+    "id": 1
+  },
+  {
+    "v": 1,
+    "session": "0123456789abcdef0123456789abcdef",
+    "kind": "event",
+    "method": "session.ready",
+    "body": {
+      "state": "ready",
+      "pending": 0
+    },
+    "seq": 1
+  },
+  {
+    "v": 1,
+    "session": "0123456789abcdef0123456789abcdef",
+    "kind": "request",
+    "method": "resource.reload",
+    "body": {
+      "resource": "demo.hello",
+      "generation": 1,
+      "checksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "lock": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "id": 2
+  },
+  {
+    "v": 1,
+    "session": "0123456789abcdef0123456789abcdef",
+    "kind": "result",
+    "method": "resource.reload",
+    "body": {
+      "resource": "demo.hello",
+      "generation": 2,
+      "checksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "id": 2
+  },
+  {
+    "v": 1,
+    "session": "0123456789abcdef0123456789abcdef",
+    "kind": "event",
+    "method": "resource.reloaded",
+    "body": {
+      "resource": "demo.hello",
+      "generation": 2,
+      "checksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "seq": 2
+  },
+  {
+    "v": 1,
+    "session": "0123456789abcdef0123456789abcdef",
+    "kind": "request",
+    "method": "session.stop",
+    "body": {},
+    "id": 3
+  },
+  {
+    "v": 1,
+    "session": "0123456789abcdef0123456789abcdef",
+    "kind": "result",
+    "method": "session.stop",
+    "body": {
+      "accepted": true
+    },
+    "id": 3
+  },
+  {
+    "v": 1,
+    "session": "0123456789abcdef0123456789abcdef",
+    "kind": "event",
+    "method": "session.closed",
+    "body": {
+      "reason": "stop"
+    },
+    "seq": 3
+  }
+]

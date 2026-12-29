@@ -15,3 +15,10 @@ External exports use the 0.2 signature. Require consumer demo.store and order {p
 ## Airport
 
 Run both endpoints with airport.departure and airport.boarding entities and clear airport.arrival anchors. Configure server→client depart {open:boolean,booking:integer}, flight {message:string}, client→server route {destination:string,booking:integer} and cancel {booking:integer}. Echo the server selection ID on each response. Transport must discard traffic and retire old UI tasks across connection or resource generation changes. Provide north and coast aliases, trusted identity, whitelist, FIFO admission, shared character journal and transfer coordinator. No backend is supplied. Choose a route to finish the desk interaction. Wait anywhere in this session, use /cancelflight to withdraw or visit the boarding anchor when notified. Retry from the desk after denial or precommit failure. Arrival reservation and rollback are native obligations in the [transport handoff](../handoffs/networking.md). Test a missing anchor, leaving the desk and a lost acknowledgement.
+
+## Creator fixtures
+
+Use [the registry guide](../generated/registries.md) for each example's role, minimum version, grants and modules. These three fixtures require a future test runner.
+
+- [Shield](26-shield.lua) expects a possessed local pawn. A frost hit of eight becomes four. Other kinds pass unchanged. The separate health observer logs only committed changes. Deny subscription and check that the planner is released.
+- Load [instruments](27-hud.lua) and [clinic](28-clinic.lua) as the selected packages in [this experience](../platform/selection.json). Deactivate the HUD and check the bar disappears. Supply a clear clinic.entry spawn and verify the selected semantic wins. Block the spawn and verify native validation still refuses it.

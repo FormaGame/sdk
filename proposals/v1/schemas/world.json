@@ -21,6 +21,98 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "Transition",
+        "parameters": [
+          {
+            "name": "map",
+            "type": "FormaMapId",
+            "optional": false
+          },
+          {
+            "name": "spawn",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "blocked",
+          "incompatible"
+        ],
+        "capability": "world.transition",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.9.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Preflight the selected experience map, catalog and semantic spawn before switching the instance epoch. Keep the old world on preflight failure.",
+        "example": "local result = Forma.World.Transition(\"demo.ridge\",\"race.start\", function(r) if not r.success then return end end)",
+        "completion": "FormaWorldInfo"
+      },
+      {
+        "name": "SetGravity",
+        "parameters": [
+          {
+            "name": "gravity",
+            "type": "FormaVector3",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "conflict"
+        ],
+        "capability": "environment.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Lease a finite instance gravity vector in metres per second squared and update prediction settings in one tick.",
+        "example": "local result = Forma.World.SetGravity({x=0,y=0,z=-1.62})",
+        "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
+      },
+      {
+        "name": "SetClock",
+        "parameters": [
+          {
+            "name": "clock",
+            "type": "FormaWorldClock",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "conflict"
+        ],
+        "capability": "environment.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Set the starting hour in [0,24) and simulated seconds per day. Zero freezes daylight only.",
+        "example": "local result = Forma.World.SetClock({hour=18,daySeconds=1200})",
+        "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
       }
     ],
     "Maps": [
@@ -133,8 +225,10 @@
         "returns": "FormaEntityHandle",
         "errors": [
           "blocked",
+          "callback_error",
           "incompatible",
-          "not_found"
+          "not_found",
+          "recursion_limit"
         ],
         "description": "Spawn an approved loaded prefab at a clear pose. Assign ownership to the caller and allocate a replicated ID.",
         "example": "local box = Forma.Entities.Create(\"demo.crate\",pose)",
@@ -251,7 +345,10 @@
         ],
         "returns": "-",
         "errors": [
-          "not_owned"
+          "blocked",
+          "callback_error",
+          "not_owned",
+          "recursion_limit"
         ],
         "description": "Remove an owned entity and detach children preserving world pose. Invalidate tokens immediately.",
         "example": "Forma.Entities.Destroy(box.data)",
@@ -385,6 +482,102 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "RequestControl",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "durationMs",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "conflict",
+          "not_owned"
+        ],
+        "capability": "entities.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.7.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Lease transform input for 1–10000 ms subject to the owner allowlist. Ownership and deletion rights remain with the creator.",
+        "example": "local result = Forma.Entities.RequestControl(crane,2500)",
+        "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
+      },
+      {
+        "name": "ResolvePersistent",
+        "parameters": [
+          {
+            "name": "persistentId",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityHandle",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "entities.read",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.6.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Look up an active owned persistent instance within the current save and map. Never spawn or cross save boundaries.",
+        "example": "local result = Forma.Entities.ResolvePersistent(saved.id)"
+      },
+      {
+        "name": "CreatePersistent",
+        "parameters": [
+          {
+            "name": "asset",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "pose",
+            "type": "FormaTransform",
+            "optional": false
+          },
+          {
+            "name": "key",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityHandle",
+        "errors": [
+          "conflict",
+          "incompatible"
+        ],
+        "capability": "entities.create",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.6.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Bind one spawn to a unique owner and save scoped key. Return persistentId through GetInfo. Reload requires explicit rehydration by the owner.",
+        "example": "local result = Forma.Entities.CreatePersistent(\"demo.fence\",pose,\"plot.east\")"
       }
     ],
     "Interactions": [
@@ -485,7 +678,10 @@
         ],
         "returns": "-",
         "errors": [
-          "conflict"
+          "blocked",
+          "callback_error",
+          "conflict",
+          "recursion_limit"
         ],
         "description": "Finish an active player reservation and deliver complete after final proximity validation.",
         "example": "Forma.Interactions.Complete(seat.data,id)",
@@ -593,6 +789,137 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "GetSlots",
+        "parameters": [
+          {
+            "name": "target",
+            "type": "FormaSpatialQuery",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSlot[]",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "interactions.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Return visible slot occupancy and hold progress from the last simulation tick. Hide unauthorized occupant IDs.",
+        "example": "local result = Forma.Interactions.GetSlots({target=benchId,action=\"sit\"})"
+      },
+      {
+        "name": "Reserve",
+        "parameters": [
+          {
+            "name": "interaction",
+            "type": "FormaInteractionHandle",
+            "optional": false
+          },
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "index",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "FormaReservationHandle",
+        "errors": [
+          "conflict",
+          "blocked"
+        ],
+        "capability": "interactions.register",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Reserve one free slot for the active authenticated participant after reach and visibility tests. Expire after five real seconds.",
+        "example": "local result = Forma.Interactions.Reserve(bench,actor,1)",
+        "cleanup": "Release on cancellation, completion, expiry, disconnect or target loss."
+      },
+      {
+        "name": "Synchronize",
+        "parameters": [
+          {
+            "name": "reservations",
+            "type": "FormaReservationHandle[]",
+            "optional": false
+          },
+          {
+            "name": "scene",
+            "type": "FormaJointAction",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "conflict",
+          "blocked",
+          "incompatible"
+        ],
+        "capability": "interactions.register",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Commit all reserved actors and props at a common native tick after final reach, skeleton and clip checks. Abort the entire group on loss.",
+        "example": "local result = Forma.Interactions.Synchronize({left,right},handshake, function(r) if not r.success then return end end)",
+        "completion": "nil"
+      },
+      {
+        "name": "Release",
+        "parameters": [
+          {
+            "name": "reservation",
+            "type": "FormaReservationHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_owned",
+          "conflict"
+        ],
+        "capability": "interactions.register",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Release an owned uncommitted slot immediately. An occupied slot requires normal interaction cancellation.",
+        "example": "local result = Forma.Interactions.Release(ticket)"
       }
     ],
     "Zones": [
@@ -718,6 +1045,161 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "Sweep",
+        "parameters": [
+          {
+            "name": "query",
+            "type": "FormaSweep",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSurfaceHit[]",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "physics.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Sweep a ray, sphere, box or capsule. Return up to 64 hits sorted by distance then entity ID. Empty means clear.",
+        "example": "local result = Forma.Physics.Sweep({shape=\"sphere\",origin=a,destination=b,rotation=rotation,halfExtents=radius,profile=\"demo.solid\",ignore={},limit=5})"
+      },
+      {
+        "name": "GetState",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaBodyState",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "physics.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Read a body snapshot at the last completed physics tick. Angular velocity uses degrees per second.",
+        "example": "local result = Forma.Physics.GetState(ball)"
+      },
+      {
+        "name": "Configure",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "options",
+            "type": "FormaBodyOptions",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "incompatible",
+          "conflict"
+        ],
+        "capability": "physics.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Lease mass in kg, nonnegative damping and a registered collision profile within prefab limits.",
+        "example": "local result = Forma.Physics.Configure(ball,heavy)",
+        "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
+      },
+      {
+        "name": "ApplyImpulse",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "impulse",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "point",
+            "type": "FormaVector3",
+            "optional": true
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "blocked",
+          "incompatible"
+        ],
+        "capability": "physics.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Queue one bounded world impulse in newton seconds at a world point or centre of mass at the next physics step.",
+        "example": "local result = Forma.Physics.ApplyImpulse(ball,kick,contact)"
+      },
+      {
+        "name": "ApplyTorque",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "torque",
+            "type": "FormaVector3",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "physics.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Apply a bounded world torque in newton metres over one physics step. Reject kinematic bodies.",
+        "example": "local result = Forma.Physics.ApplyTorque(wheel,turn)"
       }
     ],
     "Environment": [
@@ -751,6 +1233,43 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "SetSurface",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "slot",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "surface",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "environment.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.9.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Lease an authored physical and visual surface pair on a mutable slot. Replicate the approved asset ID only.",
+        "example": "local result = Forma.Environment.SetSurface(road,\"lane\",\"demo.ice\")",
+        "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
       }
     ],
     "Spawns": [
@@ -816,6 +1335,44 @@
         "status": "proposed",
         "nativeStatus": "pending",
         "completion": "FormaVector3[]"
+      },
+      {
+        "name": "Project",
+        "parameters": [
+          {
+            "name": "point",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "radius",
+            "type": "number",
+            "optional": false
+          },
+          {
+            "name": "profile",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaVector3",
+        "errors": [
+          "not_found",
+          "incompatible"
+        ],
+        "capability": "navigation.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Find the nearest traversable point in the radius on a loaded navigation layer for this agent shape.",
+        "example": "local result = Forma.Navigation.Project(goal,2,\"demo.small\")"
       }
     ],
     "Markers": [

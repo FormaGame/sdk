@@ -1,0 +1,8 @@
+[
+ {"case":"matching","versions":[1],"contract":"0.1.0","result":"ready"},
+ {"case":"newerPeer","versions":[2,1],"contract":"0.1.0","result":"ready"},
+ {"case":"noCommon","versions":[2],"contract":"0.1.0","result":"unsupported_version"},
+ {"case":"wrongContract","versions":[1],"contract":"0.2.0","result":"incompatible"},
+ {"case":"wrongLock","versions":[1],"contract":"0.1.0","differentLock":true,"result":"wrong_experience"},
+ {"case":"revoked","versions":[1],"contract":"0.1.0","consent":false,"result":"unauthorized"}
+]

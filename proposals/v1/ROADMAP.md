@@ -20,3 +20,13 @@ Each row is a completion checklist. Before checking a row, deliver its contracts
 |[ ] 1.0.0 after candidate sign-off|Promote reviewed supported subset only|Publish signed role inventory with binding evidence in coordinated release|Select stable SDK deliberately, first-resource walkthrough|Require verified mandatory coverage and matching artifacts|Repeat offline and multiplayer smoke tests, risk version skew|
 
 Optional service outages must never prevent offline startup. Unsupported optional modules stay unavailable with explicit diagnostics. If security or native feasibility fails, follow [fallbacks](DECISIONS.md) and re-review the advertised profile.
+
+## Creator gate additions
+
+Start [CLI](../../protocols/development/v1/rust.md) and [Unreal](../../protocols/development/v1/unreal.md) protocol conformance now, independently of candidate promotion. Require a real inherited-handle round trip, denial and disconnect suite before enabling live reload. Keep manual launch on older clients.
+
+- 0.3–0.4 add core clocks, feature selection and native notification dispatch, then hooks, possession, tags, spatial math and body queries. Each registry target waits for its own compiled operation floor and role. Gate with two conflicting providers, a failed patch and an old possession epoch.
+- 0.5–0.7 prove focus restoration and settings isolation, then durable character and entity keys, then bounded control leases and replication authority. Require save conflict and listen-host forgery tests.
+- 0.8 brings components, traversal, design layers, scoped combat, coordinated interactions, vehicle tuning, optional ragdoll and AI, map drawing and camera and audio controls. Run [experience acceptance](platform/experiences.md) for each available profile.
+- 0.9 gates streaming, interiors, transitions, cinematic paths and approved media on cooked catalog evidence. 0.10 keeps distribution independent. 0.11 adds consent-filtered voice and server destination resolution with the service gates.
+- 0.12 and RC require [descriptor reconciliation](handoffs/unreal-creator.md), performance results, target-specific feature matrices, supported subset review and a separate compatibility decision before promotion.

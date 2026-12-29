@@ -7,3 +7,4 @@
 - [x] Local checks and CI configuration
 - [ ] Windows evidence and release gates (external)
 - [x] [Requirements audit](AUDIT.md), SDK corrections and regression checks
+- [x] [Creator expansion, track isolation and open native gates](platform/STATUS.md)

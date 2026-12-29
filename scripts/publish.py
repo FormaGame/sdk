@@ -2,6 +2,7 @@
 import json
 import os
 import subprocess
+import tempfile
 from pathlib import Path
 import package as sdk
 from contract import require
@@ -32,6 +33,16 @@ def reconcile(release, tag, candidate, entries):
     return missing
 
 
+def upload(endpoint, name, data):
+    # gh sets Content-Length from a regular file. A stdin pipe has no known
+    # length and GitHub's release asset endpoint rejects chunked uploads.
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / 'asset'
+        path.write_bytes(data)
+        gh('https://uploads.github.com/'+endpoint+'/assets?name='+name,
+           '-X','POST','-H','Content-Type: application/octet-stream','--input',str(path))
+
+
 def publish(tag, entries, commit):
     channel, version = sdk.from_tag(tag)
     candidate = channel == 'candidate'
@@ -48,8 +59,7 @@ def publish(tag, entries, commit):
         return
     endpoint=API+'/'+str(release['id'])
     for name in missing:
-        gh('https://uploads.github.com/'+endpoint+'/assets?name='+name,
-           '-X','POST','-H','Content-Type: application/octet-stream','--input','-',data=entries[name])
+        upload(endpoint, name, entries[name])
     checked=json.loads(gh(endpoint))
     require(checked['draft'] and not reconcile(checked,tag,candidate,entries),'Incomplete draft')
     require(json.loads(gh('repos/'+sdk.REPO+'/commits/'+tag))['sha']==commit,'Tag moved')

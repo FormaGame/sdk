@@ -303,6 +303,8 @@ def compile_api(base, api):
                 key = ns + "." + f["name"]
                 require(key not in catalog, key)
                 catalog[key] = f
+    import creator
+    api["registry"] = creator.compile_registry(base, api, catalog)
     require(api["enums"]["FormaRole"] == ROLES["local"], "Role enum drift")
     known = validate_types(api)
     for key, f in catalog.items():
@@ -442,7 +444,7 @@ def render(api):
             if "deprecated" in f:
                 lua.append("---@deprecated " + f["deprecated"])
                 doc.append("Deprecated. " + f["deprecated"])
-            for overload in f.get("overloads", []):
+            for overload in f.get("overloads", []) + f.get("variants", []):
                 lua.append("---@overload " + overload)
                 doc.append("Overload `" + overload + "`")
             for p in params:
@@ -516,10 +518,13 @@ def dump(data):
 
 
 def build(base, current):
+    import creator
     api, catalog = compile_api(base, current)
+    creator.specialize(api["registry"], catalog)
     check_handoff(base, api, catalog)
     examples = sorted((base / "examples").rglob("*.lua"))
     inventory = example_inventory(base / "examples", catalog, examples)
+    creator.check_examples(api["registry"], inventory, examples, base / "examples")
     lab = base / "bridge/examples/main.lua"
     for key in references(lab.read_text(encoding="utf8"), catalog):
         require("client" in catalog[key]["environments"], "Bridge client cannot use " + key)
@@ -530,6 +535,7 @@ def build(base, current):
     distinct([c["id"] for c in cases])
     require({k for k, f in catalog.items() if f["milestone"] == "0.2.0"} <= {c["api"] for c in cases},
             "Every 0.2.0 contract needs an acceptance case")
+    targets = {e['id']:e for group in api['registry'].values() for e in group.values()}
     for case in cases:
         require(case.get("api") in catalog, case)
         f = catalog[case["api"]]
@@ -538,7 +544,13 @@ def build(base, current):
         require(isinstance(case.get("capabilities"), list), case)
         distinct(case["capabilities"])
         require(case["environment"] in ROLES["local"] and f["capability"] in case["capabilities"], case)
-        require((case["environment"] not in f["environments"]) == (case.get("error") == "unsupported_environment"), case)
+        roles = f["environments"]
+        if "registry" in case:
+            target = targets.get(case['registry'])
+            require(target and case['api'] in target['operations'], case)
+            require(set(target['operations'][case['api']]['grants']) <= set(case['capabilities']), case)
+            roles = target['environments']
+        require((case["environment"] not in roles) == (case.get("error") == "unsupported_environment"), case)
         require(set(case["capabilities"]) <= set(api["capabilities"]), case)
         if "error" in case:
             require(case["error"] in f["errors"], case)
@@ -552,7 +564,16 @@ def build(base, current):
         grants.extend(["## " + cap, ""])
         grants.extend(f"- `{f['qualifiedName']}` — {f['summary']}" for f in catalog.values() if f["capability"] == cap)
         grants.append("")
-    return {"docs.json":dump(documentation(api,catalog)), "examples.json": dump(inventory), "capabilities.md": "\n".join(grants), "forma.d.ts": bridge, "api.json": dump(api), "lua/forma.lua": lua, "reference.md": doc,
+    docs = documentation(api,catalog)
+    extra = creator.outputs(api, catalog, cases, docs, inventory)
+    grants += ["## Target-specific grants", "", "The following grants apply in addition to each base operation. See [target rules](registries.md).", ""]
+    for target in targets.values():
+        for key, rules in target["operations"].items():
+            more = set(rules["grants"]) - {catalog[key]["capability"]}
+            if more:
+                grants.append(f"- {key} · {target['id']} · {', '.join(sorted(more))}")
+    grants.append("")
+    return {**extra, "docs.json":dump(docs), "examples.json": dump(inventory), "capabilities.md": "\n".join(grants), "forma.d.ts": bridge, "api.json": dump(api), "lua/forma.lua": lua, "reference.md": doc,
             "coverage.md": md, "coverage.json": dump(data),
             "compatibility.json": dump(dict(target=api["version"], status="proposal", lua="5.4", manifest=1,
                 features=api["features"], requirements={k: {n: f[n] for n in ("runtime", "runtimeByEnvironment", "minimumRuntime", "feature", "requiredFeatures", "authority", "capability", "environments", "nativeStatus", "status")}

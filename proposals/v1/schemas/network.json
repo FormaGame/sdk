@@ -291,6 +291,33 @@
         "feature": "network",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "GetAuthority",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaAuthorityInfo",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "entities.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "0.7.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Read the visible simulation owner and control lease epoch. The snapshot grants no command privileges.",
+        "example": "local result = Forma.Replication.GetAuthority(car)"
       }
     ],
     "State": [

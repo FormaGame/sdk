@@ -255,4 +255,34 @@ do
     stop()
     assert(not next(objects) and not next(prompts) and not next(timers))
 end
+do
+    local plan,notify,stop,removed,released
+    local api = {
+        Player={GetLocal=function() return ok("player") end, GetPawn=function() return ok("pawn") end},
+        Entities={GetInfo=function() return ok({id="wolf"}) end},
+        Hooks={Before=function(name,priority,filter,cb)
+            assert(name=="damage.apply" and priority==10 and filter.entity=="wolf")
+            plan=cb
+            return ok("planner")
+        end, Remove=function(token) removed=token end},
+        NativeEvents={Subscribe=function(topic,filter,cb)
+            assert(topic=="health.changed" and filter.entity=="wolf")
+            notify=cb
+            return ok("listener")
+        end},
+        Resources={OnStop=function(cb) stop=cb return ok() end},
+        Subscriptions={Unsubscribe=function(token) released=token end},
+        Log={Info=info}
+    }
+    run(examples.."26-shield.lua",api)
+    assert(plan({kind="demo.frost",amount=8}).patch.amount==4)
+    assert(plan({kind="demo.wind",amount=8}).action=="pass")
+    notify({current=96})
+    assert(log[#log]=="Health 96")
+    stop()
+    assert(removed=="planner" and released=="listener")
+    removed=nil
+    api.NativeEvents.Subscribe=function() return {success=false,code="permission_denied"} end
+    assert(not pcall(run,examples.."26-shield.lua",api) and removed=="planner")
+end
 print("Example mocks passed")

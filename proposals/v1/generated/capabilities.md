@@ -6,19 +6,32 @@ Each grant permits the following operations subject to role, ownership, module a
 
 - `Forma.AI.Move` — Drive an owned NPC via navigation until within 0.25 metres
 - `Forma.AI.SetBehaviour` — Replace the approved behaviour graph on an owned NPC after cancelling active movement.
+- `Forma.AI.Spawn` — Spawn one owned agent using a compatible navigation, crowd, perception and behaviour profile
+- `Forma.AI.Order` — Schedule one exclusive native follow, patrol, pursue or interaction order
+- `Forma.AI.SetRelation` — Lease a directional relationship between registered factions in this instance
+
+## ai.read
+
+- `Forma.AI.Perception` — Read up to 32 recent permitted stimuli ordered by strength then source ID
 
 ## animation.play
 
 - `Forma.Animation.Play` — Play one compatible cosmetic clip without root motion
 - `Forma.Animation.PlayMontage` — Play a compatible cosmetic montage on an approved layer
+- `Forma.Animation.Control` — Atomically adjust an owned motion task
+- `Forma.Animation.GetState` — Read current section-local playback in seconds, duration and layer on a live animation task.
+- `Forma.Animation.SetPose` — Apply a cooked pose layer compatible with the skeleton
+- `Forma.Animation.PlayOn` — Play a cosmetic animation on an exposed skeletal component of a visible entity with no motion authority
 
 ## appearance.edit
 
 - `Forma.Appearance.Set` — Patch named sliders together after validating all ranges
+- `Forma.Appearance.Apply` — Resolve all supplied catalog IDs and approved sliders before swapping the look
 
 ## appearance.read
 
 - `Forma.Appearance.GetSchema` — Return allowed slider names with inclusive min and max plus supported slots for this body.
+- `Forma.Appearance.GetProfile` — Return the cooked rig, compatible hair, skin, eyes, wearable layers and fallback IDs for a body.
 
 ## assets.load
 
@@ -33,6 +46,16 @@ Each grant permits the following operations subject to role, ownership, module a
 
 - `Forma.Attachments.Attach` — Snap owned child to an approved parent bone or socket
 - `Forma.Attachments.Detach` — Unparent an owned child preserving world pose and zeroing relative velocity.
+- `Forma.Attachments.Bind` — Attach a prop with an offset in socket space until release
+
+## attributes.edit
+
+- `Forma.Attributes.Set` — Compare revision and set a finite in-range base value before recalculating modifiers.
+- `Forma.Attributes.Modify` — Apply additions before products, ordered by registration within each class
+
+## attributes.read
+
+- `Forma.Attributes.Get` — Read the visible base, clamped effective value, limits and revision of a declared numeric attribute.
 
 ## audio.play
 
@@ -40,27 +63,44 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.Audio.SetVolume` — Set linear gain between zero and one on this playback.
 - `Forma.Audio.Stop` — Stop playback immediately and release its voice.
 - `Forma.Audio.PlayLoop` — Start spatial audio with an approved mixer category, pitch and fade
+- `Forma.Audio.PlayLocal` — Start an approved non-spatial cue on a permitted gameplay bus using the local listener.
+- `Forma.Audio.Attach` — Track a visible socket with a spatial source
+- `Forma.Audio.Control` — Apply pause, pitch, gain envelope and optional spatial attenuation as one change
+- `Forma.Audio.SetGroup` — Multiply owned gameplay bus gain by a factor in zero through one
 
 ## camera.control
 
-- `Forma.Camera.Create` — Allocate an inactive view with horizontal field of view strictly between 1 and 179 degrees.
+- `Forma.Camera.Create` — Allocate an inactive view with horizontal field of view strictly between 1 and 179 degrees
 - `Forma.Camera.Blend` — Push the view above the gameplay camera and interpolate from the current pose over the duration.
-- `Forma.Camera.Restore` — Release the owned view and reveal the most recent surviving view when active.
+- `Forma.Camera.Restore` — Pop the owned active view and reveal the most recent surviving view
 - `Forma.Camera.Follow` — Track a visible pawn using first or third person authored offsets
+- `Forma.Camera.Attach` — Track a visible socket in local space until detached
+- `Forma.Camera.SetFov` — Set horizontal field of view strictly between 1 and 179 degrees within the player comfort envelope.
+- `Forma.Camera.Effect` — Layer a cooked post-process preset with normalized weight under accessibility limits.
+- `Forma.Camera.Destroy` — Cancel camera tracks and restore the preceding live view before freeing the owned camera.
 
 ## character.control
 
 - `Forma.Character.Select` — Verify roster ownership and load saved character
 - `Forma.Character.Respawn` — Possess a fresh pawn for the selected character at the first clear named spawn
+- `Forma.Character.Create` — Reserve an owner-scoped character ID and persist a validated initial look with revision one
+- `Forma.Character.Save` — Commit name and optional outfit using the expected revision and current validated look
 
 ## character.read
 
 - `Forma.Character.Get` — Copy the selected public appearance and clothing
+- `Forma.Character.List` — List at most 32 saved profiles for the authenticated owner in ID order, excluding previews.
+
+## cinematics.play
+
+- `Forma.Cinematics.Play` — Lease an approved presentation sequence or 2 to 128 strictly increasing millisecond keys starting at zero
 
 ## clothing.edit
 
-- `Forma.Clothing.Equip` — Require authoritative entitlement and compatibility
+- `Forma.Clothing.Equip` — Replace the default layer of one slot after entitlement and compatibility checks
 - `Forma.Clothing.ApplyDesign` — Revalidate template revision, layer limits and entitlement at commit
+- `Forma.Clothing.Unequip` — Remove one wearable layer and validate required coverage and underlying compatibility before publishing.
+- `Forma.Clothing.SetLayer` — Replace a declared wearable layer on the active body
 
 ## clothing.read
 
@@ -74,6 +114,11 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.Commands.Execute` — Invoke a command through normal validation and permissions
 - `Forma.Commands.Suggest` — Return at most twenty authorized matching paths in byte order without invoking handlers.
 
+## components.add
+
+- `Forma.Components.Add` — Validate a registered component against parent policy and reserve its entire budget before attaching
+- `Forma.Components.Remove` — Remove one owned dynamic component after detaching dependents in reverse order
+
 ## config.read
 
 - `Forma.Config.Get` — Read a dotted path from the immutable startup snapshot
@@ -86,9 +131,17 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.Connections.Decide` — Resolve a pending inbound admission once subject to mandatory host policy and capacity.
 - `Forma.Connections.OnRequest` — Deliver an authenticated inbound admission request with requestId, candidate sender and destination payload
 
+## controls.limit
+
+- `Forma.Controls.Restrict` — Union restrictions on gameplay actions only
+
 ## cursor.control
 
 - `Forma.Cursor.SetVisible` — Set pointer visibility while this resource owns modal focus
+
+## damage.apply
+
+- `Forma.Damage.Apply` — Apply one finite nonnegative gameplay hit after modifiers
 
 ## damage.read
 
@@ -102,14 +155,23 @@ Each grant permits the following operations subject to role, ownership, module a
 
 - `Forma.Debug.Trace` — Append a copied value to the development trace ring
 
+## drawing.submit
+
+- `Forma.Drawing.Submit` — Retain up to 128 ordered draw commands for 1 to 10000 ms
+
 ## effects.play
 
 - `Forma.Effects.Play` — Start a local approved particle effect until natural end or unsubscribe.
 - `Forma.Effects.Attach` — Attach local particles to a permitted socket until unsubscribe or stream exit.
 
+## entities.control
+
+- `Forma.Entities.RequestControl` — Lease transform input for 1–10000 ms subject to the owner allowlist
+
 ## entities.create
 
 - `Forma.Entities.Create` — Spawn an approved loaded prefab at a clear pose
+- `Forma.Entities.CreatePersistent` — Bind one spawn to a unique owner and save scoped key
 
 ## entities.destroy
 
@@ -117,6 +179,7 @@ Each grant permits the following operations subject to role, ownership, module a
 
 ## entities.edit
 
+- `Forma.Tags.Add` — Add a registered gameplay label until the last lease ends
 - `Forma.Entities.SetTransform` — Move an owned root with collision sweep
 - `Forma.Entities.Configure` — Atomically replace visibility, collision and public portable metadata of an owned prop
 
@@ -127,13 +190,22 @@ Each grant permits the following operations subject to role, ownership, module a
 
 ## entities.read
 
+- `Forma.Tags.Get` — List visible registered tags without duplicates in lexical order.
+- `Forma.Attachments.GetParent` — Return the visible parent ID, bone or socket and relative pose
+- `Forma.Replication.GetAuthority` — Read the visible simulation owner and control lease epoch
 - `Forma.Entities.Find` — Resolve a visible ID for this map epoch
 - `Forma.Entities.GetInfo` — Read owner package, asset and current world transform in one snapshot.
 - `Forma.Entities.Query` — Search loaded visible entity origins within 1 to 100 metres
+- `Forma.Entities.ResolvePersistent` — Look up an active owned persistent instance within the current save and map
 
 ## environment.control
 
+- `Forma.Weather.Transition` — Blend normalized rain, snow and fog with a cooked weather profile and wind in m/s
+- `Forma.Lighting.Apply` — Lease ambient and sun controls within authored limits
+- `Forma.World.SetGravity` — Lease a finite instance gravity vector in metres per second squared and update prediction settings in one tick.
+- `Forma.World.SetClock` — Set the starting hour in [0,24) and simulated seconds per day
 - `Forma.Environment.Set` — Set solar hour in [0,24) and a registered map weather preset together for this instance.
+- `Forma.Environment.SetSurface` — Lease an authored physical and visual surface pair on a mutable slot
 
 ## events.emit
 
@@ -153,6 +225,10 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.Events.Once` — Consume the listener before first invocation
 - `Forma.Events.Off` — Remove an owned event listener immediately
 
+## experience.read
+
+- `Forma.Experience.GetInfo` — Read immutable launch identity and visible direct root IDs without filesystem paths.
+
 ## exports.call
 
 - `Forma.Exports.Call` — Resolve a running direct dependency and relay its validated result by value
@@ -165,6 +241,14 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.Exports.Unregister` — Withdraw this provider's name before the next lookup
 - `Forma.Exports.RegisterAsync` — Register one deferred responder sharing the provider name registry
 
+## features.provide
+
+- `Forma.Features.Register` — Offer a controller for the selected slot during startup
+
+## features.read
+
+- `Forma.Features.Get` — Inspect the selected implementation and interface version of a role-visible replacement slot.
+
 ## files.read
 
 - `Forma.Files.Read` — Read bounded UTF-8 text below private data storage for the current role.
@@ -173,13 +257,39 @@ Each grant permits the following operations subject to role, ownership, module a
 
 - `Forma.Files.Write` — Atomically replace private text via a same-directory temporary file
 
+## game.control
+
+- `Forma.Game.SetPhase` — Compare phase revision and advance one allowed edge of the selected game profile
+
+## game.read
+
+- `Forma.Game.GetState` — Read the last committed experience phase and revision for this instance.
+
 ## health.control
 
 - `Forma.Health.Set` — Replace health within inclusive bounds
+- `Forma.Health.Recover` — Restore positive health up to maximum and lift downed state
 
 ## health.read
 
 - `Forma.Health.Get` — Read latest replicated health in points from zero to one hundred.
+- `Forma.Health.GetState` — Read normalized life phase and numeric limits for a registered vitality component.
+
+## hooks.after
+
+- `Forma.Hooks.After` — Observe immutable committed data once after successful validation
+
+## hooks.before
+
+- `Forma.Hooks.Before` — Attach a pure validator returning a bounded patch or permitted veto before native commit.
+
+## hooks.remove
+
+- `Forma.Hooks.Remove` — Tombstone an owned before, after or replacement registration
+
+## hooks.replace
+
+- `Forma.Hooks.Replace` — Install the single selected pure replacement planner
 
 ## http.request
 
@@ -192,6 +302,10 @@ Each grant permits the following operations subject to role, ownership, module a
 ## identity.read
 
 - `Forma.Identity.Resolve` — Resolve a connected participant to a publisher-scoped opaque account ID without personal profile data.
+
+## ik.control
+
+- `Forma.IK.SetTarget` — Set a world-space goal on one exposed rig chain with weight in [0,1]
 
 ## input.bind
 
@@ -207,6 +321,10 @@ Each grant permits the following operations subject to role, ownership, module a
 
 - `Forma.Instances.Create` — Allocate an isolated simulation of a preloaded map with no initial members.
 
+## interactions.read
+
+- `Forma.Interactions.GetSlots` — Return visible slot occupancy and hold progress from the last simulation tick
+
 ## interactions.register
 
 - `Forma.Interactions.Register` — Offer a named action within a positive radius in metres
@@ -215,6 +333,13 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.Interactions.Cancel` — Release a player's active slot and notify the owner with cancel once.
 - `Forma.Interactions.Unregister` — Withdraw the prompt and cancel all active reservations before releasing the registration.
 - `Forma.Interactions.RegisterProfile` — Attach an authored action to a compatible model
+- `Forma.Interactions.Reserve` — Reserve one free slot for the active authenticated participant after reach and visibility tests
+- `Forma.Interactions.Synchronize` — Commit all reserved actors and props at a common native tick after final reach, skeleton and clip checks
+- `Forma.Interactions.Release` — Release an owned uncommitted slot immediately
+
+## interiors.control
+
+- `Forma.Interiors.Enter` — Reserve and stream an authorized interior then move through its semantic entrance
 
 ## json.decode
 
@@ -235,6 +360,11 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.Log.Error` — Write a resource-scoped error message
 - `Forma.Log.Write` — Write an info record with copied object fields
 
+## map.markers
+
+- `Forma.MapUI.Pin` — Place a private map marker inside the current map bounds until removed or the map changes.
+- `Forma.MapUI.Route` — Draw one ordered route of two to 128 visible map points with a waypoint at the last point
+
 ## maps.read
 
 - `Forma.Maps.GetInfo` — Read title, tags and revision from an installed map catalog entry.
@@ -248,15 +378,39 @@ Each grant permits the following operations subject to role, ownership, module a
 ## materials.edit
 
 - `Forma.Materials.SetColor` — Override an exposed tint on this client until stream exit or cleanup
+- `Forma.Materials.SetTexture` — Pin an approved texture on a declared dynamic material parameter until release
+
+## math.read
+
+- `Forma.Math.Distance` — Compute Euclidean distance between two finite world points in metres.
+- `Forma.Math.Normalize` — Return the unit direction
+- `Forma.Math.Convert` — Map a point into world or inverse local space
+- `Forma.Math.Interpolate` — Interpolate position and scale linearly, rotation by shortest arc slerp
+- `Forma.Math.Direction` — Rotate the forward unit vector by a world rotation without applying translation or scale.
+
+## media.play
+
+- `Forma.Media.Play` — Render an approved packaged stream to exactly one owned view or world surface with user playback controls
 
 ## movement.control
 
 - `Forma.Movement.SetMode` — Set the authoritative movement constraint
 - `Forma.Movement.Modify` — Acquire one authoritative speed multiplier from 0.1 to 2 until unsubscribe or pawn loss
+- `Forma.Movement.ApplyProfile` — Install exclusive validated locomotion tuning at the next prediction boundary
+- `Forma.Movement.SetVelocity` — Set a finite metres-per-second target inside the active movement envelope
+
+## movement.read
+
+- `Forma.Movement.GetProfile` — Copy effective movement tuning and registered mode from a compatible controller.
+
+## native.observe
+
+- `Forma.NativeEvents.Subscribe` — Subscribe to a registry-defined native post-commit notification
 
 ## navigation.read
 
 - `Forma.Navigation.RequestPath` — Compute a walkable path on loaded navigation data
+- `Forma.Navigation.Project` — Find the nearest traversable point in the radius on a loaded navigation layer for this agent shape.
 
 ## network.client
 
@@ -283,20 +437,31 @@ Each grant permits the following operations subject to role, ownership, module a
 ## physics.control
 
 - `Forma.Physics.ApplyForce` — Accumulate a world-space force at an owned dynamic body's centre for the next physics step.
+- `Forma.Physics.Configure` — Lease mass in kg, nonnegative damping and a registered collision profile within prefab limits.
+- `Forma.Physics.ApplyImpulse` — Queue one bounded world impulse in newton seconds at a world point or centre of mass at the next physics step.
+- `Forma.Physics.ApplyTorque` — Apply a bounded world torque in newton metres over one physics step
 
 ## physics.read
 
 - `Forma.Physics.Raycast` — Return the nearest blocking hit along the closed world segment against loaded collision.
 - `Forma.Physics.Overlap` — Return unique loaded colliders intersecting the box in ID order.
+- `Forma.Physics.Sweep` — Sweep a ray, sphere, box or capsule
+- `Forma.Physics.GetState` — Read a body snapshot at the last completed physics tick
 
 ## player.control
 
 - `Forma.Player.RequestTeleport` — Move the authoritative pawn only to a loaded collision-free pose in this instance
 
+## player.possess
+
+- `Forma.Player.Possess` — Transfer control at a simulation boundary after checking driver lease, controller compatibility and vacant possession
+- `Forma.Player.Spectate` — Grant an audience-checked spectator view without control
+
 ## player.read
 
 - `Forma.Player.GetLocal` — Resolve the primary local participant after login
 - `Forma.Player.GetInfo` — Snapshot identity and current pawn pose
+- `Forma.Player.GetPawn` — Resolve the currently possessed entity without assuming a humanoid rig
 - `Forma.Players.List` — List connected IDs in join order for this instance
 - `Forma.Players.Find` — Resolve an online visible participant within this instance
 
@@ -305,6 +470,15 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.Previews.Create` — Render a prop or mannequin in an isolated viewport
 - `Forma.Previews.Apply` — Apply a composed texture to one visible material slot of this preview only.
 - `Forma.Previews.ShowDesign` — Validate against preview rig and render the portable design in isolation
+
+## prompts.show
+
+- `Forma.Prompts.Show` — Attach a cosmetic contextual prompt with normalized progress until release or loss of the target
+
+## ragdoll.control
+
+- `Forma.Ragdoll.Activate` — Enter replicated physical pose with a bounded initial impulse in newton seconds
+- `Forma.Ragdoll.Recover` — Sweep the recovery capsule and start a rig-compatible get-up
 
 ## replication.control
 
@@ -347,6 +521,11 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.Session.Get` — Snapshot the current session identity, host mode and active flag.
 - `Forma.Session.OnChange` — Observe activation and deactivation transitions after subscribing
 
+## settings.private
+
+- `Forma.Settings.Get` — Read a private per-user resource preference and revision without enumerating other preferences.
+- `Forma.Settings.Set` — Compare revision and atomically replace one private JSON preference up to 4096 bytes
+
 ## spawns.read
 
 - `Forma.Spawns.Find` — Filter matching loaded spawn anchors to unoccupied pawn volumes in ID order
@@ -372,6 +551,10 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.Storage.Write` — Compare the expected revision and replace the value atomically
 - `Forma.Storage.Transaction` — Commit distinct keys in this partition together if every revision matches
 
+## streaming.load
+
+- `Forma.Streaming.Request` — Asynchronously pin a visible region on this role within the memory budget
+
 ## subscriptions.remove
 
 - `Forma.Subscriptions.Unsubscribe` — Remove an owned subscription of any kind including input, zones and message handlers before subsequent delivery.
@@ -379,10 +562,19 @@ Each grant permits the following operations subject to role, ownership, module a
 ## tasks
 
 - `Forma.Tasks.Cancel` — Request cancellation before commit
+- `Forma.Tasks.Defer` — Queue one non-yielding invocation on the next scheduler turn
 
 ## textures.create
 
 - `Forma.Textures.Compose` — Composite one to eight loaded approved equal-size images bottom to top using source-over into a transient texture.
+
+## time.control
+
+- `Forma.Time.SetScale` — Lease simulation speed from zero (pause) through four
+
+## time.read
+
+- `Forma.Time.Get` — Snapshot monotonic and simulation clocks since session start in milliseconds
 
 ## timers
 
@@ -394,6 +586,7 @@ Each grant permits the following operations subject to role, ownership, module a
 ## travel.transfer
 
 - `Forma.Travel.Transfer` — Redeem a bound ticket and transfer the active character to a destination semantic anchor
+- `Forma.Travel.Resolve` — Resolve a registry destination into a public map and compatibility revision
 
 ## ui.create
 
@@ -403,12 +596,18 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.UI.Update` — Replace the fraction on an owned progress bar without dismissing it.
 - `Forma.UI.Destroy` — Dispose an owned bar, preview or web surface and release its focus and listeners
 
+## ui.focus
+
+- `Forma.UI.Focus` — Push a focus context for an owned ready view
+
 ## vehicles.control
 
 - `Forma.Vehicles.Enter` — Reserve and occupy a free one-based seat for a nearby unseated participant atomically.
 - `Forma.Vehicles.Exit` — Release the occupied seat only after locating a clear adjacent exit point.
 - `Forma.Vehicles.SetEngine` — Change propulsion availability on an owned vehicle without assigning a driver.
 - `Forma.Vehicles.Configure` — Replace lights, door set and approved paint on an owned vehicle
+- `Forma.Vehicles.SetEquipment` — Apply window indices, indicator state, bounded horn, siren and livery changes as one driver-authorized patch
+- `Forma.Vehicles.Repair` — Restore a normalized fraction of body or indexed wheel integrity capped at one
 
 ## vehicles.create
 
@@ -416,17 +615,39 @@ Each grant permits the following operations subject to role, ownership, module a
 
 ## vehicles.read
 
+- `Forma.VehicleHandling.Get` — Return effective ground drivetrain tuning when the class declares handling support.
 - `Forma.Vehicles.GetState` — Read ordered seats, engine flag and scalar speed in metres per second.
+- `Forma.Vehicles.GetSpec` — Discover a vehicle class, compatible control keys, drive type, seat and wheel counts before spawning.
+- `Forma.Vehicles.Telemetry` — Read the latest published RPM, gear, normalized integrity and per-wheel contact samples for supported systems.
+
+## vehicles.tune
+
+- `Forma.VehicleHandling.Apply` — At rest validate a signed handling envelope and atomically install tuning for the active drive type
+
+## voice.activity
+
+- `Forma.Voice.Activity` — Return consent-filtered activity for one audible peer in a shared channel without exposing samples.
 
 ## voice.control
 
 - `Forma.Voice.SetProximity` — Set an instance distance cap from zero to 100 metres
 - `Forma.Voice.SetChannel` — Move the participant to one authorized instance channel
 
+## voice.effects
+
+- `Forma.Voice.Effect` — Apply an approved local receive filter to an opted-in channel after mute checks
+
 ## weapons.control
 
 - `Forma.Weapons.Equip` — Check loadout entitlement and replace the active weapon with its authored ammo state.
 - `Forma.Weapons.Fire` — Validate cooldown, aim cone and ammo before tracing a normalized direction from the authoritative muzzle
+- `Forma.Weapons.Configure` — Resolve compatible projectile, recoil and spread game assets plus attachment slots, mode and cosmetic skin before equipping the patch.
+- `Forma.Weapons.Reload` — Reserve available game ammo, fill at the authored cue and return the committed state
+- `Forma.Weapons.SetReserve` — Set reserve units within the equipped asset capacity
+
+## weapons.read
+
+- `Forma.Weapons.GetState` — Read the equipped game item and visible magazine, reserve, reload and selected mode state.
 
 ## webui.create
 
@@ -441,10 +662,124 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.WebUI.Request` — Ask the page handler for one result with a five second deadline.
 - `Forma.WebUI.OnReady` — Queue one ready callback for the current navigation even if already loaded
 
+## webui.mount
+
+- `Forma.WebUI.Mount` — Map a ready owned browser to one approved mesh slot with optional native hit testing
+
 ## world.read
 
+- `Forma.Streaming.GetRegion` — Return availability and bounds for a visible region in the current epoch without requesting content.
 - `Forma.World.GetInfo` — Snapshot map ID, load epoch, solar hours and active weather preset for this instance.
+
+## world.transition
+
+- `Forma.World.Transition` — Preflight the selected experience map, catalog and semantic spawn before switching the instance epoch
 
 ## zones.register
 
 - `Forma.Zones.Register` — Track pawn origins in the inclusive box
+
+## Target-specific grants
+
+The following grants apply in addition to each base operation. See [target rules](registries.md).
+
+- NativeEvents.Subscribe · forma.events.application.suspending · runtime.read
+- NativeEvents.Subscribe · forma.events.experience.loaded · experience.read
+- NativeEvents.Subscribe · forma.events.resource.changed · resources
+- NativeEvents.Subscribe · forma.events.dependency.changed · resources
+- NativeEvents.Subscribe · forma.events.world.ready · world.read
+- NativeEvents.Subscribe · forma.events.map.changed · maps.read
+- NativeEvents.Subscribe · forma.events.player.joined · player.read
+- NativeEvents.Subscribe · forma.events.player.left · player.read
+- NativeEvents.Subscribe · forma.events.character.selected · character.read
+- NativeEvents.Subscribe · forma.events.character.spawned · character.read
+- NativeEvents.Subscribe · forma.events.movement.changed · movement.read
+- NativeEvents.Subscribe · forma.events.animation.notify · animation.play
+- NativeEvents.Subscribe · forma.events.clothing.changed · appearance.read
+- NativeEvents.Subscribe · forma.events.health.changed · health.read
+- NativeEvents.Subscribe · forma.events.damage.applied · damage.read
+- NativeEvents.Subscribe · forma.events.health.died · health.read
+- NativeEvents.Subscribe · forma.events.entity.created · entities.read
+- NativeEvents.Subscribe · forma.events.entity.destroyed · entities.read
+- NativeEvents.Subscribe · forma.events.streaming.changed · world.read
+- NativeEvents.Subscribe · forma.events.physics.contact · physics.read
+- NativeEvents.Subscribe · forma.events.interaction.changed · interactions.read
+- NativeEvents.Subscribe · forma.events.zone.entered · zones.register
+- NativeEvents.Subscribe · forma.events.zone.exited · zones.register
+- NativeEvents.Subscribe · forma.events.vehicle.seat · vehicles.read
+- NativeEvents.Subscribe · forma.events.weapon.fired · weapons.read
+- NativeEvents.Subscribe · forma.events.input.action · input.bind
+- NativeEvents.Subscribe · forma.events.camera.changed · camera.control
+- NativeEvents.Subscribe · forma.events.ui.focus · ui.focus
+- NativeEvents.Subscribe · forma.events.session.changed · session.read
+- NativeEvents.Subscribe · forma.events.connection.changed · connections.admit
+- NativeEvents.Subscribe · forma.events.storage.committed · storage.read
+- NativeEvents.Subscribe · forma.events.travel.completed · travel.transfer
+- NativeEvents.Subscribe · forma.events.ai.finished · ai.control
+- NativeEvents.Subscribe · forma.events.experience.stopping · experience.read
+- NativeEvents.Subscribe · forma.events.resource.failed · resources
+- NativeEvents.Subscribe · forma.events.character.removed · character.read
+- NativeEvents.Subscribe · forma.events.animation.ended · animation.play
+- NativeEvents.Subscribe · forma.events.vehicle.damaged · vehicles.read
+- NativeEvents.Subscribe · forma.events.weapon.reloaded · weapons.read
+- NativeEvents.Subscribe · forma.events.interaction.progress · prompts.show
+- NativeEvents.Subscribe · forma.events.ui.ready · webui.message
+- NativeEvents.Subscribe · forma.events.travel.failed · travel.transfer
+- Hooks.Before · forma.hooks.character.spawn · character.control
+- Hooks.After · forma.hooks.character.spawn · character.control
+- Hooks.Replace · forma.hooks.character.spawn · character.control
+- Hooks.Before · forma.hooks.character.respawn · character.control
+- Hooks.After · forma.hooks.character.respawn · character.control
+- Hooks.Replace · forma.hooks.character.respawn · character.control
+- Hooks.Before · forma.hooks.damage.apply · damage.apply
+- Hooks.After · forma.hooks.damage.apply · damage.apply
+- Hooks.Replace · forma.hooks.damage.apply · damage.apply
+- Hooks.Before · forma.hooks.health.change · health.control
+- Hooks.After · forma.hooks.health.change · health.control
+- Hooks.Replace · forma.hooks.health.change · health.control
+- Hooks.Before · forma.hooks.vehicle.enter · vehicles.control
+- Hooks.After · forma.hooks.vehicle.enter · vehicles.control
+- Hooks.Replace · forma.hooks.vehicle.enter · vehicles.control
+- Hooks.Before · forma.hooks.vehicle.exit · vehicles.control
+- Hooks.After · forma.hooks.vehicle.exit · vehicles.control
+- Hooks.Before · forma.hooks.interaction.begin · interactions.register
+- Hooks.After · forma.hooks.interaction.begin · interactions.register
+- Hooks.Before · forma.hooks.interaction.complete · interactions.register
+- Hooks.After · forma.hooks.interaction.complete · interactions.register
+- Hooks.Before · forma.hooks.entity.create · entities.create
+- Hooks.After · forma.hooks.entity.create · entities.create
+- Hooks.Replace · forma.hooks.entity.create · entities.create
+- Hooks.Before · forma.hooks.entity.destroy · entities.destroy
+- Hooks.After · forma.hooks.entity.destroy · entities.destroy
+- Hooks.Before · forma.hooks.weapon.equip · weapons.control
+- Hooks.After · forma.hooks.weapon.equip · weapons.control
+- Hooks.Replace · forma.hooks.weapon.equip · weapons.control
+- Hooks.Before · forma.hooks.movement.change · movement.control
+- Hooks.After · forma.hooks.movement.change · movement.control
+- Hooks.Replace · forma.hooks.movement.change · movement.control
+- Hooks.Before · forma.hooks.camera.change · camera.control
+- Hooks.After · forma.hooks.camera.change · camera.control
+- Hooks.Replace · forma.hooks.camera.change · camera.control
+- Components.Add · forma.components.staticMesh · entities.edit
+- Components.Add · forma.components.skeletalMesh · animation.play
+- Components.Add · forma.components.light · environment.control
+- Components.Add · forma.components.audioSource · audio.play
+- Components.Add · forma.components.camera · camera.control
+- Components.Add · forma.components.collision · physics.control
+- Components.Add · forma.components.trigger · zones.register
+- Components.Add · forma.components.interaction · interactions.register
+- Components.Add · forma.components.particle · effects.play
+- Components.Add · forma.components.physics · physics.control
+- Components.Add · forma.components.movement · movement.control
+- Components.Add · forma.components.attributes · attributes.edit
+- Components.Add · forma.components.health · health.control
+- Components.Add · forma.components.navigationObstacle · navigation.read
+- Features.Register · forma.slots.hud · hud.control
+- Features.Register · forma.slots.interaction · prompts.show
+- Features.Register · forma.slots.respawn · character.control
+- Features.Register · forma.slots.camera · camera.control
+- Features.Register · forma.slots.selection · character.control
+- Features.Register · forma.slots.movement · movement.control
+- Features.Register · forma.slots.map · world.transition
+- Features.Register · forma.slots.input · input.bind
+- Features.Register · forma.slots.controller · player.possess

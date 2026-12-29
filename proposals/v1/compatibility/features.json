@@ -13,5 +13,9 @@
   "webui": "1.0.0",
   "composition": "1.0.0",
   "database": "1.0.0",
-  "network": "1.0.0"
+  "network": "1.0.0",
+  "media": "1.0.0",
+  "cinematics": "1.0.0",
+  "ragdoll": "1.0.0",
+  "streaming": "1.0.0"
 }

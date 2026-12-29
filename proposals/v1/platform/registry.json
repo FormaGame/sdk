@@ -1,0 +1,753 @@
+{
+  "events": {
+    "application.suspending": {
+      "authority": "local",
+      "source": "Application",
+      "gate": "Runtime.GetInfo",
+      "filter": null,
+      "fields": {
+        "state": "string"
+      },
+      "frequency": "edge"
+    },
+    "experience.loaded": {
+      "authority": "local",
+      "source": "Experience",
+      "gate": "Experience.GetInfo",
+      "filter": null,
+      "fields": {
+        "experience": "string",
+        "epoch": "integer"
+      },
+      "frequency": "edge"
+    },
+    "resource.changed": {
+      "authority": "local",
+      "source": "Resources",
+      "gate": "Resources.GetState",
+      "filter": "resource",
+      "fields": {
+        "resource": "FormaResourceId",
+        "state": "FormaResourceState"
+      },
+      "frequency": "edge"
+    },
+    "dependency.changed": {
+      "authority": "local",
+      "source": "Dependencies",
+      "gate": "Resources.GetDependencies",
+      "filter": "resource",
+      "fields": {
+        "resource": "FormaResourceId",
+        "state": "FormaResourceState"
+      },
+      "frequency": "edge"
+    },
+    "world.ready": {
+      "authority": "local",
+      "source": "World",
+      "gate": "World.GetInfo",
+      "filter": null,
+      "fields": {
+        "map": "FormaMapId",
+        "epoch": "integer"
+      },
+      "frequency": "edge"
+    },
+    "map.changed": {
+      "authority": "local",
+      "source": "World",
+      "gate": "Maps.GetInfo",
+      "filter": null,
+      "fields": {
+        "map": "FormaMapId",
+        "epoch": "integer"
+      },
+      "frequency": "edge"
+    },
+    "player.joined": {
+      "authority": "authority",
+      "source": "Session",
+      "gate": "Players.List",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId"
+      },
+      "frequency": "edge"
+    },
+    "player.left": {
+      "authority": "authority",
+      "source": "Session",
+      "gate": "Players.List",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "reason": "string"
+      },
+      "frequency": "edge"
+    },
+    "character.selected": {
+      "authority": "authority",
+      "source": "Character",
+      "gate": "Character.Get",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "character": "FormaCharacterId"
+      },
+      "frequency": "edge"
+    },
+    "character.spawned": {
+      "authority": "authority",
+      "source": "Character",
+      "gate": "Character.Get",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "entity": "FormaEntityId"
+      },
+      "frequency": "edge"
+    },
+    "movement.changed": {
+      "authority": "local",
+      "source": "Movement",
+      "gate": "Movement.GetProfile",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "mode": "FormaMovementMode"
+      },
+      "frequency": "edge"
+    },
+    "animation.notify": {
+      "authority": "presentation",
+      "source": "Animation",
+      "gate": "Animation.Play",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "clip": "FormaAssetId",
+        "cue": "string"
+      },
+      "frequency": "edge"
+    },
+    "clothing.changed": {
+      "authority": "local",
+      "source": "Appearance",
+      "gate": "Appearance.GetProfile",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "slot": "string",
+        "revision": "integer"
+      },
+      "frequency": "edge"
+    },
+    "health.changed": {
+      "authority": "local",
+      "source": "Health",
+      "gate": "Health.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "current": "number",
+        "maximum": "number"
+      },
+      "frequency": "edge"
+    },
+    "damage.applied": {
+      "authority": "authority",
+      "source": "Damage",
+      "gate": "Damage.OnHit",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "hit": "FormaDamageInfo"
+      },
+      "frequency": "edge"
+    },
+    "health.died": {
+      "authority": "authority",
+      "source": "Health",
+      "gate": "Health.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "source?": "FormaEntityId"
+      },
+      "frequency": "edge"
+    },
+    "entity.created": {
+      "authority": "local",
+      "source": "Entities",
+      "gate": "Entities.GetInfo",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "asset": "FormaAssetId"
+      },
+      "frequency": "edge"
+    },
+    "entity.destroyed": {
+      "authority": "local",
+      "source": "Entities",
+      "gate": "Entities.GetInfo",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId"
+      },
+      "frequency": "edge"
+    },
+    "streaming.changed": {
+      "authority": "local",
+      "source": "Streaming",
+      "gate": "Streaming.GetRegion",
+      "filter": null,
+      "fields": {
+        "region": "string",
+        "available": "boolean"
+      },
+      "frequency": "edge"
+    },
+    "physics.contact": {
+      "authority": "authority",
+      "source": "Physics",
+      "gate": "Physics.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "other?": "FormaEntityId",
+        "point": "FormaVector3"
+      },
+      "frequency": "sample"
+    },
+    "interaction.changed": {
+      "authority": "authority",
+      "source": "Interactions",
+      "gate": "Interactions.GetSlots",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "player": "FormaPlayerId",
+        "phase": "FormaPhase",
+        "slot": "integer"
+      },
+      "frequency": "edge"
+    },
+    "zone.entered": {
+      "authority": "authority",
+      "source": "Zones",
+      "gate": "Zones.Register",
+      "filter": "zone",
+      "fields": {
+        "zone": "string",
+        "player": "FormaPlayerId"
+      },
+      "frequency": "edge"
+    },
+    "zone.exited": {
+      "authority": "authority",
+      "source": "Zones",
+      "gate": "Zones.Register",
+      "filter": "zone",
+      "fields": {
+        "zone": "string",
+        "player": "FormaPlayerId"
+      },
+      "frequency": "edge"
+    },
+    "vehicle.seat": {
+      "authority": "local",
+      "source": "Vehicles",
+      "gate": "Vehicles.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "seat": "integer",
+        "state": "FormaSeatState"
+      },
+      "frequency": "edge"
+    },
+    "weapon.fired": {
+      "authority": "authority",
+      "source": "Weapons",
+      "gate": "Weapons.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "asset": "FormaAssetId"
+      },
+      "frequency": "edge"
+    },
+    "input.action": {
+      "authority": "presentation",
+      "source": "Input",
+      "gate": "Input.Register",
+      "filter": "action",
+      "fields": {
+        "action": "string",
+        "phase": "FormaInputPhase",
+        "value": "number"
+      },
+      "frequency": "sample"
+    },
+    "camera.changed": {
+      "authority": "presentation",
+      "source": "Camera",
+      "gate": "Camera.Create",
+      "filter": null,
+      "fields": {
+        "active": "boolean"
+      },
+      "frequency": "edge"
+    },
+    "ui.focus": {
+      "authority": "presentation",
+      "source": "UI",
+      "gate": "UI.Focus",
+      "filter": null,
+      "fields": {
+        "focused": "boolean",
+        "view": "string"
+      },
+      "frequency": "edge"
+    },
+    "session.changed": {
+      "authority": "local",
+      "source": "Session",
+      "gate": "Session.Get",
+      "filter": null,
+      "fields": {
+        "active": "boolean",
+        "mode": "FormaMode"
+      },
+      "frequency": "edge"
+    },
+    "connection.changed": {
+      "authority": "server",
+      "source": "Admission",
+      "gate": "Connections.Decide",
+      "filter": null,
+      "fields": {
+        "status": "FormaAdmission"
+      },
+      "frequency": "edge"
+    },
+    "storage.committed": {
+      "authority": "authority",
+      "source": "Storage",
+      "gate": "Storage.Read",
+      "filter": null,
+      "fields": {
+        "key": "FormaKey",
+        "revision": "integer"
+      },
+      "frequency": "edge"
+    },
+    "travel.completed": {
+      "authority": "server",
+      "source": "Travel",
+      "gate": "Travel.Transfer",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "destination": "FormaDestination"
+      },
+      "frequency": "edge"
+    },
+    "ai.finished": {
+      "authority": "authority",
+      "source": "AI",
+      "gate": "AI.Order",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "order": "FormaOrderKind",
+        "reached": "boolean"
+      },
+      "frequency": "edge"
+    },
+    "experience.stopping": {
+      "authority": "local",
+      "source": "Experience",
+      "gate": "Experience.GetInfo",
+      "filter": null,
+      "fields": {
+        "experience": "string",
+        "epoch": "integer"
+      },
+      "frequency": "edge"
+    },
+    "resource.failed": {
+      "authority": "local",
+      "source": "Resources",
+      "gate": "Resources.GetState",
+      "filter": "resource",
+      "fields": {
+        "resource": "FormaResourceId",
+        "code": "string"
+      },
+      "frequency": "edge"
+    },
+    "character.removed": {
+      "authority": "authority",
+      "source": "Character",
+      "gate": "Character.Get",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "character": "FormaCharacterId"
+      },
+      "frequency": "edge"
+    },
+    "animation.ended": {
+      "authority": "presentation",
+      "source": "Animation",
+      "gate": "Animation.Play",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "clip": "FormaAssetId",
+        "cancelled": "boolean"
+      },
+      "frequency": "edge"
+    },
+    "vehicle.damaged": {
+      "authority": "authority",
+      "source": "Vehicles",
+      "gate": "Vehicles.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "integrity": "number"
+      },
+      "frequency": "edge"
+    },
+    "weapon.reloaded": {
+      "authority": "authority",
+      "source": "Weapons",
+      "gate": "Weapons.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "magazine": "integer"
+      },
+      "frequency": "edge"
+    },
+    "interaction.progress": {
+      "authority": "presentation",
+      "source": "Interactions",
+      "gate": "Prompts.Show",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "progress": "number"
+      },
+      "frequency": "sample"
+    },
+    "ui.ready": {
+      "authority": "presentation",
+      "source": "WebUI",
+      "gate": "WebUI.OnReady",
+      "filter": null,
+      "fields": {
+        "view": "string"
+      },
+      "frequency": "edge"
+    },
+    "travel.failed": {
+      "authority": "server",
+      "source": "Travel",
+      "gate": "Travel.Transfer",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "code": "string"
+      },
+      "frequency": "edge"
+    }
+  },
+  "hooks": {
+    "character.spawn": {
+      "gate": "Character.Select",
+      "fields": {
+        "player": "FormaPlayerId",
+        "character": "FormaCharacterId",
+        "profile": "FormaAssetId"
+      },
+      "mutable": [
+        "profile"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "character.respawn": {
+      "gate": "Character.Respawn",
+      "fields": {
+        "player": "FormaPlayerId",
+        "spawn": "string"
+      },
+      "mutable": [
+        "spawn"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "damage.apply": {
+      "gate": "Damage.Apply",
+      "fields": {
+        "entity": "FormaEntityId",
+        "source?": "FormaEntityId",
+        "amount": "number",
+        "kind": "string"
+      },
+      "mutable": [
+        "amount"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "health.change": {
+      "gate": "Health.Set",
+      "fields": {
+        "player": "FormaPlayerId",
+        "value": "number"
+      },
+      "mutable": [
+        "value"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "vehicle.enter": {
+      "gate": "Vehicles.Enter",
+      "fields": {
+        "player": "FormaPlayerId",
+        "entity": "FormaEntityId",
+        "seat": "integer"
+      },
+      "mutable": [
+        "seat"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "vehicle.exit": {
+      "gate": "Vehicles.Exit",
+      "fields": {
+        "player": "FormaPlayerId",
+        "entity": "FormaEntityId"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false
+    },
+    "interaction.begin": {
+      "gate": "Interactions.Register",
+      "fields": {
+        "entity": "FormaEntityId",
+        "player": "FormaPlayerId",
+        "action": "string"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false
+    },
+    "interaction.complete": {
+      "gate": "Interactions.Complete",
+      "fields": {
+        "entity": "FormaEntityId",
+        "player": "FormaPlayerId",
+        "action": "string"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false
+    },
+    "entity.create": {
+      "gate": "Entities.Create",
+      "fields": {
+        "asset": "FormaAssetId",
+        "transform": "FormaTransform"
+      },
+      "mutable": [
+        "transform"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "entity.destroy": {
+      "gate": "Entities.Destroy",
+      "fields": {
+        "entity": "FormaEntityId"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false
+    },
+    "weapon.equip": {
+      "gate": "Weapons.Equip",
+      "fields": {
+        "player": "FormaPlayerId",
+        "asset": "FormaAssetId"
+      },
+      "mutable": [
+        "asset"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "movement.change": {
+      "gate": "Movement.SetMode",
+      "fields": {
+        "player": "FormaPlayerId",
+        "mode": "FormaMovementMode"
+      },
+      "mutable": [
+        "mode"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "camera.change": {
+      "gate": "Camera.Blend",
+      "fields": {
+        "durationMs": "integer",
+        "camera": "FormaCameraHandle"
+      },
+      "mutable": [
+        "durationMs"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    }
+  },
+  "components": {
+    "staticMesh": {
+      "config": "FormaMeshComponent",
+      "gate": "Entities.Configure",
+      "parent": "prop"
+    },
+    "skeletalMesh": {
+      "config": "FormaRigComponent",
+      "gate": "Animation.Play",
+      "parent": "rig"
+    },
+    "light": {
+      "config": "FormaLightComponent",
+      "gate": "Lighting.Apply",
+      "parent": "scene"
+    },
+    "audioSource": {
+      "config": "FormaSourceComponent",
+      "gate": "Audio.Play",
+      "parent": "scene"
+    },
+    "camera": {
+      "config": "FormaLensComponent",
+      "gate": "Camera.Create",
+      "parent": "socket"
+    },
+    "collision": {
+      "config": "FormaVolumeComponent",
+      "gate": "Physics.Configure",
+      "parent": "body"
+    },
+    "trigger": {
+      "config": "FormaTriggerComponent",
+      "gate": "Zones.Register",
+      "parent": "scene"
+    },
+    "interaction": {
+      "config": "FormaInteractionComponent",
+      "gate": "Interactions.Register",
+      "parent": "scene"
+    },
+    "particle": {
+      "config": "FormaParticleComponent",
+      "gate": "Effects.Play",
+      "parent": "scene"
+    },
+    "physics": {
+      "config": "FormaBodyOptions",
+      "gate": "Physics.Configure",
+      "parent": "body"
+    },
+    "movement": {
+      "config": "FormaMotionComponent",
+      "gate": "Movement.ApplyProfile",
+      "parent": "pawn"
+    },
+    "attributes": {
+      "config": "FormaStatsComponent",
+      "gate": "Attributes.Set",
+      "parent": "agent"
+    },
+    "health": {
+      "config": "FormaVitalComponent",
+      "gate": "Health.Recover",
+      "parent": "agent"
+    },
+    "navigationObstacle": {
+      "config": "FormaObstacleComponent",
+      "gate": "Navigation.Project",
+      "parent": "scene"
+    }
+  },
+  "slots": {
+    "hud": {
+      "gate": "HUD.SetVisible",
+      "default": "overlay",
+      "version": "1.0.0",
+      "profileRequired": false
+    },
+    "interaction": {
+      "gate": "Prompts.Show",
+      "default": "prompts",
+      "version": "1.0.0",
+      "profileRequired": false
+    },
+    "respawn": {
+      "gate": "Character.Respawn",
+      "default": "respawn",
+      "version": "1.0.0",
+      "profileRequired": false
+    },
+    "camera": {
+      "gate": "Camera.Create",
+      "default": "follow",
+      "version": "1.0.0",
+      "profileRequired": false
+    },
+    "selection": {
+      "gate": "Character.Select",
+      "default": "chooser",
+      "version": "1.0.0",
+      "profileRequired": false
+    },
+    "movement": {
+      "gate": "Movement.ApplyProfile",
+      "default": "walking",
+      "version": "1.0.0",
+      "profileRequired": true
+    },
+    "map": {
+      "gate": "World.Transition",
+      "default": "launchMap",
+      "version": "1.0.0",
+      "profileRequired": true
+    },
+    "input": {
+      "gate": "Input.PushContext",
+      "default": "gameplay",
+      "version": "1.0.0",
+      "profileRequired": false
+    },
+    "controller": {
+      "gate": "Player.Possess",
+      "default": "humanoid",
+      "version": "1.0.0",
+      "profileRequired": true
+    }
+  }
+}
