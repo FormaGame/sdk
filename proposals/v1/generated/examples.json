@@ -523,6 +523,53 @@
       "core"
     ]
   },
+  "29-providers.lua": {
+    "role": "standalone",
+    "calls": [
+      "Camera.Blend",
+      "Camera.Create",
+      "Camera.Destroy",
+      "Camera.Follow",
+      "Character.List",
+      "Character.Respawn",
+      "Character.Select",
+      "Features.Register",
+      "Input.Register",
+      "Interactions.GetFocus",
+      "Log.Warn",
+      "NativeEvents.Subscribe",
+      "Notifications.Show",
+      "Player.GetId",
+      "Player.GetInfo",
+      "Player.GetLocal",
+      "Runtime.OnReadiness",
+      "Subscriptions.Unsubscribe",
+      "Tasks.Cancel"
+    ],
+    "capabilities": [
+      "camera.control",
+      "character.control",
+      "character.read",
+      "features.provide",
+      "health.read",
+      "input.bind",
+      "interactions.focus",
+      "log",
+      "movement.control",
+      "native.observe",
+      "notifications.show",
+      "player.possess",
+      "player.read",
+      "runtime.read",
+      "subscriptions.remove",
+      "tasks",
+      "world.transition"
+    ],
+    "minimumRuntime": "0.9.0",
+    "features": [
+      "core"
+    ]
+  },
   "airport/client/main.lua": {
     "role": "client",
     "calls": [
@@ -587,6 +634,286 @@
     "packageRuntime": "^0.11.0",
     "excludedUpperBound": "0.12.0"
   },
+  "arena/client/main.lua": {
+    "role": "client",
+    "calls": [
+      "State.Subscribe",
+      "UI.Create",
+      "UI.Patch"
+    ],
+    "capabilities": [
+      "state.read",
+      "ui.create"
+    ],
+    "minimumRuntime": "0.7.0",
+    "features": [
+      "core",
+      "network"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "arena/server/main.lua": {
+    "role": "server",
+    "calls": [
+      "Damage.OnHit",
+      "Entities.Find",
+      "Health.Change",
+      "Hooks.Before",
+      "Log.Warn",
+      "NativeEvents.Subscribe",
+      "State.Set"
+    ],
+    "capabilities": [
+      "damage.apply",
+      "damage.read",
+      "entities.read",
+      "health.control",
+      "health.read",
+      "hooks.before",
+      "log",
+      "native.observe",
+      "state.write"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "core",
+      "network"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "builder/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Components.Add",
+      "Components.Get",
+      "Components.Update",
+      "Entities.Create",
+      "Entities.Destroy",
+      "Input.Register",
+      "Log.Warn",
+      "Spawns.Find"
+    ],
+    "capabilities": [
+      "components.add",
+      "components.read",
+      "entities.create",
+      "entities.destroy",
+      "environment.control",
+      "input.bind",
+      "log",
+      "spawns.read"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "core"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "circuit/client/main.lua": {
+    "role": "client",
+    "calls": [
+      "Network.On",
+      "Notifications.Show"
+    ],
+    "capabilities": [
+      "network.receive",
+      "notifications.show"
+    ],
+    "minimumRuntime": "0.7.0",
+    "features": [
+      "core",
+      "network"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "circuit/server/main.lua": {
+    "role": "server",
+    "calls": [
+      "Maps.Find",
+      "Network.SendTo",
+      "Player.GetPawn",
+      "Players.Find",
+      "Server.OnConnection",
+      "Time.Get",
+      "Vehicles.GetState",
+      "Zones.Register"
+    ],
+    "capabilities": [
+      "maps.read",
+      "network.server",
+      "player.read",
+      "server.read",
+      "time.read",
+      "vehicles.read",
+      "zones.register"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "core",
+      "network",
+      "vehicles"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "civic/client/main.lua": {
+    "role": "client",
+    "calls": [
+      "Features.Register",
+      "Interactions.OnFocus",
+      "Prompts.Show",
+      "Subscriptions.Unsubscribe"
+    ],
+    "capabilities": [
+      "features.provide",
+      "interactions.focus",
+      "prompts.show",
+      "subscriptions.remove"
+    ],
+    "minimumRuntime": "0.5.0",
+    "features": [
+      "core"
+    ],
+    "packageRuntime": "^0.7.0",
+    "excludedUpperBound": "0.8.0"
+  },
+  "civic/server/main.lua": {
+    "role": "server",
+    "calls": [
+      "Interactions.Complete",
+      "Interactions.RegisterProfile",
+      "Log.Info",
+      "Maps.Find",
+      "Permissions.Has",
+      "Server.OnConnection"
+    ],
+    "capabilities": [
+      "interactions.register",
+      "log",
+      "maps.read",
+      "permissions.check",
+      "server.read"
+    ],
+    "minimumRuntime": "0.7.0",
+    "features": [
+      "core",
+      "network"
+    ],
+    "packageRuntime": "^0.7.0",
+    "excludedUpperBound": "0.8.0"
+  },
+  "flight/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Camera.Attach",
+      "Camera.Blend",
+      "Camera.Create",
+      "Camera.Destroy",
+      "Controls.Get",
+      "Entities.Create",
+      "Entities.Destroy",
+      "Entities.GetInfo",
+      "Movement.SetMode",
+      "Player.GetInfo",
+      "Player.GetLocal",
+      "Player.Possess",
+      "Player.Unpossess",
+      "Spawns.Find"
+    ],
+    "capabilities": [
+      "camera.control",
+      "entities.create",
+      "entities.destroy",
+      "entities.read",
+      "movement.control",
+      "player.possess",
+      "player.read",
+      "spawns.read"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "core"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "haunt/client/main.lua": {
+    "role": "client",
+    "calls": [
+      "Audio.PlayLocal",
+      "Audio.Stop",
+      "State.Subscribe"
+    ],
+    "capabilities": [
+      "audio.play",
+      "state.read"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "core",
+      "network"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "haunt/server/main.lua": {
+    "role": "server",
+    "calls": [
+      "AI.Order",
+      "AI.Perception",
+      "AI.Spawn",
+      "Spawns.Find",
+      "State.Set",
+      "Timers.SetInterval"
+    ],
+    "capabilities": [
+      "ai.control",
+      "ai.read",
+      "spawns.read",
+      "state.write",
+      "timers"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "ai",
+      "core",
+      "network"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "housing/server/main.lua": {
+    "role": "server",
+    "calls": [
+      "Instances.Create",
+      "Instances.Move",
+      "Interactions.Complete",
+      "Interactions.Register",
+      "Log.Warn",
+      "Maps.Find",
+      "Permissions.Has"
+    ],
+    "capabilities": [
+      "instances.control",
+      "instances.create",
+      "interactions.register",
+      "log",
+      "maps.read",
+      "permissions.check"
+    ],
+    "minimumRuntime": "0.7.0",
+    "features": [
+      "core",
+      "instances",
+      "network"
+    ],
+    "packageRuntime": "^0.7.0",
+    "excludedUpperBound": "0.8.0"
+  },
   "hunt/client/main.lua": {
     "role": "standalone",
     "calls": [
@@ -630,6 +957,29 @@
     ],
     "packageRuntime": "^0.6.0",
     "excludedUpperBound": "0.7.0"
+  },
+  "phone/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Input.Register",
+      "UI.Create",
+      "UI.Destroy",
+      "UI.Focus",
+      "UI.Patch",
+      "World.GetInfo"
+    ],
+    "capabilities": [
+      "input.bind",
+      "ui.create",
+      "ui.focus",
+      "world.read"
+    ],
+    "minimumRuntime": "0.5.0",
+    "features": [
+      "core"
+    ],
+    "packageRuntime": "^0.5.0",
+    "excludedUpperBound": "0.6.0"
   },
   "storage.lua": {
     "role": "standalone",
@@ -703,5 +1053,88 @@
     ],
     "packageRuntime": "^0.7.0",
     "excludedUpperBound": "0.8.0"
+  },
+  "tailor/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Character.Get",
+      "Clothing.GetTemplate",
+      "Clothing.ValidateDesign",
+      "Log.Warn",
+      "Notifications.Show",
+      "Player.GetLocal",
+      "Previews.Create",
+      "Previews.ShowDesign",
+      "Storage.Write",
+      "UI.Confirm",
+      "UI.Destroy"
+    ],
+    "capabilities": [
+      "character.read",
+      "clothing.read",
+      "log",
+      "notifications.show",
+      "player.read",
+      "previews.create",
+      "storage.write",
+      "ui.create"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "composition",
+      "core"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "wild/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Animation.GetClip",
+      "Animation.PlayOn",
+      "Entities.Create",
+      "Entities.Destroy",
+      "Input.Register",
+      "Player.GetInfo",
+      "Player.GetLocal",
+      "Player.Possess",
+      "Spawns.Find"
+    ],
+    "capabilities": [
+      "animation.play",
+      "entities.create",
+      "entities.destroy",
+      "input.bind",
+      "player.possess",
+      "player.read",
+      "spawns.read"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "core"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "workshop/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Input.Register",
+      "Notifications.Show",
+      "Storage.Read",
+      "Storage.Transaction"
+    ],
+    "capabilities": [
+      "input.bind",
+      "notifications.show",
+      "storage.read",
+      "storage.write"
+    ],
+    "minimumRuntime": "0.6.0",
+    "features": [
+      "core"
+    ],
+    "packageRuntime": "^0.6.0",
+    "excludedUpperBound": "0.7.0"
   }
 }

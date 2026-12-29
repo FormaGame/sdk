@@ -1,10 +1,46 @@
 {
   "slots": {
-    "hud": {"provider":"demo.instruments","version":"1.0.0"},
-    "selection":"off",
-    "camera":"native"
+    "hud": {
+      "provider": "demo.instruments",
+      "version": "1.0.0"
+    },
+    "selection": {
+      "provider": "demo.pilot",
+      "version": "1.0.0"
+    },
+    "camera": {
+      "provider": "demo.pilot",
+      "version": "1.0.0"
+    },
+    "interaction": {
+      "provider": "demo.civic",
+      "version": "1.0.0"
+    },
+    "map": {
+      "provider": "demo.pilot",
+      "version": "1.0.0"
+    },
+    "controller": {
+      "provider": "demo.pilot",
+      "version": "1.0.0"
+    },
+    "movement": {
+      "provider": "demo.pilot",
+      "version": "1.0.0"
+    },
+    "respawn": {
+      "provider": "demo.pilot",
+      "version": "1.0.0"
+    },
+    "input": {
+      "provider": "demo.pilot",
+      "version": "1.0.0"
+    }
   },
   "replacements": {
-    "character.respawn":{"provider":"demo.clinic","version":"1.0.0"}
+    "character.respawn": {
+      "provider": "demo.clinic",
+      "version": "1.0.0"
+    }
   }
 }

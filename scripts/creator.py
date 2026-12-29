@@ -26,7 +26,19 @@ HOOK_GATES = {
     'vehicle.exit':'Vehicles.Exit', 'interaction.begin':'Interactions.Register',
     'interaction.complete':'Interactions.Complete', 'entity.create':'Entities.Create',
     'entity.destroy':'Entities.Destroy', 'weapon.equip':'Weapons.Equip',
-    'movement.change':'Movement.SetMode', 'camera.change':'Camera.Blend'
+    'movement.change':'Movement.SetMode', 'camera.change':'Camera.Blend',
+    'player.possess':'Player.Possess',
+    'player.teleport':'Player.RequestTeleport',
+    'clothing.equip':'Clothing.Equip',
+    'appearance.apply':'Appearance.Apply',
+    'attribute.set':'Attributes.Set',
+    'vehicle.engine':'Vehicles.SetEngine',
+    'weapon.fire':'Weapons.Fire',
+    'weapon.reload':'Weapons.Reload',
+    'movement.traverse':'Movement.Traverse',
+    'entity.transform':'Entities.SetTransform',
+    'world.transition':'World.Transition',
+    'ai.order':'AI.Order',
 }
 
 
@@ -55,7 +67,7 @@ def compile_registry(base, api, catalog):
                 require(isinstance(e['fields'],dict) and e['fields'], name)
                 require(e['authority'] in ROLES and set(ROLES[e['authority']]) <= set(gate['environments']), name)
                 require(re.fullmatch('[A-Z][A-Za-z]+', e['source']) and e['frequency'] in ('edge','sample'), name)
-                require(e['filter'] in (None, 'entity','player','resource','zone','action') and
+                require(e['filter'] in (None, 'entity','player','resource','zone','action','key') and
                         (e['filter'] or e['frequency']=='edge'), name)
                 if e['filter']:
                     k = e['filter']
@@ -91,6 +103,9 @@ def compile_registry(base, api, catalog):
                 callbacks[e['observer']] = f'fun(ctx: {ctx})'
             elif group == 'components':
                 require(e['config'] in types and e['parent'] in ('prop','rig','scene','socket','body','pawn','agent'), name)
+                e['change'] = stem+'ComponentChange'
+                require(e['change'] not in types, name)
+                types[e['change']] = dict(types['FormaComponentChange'], **{'config?':e['config']})
             else:
                 require(e['version']=='1.0.0' and type(e['profileRequired']) is bool and
                         re.fullmatch('[a-z][A-Za-z]*', e['default']), name)
@@ -108,8 +123,9 @@ def compile_registry(base, api, catalog):
 
 def specialize(reg, catalog):
     from contract import version
+    from runtime_contract import EXTRA
     operations = dict(events=['NativeEvents.Subscribe'], hooks=['Hooks.Before','Hooks.After','Hooks.Replace'],
-                      components=['Components.Add'], slots=['Features.Get','Features.Register'])
+                      components=['Components.Add','Components.Update'], slots=['Features.Get','Features.Register'])
     for group, entries in reg.items():
         for name, e in entries.items():
             gate = catalog[e['gate']]
@@ -119,6 +135,7 @@ def specialize(reg, catalog):
                     continue
                 f = catalog[key]
                 grants = {f['capability']} if key=='Features.Get' else {f['capability'], e['capability']}
+                grants.update(EXTRA.get(key,[]))
                 e['operations'][key] = dict(grants=sorted(grants),
                     floors={role:max(f['minimumRuntime'][role],gate['milestone'],key=version)
                             for role in e['environments']},
@@ -128,6 +145,8 @@ def specialize(reg, catalog):
                     continue
                 arg = 'config' if group == 'components' else 'callback'
                 narrow = e['config'] if group == 'components' else e['observer' if key=='Hooks.After' else 'callback']
+                if key=='Components.Update':
+                    arg, narrow = 'change', e['change']
                 params = []
                 for p in f['parameters']:
                     t = p['type']
@@ -203,7 +222,7 @@ def outputs(api, catalog, cases, docs, inventory):
     for key,f in catalog.items():
         ns = f['namespace']
         mode = f['authority']
-        read_only = key in SNAPSHOTS or f['name'].startswith(('Get','Has','Is')) or ns=='Math'
+        read_only = key in SNAPSHOTS or f['name'].startswith(('Get','Has','Is','List','Exists','Identify')) or ns=='Math'
         replication = {'authority':'validated instance commit','server':'server private',
                        'presentation':'local presentation','client':'authenticated request','local':'state local'}[mode]
         if read_only:
@@ -226,7 +245,7 @@ def outputs(api, catalog, cases, docs, inventory):
         d.update(id='forma.lua.'+key, module=adapters[ns], thread='owner game thread', cost=cost,
                  execution='async' if task else 'sync', replication=replication,
                  security='private' if ns in ('Identity','Secrets','Voice','Storage','Database','Files','HTTP','Settings')
-                          else 'privileged' if mode in ('authority','server') else 'sandbox',
+                          else 'privileged' if mode in ('authority','server') or ns in ('Hooks','Features','NativeEvents') else 'sandbox',
                  callbacks={p['name']:api['callbacks'][p['type']] for p in f['parameters'] if p['type'] in api['callbacks']},
                  limits=dict(ownerInstructionsPerTick=500000, simultaneousTasks=32 if task else 0,
                              perSecond={'Log':20,'Network':20,'HTTP':4}.get(ns),
@@ -235,17 +254,22 @@ def outputs(api, catalog, cases, docs, inventory):
                      (['role'] if len(f['environments'])<3 else [])+(['completion','cancel'] if task else [])+
                      (['missingModule'] if f['feature']!='core' else []))
         bindings[key]=d
+    import runtime_contract
+    runtime = runtime_contract.bundle(api, catalog, cases, bindings)
     data = dict(schema=1,target=api['version'],status='proposal',types='api.json',registry='registry.json',
                 errors=api['errors'],features=api['features'],bindings=bindings)
-    return {'bindings.json':dump(data),'registry.json':dump(reg),'registries.md':'\n'.join(lines)+'\n'}
+    return {'runtime.json':dump(runtime),'bindings.json':dump(data),'registry.json':dump(reg),'registries.md':'\n'.join(lines)+'\n'}
 
 
 def check_examples(reg, inventory, files, directory):
     """Resolve extra target guards for literal registrations in the shipped fixtures."""
     from contract import version
+    from runtime_contract import EXTRA
     for path in files:
         entry = inventory[path.relative_to(directory).as_posix()]
         role = entry['role']
+        entry['capabilities'] = sorted(set(entry['capabilities']).union(
+            *(EXTRA.get(key,[]) for key in entry['calls'])))
         source = path.read_text(encoding='utf8')
         for group, entries in reg.items():
             operations = {op for e in entries.values() for op in e['operations']}

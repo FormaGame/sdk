@@ -25,7 +25,7 @@
         "errors": [
           "missing_key"
         ],
-        "description": "Read a committed record and revision asynchronously. Missing keys have implicit revision zero.",
+        "description": "Read a committed record. Never-created keys have revision zero. Deleted keys have an absent value and retain the tombstone revision.",
         "example": "Forma.Storage.Read(key,function(r) if r.success then Forma.Log.Info(tostring(r.data.revision)) end end)",
         "milestone": "0.6.0",
         "feature": "core",
@@ -133,6 +133,181 @@
         "status": "proposed",
         "nativeStatus": "pending",
         "completion": "nil"
+      },
+      {
+        "name": "List",
+        "parameters": [
+          {
+            "name": "query",
+            "optional": false,
+            "type": "FormaPageRequest"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Page live key names and revisions by exact scope, subject and prefix. Reject stale cursors without leaking private values.",
+        "errors": [
+          "conflict",
+          "invalid_payload"
+        ],
+        "capability": "storage.read",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.6.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaKeyPage",
+        "example": "local result = Forma.Storage.List({scope=\"resource\",prefix=\"plot.\",limit=16}, function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "Delete",
+        "parameters": [
+          {
+            "name": "key",
+            "optional": false,
+            "type": "FormaKey"
+          },
+          {
+            "name": "revision",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Atomically tombstone a live key at its expected revision and return the new revision. Never reuse a deleted revision.",
+        "errors": [
+          "missing_key",
+          "conflict"
+        ],
+        "capability": "storage.write",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.6.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "integer",
+        "example": "local result = Forma.Storage.Delete(plotKey,4, function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "Checkpoint",
+        "parameters": [
+          {
+            "name": "scope",
+            "optional": false,
+            "type": "FormaScope"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Snapshot one authorized package partition at a consistent revision under an operator backup grant. No raw bytes or host paths leave the service.",
+        "errors": [
+          "blocked",
+          "conflict"
+        ],
+        "capability": "storage.backup",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.6.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaCheckpoint",
+        "example": "local result = Forma.Storage.Checkpoint(\"resource\", function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "Restore",
+        "parameters": [
+          {
+            "name": "checkpoint",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "revision",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Restore a same-schema checkpoint under exclusive maintenance and host confirmation. Compare partition revision, advance every affected key and return the new partition revision.",
+        "errors": [
+          "conflict",
+          "blocked",
+          "not_found"
+        ],
+        "capability": "storage.restore",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.6.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "integer",
+        "example": "local result = Forma.Storage.Restore(backup.id,currentRevision, function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "GetRevision",
+        "parameters": [
+          {
+            "name": "scope",
+            "optional": false,
+            "type": "FormaScope"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Read the monotonic package partition commit revision for coordinated maintenance without listing subjects.",
+        "errors": [
+          "blocked"
+        ],
+        "capability": "storage.read",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.6.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "integer",
+        "example": "local result = Forma.Storage.GetRevision(\"resource\", function(result) if result.success then accept(result.data) end end)"
       }
     ],
     "Database": [
@@ -244,6 +419,72 @@
         "status": "proposed",
         "nativeStatus": "pending",
         "completion": "nil"
+      },
+      {
+        "name": "List",
+        "parameters": [
+          {
+            "name": "prefix",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Return at most 256 visible private file names matching a relative prefix in byte order. Fail on overflow or unsafe entries.",
+        "errors": [
+          "quota_exceeded"
+        ],
+        "capability": "files.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.6.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "string[]",
+        "example": "local result = Forma.Files.List(\"cache/\", function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "Delete",
+        "parameters": [
+          {
+            "name": "path",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Remove one owned private data file under the same no-follow rules as Write. Never remove directories or loaded scripts.",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "files.write",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.6.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "nil",
+        "example": "local result = Forma.Files.Delete(\"cache/old.json\", function(result) if result.success then accept(result.data) end end)"
       }
     ],
     "Secrets": [

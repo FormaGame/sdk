@@ -44,7 +44,9 @@
         "returns": "FormaTaskHandle",
         "errors": [
           "blocked",
-          "incompatible"
+          "callback_error",
+          "incompatible",
+          "recursion_limit"
         ],
         "capability": "world.transition",
         "authority": "authority",
@@ -113,6 +115,25 @@
         "description": "Set the starting hour in [0,24) and simulated seconds per day. Zero freezes daylight only.",
         "example": "local result = Forma.World.SetClock({hour=18,daySeconds=1200})",
         "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
+      },
+      {
+        "name": "GetClimate",
+        "parameters": [],
+        "returns": "FormaClimate",
+        "description": "Return the interpolated clock, weather, lighting and gravity with a revision for the current world.",
+        "errors": [],
+        "capability": "world.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.World.GetClimate()"
       }
     ],
     "Maps": [
@@ -160,7 +181,9 @@
           }
         ],
         "returns": "FormaLocation[]",
-        "errors": [],
+        "errors": [
+          "quota_exceeded"
+        ],
         "description": "Return all matching loaded anchors ordered by stable anchor ID. No matches yields an empty array.",
         "example": "local gates = Forma.Maps.Find(\"airport.arrival\")",
         "milestone": "0.4.0",
@@ -199,6 +222,38 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "List",
+        "parameters": [
+          {
+            "name": "limit",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "cursor",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "returns": "FormaMapPage",
+        "description": "List compatible installed maps visible to the experience by ID without activating them.",
+        "errors": [
+          "conflict"
+        ],
+        "capability": "maps.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.9.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Maps.List(12)"
       }
     ],
     "Entities": [
@@ -319,7 +374,9 @@
         "returns": "-",
         "errors": [
           "blocked",
-          "not_owned"
+          "callback_error",
+          "not_owned",
+          "recursion_limit"
         ],
         "description": "Move an owned root with collision sweep. Keep the original pose if blocked.",
         "example": "Forma.Entities.SetTransform(box.data,pose)",
@@ -563,8 +620,11 @@
         ],
         "returns": "FormaEntityHandle",
         "errors": [
+          "blocked",
+          "callback_error",
           "conflict",
-          "incompatible"
+          "incompatible",
+          "recursion_limit"
         ],
         "capability": "entities.create",
         "authority": "authority",
@@ -578,6 +638,126 @@
         "nativeStatus": "pending",
         "description": "Bind one spawn to a unique owner and save scoped key. Return persistentId through GetInfo. Reload requires explicit rehydration by the owner.",
         "example": "local result = Forma.Entities.CreatePersistent(\"demo.fence\",pose,\"plot.east\")"
+      },
+      {
+        "name": "Exists",
+        "parameters": [
+          {
+            "name": "id",
+            "optional": false,
+            "type": "FormaEntityId"
+          }
+        ],
+        "returns": "boolean",
+        "description": "Return false for hidden, removed or nonresident IDs using the same visibility rules as Find. Never load a cell.",
+        "errors": [],
+        "capability": "entities.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Entities.Exists(gateId)"
+      },
+      {
+        "name": "GetLocal",
+        "parameters": [
+          {
+            "name": "entity",
+            "optional": false,
+            "type": "FormaEntityHandle"
+          }
+        ],
+        "returns": "FormaLocalPose",
+        "description": "Copy the pose and visibility of an owned local visual without allocating a replicated ID.",
+        "errors": [
+          "not_owned"
+        ],
+        "capability": "entities.local",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Entities.GetLocal(ghost)"
+      },
+      {
+        "name": "SetLocal",
+        "parameters": [
+          {
+            "name": "entity",
+            "optional": false,
+            "type": "FormaEntityHandle"
+          },
+          {
+            "name": "value",
+            "optional": false,
+            "type": "FormaLocalPose"
+          }
+        ],
+        "returns": "-",
+        "description": "Move or hide an owned local visual within the loaded world. Preserve its nonblocking status.",
+        "errors": [
+          "not_owned"
+        ],
+        "capability": "entities.local",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Entities.SetLocal(ghost,{pose=previewPose,visible=true})"
+      },
+      {
+        "name": "SetMetadata",
+        "parameters": [
+          {
+            "name": "entity",
+            "optional": false,
+            "type": "FormaEntityHandle"
+          },
+          {
+            "name": "revision",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "value",
+            "optional": false,
+            "type": "FormaPayload"
+          }
+        ],
+        "returns": "-",
+        "description": "Replace only public portable metadata up to 4096 bytes under entity revision comparison. Advance revision once and publish to visible peers.",
+        "errors": [
+          "conflict",
+          "invalid_payload",
+          "not_owned"
+        ],
+        "capability": "entities.edit",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Entities.SetMetadata(gate,info.revision,{open=true})"
       }
     ],
     "Interactions": [
@@ -613,9 +793,12 @@
         ],
         "returns": "FormaInteractionHandle",
         "errors": [
-          "duplicate_registration",
+          "blocked",
+          "callback_error",
           "conflict",
-          "not_found"
+          "duplicate_registration",
+          "not_found",
+          "recursion_limit"
         ],
         "description": "Offer a named action within a positive radius in metres. Reserve compatible smart slots before begin.",
         "example": "local seat = Forma.Interactions.Register(id,\"interaction.seat\",2,function(ctx) return {success=true,code=\"ok\",message=\"\"} end)",
@@ -876,9 +1059,11 @@
         ],
         "returns": "FormaTaskHandle",
         "errors": [
-          "conflict",
           "blocked",
-          "incompatible"
+          "callback_error",
+          "conflict",
+          "incompatible",
+          "recursion_limit"
         ],
         "capability": "interactions.register",
         "authority": "authority",
@@ -920,6 +1105,95 @@
         "nativeStatus": "pending",
         "description": "Release an owned uncommitted slot immediately. An occupied slot requires normal interaction cancellation.",
         "example": "local result = Forma.Interactions.Release(ticket)"
+      },
+      {
+        "name": "GetFocus",
+        "parameters": [],
+        "returns": "FormaFocusTarget",
+        "description": "Snapshot the local targeting revision and sorted public actions. A cleared target has no entity and an empty action list.",
+        "errors": [],
+        "capability": "interactions.focus",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Interactions.GetFocus()"
+      },
+      {
+        "name": "OnFocus",
+        "parameters": [
+          {
+            "name": "callback",
+            "optional": false,
+            "type": "FormaFocusCallback"
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "description": "Deliver one initial snapshot next tick and subsequent target, eligibility, selection or hold changes. Deliver the cleared snapshot on loss.",
+        "errors": [],
+        "capability": "interactions.focus",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Interactions.OnFocus(function(f) showActions(f.actions) end)",
+        "cleanup": "Unsubscribe on release, scope loss, revocation or owner stop."
+      },
+      {
+        "name": "Use",
+        "parameters": [
+          {
+            "name": "revision",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "action",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "phase",
+            "optional": false,
+            "type": "FormaUsePhase"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Submit one press, release or cancellation through native input. Check the local targeting revision and revalidate on authority. Completion acknowledges the input edge only.",
+        "errors": [
+          "blocked",
+          "callback_error",
+          "conflict",
+          "disconnected",
+          "recursion_limit"
+        ],
+        "capability": "interactions.use",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "nil",
+        "example": "local result = Forma.Interactions.Use(focus.revision,\"demo.inspect\",\"press\", function(result) if result.success then accept(result.data) end end)"
       }
     ],
     "Zones": [
@@ -941,14 +1215,21 @@
             "name": "callback",
             "type": "FormaZoneCallback",
             "optional": false
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "optional": true,
+            "description": "Unique owner-local zone name. Omit for callback-only delivery."
           }
         ],
         "returns": "FormaSubscriptionHandle",
         "errors": [
-          "invalid_arguments"
+          "invalid_arguments",
+          "duplicate_registration"
         ],
-        "description": "Track pawn origins in the inclusive box. Emit true on first inclusion and false on departure.",
-        "example": "local area = Forma.Zones.Register(bounds,function(id,inside) Forma.Log.Info(id..tostring(inside)) end)",
+        "description": "Track pawn origins in the inclusive box. Emit true on first inclusion and false on departure. A named zone also emits the matching native enter and leave events.",
+        "example": "local area = Forma.Zones.Register(bounds,function(id,inside) Forma.Log.Info(id..tostring(inside)) end,\"demo.lobby\")",
         "milestone": "0.4.0",
         "feature": "core",
         "status": "proposed",
@@ -1006,7 +1287,9 @@
           }
         ],
         "returns": "FormaEntityId[]",
-        "errors": [],
+        "errors": [
+          "quota_exceeded"
+        ],
         "description": "Return unique loaded colliders intersecting the box in ID order.",
         "example": "local nearby = Forma.Physics.Overlap(bounds)",
         "milestone": "0.4.0",
@@ -1289,7 +1572,9 @@
           }
         ],
         "returns": "FormaLocation[]",
-        "errors": [],
+        "errors": [
+          "quota_exceeded"
+        ],
         "description": "Filter matching loaded spawn anchors to unoccupied pawn volumes in ID order. Recheck on placement.",
         "example": "local starts = Forma.Spawns.Find(\"spawn.default\")",
         "milestone": "0.4.0",
@@ -1373,6 +1658,51 @@
         "nativeStatus": "pending",
         "description": "Find the nearest traversable point in the radius on a loaded navigation layer for this agent shape.",
         "example": "local result = Forma.Navigation.Project(goal,2,\"demo.small\")"
+      },
+      {
+        "name": "FindPath",
+        "parameters": [
+          {
+            "name": "origin",
+            "optional": false,
+            "type": "FormaVector3"
+          },
+          {
+            "name": "goal",
+            "optional": false,
+            "type": "FormaVector3"
+          },
+          {
+            "name": "options",
+            "optional": false,
+            "type": "FormaPathOptions"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Find a path using a cooked agent profile and clearance radius excluding declared surface IDs. Reject partial or overlong paths.",
+        "errors": [
+          "blocked",
+          "incompatible",
+          "quota_exceeded"
+        ],
+        "capability": "navigation.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaVector3[]",
+        "example": "local result = Forma.Navigation.FindPath(start,finish,{profile=\"demo.wolf\",radius=0.4,avoid={}}, function(result) if result.success then accept(result.data) end end)"
       }
     ],
     "Markers": [

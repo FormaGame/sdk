@@ -2,6 +2,8 @@
 
 Design and test inputs only. The [current SDK](../../README.md) remains 0.1.0. No Unreal runtime, npm package, backend or asset cooker is included. Begin with the [examples](examples/README.md), [reference](generated/reference.md) and [coverage](generated/coverage.md). A target version tells you where to look for implementation work. Every native row still needs evidence.
 
+**Windows runtime implementers** start with the [Claude Code handoff](handoffs/claude-code.md), then use the [runtime decisions](specs/implementation.md) and [native results protocol](conformance/native.md). The [resource lab](examples/creator-lab.md) maps twelve creator scenarios to executable Lua fixtures.
+
 ## First workspace
 
 Install LuaLS in VS Code. In a **separate scratch folder** copy one numbered example, create .luarc.json with the following settings and adjust the relative path. Leave the linked project's .forma folder alone.
@@ -38,6 +40,9 @@ python3 scripts/generate.py --target proposal-v1
 python3 scripts/generate.py --target proposal-v1 --check --luac luac5.4
 python3 -m unittest discover -s tests -v
 lua5.4 tests/examples.lua
+lua5.4 tests/creator.lua
+lua5.4 tests/shop.lua
+python3 scripts/runtime_contract.py
 node --check proposals/v1/examples/store/ui/shop.js
 ```
 
@@ -65,4 +70,4 @@ For implemented and verified entries supply an evidence array with one record pe
 
 ## Implementation review
 
-Read the [source findings](compatibility/review.md), [standalone candidate](../../candidates/0.2.0/README.md), [communication and gameplay decisions](specs/expansion.md), [ten experience checks](specs/gaps.md) and [documentation index handoff](handoffs/docs.md). The original audit is historical. The native checkout is now reviewed at source level. Target verification remains pending.
+Read the [source findings](compatibility/review.md), [standalone candidate](../../candidates/0.2.0/README.md), [communication and gameplay decisions](specs/expansion.md), [historical experience checks](specs/gaps.md) and [documentation index handoff](handoffs/docs.md). The original audit is historical. The native checkout is now reviewed at source level. Target verification remains pending.

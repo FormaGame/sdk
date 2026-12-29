@@ -32,6 +32,8 @@ jobs:
       - run: npx --yes --package typescript@5.9.3 tsc --noEmit --strict --target es2020 --moduleResolution node --allowJs --checkJs tests/bridge.ts proposals/v1/generated/forma.d.ts proposals/v1/examples/store/ui/shop.js
       - run: lua5.4 tests/examples.lua
       - run: lua5.4 tests/shop.lua
+      - run: lua5.4 tests/creator.lua
+      - run: python3 scripts/runtime_contract.py
   portable:
     strategy:
       matrix:

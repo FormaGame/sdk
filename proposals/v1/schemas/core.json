@@ -757,7 +757,7 @@
         "milestone": "0.3.0",
         "status": "proposed",
         "nativeStatus": "pending",
-        "description": "Queue one non-yielding invocation on the next scheduler turn. Retire before calling and suppress on release.",
+        "description": "Post one non-yielding callback for next scheduler turn, then invalidate the subscription before invocation. Release suppresses pending work.",
         "example": "local result = Forma.Tasks.Defer(function() startRound() end)",
         "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
       }

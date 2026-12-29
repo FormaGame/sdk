@@ -12,7 +12,7 @@ Use the path relative to the workspace root or a local absolute path such as C:/
 
 ## Future contract
 
-[Creator architecture and gaps](proposals/v1/platform/README.md) · [Native binding handoff](proposals/v1/handoffs/unreal-creator.md) · [Development protocol](protocols/development/v1/README.md)
+[Creator architecture and gaps](proposals/v1/platform/README.md) · [Claude Code runtime handoff](proposals/v1/handoffs/claude-code.md) · [Native binding handoff](proposals/v1/handoffs/unreal-creator.md) · [Development protocol](protocols/development/v1/README.md)
 
 The [isolated v1 proposal](proposals/v1/README.md) contains unverified designs, examples and implementation handoffs. SDK installation and linking still select 0.1.0. Do not add the proposal library to an existing linked project.
 

@@ -22,3 +22,5 @@ Use [the registry guide](../generated/registries.md) for each example's role, mi
 
 - [Shield](26-shield.lua) expects a possessed local pawn. A frost hit of eight becomes four. Other kinds pass unchanged. The separate health observer logs only committed changes. Deny subscription and check that the planner is released.
 - Load [instruments](27-hud.lua) and [clinic](28-clinic.lua) as the selected packages in [this experience](../platform/selection.json). Deactivate the HUD and check the bar disappears. Supply a clear clinic.entry spawn and verify the selected semantic wins. Block the spawn and verify native validation still refuses it.
+
+Read [the creator lab](creator-lab.md) for package prerequisites, route declarations, expected outcomes and the [remaining seven provider activations](29-providers.lua).

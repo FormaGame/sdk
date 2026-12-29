@@ -1,0 +1,11 @@
+schema = 1
+[package]
+id = "demo.flight"
+name = "Flight"
+type = "resource"
+version = "1.0.0"
+runtime = "^0.8.0"
+capabilities = ["camera.control", "entities.create", "entities.destroy", "entities.read", "movement.control", "player.possess", "player.read", "spawns.read"]
+
+[scripts]
+client = ["client/main.lua"]

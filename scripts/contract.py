@@ -391,8 +391,12 @@ def compile_api(base, api):
             f["cleanup"] += ", retain durable commits"
         if key.startswith("Network.") or key.startswith("WebUI."):
             f["cleanup"] += ", discard pending messages"
-        if f["namespace"] in ("Camera", "Cursor", "HUD", "Movement", "Materials"):
+        if f["namespace"] in ("Camera", "Cursor", "HUD", "Movement", "Materials") and not f["name"].startswith("Get") and "completion" not in f:
             f["cleanup"] = "restore previous presentation or movement state on release or stop"
+        if key in ("Character.Save","Character.Create","Character.Delete","Clothing.DeleteOutfit","Clothing.SaveOutfit","Files.Delete"):
+            f["cleanup"] += ", retain durable commits"
+        if f["name"].startswith(("Get","Has","Is","List")) and "completion" not in f and f["milestone"] not in ("0.1.0","0.2.0"):
+            f["cleanup"] = "discard detached snapshot, expire any borrowed token with its owner generation"
     known = validate_types(api)
     for f in catalog.values():
         signature(f, known)
@@ -436,6 +440,8 @@ def render(api):
             sig = f["qualifiedName"] + "(" + ", ".join(p["name"] for p in params) + ")"
             availability = (f"{api['status'].title()} · {f['status']} · native {f['nativeStatus']} · {f['feature']} · "
                             f"{f['milestone']} · {', '.join(f['environments'])} · {f['authority']} · {f['capability']}")
+            if f.get("additionalGrants"):
+                availability += " + " + ", ".join(f["additionalGrants"])
             floors = ", ".join(role + " " + floor for role, floor in f["minimumRuntime"].items())
             doc.extend([f"## `{sig}`", "", availability, "", f["behaviour"], "", "Minimum runtime by role — " + floors, ""])
             lua.extend(["---" + f["behaviour"], "---" + availability, "---Runtime floors — " + floors])
@@ -521,10 +527,13 @@ def build(base, current):
     import creator
     api, catalog = compile_api(base, current)
     creator.specialize(api["registry"], catalog)
+    from runtime_contract import EXTRA
+    for key,grants in EXTRA.items():
+        require(key in catalog and set(grants) <= set(api["capabilities"]),key)
+        catalog[key]["additionalGrants"]=grants
     check_handoff(base, api, catalog)
     examples = sorted((base / "examples").rglob("*.lua"))
-    inventory = example_inventory(base / "examples", catalog, examples)
-    creator.check_examples(api["registry"], inventory, examples, base / "examples")
+    inventory = example_inventory(base / "examples", catalog, examples, api["registry"])
     lab = base / "bridge/examples/main.lua"
     for key in references(lab.read_text(encoding="utf8"), catalog):
         require("client" in catalog[key]["environments"], "Bridge client cannot use " + key)
@@ -562,7 +571,7 @@ def build(base, current):
     grants = ["# Effective grant index", "", "Each grant permits the following operations subject to role, ownership, module availability and policy. See [enforcement](../handoffs/security.md).", ""]
     for cap in api["capabilities"]:
         grants.extend(["## " + cap, ""])
-        grants.extend(f"- `{f['qualifiedName']}` — {f['summary']}" for f in catalog.values() if f["capability"] == cap)
+        grants.extend(f"- `{f['qualifiedName']}` — {f['summary']}" for f in catalog.values() if f["capability"] == cap or cap in f.get("additionalGrants",[]))
         grants.append("")
     docs = documentation(api,catalog)
     extra = creator.outputs(api, catalog, cases, docs, inventory)
@@ -591,7 +600,7 @@ def generate(root, api, check, compiler):
     print("Forma proposal consistent")
 
 
-def example_inventory(directory, catalog, files):
+def example_inventory(directory, catalog, files, registry=None):
     """Check our small, canonical fixture manifests. Full TOML validation belongs to the CLI."""
     profiles = read(directory / "profiles.json")
     packages = profiles["packages"]
@@ -613,6 +622,9 @@ def example_inventory(directory, catalog, files):
             role=role, calls=keys, capabilities=sorted({catalog[k]["capability"] for k in keys}),
             minimumRuntime=max((catalog[k]["minimumRuntime"][role] for k in keys), key=version),
             features=sorted({m for k in keys for m in catalog[k]["requiredFeatures"][role]}))
+    if registry:
+        import creator
+        creator.check_examples(registry, inventory, files, directory)
     for package, categories in packages.items():
         manifest = (directory / package / "package.toml").read_text(encoding="utf8")
         def field(name):
@@ -694,5 +706,5 @@ def documentation(api, catalog):
         for name in api[group]:
             add(kind,name,meaning=api['errors'].get(name),
                 functions=['function/'+f['qualifiedName'] for f in catalog.values()
-                           if (f['capability']==name if group=='capabilities' else name in f['errors'])])
+                           if ((f['capability']==name or name in f.get('additionalGrants',[])) if group=='capabilities' else name in f['errors'])])
     return dict(schema=1,target=api['version'],status=api['status'],pages=pages)

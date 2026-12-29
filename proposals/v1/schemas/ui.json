@@ -184,7 +184,7 @@
         "errors": [
           "invalid_handle"
         ],
-        "description": "Dispose an owned bar, preview or web surface and release its focus and listeners. Requires ui.create for explicit disposal.",
+        "description": "Dispose an owned layout, bar, preview or web surface. Release focus, child handlers and listeners.",
         "example": "Forma.UI.Destroy(bar.data)",
         "milestone": "0.5.0",
         "feature": "core",
@@ -222,6 +222,119 @@
         "description": "Push a focus context for an owned ready view. Pop to the nearest live predecessor when hidden or released.",
         "example": "local result = Forma.UI.Focus(panel,true)",
         "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
+      },
+      {
+        "name": "Create",
+        "parameters": [
+          {
+            "name": "layout",
+            "optional": false,
+            "type": "FormaLayout"
+          },
+          {
+            "name": "callback",
+            "optional": false,
+            "type": "FormaWidgetCallback"
+          }
+        ],
+        "returns": "FormaUIHandle",
+        "description": "Mount a closed native widget tree and dispatch user changes by element ID until destroyed. Reserve the whole view before showing it.",
+        "errors": [
+          "invalid_definition",
+          "quota_exceeded"
+        ],
+        "capability": "ui.create",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.UI.Create({title=\"Map\",elements={{id=\"go\",kind=\"button\",text=\"Go\"}}},function(e) openMap(e.id) end)",
+        "cleanup": "Release focus and all child event references on Destroy, revocation or stop."
+      },
+      {
+        "name": "Patch",
+        "parameters": [
+          {
+            "name": "view",
+            "optional": false,
+            "type": "FormaUIHandle"
+          },
+          {
+            "name": "changes",
+            "optional": false,
+            "type": "FormaWidgetChange[]"
+          }
+        ],
+        "returns": "-",
+        "description": "Apply an ordered set of distinct widget edits as one redraw. No user callback is emitted for a scripted edit.",
+        "errors": [
+          "not_found",
+          "incompatible"
+        ],
+        "capability": "ui.create",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.UI.Patch(panel,{{id=\"go\",enabled=false}})"
+      },
+      {
+        "name": "GetState",
+        "parameters": [
+          {
+            "name": "view",
+            "optional": false,
+            "type": "FormaUIHandle"
+          }
+        ],
+        "returns": "FormaViewState",
+        "description": "Read logical size, visibility, readiness and topmost focus of one owned surface, including a browser or preview. Require ui.create even for browser and preview surfaces.",
+        "errors": [],
+        "capability": "ui.create",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.UI.GetState(panel)"
+      },
+      {
+        "name": "Identify",
+        "parameters": [
+          {
+            "name": "view",
+            "optional": false,
+            "type": "FormaUIHandle"
+          }
+        ],
+        "returns": "string",
+        "description": "Get a private generation-scoped surface ID for matching ready, focus and closed events. IDs convey no view authority. Require ui.create even for browser and preview surfaces.",
+        "errors": [],
+        "capability": "ui.create",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.UI.Identify(panel)"
       }
     ],
     "HUD": [

@@ -2,7 +2,9 @@
 
 [Revision audit](review.md) · [Checklist](STATUS.md) · [Experience tests](experiences.md) · [Replacement and delivery](interception.md) · [Generated signatures](../generated/reference.md) · [Native inventory](../generated/bindings.json)
 
-The published v0.1.2 package supplies the frozen 0.1.0 contract. The [standalone candidate](../../../candidates/0.2.0/README.md) projects 34 calls. This proposal expands the previous 174-call design to 284 across 90 namespaces. The [coverage matrix](../generated/coverage.md) describes target support. None of the proposed additions has native execution evidence. The [development protocol](../../../protocols/development/v1/README.md) is a separate tool agreement. It grants no script capabilities.
+The published v0.1.2 package supplies the frozen 0.1.0 contract. The [standalone candidate](../../../candidates/0.2.0/README.md) projects 34 calls. This proposal expands the previous 284-call design to 351 across 90 namespaces. The [coverage matrix](../generated/coverage.md) describes target support. None of the proposed additions has native execution evidence. The [development protocol](../../../protocols/development/v1/README.md) is a separate tool agreement. It grants no script capabilities.
+
+The [Windows implementation entry point](../handoffs/claude-code.md) and [normative decisions](../specs/implementation.md) cover this revision. The [resource lab](../examples/creator-lab.md) supplies integration fixtures for every experience. The [Win64 verification plan](../conformance/native.md) separates test definitions from executed evidence.
 
 ## Admission rules
 
@@ -19,7 +21,7 @@ Each row starts from the earlier proposal. Follow [generated registries](../gene
 | Area and existing surface | Gap and design resolution | Native acceptance risk |
 |---|---|---|
 |Runtime, Resources, Commands, Log, Debug, Events, Exports, Config, Permissions, Timers, Localization, Tasks, Subscriptions|Keep legacy direct results, typed discovery, lifecycle, structured logging, local and published channels, sync and async exports. Add Game revision transitions, Experience identity, Time clocks, deferred callbacks, Features, Hooks and NativeEvents.|Prove generation invalidation, independent real deadlines while paused and aggregate callback fairness.|
-|Player, Players, Character, Health, Damage|Split input owner, active pawn and saved identity. Add possession, spectate, Controls, character CRUD limited to create/list/read/save and selection, Attributes, entity vitals and hit application.|Validate every owner transition and entitlement. Permanent deletion needs a separate retention policy.|
+|Player, Players, Character, Health, Damage|Split input owner, active pawn and saved identity. Add possession, spectate, Controls, character creation, private roster reads, revisioned saves, host-confirmed deletion and selection, Attributes, entity vitals and hit application.|Validate every owner transition and entitlement. Deletion retires IDs while operator retention applies to private records.|
 |Appearance, Clothing, Previews, Materials, Textures|Add compatible look profiles, atomic look changes, wearable layers, removal and parameterized texture pins to existing design composition.|Validate personalization ranges, cooked LODs and entitlement on low-end clients.|
 |Movement, Animation|Add mode and tuning profiles, initial velocity, entity playback, task controls, IK, paired actions and optional Ragdoll.|Require authoritative simulation, prediction and reconciliation tests per supported profile.|
 |Entities, Attachments, Assets|Add scoped control, persistent bindings, parent snapshots, offsets, Tags and closed Components. Keep prefab load, local-only visual creation, queries and entity patching.|Prove atomic destruction, dependency pinning and stream re-entry.|

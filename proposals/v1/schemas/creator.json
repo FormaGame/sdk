@@ -189,7 +189,26 @@
         "nativeStatus": "pending",
         "description": "Offer a controller for the selected slot during startup. Commit only after activation returns success.",
         "example": "local result = Forma.Features.Register(\"hud\",{interfaceVersion=\"1.0.0\"},activateHud)",
-        "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
+        "cleanup": "Deactivate and release the provider scope on unsubscribe, replacement, revocation or stop. Rebind world-local children at epoch change."
+      },
+      {
+        "name": "List",
+        "parameters": [],
+        "returns": "FormaFeatureState[]",
+        "description": "List installed slots visible to this role in byte order, including disabled slots and the current provider generation.",
+        "errors": [],
+        "capability": "features.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.3.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Features.List()"
       }
     ],
     "NativeEvents": [
@@ -232,7 +251,7 @@
         "nativeStatus": "pending",
         "description": "Subscribe to a registry-defined native post-commit notification. Enforce the topic grant and scope before delivery.",
         "example": "local result = Forma.NativeEvents.Subscribe(\"health.changed\",{entity=heroId},function(e) updateBar(e.current) end)",
-        "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
+        "cleanup": "Remove the registration and queued copies on unsubscribe, scope loss, revocation or owner stop."
       }
     ],
     "Hooks": [
@@ -432,6 +451,33 @@
         "description": "Union restrictions on gameplay actions only. Never suppress system menus, reporting or accessibility.",
         "example": "local result = Forma.Controls.Restrict(actor,{\"jump\",\"fire\"})",
         "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
+      },
+      {
+        "name": "Get",
+        "parameters": [
+          {
+            "name": "player",
+            "optional": false,
+            "type": "FormaPlayerId"
+          }
+        ],
+        "returns": "FormaPawnControl",
+        "description": "Read the visible pawn and control generation. Reveal restrictions and spectator target only to the controlling player or authorized authority.",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "player.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Controls.Get(pilotId)"
       }
     ],
     "Attributes": [
@@ -493,8 +539,11 @@
         ],
         "returns": "FormaAttribute",
         "errors": [
+          "blocked",
+          "callback_error",
           "conflict",
-          "missing_key"
+          "missing_key",
+          "recursion_limit"
         ],
         "capability": "attributes.edit",
         "authority": "authority",
@@ -711,6 +760,96 @@
         "nativeStatus": "pending",
         "description": "Remove one owned dynamic component after detaching dependents in reverse order. Base prefab components cannot be removed.",
         "example": "local result = Forma.Components.Remove(light.data)"
+      },
+      {
+        "name": "List",
+        "parameters": [
+          {
+            "name": "entity",
+            "optional": false,
+            "type": "FormaEntityHandle"
+          }
+        ],
+        "returns": "FormaComponentInfo[]",
+        "description": "Return only this resource’s dynamic components in creation order with detached configurations and live owner handles.",
+        "errors": [
+          "not_owned"
+        ],
+        "capability": "components.read",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Components.List(lamp)"
+      },
+      {
+        "name": "Get",
+        "parameters": [
+          {
+            "name": "component",
+            "optional": false,
+            "type": "FormaComponentHandle"
+          }
+        ],
+        "returns": "FormaComponentInfo",
+        "description": "Read an owned component configuration, activation state and revision without exposing the underlying engine object.",
+        "errors": [
+          "not_owned"
+        ],
+        "capability": "components.read",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Components.Get(light)"
+      },
+      {
+        "name": "Update",
+        "parameters": [
+          {
+            "name": "component",
+            "optional": false,
+            "type": "FormaComponentHandle"
+          },
+          {
+            "name": "kind",
+            "optional": false,
+            "type": "FormaComponentKind"
+          },
+          {
+            "name": "change",
+            "optional": false,
+            "type": "FormaComponentChange"
+          }
+        ],
+        "returns": "FormaComponentInfo",
+        "description": "Compare revision, require original kind and atomically replace its full typed configuration or toggle activation. Keep handle and advance revision once. Require the same kind-specific grant as Add.",
+        "errors": [
+          "not_owned",
+          "conflict",
+          "incompatible"
+        ],
+        "capability": "components.add",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Components.Update(light,\"light\",{revision=1,enabled=false})"
       }
     ],
     "Tags": [
@@ -898,6 +1037,38 @@
         "description": "Asynchronously pin a visible region on this role within the memory budget. Unsubscribe the returned pin to allow eviction.",
         "example": "local result = Forma.Streaming.Request(\"dock\", function(r) if not r.success then return end end)",
         "completion": "FormaSubscriptionHandle"
+      },
+      {
+        "name": "List",
+        "parameters": [
+          {
+            "name": "limit",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "cursor",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "returns": "FormaRegionPage",
+        "description": "Page visible region bounds and residency for the active map using its streaming revision.",
+        "errors": [
+          "conflict"
+        ],
+        "capability": "world.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "streaming",
+        "milestone": "0.9.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Streaming.List(12)"
       }
     ],
     "Interiors": [
@@ -1129,6 +1300,37 @@
         "description": "Attach a cosmetic contextual prompt with normalized progress until release or loss of the target. No action authority.",
         "example": "local result = Forma.Prompts.Show(doorId,{label=\"Hold to open\",progress=0.5})",
         "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
+      },
+      {
+        "name": "Update",
+        "parameters": [
+          {
+            "name": "prompt",
+            "optional": false,
+            "type": "FormaSubscriptionHandle"
+          },
+          {
+            "name": "value",
+            "optional": false,
+            "type": "FormaPrompt"
+          }
+        ],
+        "returns": "-",
+        "description": "Replace a live owned prompt in place after checking the target is still visible. Preserve its position in the prompt stack.",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "prompts.show",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Prompts.Update(badge,{label=\"Open\",progress=0.5})"
       }
     ],
     "VehicleHandling": [
@@ -1395,7 +1597,8 @@
         "status": "proposed",
         "nativeStatus": "pending",
         "description": "Read a private per-user resource preference and revision without enumerating other preferences.",
-        "example": "local result = Forma.Settings.Get(\"theme\")"
+        "example": "local result = Forma.Settings.Get(\"theme\")",
+        "cleanup": "Retain committed private revisions. Cancel pending work and suppress callbacks on teardown."
       },
       {
         "name": "Set",
@@ -1423,7 +1626,41 @@
         "status": "proposed",
         "nativeStatus": "pending",
         "description": "Compare revision and atomically replace one private JSON preference up to 4096 bytes. Zero creates only.",
-        "example": "local result = Forma.Settings.Set({key=\"theme\",value=\"dark\",revision=0})"
+        "example": "local result = Forma.Settings.Set({key=\"theme\",value=\"dark\",revision=0})",
+        "cleanup": "Retain committed private revisions. Cancel pending work and suppress callbacks on teardown."
+      },
+      {
+        "name": "Delete",
+        "parameters": [
+          {
+            "name": "key",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "revision",
+            "optional": false,
+            "type": "integer"
+          }
+        ],
+        "returns": "-",
+        "description": "Forget an owned preference only at the matching live revision. Preserve the revision fence across recreation.",
+        "errors": [
+          "missing_key",
+          "conflict"
+        ],
+        "capability": "settings.private",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Settings.Delete(\"theme\",2)",
+        "cleanup": "Retain committed private revisions. Cancel pending work and suppress callbacks on teardown."
       }
     ]
   }

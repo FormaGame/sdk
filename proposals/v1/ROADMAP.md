@@ -30,3 +30,13 @@ Start [CLI](../../protocols/development/v1/rust.md) and [Unreal](../../protocols
 - 0.8 brings components, traversal, design layers, scoped combat, coordinated interactions, vehicle tuning, optional ragdoll and AI, map drawing and camera and audio controls. Run [experience acceptance](platform/experiences.md) for each available profile.
 - 0.9 gates streaming, interiors, transitions, cinematic paths and approved media on cooked catalog evidence. 0.10 keeps distribution independent. 0.11 adds consent-filtered voice and server destination resolution with the service gates.
 - 0.12 and RC require [descriptor reconciliation](handoffs/unreal-creator.md), performance results, target-specific feature matrices, supported subset review and a separate compatibility decision before promotion.
+
+## Handoff milestones for the complete proposal
+
+Use [Claude Code instructions](handoffs/claude-code.md) and generate the [Win64 plan](conformance/native.md) before the first engine edit. The authoritative inventory is [bindings.json](generated/bindings.json). Use numeric per-role floors, never alphabetical version sorting. The [resource lab](examples/creator-lab.md) establishes scenario preconditions. Run every direct fixture at its first available milestone, and again on the full build.
+
+- **0.3–0.4** resolve player identity without possession, verify ownership epochs, local ghost isolation, entity metadata conflicts and named zones.
+- **0.5–0.6** drive a replacement focus UI, native layout changes and full provider teardown. Crash and reopen private storage after deletion, page invalidation and checkpoint restoration. Reject stale roster writes.
+- **0.7–0.8** verify interest intersection, state tombstones, room evacuation, conditionally committed damage, coordinated AI, equipment interlocks, ordered outfit changes, movement correction and component reconfiguration.
+- **0.9–0.11** confirm catalog cursors, map transitions and media teardown, release compatibility and user-confirmed lobby, voice and travel flows.
+- **0.12–1.0** require full Win64 report, independent artifact review, platform evidence, grant and migration review before selecting any supported subset.

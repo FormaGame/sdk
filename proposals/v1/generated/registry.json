@@ -671,7 +671,8 @@
       "fields": {
         "entity": "FormaEntityId",
         "current": "number",
-        "maximum": "number"
+        "maximum": "number",
+        "player?": "FormaPlayerId"
       },
       "frequency": "edge",
       "payload": "FormaHealthChangedEvent",
@@ -772,7 +773,8 @@
       "filter": "entity",
       "fields": {
         "entity": "FormaEntityId",
-        "source?": "FormaEntityId"
+        "source?": "FormaEntityId",
+        "player?": "FormaPlayerId"
       },
       "frequency": "edge",
       "payload": "FormaHealthDiedEvent",
@@ -1032,7 +1034,8 @@
         "entity": "FormaEntityId",
         "player": "FormaPlayerId",
         "phase": "FormaPhase",
-        "slot": "integer"
+        "slot": "integer",
+        "action": "string"
       },
       "frequency": "edge",
       "payload": "FormaInteractionChangedEvent",
@@ -1967,7 +1970,9 @@
       "filter": "entity",
       "fields": {
         "entity": "FormaEntityId",
-        "progress": "number"
+        "progress": "number",
+        "action": "string",
+        "revision": "integer"
       },
       "frequency": "sample",
       "payload": "FormaInteractionProgressEvent",
@@ -2090,6 +2095,1924 @@
               "identity",
               "network",
               "travel"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "application.resumed": {
+      "authority": "local",
+      "source": "Application",
+      "gate": "Runtime.GetInfo",
+      "filter": null,
+      "fields": {
+        "epoch": "integer"
+      },
+      "frequency": "edge",
+      "payload": "FormaApplicationResumedEvent",
+      "callback": "FormaApplicationResumedEventCallback",
+      "id": "forma.events.application.resumed",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "runtime.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "native.observe",
+            "runtime.read"
+          ],
+          "floors": {
+            "standalone": "0.3.0",
+            "client": "0.3.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "experience.failed": {
+      "authority": "local",
+      "source": "Experience",
+      "gate": "Experience.GetInfo",
+      "filter": null,
+      "fields": {
+        "code": "string"
+      },
+      "frequency": "edge",
+      "payload": "FormaExperienceFailedEvent",
+      "callback": "FormaExperienceFailedEventCallback",
+      "id": "forma.events.experience.failed",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "experience.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "experience.read",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.3.0",
+            "client": "0.3.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "world.leaving": {
+      "authority": "local",
+      "source": "World",
+      "gate": "World.GetInfo",
+      "filter": null,
+      "fields": {
+        "epoch": "integer",
+        "map": "FormaMapId"
+      },
+      "frequency": "edge",
+      "payload": "FormaWorldLeavingEvent",
+      "callback": "FormaWorldLeavingEventCallback",
+      "id": "forma.events.world.leaving",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "world.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "native.observe",
+            "world.read"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "client": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "player.possessed": {
+      "authority": "local",
+      "source": "Player",
+      "gate": "Player.GetPawn",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "entity": "FormaEntityId",
+        "epoch": "integer"
+      },
+      "frequency": "edge",
+      "payload": "FormaPlayerPossessedEvent",
+      "callback": "FormaPlayerPossessedEventCallback",
+      "id": "forma.events.player.possessed",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "player.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "native.observe",
+            "player.read"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "client": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "player.released": {
+      "authority": "local",
+      "source": "Player",
+      "gate": "Player.GetPawn",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "entity": "FormaEntityId",
+        "epoch": "integer"
+      },
+      "frequency": "edge",
+      "payload": "FormaPlayerReleasedEvent",
+      "callback": "FormaPlayerReleasedEventCallback",
+      "id": "forma.events.player.released",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "player.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "native.observe",
+            "player.read"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "client": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "character.created": {
+      "authority": "authority",
+      "source": "Character",
+      "gate": "Character.Create",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "character": "FormaCharacterId"
+      },
+      "frequency": "edge",
+      "payload": "FormaCharacterCreatedEvent",
+      "callback": "FormaCharacterCreatedEventCallback",
+      "id": "forma.events.character.created",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "character.control",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "character.control",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.6.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "character.saved": {
+      "authority": "authority",
+      "source": "Character",
+      "gate": "Character.Save",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "character": "FormaCharacterId",
+        "revision": "integer"
+      },
+      "frequency": "edge",
+      "payload": "FormaCharacterSavedEvent",
+      "callback": "FormaCharacterSavedEventCallback",
+      "id": "forma.events.character.saved",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "character.control",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "character.control",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.6.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "character.deleted": {
+      "authority": "authority",
+      "source": "Character",
+      "gate": "Character.Delete",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "character": "FormaCharacterId"
+      },
+      "frequency": "edge",
+      "payload": "FormaCharacterDeletedEvent",
+      "callback": "FormaCharacterDeletedEventCallback",
+      "id": "forma.events.character.deleted",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "character.control",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "character.control",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.6.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "appearance.changed": {
+      "authority": "local",
+      "source": "Appearance",
+      "gate": "Appearance.GetProfile",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "revision": "integer"
+      },
+      "frequency": "edge",
+      "payload": "FormaAppearanceChangedEvent",
+      "callback": "FormaAppearanceChangedEventCallback",
+      "id": "forma.events.appearance.changed",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "appearance.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "appearance.read",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "client": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "attribute.changed": {
+      "authority": "local",
+      "source": "Attributes",
+      "gate": "Attributes.Get",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "key": "string",
+        "effective": "number",
+        "revision": "integer"
+      },
+      "frequency": "edge",
+      "payload": "FormaAttributeChangedEvent",
+      "callback": "FormaAttributeChangedEventCallback",
+      "id": "forma.events.attribute.changed",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "attributes.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "attributes.read",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "client": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "motion.landed": {
+      "authority": "local",
+      "source": "Movement",
+      "gate": "Movement.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "point": "FormaVector3"
+      },
+      "frequency": "edge",
+      "payload": "FormaMotionLandedEvent",
+      "callback": "FormaMotionLandedEventCallback",
+      "id": "forma.events.motion.landed",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "movement.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "movement.read",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "client": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "motion.corrected": {
+      "authority": "presentation",
+      "source": "Movement",
+      "gate": "Movement.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "epoch": "integer",
+        "velocity": "FormaVector3"
+      },
+      "frequency": "sample",
+      "payload": "FormaMotionCorrectedEvent",
+      "callback": "FormaMotionCorrectedEventCallback",
+      "id": "forma.events.motion.corrected",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "capability": "movement.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "movement.read",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "client": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": 10
+    },
+    "ragdoll.changed": {
+      "authority": "authority",
+      "source": "Ragdoll",
+      "gate": "Ragdoll.Activate",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "active": "boolean"
+      },
+      "frequency": "edge",
+      "payload": "FormaRagdollChangedEvent",
+      "callback": "FormaRagdollChangedEventCallback",
+      "id": "forma.events.ragdoll.changed",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "ragdoll.control",
+      "feature": "ragdoll",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "native.observe",
+            "ragdoll.control"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core",
+              "ragdoll"
+            ],
+            "server": [
+              "core",
+              "network",
+              "ragdoll"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "entity.entered": {
+      "authority": "local",
+      "source": "Entities",
+      "gate": "Entities.GetInfo",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId"
+      },
+      "frequency": "edge",
+      "payload": "FormaEntityEnteredEvent",
+      "callback": "FormaEntityEnteredEventCallback",
+      "id": "forma.events.entity.entered",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "entities.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "entities.read",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "client": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "entity.left": {
+      "authority": "local",
+      "source": "Entities",
+      "gate": "Entities.GetInfo",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId"
+      },
+      "frequency": "edge",
+      "payload": "FormaEntityLeftEvent",
+      "callback": "FormaEntityLeftEventCallback",
+      "id": "forma.events.entity.left",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "entities.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "entities.read",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "client": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "entity.metadata": {
+      "authority": "local",
+      "source": "Entities",
+      "gate": "Entities.GetInfo",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "revision": "integer"
+      },
+      "frequency": "edge",
+      "payload": "FormaEntityMetadataEvent",
+      "callback": "FormaEntityMetadataEventCallback",
+      "id": "forma.events.entity.metadata",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "entities.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "entities.read",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "client": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "component.changed": {
+      "authority": "authority",
+      "source": "Components",
+      "gate": "Components.List",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "kind": "FormaComponentKind",
+        "revision": "integer",
+        "removed": "boolean"
+      },
+      "frequency": "edge",
+      "payload": "FormaComponentChangedEvent",
+      "callback": "FormaComponentChangedEventCallback",
+      "id": "forma.events.component.changed",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "components.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "components.read",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "attachment.changed": {
+      "authority": "local",
+      "source": "Attachments",
+      "gate": "Attachments.GetParent",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "parent?": "FormaEntityId"
+      },
+      "frequency": "edge",
+      "payload": "FormaAttachmentChangedEvent",
+      "callback": "FormaAttachmentChangedEventCallback",
+      "id": "forma.events.attachment.changed",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "entities.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "entities.read",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "client": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "interaction.focus": {
+      "authority": "presentation",
+      "source": "Interactions",
+      "gate": "Interactions.GetFocus",
+      "filter": null,
+      "fields": {
+        "target": "FormaFocusTarget"
+      },
+      "frequency": "edge",
+      "payload": "FormaInteractionFocusEvent",
+      "callback": "FormaInteractionFocusEventCallback",
+      "id": "forma.events.interaction.focus",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "capability": "interactions.focus",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "interactions.focus",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.5.0",
+            "client": "0.5.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "interaction.available": {
+      "authority": "authority",
+      "source": "Interactions",
+      "gate": "Interactions.GetSlots",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "action": "string",
+        "enabled": "boolean"
+      },
+      "frequency": "edge",
+      "payload": "FormaInteractionAvailableEvent",
+      "callback": "FormaInteractionAvailableEventCallback",
+      "id": "forma.events.interaction.available",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "interactions.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "interactions.read",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "vehicle.engine": {
+      "authority": "local",
+      "source": "Vehicles",
+      "gate": "Vehicles.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "running": "boolean"
+      },
+      "frequency": "edge",
+      "payload": "FormaVehicleEngineEvent",
+      "callback": "FormaVehicleEngineEventCallback",
+      "id": "forma.events.vehicle.engine",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "vehicles.read",
+      "feature": "vehicles",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "native.observe",
+            "vehicles.read"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "client": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core",
+              "vehicles"
+            ],
+            "client": [
+              "core",
+              "vehicles"
+            ],
+            "server": [
+              "core",
+              "network",
+              "vehicles"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "vehicle.systems": {
+      "authority": "local",
+      "source": "Vehicles",
+      "gate": "Vehicles.GetSystems",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "state": "FormaVehicleSystems"
+      },
+      "frequency": "edge",
+      "payload": "FormaVehicleSystemsEvent",
+      "callback": "FormaVehicleSystemsEventCallback",
+      "id": "forma.events.vehicle.systems",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "vehicles.read",
+      "feature": "vehicles",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "native.observe",
+            "vehicles.read"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "client": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core",
+              "vehicles"
+            ],
+            "client": [
+              "core",
+              "vehicles"
+            ],
+            "server": [
+              "core",
+              "network",
+              "vehicles"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "weapon.equipped": {
+      "authority": "local",
+      "source": "Weapons",
+      "gate": "Weapons.GetCombat",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "asset?": "FormaAssetId"
+      },
+      "frequency": "edge",
+      "payload": "FormaWeaponEquippedEvent",
+      "callback": "FormaWeaponEquippedEventCallback",
+      "id": "forma.events.weapon.equipped",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "weapons.read",
+      "feature": "weapons",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "native.observe",
+            "weapons.read"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "client": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core",
+              "weapons"
+            ],
+            "client": [
+              "core",
+              "weapons"
+            ],
+            "server": [
+              "core",
+              "network",
+              "weapons"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "health.recovered": {
+      "authority": "authority",
+      "source": "Health",
+      "gate": "Health.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "current": "number"
+      },
+      "frequency": "edge",
+      "payload": "FormaHealthRecoveredEvent",
+      "callback": "FormaHealthRecoveredEventCallback",
+      "id": "forma.events.health.recovered",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "health.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "health.read",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "input.rebound": {
+      "authority": "presentation",
+      "source": "Input",
+      "gate": "Input.Get",
+      "filter": "action",
+      "fields": {
+        "action": "string",
+        "binding": "FormaAction"
+      },
+      "frequency": "edge",
+      "payload": "FormaInputReboundEvent",
+      "callback": "FormaInputReboundEventCallback",
+      "id": "forma.events.input.rebound",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "capability": "input.bind",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "input.bind",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.3.0",
+            "client": "0.3.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "camera.restored": {
+      "authority": "presentation",
+      "source": "Camera",
+      "gate": "Camera.GetState",
+      "filter": null,
+      "fields": {
+        "active": "boolean"
+      },
+      "frequency": "edge",
+      "payload": "FormaCameraRestoredEvent",
+      "callback": "FormaCameraRestoredEventCallback",
+      "id": "forma.events.camera.restored",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "capability": "camera.control",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "camera.control",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "client": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "ui.closed": {
+      "authority": "presentation",
+      "source": "UI",
+      "gate": "UI.GetState",
+      "filter": null,
+      "fields": {
+        "view": "string"
+      },
+      "frequency": "edge",
+      "payload": "FormaUiClosedEvent",
+      "callback": "FormaUiClosedEventCallback",
+      "id": "forma.events.ui.closed",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "capability": "ui.create",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "native.observe",
+            "ui.create"
+          ],
+          "floors": {
+            "standalone": "0.5.0",
+            "client": "0.5.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "audio.ended": {
+      "authority": "presentation",
+      "source": "Audio",
+      "gate": "Audio.GetState",
+      "filter": null,
+      "fields": {
+        "clip": "FormaAssetId",
+        "cancelled": "boolean"
+      },
+      "frequency": "edge",
+      "payload": "FormaAudioEndedEvent",
+      "callback": "FormaAudioEndedEventCallback",
+      "id": "forma.events.audio.ended",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "capability": "audio.play",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "audio.play",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "client": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "voice.changed": {
+      "authority": "presentation",
+      "source": "Voice",
+      "gate": "Voice.Activity",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "speaking": "boolean"
+      },
+      "frequency": "edge",
+      "payload": "FormaVoiceChangedEvent",
+      "callback": "FormaVoiceChangedEventCallback",
+      "id": "forma.events.voice.changed",
+      "environments": [
+        "standalone",
+        "client"
+      ],
+      "capability": "voice.activity",
+      "feature": "voice",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "native.observe",
+            "voice.activity"
+          ],
+          "floors": {
+            "standalone": "0.11.0",
+            "client": "0.11.0"
+          },
+          "features": {
+            "standalone": [
+              "core",
+              "network",
+              "voice"
+            ],
+            "client": [
+              "core",
+              "network",
+              "voice"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "network.disconnected": {
+      "authority": "client",
+      "source": "Network",
+      "gate": "Network.Send",
+      "filter": null,
+      "fields": {
+        "reason": "string"
+      },
+      "frequency": "edge",
+      "payload": "FormaNetworkDisconnectedEvent",
+      "callback": "FormaNetworkDisconnectedEventCallback",
+      "id": "forma.events.network.disconnected",
+      "environments": [
+        "client"
+      ],
+      "capability": "network.client",
+      "feature": "network",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "native.observe",
+            "network.client"
+          ],
+          "floors": {
+            "client": "0.7.0"
+          },
+          "features": {
+            "client": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "state.deleted": {
+      "authority": "local",
+      "source": "State",
+      "gate": "State.Get",
+      "filter": "key",
+      "fields": {
+        "key": "string",
+        "revision": "integer"
+      },
+      "frequency": "edge",
+      "payload": "FormaStateDeletedEvent",
+      "callback": "FormaStateDeletedEventCallback",
+      "id": "forma.events.state.deleted",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "state.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "native.observe",
+            "state.read"
+          ],
+          "floors": {
+            "standalone": "0.7.0",
+            "client": "0.7.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core",
+              "network"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "instance.changed": {
+      "authority": "server",
+      "source": "Instances",
+      "gate": "Instances.Get",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "instance": "string"
+      },
+      "frequency": "edge",
+      "payload": "FormaInstanceChangedEvent",
+      "callback": "FormaInstanceChangedEventCallback",
+      "id": "forma.events.instance.changed",
+      "environments": [
+        "server"
+      ],
+      "capability": "instances.control",
+      "feature": "instances",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "instances.control",
+            "native.observe"
+          ],
+          "floors": {
+            "server": "0.7.0"
+          },
+          "features": {
+            "server": [
+              "core",
+              "instances",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "storage.deleted": {
+      "authority": "authority",
+      "source": "Storage",
+      "gate": "Storage.Read",
+      "filter": null,
+      "fields": {
+        "key": "FormaKey",
+        "revision": "integer"
+      },
+      "frequency": "edge",
+      "payload": "FormaStorageDeletedEvent",
+      "callback": "FormaStorageDeletedEventCallback",
+      "id": "forma.events.storage.deleted",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "storage.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "native.observe",
+            "storage.read"
+          ],
+          "floors": {
+            "standalone": "0.6.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "travel.started": {
+      "authority": "server",
+      "source": "Travel",
+      "gate": "Travel.Transfer",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "destination": "FormaDestination"
+      },
+      "frequency": "edge",
+      "payload": "FormaTravelStartedEvent",
+      "callback": "FormaTravelStartedEventCallback",
+      "id": "forma.events.travel.started",
+      "environments": [
+        "server"
+      ],
+      "capability": "travel.transfer",
+      "feature": "travel",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "native.observe",
+            "travel.transfer"
+          ],
+          "floors": {
+            "server": "0.11.0"
+          },
+          "features": {
+            "server": [
+              "admission",
+              "core",
+              "identity",
+              "network",
+              "travel"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "feature.changed": {
+      "authority": "local",
+      "source": "Features",
+      "gate": "Features.List",
+      "filter": null,
+      "fields": {
+        "slot": "FormaFeatureSlot",
+        "info": "FormaFeatureInfo"
+      },
+      "frequency": "edge",
+      "payload": "FormaFeatureChangedEvent",
+      "callback": "FormaFeatureChangedEventCallback",
+      "id": "forma.events.feature.changed",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "features.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "features.read",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.3.0",
+            "client": "0.3.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "game.changed": {
+      "authority": "local",
+      "source": "Game",
+      "gate": "Game.GetState",
+      "filter": null,
+      "fields": {
+        "state": "FormaGameState"
+      },
+      "frequency": "edge",
+      "payload": "FormaGameChangedEvent",
+      "callback": "FormaGameChangedEventCallback",
+      "id": "forma.events.game.changed",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "game.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "game.read",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.3.0",
+            "client": "0.3.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "weather.changed": {
+      "authority": "local",
+      "source": "World",
+      "gate": "World.GetClimate",
+      "filter": null,
+      "fields": {
+        "revision": "integer"
+      },
+      "frequency": "edge",
+      "payload": "FormaWeatherChangedEvent",
+      "callback": "FormaWeatherChangedEventCallback",
+      "id": "forma.events.weather.changed",
+      "environments": [
+        "standalone",
+        "client",
+        "server"
+      ],
+      "capability": "world.read",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "native.observe",
+            "world.read"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "client": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "client": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "delivery": "best effort, at most once",
+      "order": "commit sequence then subscription order",
+      "lifetime": "resource generation",
+      "cleanup": "unsubscribe, stop or revoke, drop queued records",
+      "owner": "subscriber",
+      "maxHz": null
+    },
+    "ai.perceived": {
+      "authority": "authority",
+      "source": "AI",
+      "gate": "AI.Perception",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "stimulus": "FormaSense"
+      },
+      "frequency": "edge",
+      "payload": "FormaAiPerceivedEvent",
+      "callback": "FormaAiPerceivedEventCallback",
+      "id": "forma.events.ai.perceived",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "ai.read",
+      "feature": "ai",
+      "status": "proposed",
+      "operations": {
+        "NativeEvents.Subscribe": {
+          "grants": [
+            "ai.read",
+            "native.observe"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "ai",
+              "core"
+            ],
+            "server": [
+              "ai",
+              "core",
+              "network"
             ]
           }
         }
@@ -2309,7 +4232,8 @@
         "entity": "FormaEntityId",
         "source?": "FormaEntityId",
         "amount": "number",
-        "kind": "string"
+        "kind": "string",
+        "player?": "FormaPlayerId"
       },
       "mutable": [
         "amount"
@@ -2320,6 +4244,7 @@
       "immutable": [
         "entity",
         "kind",
+        "player?",
         "source?"
       ],
       "observer": "FormaDamageApplyObserver",
@@ -2409,8 +4334,10 @@
     "health.change": {
       "gate": "Health.Set",
       "fields": {
-        "player": "FormaPlayerId",
-        "value": "number"
+        "entity": "FormaEntityId",
+        "player?": "FormaPlayerId",
+        "value": "number",
+        "maximum": "number"
       },
       "mutable": [
         "value"
@@ -2419,7 +4346,9 @@
       "replaceable": true,
       "input": "FormaHealthChangeInput",
       "immutable": [
-        "player"
+        "entity",
+        "maximum",
+        "player?"
       ],
       "observer": "FormaHealthChangeObserver",
       "callback": "FormaHealthChangePlanner",
@@ -3237,7 +5166,7 @@
       "gate": "Camera.Blend",
       "fields": {
         "durationMs": "integer",
-        "camera": "FormaCameraHandle"
+        "camera": "string"
       },
       "mutable": [
         "durationMs"
@@ -3328,6 +5257,1090 @@
       "owner": "registrant generation",
       "cleanup": "remove, stop or revoke",
       "failure": "abort planning, isolate observer failures"
+    },
+    "player.possess": {
+      "gate": "Player.Possess",
+      "fields": {
+        "player": "FormaPlayerId",
+        "entity": "FormaEntityId",
+        "profile": "FormaAssetId"
+      },
+      "mutable": [
+        "profile"
+      ],
+      "cancellable": true,
+      "replaceable": true,
+      "input": "FormaPlayerPossessInput",
+      "immutable": [
+        "entity",
+        "player"
+      ],
+      "observer": "FormaPlayerPossessObserver",
+      "callback": "FormaPlayerPossessPlanner",
+      "decision": "FormaPlayerPossessDecision",
+      "patch": "FormaPlayerPossessPatch",
+      "authority": "authority",
+      "id": "forma.hooks.player.possess",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "player.possess",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "Hooks.Before": {
+          "grants": [
+            "hooks.before",
+            "player.possess"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        },
+        "Hooks.After": {
+          "grants": [
+            "hooks.after",
+            "player.possess"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        },
+        "Hooks.Replace": {
+          "grants": [
+            "hooks.replace",
+            "player.possess"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "priority": [
+        -100,
+        100
+      ],
+      "order": "descending priority, resource ID bytes, registration ordinal",
+      "reentry": "deny",
+      "instructions": 10000,
+      "microseconds": 250,
+      "owner": "registrant generation",
+      "cleanup": "remove, stop or revoke",
+      "failure": "abort planning, isolate observer failures"
+    },
+    "player.teleport": {
+      "gate": "Player.RequestTeleport",
+      "fields": {
+        "player": "FormaPlayerId",
+        "transform": "FormaTransform"
+      },
+      "mutable": [
+        "transform"
+      ],
+      "cancellable": true,
+      "replaceable": true,
+      "input": "FormaPlayerTeleportInput",
+      "immutable": [
+        "player"
+      ],
+      "observer": "FormaPlayerTeleportObserver",
+      "callback": "FormaPlayerTeleportPlanner",
+      "decision": "FormaPlayerTeleportDecision",
+      "patch": "FormaPlayerTeleportPatch",
+      "authority": "authority",
+      "id": "forma.hooks.player.teleport",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "player.control",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "Hooks.Before": {
+          "grants": [
+            "hooks.before",
+            "player.control"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        },
+        "Hooks.After": {
+          "grants": [
+            "hooks.after",
+            "player.control"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        },
+        "Hooks.Replace": {
+          "grants": [
+            "hooks.replace",
+            "player.control"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "priority": [
+        -100,
+        100
+      ],
+      "order": "descending priority, resource ID bytes, registration ordinal",
+      "reentry": "deny",
+      "instructions": 10000,
+      "microseconds": 250,
+      "owner": "registrant generation",
+      "cleanup": "remove, stop or revoke",
+      "failure": "abort planning, isolate observer failures"
+    },
+    "clothing.equip": {
+      "gate": "Clothing.Equip",
+      "fields": {
+        "player": "FormaPlayerId",
+        "slot": "string",
+        "asset": "FormaAssetId"
+      },
+      "mutable": [
+        "asset"
+      ],
+      "cancellable": true,
+      "replaceable": true,
+      "input": "FormaClothingEquipInput",
+      "immutable": [
+        "player",
+        "slot"
+      ],
+      "observer": "FormaClothingEquipObserver",
+      "callback": "FormaClothingEquipPlanner",
+      "decision": "FormaClothingEquipDecision",
+      "patch": "FormaClothingEquipPatch",
+      "authority": "authority",
+      "id": "forma.hooks.clothing.equip",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "clothing.edit",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "Hooks.Before": {
+          "grants": [
+            "clothing.edit",
+            "hooks.before"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        },
+        "Hooks.After": {
+          "grants": [
+            "clothing.edit",
+            "hooks.after"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        },
+        "Hooks.Replace": {
+          "grants": [
+            "clothing.edit",
+            "hooks.replace"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "priority": [
+        -100,
+        100
+      ],
+      "order": "descending priority, resource ID bytes, registration ordinal",
+      "reentry": "deny",
+      "instructions": 10000,
+      "microseconds": 250,
+      "owner": "registrant generation",
+      "cleanup": "remove, stop or revoke",
+      "failure": "abort planning, isolate observer failures"
+    },
+    "appearance.apply": {
+      "gate": "Appearance.Apply",
+      "fields": {
+        "player": "FormaPlayerId",
+        "revision": "integer"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false,
+      "input": "FormaAppearanceApplyInput",
+      "immutable": [
+        "player",
+        "revision"
+      ],
+      "observer": "FormaAppearanceApplyObserver",
+      "callback": "FormaAppearanceApplyPlanner",
+      "decision": "FormaAppearanceApplyDecision",
+      "authority": "authority",
+      "id": "forma.hooks.appearance.apply",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "appearance.edit",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "Hooks.Before": {
+          "grants": [
+            "appearance.edit",
+            "hooks.before"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        },
+        "Hooks.After": {
+          "grants": [
+            "appearance.edit",
+            "hooks.after"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "priority": [
+        -100,
+        100
+      ],
+      "order": "descending priority, resource ID bytes, registration ordinal",
+      "reentry": "deny",
+      "instructions": 10000,
+      "microseconds": 250,
+      "owner": "registrant generation",
+      "cleanup": "remove, stop or revoke",
+      "failure": "abort planning, isolate observer failures"
+    },
+    "attribute.set": {
+      "gate": "Attributes.Set",
+      "fields": {
+        "entity": "FormaEntityId",
+        "key": "string",
+        "value": "number"
+      },
+      "mutable": [
+        "value"
+      ],
+      "cancellable": true,
+      "replaceable": true,
+      "input": "FormaAttributeSetInput",
+      "immutable": [
+        "entity",
+        "key"
+      ],
+      "observer": "FormaAttributeSetObserver",
+      "callback": "FormaAttributeSetPlanner",
+      "decision": "FormaAttributeSetDecision",
+      "patch": "FormaAttributeSetPatch",
+      "authority": "authority",
+      "id": "forma.hooks.attribute.set",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "attributes.edit",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "Hooks.Before": {
+          "grants": [
+            "attributes.edit",
+            "hooks.before"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        },
+        "Hooks.After": {
+          "grants": [
+            "attributes.edit",
+            "hooks.after"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        },
+        "Hooks.Replace": {
+          "grants": [
+            "attributes.edit",
+            "hooks.replace"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "priority": [
+        -100,
+        100
+      ],
+      "order": "descending priority, resource ID bytes, registration ordinal",
+      "reentry": "deny",
+      "instructions": 10000,
+      "microseconds": 250,
+      "owner": "registrant generation",
+      "cleanup": "remove, stop or revoke",
+      "failure": "abort planning, isolate observer failures"
+    },
+    "vehicle.engine": {
+      "gate": "Vehicles.SetEngine",
+      "fields": {
+        "entity": "FormaEntityId",
+        "running": "boolean"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false,
+      "input": "FormaVehicleEngineInput",
+      "immutable": [
+        "entity",
+        "running"
+      ],
+      "observer": "FormaVehicleEngineObserver",
+      "callback": "FormaVehicleEnginePlanner",
+      "decision": "FormaVehicleEngineDecision",
+      "authority": "authority",
+      "id": "forma.hooks.vehicle.engine",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "vehicles.control",
+      "feature": "vehicles",
+      "status": "proposed",
+      "operations": {
+        "Hooks.Before": {
+          "grants": [
+            "hooks.before",
+            "vehicles.control"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core",
+              "vehicles"
+            ],
+            "server": [
+              "core",
+              "network",
+              "vehicles"
+            ]
+          }
+        },
+        "Hooks.After": {
+          "grants": [
+            "hooks.after",
+            "vehicles.control"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core",
+              "vehicles"
+            ],
+            "server": [
+              "core",
+              "network",
+              "vehicles"
+            ]
+          }
+        }
+      },
+      "priority": [
+        -100,
+        100
+      ],
+      "order": "descending priority, resource ID bytes, registration ordinal",
+      "reentry": "deny",
+      "instructions": 10000,
+      "microseconds": 250,
+      "owner": "registrant generation",
+      "cleanup": "remove, stop or revoke",
+      "failure": "abort planning, isolate observer failures"
+    },
+    "weapon.fire": {
+      "gate": "Weapons.Fire",
+      "fields": {
+        "player": "FormaPlayerId",
+        "direction": "FormaVector3"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false,
+      "input": "FormaWeaponFireInput",
+      "immutable": [
+        "direction",
+        "player"
+      ],
+      "observer": "FormaWeaponFireObserver",
+      "callback": "FormaWeaponFirePlanner",
+      "decision": "FormaWeaponFireDecision",
+      "authority": "authority",
+      "id": "forma.hooks.weapon.fire",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "weapons.control",
+      "feature": "weapons",
+      "status": "proposed",
+      "operations": {
+        "Hooks.Before": {
+          "grants": [
+            "hooks.before",
+            "weapons.control"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core",
+              "weapons"
+            ],
+            "server": [
+              "core",
+              "network",
+              "weapons"
+            ]
+          }
+        },
+        "Hooks.After": {
+          "grants": [
+            "hooks.after",
+            "weapons.control"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core",
+              "weapons"
+            ],
+            "server": [
+              "core",
+              "network",
+              "weapons"
+            ]
+          }
+        }
+      },
+      "priority": [
+        -100,
+        100
+      ],
+      "order": "descending priority, resource ID bytes, registration ordinal",
+      "reentry": "deny",
+      "instructions": 10000,
+      "microseconds": 250,
+      "owner": "registrant generation",
+      "cleanup": "remove, stop or revoke",
+      "failure": "abort planning, isolate observer failures"
+    },
+    "weapon.reload": {
+      "gate": "Weapons.Reload",
+      "fields": {
+        "entity": "FormaEntityId"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false,
+      "input": "FormaWeaponReloadInput",
+      "immutable": [
+        "entity"
+      ],
+      "observer": "FormaWeaponReloadObserver",
+      "callback": "FormaWeaponReloadPlanner",
+      "decision": "FormaWeaponReloadDecision",
+      "authority": "authority",
+      "id": "forma.hooks.weapon.reload",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "weapons.control",
+      "feature": "weapons",
+      "status": "proposed",
+      "operations": {
+        "Hooks.Before": {
+          "grants": [
+            "hooks.before",
+            "weapons.control"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core",
+              "weapons"
+            ],
+            "server": [
+              "core",
+              "network",
+              "weapons"
+            ]
+          }
+        },
+        "Hooks.After": {
+          "grants": [
+            "hooks.after",
+            "weapons.control"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core",
+              "weapons"
+            ],
+            "server": [
+              "core",
+              "network",
+              "weapons"
+            ]
+          }
+        }
+      },
+      "priority": [
+        -100,
+        100
+      ],
+      "order": "descending priority, resource ID bytes, registration ordinal",
+      "reentry": "deny",
+      "instructions": 10000,
+      "microseconds": 250,
+      "owner": "registrant generation",
+      "cleanup": "remove, stop or revoke",
+      "failure": "abort planning, isolate observer failures"
+    },
+    "movement.traverse": {
+      "gate": "Movement.Traverse",
+      "fields": {
+        "entity": "FormaEntityId",
+        "mode": "FormaMovementMode",
+        "target": "FormaVector3"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false,
+      "input": "FormaMovementTraverseInput",
+      "immutable": [
+        "entity",
+        "mode",
+        "target"
+      ],
+      "observer": "FormaMovementTraverseObserver",
+      "callback": "FormaMovementTraversePlanner",
+      "decision": "FormaMovementTraverseDecision",
+      "authority": "authority",
+      "id": "forma.hooks.movement.traverse",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "movement.control",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "Hooks.Before": {
+          "grants": [
+            "hooks.before",
+            "movement.control"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        },
+        "Hooks.After": {
+          "grants": [
+            "hooks.after",
+            "movement.control"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "priority": [
+        -100,
+        100
+      ],
+      "order": "descending priority, resource ID bytes, registration ordinal",
+      "reentry": "deny",
+      "instructions": 10000,
+      "microseconds": 250,
+      "owner": "registrant generation",
+      "cleanup": "remove, stop or revoke",
+      "failure": "abort planning, isolate observer failures"
+    },
+    "entity.transform": {
+      "gate": "Entities.SetTransform",
+      "fields": {
+        "entity": "FormaEntityId",
+        "transform": "FormaTransform"
+      },
+      "mutable": [
+        "transform"
+      ],
+      "cancellable": true,
+      "replaceable": true,
+      "input": "FormaEntityTransformInput",
+      "immutable": [
+        "entity"
+      ],
+      "observer": "FormaEntityTransformObserver",
+      "callback": "FormaEntityTransformPlanner",
+      "decision": "FormaEntityTransformDecision",
+      "patch": "FormaEntityTransformPatch",
+      "authority": "authority",
+      "id": "forma.hooks.entity.transform",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "entities.edit",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "Hooks.Before": {
+          "grants": [
+            "entities.edit",
+            "hooks.before"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        },
+        "Hooks.After": {
+          "grants": [
+            "entities.edit",
+            "hooks.after"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        },
+        "Hooks.Replace": {
+          "grants": [
+            "entities.edit",
+            "hooks.replace"
+          ],
+          "floors": {
+            "standalone": "0.4.0",
+            "server": "0.7.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "priority": [
+        -100,
+        100
+      ],
+      "order": "descending priority, resource ID bytes, registration ordinal",
+      "reentry": "deny",
+      "instructions": 10000,
+      "microseconds": 250,
+      "owner": "registrant generation",
+      "cleanup": "remove, stop or revoke",
+      "failure": "abort planning, isolate observer failures"
+    },
+    "world.transition": {
+      "gate": "World.Transition",
+      "fields": {
+        "map": "FormaMapId",
+        "spawn": "string"
+      },
+      "mutable": [
+        "spawn"
+      ],
+      "cancellable": true,
+      "replaceable": true,
+      "input": "FormaWorldTransitionInput",
+      "immutable": [
+        "map"
+      ],
+      "observer": "FormaWorldTransitionObserver",
+      "callback": "FormaWorldTransitionPlanner",
+      "decision": "FormaWorldTransitionDecision",
+      "patch": "FormaWorldTransitionPatch",
+      "authority": "authority",
+      "id": "forma.hooks.world.transition",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "world.transition",
+      "feature": "core",
+      "status": "proposed",
+      "operations": {
+        "Hooks.Before": {
+          "grants": [
+            "hooks.before",
+            "world.transition"
+          ],
+          "floors": {
+            "standalone": "0.9.0",
+            "server": "0.9.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        },
+        "Hooks.After": {
+          "grants": [
+            "hooks.after",
+            "world.transition"
+          ],
+          "floors": {
+            "standalone": "0.9.0",
+            "server": "0.9.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        },
+        "Hooks.Replace": {
+          "grants": [
+            "hooks.replace",
+            "world.transition"
+          ],
+          "floors": {
+            "standalone": "0.9.0",
+            "server": "0.9.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "priority": [
+        -100,
+        100
+      ],
+      "order": "descending priority, resource ID bytes, registration ordinal",
+      "reentry": "deny",
+      "instructions": 10000,
+      "microseconds": 250,
+      "owner": "registrant generation",
+      "cleanup": "remove, stop or revoke",
+      "failure": "abort planning, isolate observer failures"
+    },
+    "ai.order": {
+      "gate": "AI.Order",
+      "fields": {
+        "entity": "FormaEntityId",
+        "kind": "FormaOrderKind"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false,
+      "input": "FormaAiOrderInput",
+      "immutable": [
+        "entity",
+        "kind"
+      ],
+      "observer": "FormaAiOrderObserver",
+      "callback": "FormaAiOrderPlanner",
+      "decision": "FormaAiOrderDecision",
+      "authority": "authority",
+      "id": "forma.hooks.ai.order",
+      "environments": [
+        "standalone",
+        "server"
+      ],
+      "capability": "ai.control",
+      "feature": "ai",
+      "status": "proposed",
+      "operations": {
+        "Hooks.Before": {
+          "grants": [
+            "ai.control",
+            "hooks.before"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "ai",
+              "core"
+            ],
+            "server": [
+              "ai",
+              "core",
+              "network"
+            ]
+          }
+        },
+        "Hooks.After": {
+          "grants": [
+            "ai.control",
+            "hooks.after"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "ai",
+              "core"
+            ],
+            "server": [
+              "ai",
+              "core",
+              "network"
+            ]
+          }
+        }
+      },
+      "priority": [
+        -100,
+        100
+      ],
+      "order": "descending priority, resource ID bytes, registration ordinal",
+      "reentry": "deny",
+      "instructions": 10000,
+      "microseconds": 250,
+      "owner": "registrant generation",
+      "cleanup": "remove, stop or revoke",
+      "failure": "abort planning, isolate observer failures"
     }
   },
   "components": {
@@ -3335,6 +6348,7 @@
       "config": "FormaMeshComponent",
       "gate": "Entities.Configure",
       "parent": "prop",
+      "change": "FormaStaticMeshComponentChange",
       "authority": "authority",
       "id": "forma.components.staticMesh",
       "environments": [
@@ -3363,6 +6377,25 @@
               "network"
             ]
           }
+        },
+        "Components.Update": {
+          "grants": [
+            "components.add",
+            "entities.edit"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
         }
       },
       "owner": "creator generation",
@@ -3372,6 +6405,7 @@
       "config": "FormaRigComponent",
       "gate": "Animation.Play",
       "parent": "rig",
+      "change": "FormaSkeletalMeshComponentChange",
       "authority": "authority",
       "id": "forma.components.skeletalMesh",
       "environments": [
@@ -3400,6 +6434,25 @@
               "network"
             ]
           }
+        },
+        "Components.Update": {
+          "grants": [
+            "animation.play",
+            "components.add"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
         }
       },
       "owner": "creator generation",
@@ -3409,6 +6462,7 @@
       "config": "FormaLightComponent",
       "gate": "Lighting.Apply",
       "parent": "scene",
+      "change": "FormaLightComponentChange",
       "authority": "authority",
       "id": "forma.components.light",
       "environments": [
@@ -3437,6 +6491,25 @@
               "network"
             ]
           }
+        },
+        "Components.Update": {
+          "grants": [
+            "components.add",
+            "environment.control"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
         }
       },
       "owner": "creator generation",
@@ -3446,6 +6519,7 @@
       "config": "FormaSourceComponent",
       "gate": "Audio.Play",
       "parent": "scene",
+      "change": "FormaAudioSourceComponentChange",
       "authority": "authority",
       "id": "forma.components.audioSource",
       "environments": [
@@ -3474,6 +6548,25 @@
               "network"
             ]
           }
+        },
+        "Components.Update": {
+          "grants": [
+            "audio.play",
+            "components.add"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
         }
       },
       "owner": "creator generation",
@@ -3483,6 +6576,7 @@
       "config": "FormaLensComponent",
       "gate": "Camera.Create",
       "parent": "socket",
+      "change": "FormaCameraComponentChange",
       "authority": "authority",
       "id": "forma.components.camera",
       "environments": [
@@ -3511,6 +6605,25 @@
               "network"
             ]
           }
+        },
+        "Components.Update": {
+          "grants": [
+            "camera.control",
+            "components.add"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
         }
       },
       "owner": "creator generation",
@@ -3520,6 +6633,7 @@
       "config": "FormaVolumeComponent",
       "gate": "Physics.Configure",
       "parent": "body",
+      "change": "FormaCollisionComponentChange",
       "authority": "authority",
       "id": "forma.components.collision",
       "environments": [
@@ -3548,6 +6662,25 @@
               "network"
             ]
           }
+        },
+        "Components.Update": {
+          "grants": [
+            "components.add",
+            "physics.control"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
         }
       },
       "owner": "creator generation",
@@ -3557,6 +6690,7 @@
       "config": "FormaTriggerComponent",
       "gate": "Zones.Register",
       "parent": "scene",
+      "change": "FormaTriggerComponentChange",
       "authority": "authority",
       "id": "forma.components.trigger",
       "environments": [
@@ -3585,6 +6719,25 @@
               "network"
             ]
           }
+        },
+        "Components.Update": {
+          "grants": [
+            "components.add",
+            "zones.register"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
         }
       },
       "owner": "creator generation",
@@ -3594,6 +6747,7 @@
       "config": "FormaInteractionComponent",
       "gate": "Interactions.Register",
       "parent": "scene",
+      "change": "FormaInteractionComponentChange",
       "authority": "authority",
       "id": "forma.components.interaction",
       "environments": [
@@ -3622,6 +6776,25 @@
               "network"
             ]
           }
+        },
+        "Components.Update": {
+          "grants": [
+            "components.add",
+            "interactions.register"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
         }
       },
       "owner": "creator generation",
@@ -3631,6 +6804,7 @@
       "config": "FormaParticleComponent",
       "gate": "Effects.Play",
       "parent": "scene",
+      "change": "FormaParticleComponentChange",
       "authority": "authority",
       "id": "forma.components.particle",
       "environments": [
@@ -3659,6 +6833,25 @@
               "network"
             ]
           }
+        },
+        "Components.Update": {
+          "grants": [
+            "components.add",
+            "effects.play"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
         }
       },
       "owner": "creator generation",
@@ -3668,6 +6861,7 @@
       "config": "FormaBodyOptions",
       "gate": "Physics.Configure",
       "parent": "body",
+      "change": "FormaPhysicsComponentChange",
       "authority": "authority",
       "id": "forma.components.physics",
       "environments": [
@@ -3696,6 +6890,25 @@
               "network"
             ]
           }
+        },
+        "Components.Update": {
+          "grants": [
+            "components.add",
+            "physics.control"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
         }
       },
       "owner": "creator generation",
@@ -3705,6 +6918,7 @@
       "config": "FormaMotionComponent",
       "gate": "Movement.ApplyProfile",
       "parent": "pawn",
+      "change": "FormaMovementComponentChange",
       "authority": "authority",
       "id": "forma.components.movement",
       "environments": [
@@ -3733,6 +6947,25 @@
               "network"
             ]
           }
+        },
+        "Components.Update": {
+          "grants": [
+            "components.add",
+            "movement.control"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
         }
       },
       "owner": "creator generation",
@@ -3742,6 +6975,7 @@
       "config": "FormaStatsComponent",
       "gate": "Attributes.Set",
       "parent": "agent",
+      "change": "FormaAttributesComponentChange",
       "authority": "authority",
       "id": "forma.components.attributes",
       "environments": [
@@ -3770,6 +7004,25 @@
               "network"
             ]
           }
+        },
+        "Components.Update": {
+          "grants": [
+            "attributes.edit",
+            "components.add"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
         }
       },
       "owner": "creator generation",
@@ -3779,6 +7032,7 @@
       "config": "FormaVitalComponent",
       "gate": "Health.Recover",
       "parent": "agent",
+      "change": "FormaHealthComponentChange",
       "authority": "authority",
       "id": "forma.components.health",
       "environments": [
@@ -3807,6 +7061,25 @@
               "network"
             ]
           }
+        },
+        "Components.Update": {
+          "grants": [
+            "components.add",
+            "health.control"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
         }
       },
       "owner": "creator generation",
@@ -3816,6 +7089,7 @@
       "config": "FormaObstacleComponent",
       "gate": "Navigation.Project",
       "parent": "scene",
+      "change": "FormaNavigationObstacleComponentChange",
       "authority": "authority",
       "id": "forma.components.navigationObstacle",
       "environments": [
@@ -3827,6 +7101,25 @@
       "status": "proposed",
       "operations": {
         "Components.Add": {
+          "grants": [
+            "components.add",
+            "navigation.read"
+          ],
+          "floors": {
+            "standalone": "0.8.0",
+            "server": "0.8.0"
+          },
+          "features": {
+            "standalone": [
+              "core"
+            ],
+            "server": [
+              "core",
+              "network"
+            ]
+          }
+        },
+        "Components.Update": {
           "grants": [
             "components.add",
             "navigation.read"

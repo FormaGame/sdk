@@ -151,7 +151,8 @@
       "fields": {
         "entity": "FormaEntityId",
         "current": "number",
-        "maximum": "number"
+        "maximum": "number",
+        "player?": "FormaPlayerId"
       },
       "frequency": "edge"
     },
@@ -173,7 +174,8 @@
       "filter": "entity",
       "fields": {
         "entity": "FormaEntityId",
-        "source?": "FormaEntityId"
+        "source?": "FormaEntityId",
+        "player?": "FormaPlayerId"
       },
       "frequency": "edge"
     },
@@ -230,7 +232,8 @@
         "entity": "FormaEntityId",
         "player": "FormaPlayerId",
         "phase": "FormaPhase",
-        "slot": "integer"
+        "slot": "integer",
+        "action": "string"
       },
       "frequency": "edge"
     },
@@ -441,7 +444,9 @@
       "filter": "entity",
       "fields": {
         "entity": "FormaEntityId",
-        "progress": "number"
+        "progress": "number",
+        "action": "string",
+        "revision": "integer"
       },
       "frequency": "sample"
     },
@@ -463,6 +468,423 @@
       "fields": {
         "player": "FormaPlayerId",
         "code": "string"
+      },
+      "frequency": "edge"
+    },
+    "application.resumed": {
+      "authority": "local",
+      "source": "Application",
+      "gate": "Runtime.GetInfo",
+      "filter": null,
+      "fields": {
+        "epoch": "integer"
+      },
+      "frequency": "edge"
+    },
+    "experience.failed": {
+      "authority": "local",
+      "source": "Experience",
+      "gate": "Experience.GetInfo",
+      "filter": null,
+      "fields": {
+        "code": "string"
+      },
+      "frequency": "edge"
+    },
+    "world.leaving": {
+      "authority": "local",
+      "source": "World",
+      "gate": "World.GetInfo",
+      "filter": null,
+      "fields": {
+        "epoch": "integer",
+        "map": "FormaMapId"
+      },
+      "frequency": "edge"
+    },
+    "player.possessed": {
+      "authority": "local",
+      "source": "Player",
+      "gate": "Player.GetPawn",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "entity": "FormaEntityId",
+        "epoch": "integer"
+      },
+      "frequency": "edge"
+    },
+    "player.released": {
+      "authority": "local",
+      "source": "Player",
+      "gate": "Player.GetPawn",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "entity": "FormaEntityId",
+        "epoch": "integer"
+      },
+      "frequency": "edge"
+    },
+    "character.created": {
+      "authority": "authority",
+      "source": "Character",
+      "gate": "Character.Create",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "character": "FormaCharacterId"
+      },
+      "frequency": "edge"
+    },
+    "character.saved": {
+      "authority": "authority",
+      "source": "Character",
+      "gate": "Character.Save",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "character": "FormaCharacterId",
+        "revision": "integer"
+      },
+      "frequency": "edge"
+    },
+    "character.deleted": {
+      "authority": "authority",
+      "source": "Character",
+      "gate": "Character.Delete",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "character": "FormaCharacterId"
+      },
+      "frequency": "edge"
+    },
+    "appearance.changed": {
+      "authority": "local",
+      "source": "Appearance",
+      "gate": "Appearance.GetProfile",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "revision": "integer"
+      },
+      "frequency": "edge"
+    },
+    "attribute.changed": {
+      "authority": "local",
+      "source": "Attributes",
+      "gate": "Attributes.Get",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "key": "string",
+        "effective": "number",
+        "revision": "integer"
+      },
+      "frequency": "edge"
+    },
+    "motion.landed": {
+      "authority": "local",
+      "source": "Movement",
+      "gate": "Movement.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "point": "FormaVector3"
+      },
+      "frequency": "edge"
+    },
+    "motion.corrected": {
+      "authority": "presentation",
+      "source": "Movement",
+      "gate": "Movement.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "epoch": "integer",
+        "velocity": "FormaVector3"
+      },
+      "frequency": "sample"
+    },
+    "ragdoll.changed": {
+      "authority": "authority",
+      "source": "Ragdoll",
+      "gate": "Ragdoll.Activate",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "active": "boolean"
+      },
+      "frequency": "edge"
+    },
+    "entity.entered": {
+      "authority": "local",
+      "source": "Entities",
+      "gate": "Entities.GetInfo",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId"
+      },
+      "frequency": "edge"
+    },
+    "entity.left": {
+      "authority": "local",
+      "source": "Entities",
+      "gate": "Entities.GetInfo",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId"
+      },
+      "frequency": "edge"
+    },
+    "entity.metadata": {
+      "authority": "local",
+      "source": "Entities",
+      "gate": "Entities.GetInfo",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "revision": "integer"
+      },
+      "frequency": "edge"
+    },
+    "component.changed": {
+      "authority": "authority",
+      "source": "Components",
+      "gate": "Components.List",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "kind": "FormaComponentKind",
+        "revision": "integer",
+        "removed": "boolean"
+      },
+      "frequency": "edge"
+    },
+    "attachment.changed": {
+      "authority": "local",
+      "source": "Attachments",
+      "gate": "Attachments.GetParent",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "parent?": "FormaEntityId"
+      },
+      "frequency": "edge"
+    },
+    "interaction.focus": {
+      "authority": "presentation",
+      "source": "Interactions",
+      "gate": "Interactions.GetFocus",
+      "filter": null,
+      "fields": {
+        "target": "FormaFocusTarget"
+      },
+      "frequency": "edge"
+    },
+    "interaction.available": {
+      "authority": "authority",
+      "source": "Interactions",
+      "gate": "Interactions.GetSlots",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "action": "string",
+        "enabled": "boolean"
+      },
+      "frequency": "edge"
+    },
+    "vehicle.engine": {
+      "authority": "local",
+      "source": "Vehicles",
+      "gate": "Vehicles.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "running": "boolean"
+      },
+      "frequency": "edge"
+    },
+    "vehicle.systems": {
+      "authority": "local",
+      "source": "Vehicles",
+      "gate": "Vehicles.GetSystems",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "state": "FormaVehicleSystems"
+      },
+      "frequency": "edge"
+    },
+    "weapon.equipped": {
+      "authority": "local",
+      "source": "Weapons",
+      "gate": "Weapons.GetCombat",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "asset?": "FormaAssetId"
+      },
+      "frequency": "edge"
+    },
+    "health.recovered": {
+      "authority": "authority",
+      "source": "Health",
+      "gate": "Health.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "current": "number"
+      },
+      "frequency": "edge"
+    },
+    "input.rebound": {
+      "authority": "presentation",
+      "source": "Input",
+      "gate": "Input.Get",
+      "filter": "action",
+      "fields": {
+        "action": "string",
+        "binding": "FormaAction"
+      },
+      "frequency": "edge"
+    },
+    "camera.restored": {
+      "authority": "presentation",
+      "source": "Camera",
+      "gate": "Camera.GetState",
+      "filter": null,
+      "fields": {
+        "active": "boolean"
+      },
+      "frequency": "edge"
+    },
+    "ui.closed": {
+      "authority": "presentation",
+      "source": "UI",
+      "gate": "UI.GetState",
+      "filter": null,
+      "fields": {
+        "view": "string"
+      },
+      "frequency": "edge"
+    },
+    "audio.ended": {
+      "authority": "presentation",
+      "source": "Audio",
+      "gate": "Audio.GetState",
+      "filter": null,
+      "fields": {
+        "clip": "FormaAssetId",
+        "cancelled": "boolean"
+      },
+      "frequency": "edge"
+    },
+    "voice.changed": {
+      "authority": "presentation",
+      "source": "Voice",
+      "gate": "Voice.Activity",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "speaking": "boolean"
+      },
+      "frequency": "edge"
+    },
+    "network.disconnected": {
+      "authority": "client",
+      "source": "Network",
+      "gate": "Network.Send",
+      "filter": null,
+      "fields": {
+        "reason": "string"
+      },
+      "frequency": "edge"
+    },
+    "state.deleted": {
+      "authority": "local",
+      "source": "State",
+      "gate": "State.Get",
+      "filter": "key",
+      "fields": {
+        "key": "string",
+        "revision": "integer"
+      },
+      "frequency": "edge"
+    },
+    "instance.changed": {
+      "authority": "server",
+      "source": "Instances",
+      "gate": "Instances.Get",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "instance": "string"
+      },
+      "frequency": "edge"
+    },
+    "storage.deleted": {
+      "authority": "authority",
+      "source": "Storage",
+      "gate": "Storage.Read",
+      "filter": null,
+      "fields": {
+        "key": "FormaKey",
+        "revision": "integer"
+      },
+      "frequency": "edge"
+    },
+    "travel.started": {
+      "authority": "server",
+      "source": "Travel",
+      "gate": "Travel.Transfer",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "destination": "FormaDestination"
+      },
+      "frequency": "edge"
+    },
+    "feature.changed": {
+      "authority": "local",
+      "source": "Features",
+      "gate": "Features.List",
+      "filter": null,
+      "fields": {
+        "slot": "FormaFeatureSlot",
+        "info": "FormaFeatureInfo"
+      },
+      "frequency": "edge"
+    },
+    "game.changed": {
+      "authority": "local",
+      "source": "Game",
+      "gate": "Game.GetState",
+      "filter": null,
+      "fields": {
+        "state": "FormaGameState"
+      },
+      "frequency": "edge"
+    },
+    "weather.changed": {
+      "authority": "local",
+      "source": "World",
+      "gate": "World.GetClimate",
+      "filter": null,
+      "fields": {
+        "revision": "integer"
+      },
+      "frequency": "edge"
+    },
+    "ai.perceived": {
+      "authority": "authority",
+      "source": "AI",
+      "gate": "AI.Perception",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "stimulus": "FormaSense"
       },
       "frequency": "edge"
     }
@@ -499,7 +921,8 @@
         "entity": "FormaEntityId",
         "source?": "FormaEntityId",
         "amount": "number",
-        "kind": "string"
+        "kind": "string",
+        "player?": "FormaPlayerId"
       },
       "mutable": [
         "amount"
@@ -510,8 +933,10 @@
     "health.change": {
       "gate": "Health.Set",
       "fields": {
-        "player": "FormaPlayerId",
-        "value": "number"
+        "entity": "FormaEntityId",
+        "player?": "FormaPlayerId",
+        "value": "number",
+        "maximum": "number"
       },
       "mutable": [
         "value"
@@ -613,13 +1038,148 @@
       "gate": "Camera.Blend",
       "fields": {
         "durationMs": "integer",
-        "camera": "FormaCameraHandle"
+        "camera": "string"
       },
       "mutable": [
         "durationMs"
       ],
       "cancellable": true,
       "replaceable": true
+    },
+    "player.possess": {
+      "gate": "Player.Possess",
+      "fields": {
+        "player": "FormaPlayerId",
+        "entity": "FormaEntityId",
+        "profile": "FormaAssetId"
+      },
+      "mutable": [
+        "profile"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "player.teleport": {
+      "gate": "Player.RequestTeleport",
+      "fields": {
+        "player": "FormaPlayerId",
+        "transform": "FormaTransform"
+      },
+      "mutable": [
+        "transform"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "clothing.equip": {
+      "gate": "Clothing.Equip",
+      "fields": {
+        "player": "FormaPlayerId",
+        "slot": "string",
+        "asset": "FormaAssetId"
+      },
+      "mutable": [
+        "asset"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "appearance.apply": {
+      "gate": "Appearance.Apply",
+      "fields": {
+        "player": "FormaPlayerId",
+        "revision": "integer"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false
+    },
+    "attribute.set": {
+      "gate": "Attributes.Set",
+      "fields": {
+        "entity": "FormaEntityId",
+        "key": "string",
+        "value": "number"
+      },
+      "mutable": [
+        "value"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "vehicle.engine": {
+      "gate": "Vehicles.SetEngine",
+      "fields": {
+        "entity": "FormaEntityId",
+        "running": "boolean"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false
+    },
+    "weapon.fire": {
+      "gate": "Weapons.Fire",
+      "fields": {
+        "player": "FormaPlayerId",
+        "direction": "FormaVector3"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false
+    },
+    "weapon.reload": {
+      "gate": "Weapons.Reload",
+      "fields": {
+        "entity": "FormaEntityId"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false
+    },
+    "movement.traverse": {
+      "gate": "Movement.Traverse",
+      "fields": {
+        "entity": "FormaEntityId",
+        "mode": "FormaMovementMode",
+        "target": "FormaVector3"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false
+    },
+    "entity.transform": {
+      "gate": "Entities.SetTransform",
+      "fields": {
+        "entity": "FormaEntityId",
+        "transform": "FormaTransform"
+      },
+      "mutable": [
+        "transform"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "world.transition": {
+      "gate": "World.Transition",
+      "fields": {
+        "map": "FormaMapId",
+        "spawn": "string"
+      },
+      "mutable": [
+        "spawn"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "ai.order": {
+      "gate": "AI.Order",
+      "fields": {
+        "entity": "FormaEntityId",
+        "kind": "FormaOrderKind"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false
     }
   },
   "components": {

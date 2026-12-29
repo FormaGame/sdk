@@ -16,13 +16,18 @@
 
 [Architecture and gap analysis](README.md) · [12 acceptance walkthroughs](experiences.md) · [Dispatch specification](interception.md) · [Catalogue](../generated/registries.md) · [Roadmap](../ROADMAP.md)
 
-The v1 design now describes 284 calls across 90 namespaces, including 11 inherited and 273 proposed. The increase from 174 is 110. There are 42 native event topics, 13 hook targets, 9 provider slots, 14 component kinds and 19 feature IDs including core. The [coverage data](../generated/coverage.json) counts 35 example files, 284 call snippets and 82 proposed acceptance cases. The [descriptor set](../generated/bindings.json) adds per-binding probes. All 284 rows remain pending for the v1 profile. Baseline evidence is tracked independently.
+At SDK base df4d289fab3c720f7278c13d252b1926f8c8be75, 56 of 284 calls had named cases. This pass adds 67 public operations. The [coverage data](../generated/coverage.json) describes 351 calls in 90 namespaces, including 11 inherited and 340 proposed. All 351 have paired acceptance and rejection specifications, with 82 additional scenarios for a total of 784. There are 80 event topics, 25 hook targets, 9 provider slots, 14 component kinds, 19 features including core, 138 grants, 217 callbacks and 51 example scripts. All 351 rows still require evidence for the v1 profile. Baseline evidence is tracked separately.
+
+- [x] [Implementation rules](../specs/implementation.md) and [Windows handoff](../handoffs/claude-code.md)
+- [x] [Runtime input](../generated/runtime.json), [per-call descriptors](../generated/bindings.json), [native report contract](../conformance/native.md)
+- [x] [Resource lab](../examples/creator-lab.md) for each experience and fixtures for all nine providers
+- [x] Closed candidate projection. Only the deferred index admits new names.
 
 ### Reproduction from the SDK root
 
-- Run `python3 scripts/development.py --check`, `python3 scripts/inventory.py --check` and `python3 scripts/policy.py candidates/0.2.0/operator/security.json`. Run the [generation checks](../../../.github/workflows/check.yml) for current, proposal-v1 and candidate-0.2.0 with Lua 5.4. Verify only the candidate's deferred index changes. Run unittest discovery, both Lua mock suites, the JS syntax and strict TypeScript checks, Ruby workflow assertions, actionlint and git diff --check.
+- Run `python3 scripts/development.py --check`, `python3 scripts/inventory.py --check` and `python3 scripts/policy.py candidates/0.2.0/operator/security.json`. Run the [generation checks](../../../.github/workflows/check.yml) for current, proposal-v1 and candidate-0.2.0 with Lua 5.4. Verify only the candidate's deferred index changes. Run unittest discovery, all three Lua mock suites, the JS syntax and strict TypeScript checks, Ruby workflow assertions, actionlint and git diff --check.
 - Run `python3 scripts/package.py --tag v0.1.2 --check` and repeat for v0.2.0-rc.1. Exercise [release fixtures](../../../scripts/release_fixtures.py), then verify the original downloaded release assets with the trusted public key and compare ZIP bytes. Local check signatures are untrusted test material.
-- In disposable CLI data and project directories install by path, validate and split-build hunt, store, airport, catalog and shop, inspect the archives, run offline and frozen installation of the candidate experience, generate a command resource and compare its linked library to the stable declarations.
+- Run `python3 scripts/check_resources.py --cli PATH_TO_FORMA --luac PATH_TO_LUAC` against a trusted CLI. It creates disposable projects in dist, validates and split-builds each package, inspects all archives, tests offline and frozen installation and compares the linked declarations.
 
 ### Remaining gates
 
@@ -32,7 +37,7 @@ The v1 design now describes 284 calls across 90 namespaces, including 11 inherit
 
 ### Local results
 
-Python 3.14.11 passed all 56 SDK tests. Python 3.9.6 passed 55 with the Python 3.11+ TOML check skipped. All three generator checks, native inventory and operator policy checks, development schema and example validation, Lua 5.4.8 syntax and mocks, JavaScript, strict TypeScript, Ruby workflow assertions, actionlint and whitespace checks passed. The CLI smoke sequence above passed with a local unverified SDK and a warning for the absent game executable. The 18 untrusted release vectors were regenerated. The original v0.1.2 signature verified and its archive matched the local rebuild byte for byte.
+Python 3.14.11 passed all 64 SDK tests. Python 3.9.6 passed 63 with the Python 3.11+ TOML check skipped. All three generator checks, native inventory and operator policy checks, development schema and example validation, Lua 5.4.8 syntax and mocks, JavaScript, strict TypeScript, Ruby workflow assertions, actionlint and whitespace checks passed. All 16 CLI package checks and 48 archive inspections passed with a local unverified SDK and a warning for the absent game executable. The 18 untrusted release vectors were regenerated. The original v0.1.2 signature verified and its archive matched the local rebuild byte for byte.
 
 | ZIP | SHA-256 |
 |---|---|

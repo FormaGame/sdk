@@ -16,11 +16,11 @@ local function save(player,character,design)
     },report))
     accepted(Forma.Storage.Read(coins,function(balance)
         if not balance.success then return report(balance) end
-        if balance.data.value<10 then return end
+        if (balance.data.value or 0)<10 then return end
         accepted(Forma.Storage.Read(stock,function(count)
             if not count.success then return report(count) end
             local debit={key=coins,revision=balance.data.revision,value=balance.data.value-10}
-            local add={key=stock,revision=count.data.revision,value=count.data.value+1}
+            local add={key=stock,revision=count.data.revision,value=(count.data.value or 0)+1}
             accepted(Forma.Storage.Transaction({debit,add},function(sale)
                 if not sale.success then return report(sale) end
                 -- Regression probe. Old revision must fail with no second increment.

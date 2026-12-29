@@ -75,9 +75,13 @@
 
 ---@alias FormaRootMotion "ignore"|"authored"
 
----@alias FormaNativeName "application.suspending"|"experience.loaded"|"resource.changed"|"dependency.changed"|"world.ready"|"map.changed"|"player.joined"|"player.left"|"character.selected"|"character.spawned"|"movement.changed"|"animation.notify"|"clothing.changed"|"health.changed"|"damage.applied"|"health.died"|"entity.created"|"entity.destroyed"|"streaming.changed"|"physics.contact"|"interaction.changed"|"zone.entered"|"zone.exited"|"vehicle.seat"|"weapon.fired"|"input.action"|"camera.changed"|"ui.focus"|"session.changed"|"connection.changed"|"storage.committed"|"travel.completed"|"ai.finished"|"experience.stopping"|"resource.failed"|"character.removed"|"animation.ended"|"vehicle.damaged"|"weapon.reloaded"|"interaction.progress"|"ui.ready"|"travel.failed"
+---@alias FormaWidgetKind "row"|"column"|"label"|"image"|"button"|"field"|"slider"|"progress"
 
----@alias FormaHookTarget "character.spawn"|"character.respawn"|"damage.apply"|"health.change"|"vehicle.enter"|"vehicle.exit"|"interaction.begin"|"interaction.complete"|"entity.create"|"entity.destroy"|"weapon.equip"|"movement.change"|"camera.change"
+---@alias FormaUsePhase "press"|"release"|"cancel"
+
+---@alias FormaNativeName "application.suspending"|"experience.loaded"|"resource.changed"|"dependency.changed"|"world.ready"|"map.changed"|"player.joined"|"player.left"|"character.selected"|"character.spawned"|"movement.changed"|"animation.notify"|"clothing.changed"|"health.changed"|"damage.applied"|"health.died"|"entity.created"|"entity.destroyed"|"streaming.changed"|"physics.contact"|"interaction.changed"|"zone.entered"|"zone.exited"|"vehicle.seat"|"weapon.fired"|"input.action"|"camera.changed"|"ui.focus"|"session.changed"|"connection.changed"|"storage.committed"|"travel.completed"|"ai.finished"|"experience.stopping"|"resource.failed"|"character.removed"|"animation.ended"|"vehicle.damaged"|"weapon.reloaded"|"interaction.progress"|"ui.ready"|"travel.failed"|"application.resumed"|"experience.failed"|"world.leaving"|"player.possessed"|"player.released"|"character.created"|"character.saved"|"character.deleted"|"appearance.changed"|"attribute.changed"|"motion.landed"|"motion.corrected"|"ragdoll.changed"|"entity.entered"|"entity.left"|"entity.metadata"|"component.changed"|"attachment.changed"|"interaction.focus"|"interaction.available"|"vehicle.engine"|"vehicle.systems"|"weapon.equipped"|"health.recovered"|"input.rebound"|"camera.restored"|"ui.closed"|"audio.ended"|"voice.changed"|"network.disconnected"|"state.deleted"|"instance.changed"|"storage.deleted"|"travel.started"|"feature.changed"|"game.changed"|"weather.changed"|"ai.perceived"
+
+---@alias FormaHookTarget "character.spawn"|"character.respawn"|"damage.apply"|"health.change"|"vehicle.enter"|"vehicle.exit"|"interaction.begin"|"interaction.complete"|"entity.create"|"entity.destroy"|"weapon.equip"|"movement.change"|"camera.change"|"player.possess"|"player.teleport"|"clothing.equip"|"appearance.apply"|"attribute.set"|"vehicle.engine"|"weapon.fire"|"weapon.reload"|"movement.traverse"|"entity.transform"|"world.transition"|"ai.order"
 
 ---@alias FormaComponentKind "staticMesh"|"skeletalMesh"|"light"|"audioSource"|"camera"|"collision"|"trigger"|"interaction"|"particle"|"physics"|"movement"|"attributes"|"health"|"navigationObstacle"
 
@@ -130,6 +134,10 @@
 ---@alias FormaDeferredCallback fun()
 
 ---@alias FormaProviderCallback fun(active: boolean, epoch: integer): FormaResult
+
+---@alias FormaWidgetCallback fun(event: FormaWidgetEvent)
+
+---@alias FormaFocusCallback fun(target: FormaFocusTarget)
 
 ---@alias FormaApplicationSuspendingEventCallback fun(event: FormaApplicationSuspendingEvent)
 
@@ -215,6 +223,82 @@
 
 ---@alias FormaTravelFailedEventCallback fun(event: FormaTravelFailedEvent)
 
+---@alias FormaApplicationResumedEventCallback fun(event: FormaApplicationResumedEvent)
+
+---@alias FormaExperienceFailedEventCallback fun(event: FormaExperienceFailedEvent)
+
+---@alias FormaWorldLeavingEventCallback fun(event: FormaWorldLeavingEvent)
+
+---@alias FormaPlayerPossessedEventCallback fun(event: FormaPlayerPossessedEvent)
+
+---@alias FormaPlayerReleasedEventCallback fun(event: FormaPlayerReleasedEvent)
+
+---@alias FormaCharacterCreatedEventCallback fun(event: FormaCharacterCreatedEvent)
+
+---@alias FormaCharacterSavedEventCallback fun(event: FormaCharacterSavedEvent)
+
+---@alias FormaCharacterDeletedEventCallback fun(event: FormaCharacterDeletedEvent)
+
+---@alias FormaAppearanceChangedEventCallback fun(event: FormaAppearanceChangedEvent)
+
+---@alias FormaAttributeChangedEventCallback fun(event: FormaAttributeChangedEvent)
+
+---@alias FormaMotionLandedEventCallback fun(event: FormaMotionLandedEvent)
+
+---@alias FormaMotionCorrectedEventCallback fun(event: FormaMotionCorrectedEvent)
+
+---@alias FormaRagdollChangedEventCallback fun(event: FormaRagdollChangedEvent)
+
+---@alias FormaEntityEnteredEventCallback fun(event: FormaEntityEnteredEvent)
+
+---@alias FormaEntityLeftEventCallback fun(event: FormaEntityLeftEvent)
+
+---@alias FormaEntityMetadataEventCallback fun(event: FormaEntityMetadataEvent)
+
+---@alias FormaComponentChangedEventCallback fun(event: FormaComponentChangedEvent)
+
+---@alias FormaAttachmentChangedEventCallback fun(event: FormaAttachmentChangedEvent)
+
+---@alias FormaInteractionFocusEventCallback fun(event: FormaInteractionFocusEvent)
+
+---@alias FormaInteractionAvailableEventCallback fun(event: FormaInteractionAvailableEvent)
+
+---@alias FormaVehicleEngineEventCallback fun(event: FormaVehicleEngineEvent)
+
+---@alias FormaVehicleSystemsEventCallback fun(event: FormaVehicleSystemsEvent)
+
+---@alias FormaWeaponEquippedEventCallback fun(event: FormaWeaponEquippedEvent)
+
+---@alias FormaHealthRecoveredEventCallback fun(event: FormaHealthRecoveredEvent)
+
+---@alias FormaInputReboundEventCallback fun(event: FormaInputReboundEvent)
+
+---@alias FormaCameraRestoredEventCallback fun(event: FormaCameraRestoredEvent)
+
+---@alias FormaUiClosedEventCallback fun(event: FormaUiClosedEvent)
+
+---@alias FormaAudioEndedEventCallback fun(event: FormaAudioEndedEvent)
+
+---@alias FormaVoiceChangedEventCallback fun(event: FormaVoiceChangedEvent)
+
+---@alias FormaNetworkDisconnectedEventCallback fun(event: FormaNetworkDisconnectedEvent)
+
+---@alias FormaStateDeletedEventCallback fun(event: FormaStateDeletedEvent)
+
+---@alias FormaInstanceChangedEventCallback fun(event: FormaInstanceChangedEvent)
+
+---@alias FormaStorageDeletedEventCallback fun(event: FormaStorageDeletedEvent)
+
+---@alias FormaTravelStartedEventCallback fun(event: FormaTravelStartedEvent)
+
+---@alias FormaFeatureChangedEventCallback fun(event: FormaFeatureChangedEvent)
+
+---@alias FormaGameChangedEventCallback fun(event: FormaGameChangedEvent)
+
+---@alias FormaWeatherChangedEventCallback fun(event: FormaWeatherChangedEvent)
+
+---@alias FormaAiPerceivedEventCallback fun(event: FormaAiPerceivedEvent)
+
 ---@alias FormaCharacterSpawnPlanner fun(ctx: FormaCharacterSpawnInput): FormaCharacterSpawnDecision
 
 ---@alias FormaCharacterSpawnObserver fun(ctx: FormaCharacterSpawnInput)
@@ -267,11 +351,59 @@
 
 ---@alias FormaCameraChangeObserver fun(ctx: FormaCameraChangeInput)
 
----@alias FormaNativeCallback fun(event: FormaApplicationSuspendingEvent|FormaExperienceLoadedEvent|FormaResourceChangedEvent|FormaDependencyChangedEvent|FormaWorldReadyEvent|FormaMapChangedEvent|FormaPlayerJoinedEvent|FormaPlayerLeftEvent|FormaCharacterSelectedEvent|FormaCharacterSpawnedEvent|FormaMovementChangedEvent|FormaAnimationNotifyEvent|FormaClothingChangedEvent|FormaHealthChangedEvent|FormaDamageAppliedEvent|FormaHealthDiedEvent|FormaEntityCreatedEvent|FormaEntityDestroyedEvent|FormaStreamingChangedEvent|FormaPhysicsContactEvent|FormaInteractionChangedEvent|FormaZoneEnteredEvent|FormaZoneExitedEvent|FormaVehicleSeatEvent|FormaWeaponFiredEvent|FormaInputActionEvent|FormaCameraChangedEvent|FormaUiFocusEvent|FormaSessionChangedEvent|FormaConnectionChangedEvent|FormaStorageCommittedEvent|FormaTravelCompletedEvent|FormaAiFinishedEvent|FormaExperienceStoppingEvent|FormaResourceFailedEvent|FormaCharacterRemovedEvent|FormaAnimationEndedEvent|FormaVehicleDamagedEvent|FormaWeaponReloadedEvent|FormaInteractionProgressEvent|FormaUiReadyEvent|FormaTravelFailedEvent)
+---@alias FormaPlayerPossessPlanner fun(ctx: FormaPlayerPossessInput): FormaPlayerPossessDecision
 
----@alias FormaHookObserver fun(ctx: FormaCharacterSpawnInput|FormaCharacterRespawnInput|FormaDamageApplyInput|FormaHealthChangeInput|FormaVehicleEnterInput|FormaVehicleExitInput|FormaInteractionBeginInput|FormaInteractionCompleteInput|FormaEntityCreateInput|FormaEntityDestroyInput|FormaWeaponEquipInput|FormaMovementChangeInput|FormaCameraChangeInput)
+---@alias FormaPlayerPossessObserver fun(ctx: FormaPlayerPossessInput)
 
----@alias FormaHookDecisionCallback fun(ctx: FormaCharacterSpawnInput|FormaCharacterRespawnInput|FormaDamageApplyInput|FormaHealthChangeInput|FormaVehicleEnterInput|FormaVehicleExitInput|FormaInteractionBeginInput|FormaInteractionCompleteInput|FormaEntityCreateInput|FormaEntityDestroyInput|FormaWeaponEquipInput|FormaMovementChangeInput|FormaCameraChangeInput): FormaHookDecision
+---@alias FormaPlayerTeleportPlanner fun(ctx: FormaPlayerTeleportInput): FormaPlayerTeleportDecision
+
+---@alias FormaPlayerTeleportObserver fun(ctx: FormaPlayerTeleportInput)
+
+---@alias FormaClothingEquipPlanner fun(ctx: FormaClothingEquipInput): FormaClothingEquipDecision
+
+---@alias FormaClothingEquipObserver fun(ctx: FormaClothingEquipInput)
+
+---@alias FormaAppearanceApplyPlanner fun(ctx: FormaAppearanceApplyInput): FormaAppearanceApplyDecision
+
+---@alias FormaAppearanceApplyObserver fun(ctx: FormaAppearanceApplyInput)
+
+---@alias FormaAttributeSetPlanner fun(ctx: FormaAttributeSetInput): FormaAttributeSetDecision
+
+---@alias FormaAttributeSetObserver fun(ctx: FormaAttributeSetInput)
+
+---@alias FormaVehicleEnginePlanner fun(ctx: FormaVehicleEngineInput): FormaVehicleEngineDecision
+
+---@alias FormaVehicleEngineObserver fun(ctx: FormaVehicleEngineInput)
+
+---@alias FormaWeaponFirePlanner fun(ctx: FormaWeaponFireInput): FormaWeaponFireDecision
+
+---@alias FormaWeaponFireObserver fun(ctx: FormaWeaponFireInput)
+
+---@alias FormaWeaponReloadPlanner fun(ctx: FormaWeaponReloadInput): FormaWeaponReloadDecision
+
+---@alias FormaWeaponReloadObserver fun(ctx: FormaWeaponReloadInput)
+
+---@alias FormaMovementTraversePlanner fun(ctx: FormaMovementTraverseInput): FormaMovementTraverseDecision
+
+---@alias FormaMovementTraverseObserver fun(ctx: FormaMovementTraverseInput)
+
+---@alias FormaEntityTransformPlanner fun(ctx: FormaEntityTransformInput): FormaEntityTransformDecision
+
+---@alias FormaEntityTransformObserver fun(ctx: FormaEntityTransformInput)
+
+---@alias FormaWorldTransitionPlanner fun(ctx: FormaWorldTransitionInput): FormaWorldTransitionDecision
+
+---@alias FormaWorldTransitionObserver fun(ctx: FormaWorldTransitionInput)
+
+---@alias FormaAiOrderPlanner fun(ctx: FormaAiOrderInput): FormaAiOrderDecision
+
+---@alias FormaAiOrderObserver fun(ctx: FormaAiOrderInput)
+
+---@alias FormaNativeCallback fun(event: FormaApplicationSuspendingEvent|FormaExperienceLoadedEvent|FormaResourceChangedEvent|FormaDependencyChangedEvent|FormaWorldReadyEvent|FormaMapChangedEvent|FormaPlayerJoinedEvent|FormaPlayerLeftEvent|FormaCharacterSelectedEvent|FormaCharacterSpawnedEvent|FormaMovementChangedEvent|FormaAnimationNotifyEvent|FormaClothingChangedEvent|FormaHealthChangedEvent|FormaDamageAppliedEvent|FormaHealthDiedEvent|FormaEntityCreatedEvent|FormaEntityDestroyedEvent|FormaStreamingChangedEvent|FormaPhysicsContactEvent|FormaInteractionChangedEvent|FormaZoneEnteredEvent|FormaZoneExitedEvent|FormaVehicleSeatEvent|FormaWeaponFiredEvent|FormaInputActionEvent|FormaCameraChangedEvent|FormaUiFocusEvent|FormaSessionChangedEvent|FormaConnectionChangedEvent|FormaStorageCommittedEvent|FormaTravelCompletedEvent|FormaAiFinishedEvent|FormaExperienceStoppingEvent|FormaResourceFailedEvent|FormaCharacterRemovedEvent|FormaAnimationEndedEvent|FormaVehicleDamagedEvent|FormaWeaponReloadedEvent|FormaInteractionProgressEvent|FormaUiReadyEvent|FormaTravelFailedEvent|FormaApplicationResumedEvent|FormaExperienceFailedEvent|FormaWorldLeavingEvent|FormaPlayerPossessedEvent|FormaPlayerReleasedEvent|FormaCharacterCreatedEvent|FormaCharacterSavedEvent|FormaCharacterDeletedEvent|FormaAppearanceChangedEvent|FormaAttributeChangedEvent|FormaMotionLandedEvent|FormaMotionCorrectedEvent|FormaRagdollChangedEvent|FormaEntityEnteredEvent|FormaEntityLeftEvent|FormaEntityMetadataEvent|FormaComponentChangedEvent|FormaAttachmentChangedEvent|FormaInteractionFocusEvent|FormaInteractionAvailableEvent|FormaVehicleEngineEvent|FormaVehicleSystemsEvent|FormaWeaponEquippedEvent|FormaHealthRecoveredEvent|FormaInputReboundEvent|FormaCameraRestoredEvent|FormaUiClosedEvent|FormaAudioEndedEvent|FormaVoiceChangedEvent|FormaNetworkDisconnectedEvent|FormaStateDeletedEvent|FormaInstanceChangedEvent|FormaStorageDeletedEvent|FormaTravelStartedEvent|FormaFeatureChangedEvent|FormaGameChangedEvent|FormaWeatherChangedEvent|FormaAiPerceivedEvent)
+
+---@alias FormaHookObserver fun(ctx: FormaCharacterSpawnInput|FormaCharacterRespawnInput|FormaDamageApplyInput|FormaHealthChangeInput|FormaVehicleEnterInput|FormaVehicleExitInput|FormaInteractionBeginInput|FormaInteractionCompleteInput|FormaEntityCreateInput|FormaEntityDestroyInput|FormaWeaponEquipInput|FormaMovementChangeInput|FormaCameraChangeInput|FormaPlayerPossessInput|FormaPlayerTeleportInput|FormaClothingEquipInput|FormaAppearanceApplyInput|FormaAttributeSetInput|FormaVehicleEngineInput|FormaWeaponFireInput|FormaWeaponReloadInput|FormaMovementTraverseInput|FormaEntityTransformInput|FormaWorldTransitionInput|FormaAiOrderInput)
+
+---@alias FormaHookDecisionCallback fun(ctx: FormaCharacterSpawnInput|FormaCharacterRespawnInput|FormaDamageApplyInput|FormaHealthChangeInput|FormaVehicleEnterInput|FormaVehicleExitInput|FormaInteractionBeginInput|FormaInteractionCompleteInput|FormaEntityCreateInput|FormaEntityDestroyInput|FormaWeaponEquipInput|FormaMovementChangeInput|FormaCameraChangeInput|FormaPlayerPossessInput|FormaPlayerTeleportInput|FormaClothingEquipInput|FormaAppearanceApplyInput|FormaAttributeSetInput|FormaVehicleEngineInput|FormaWeaponFireInput|FormaWeaponReloadInput|FormaMovementTraverseInput|FormaEntityTransformInput|FormaWorldTransitionInput|FormaAiOrderInput): FormaHookDecision
 
 ---@alias FormaAssetsLoadCallback fun(result: FormaAssetsLoadCompletion)
 
@@ -295,11 +427,25 @@
 
 ---@alias FormaStorageMigrateCallback fun(result: FormaStorageMigrateCompletion)
 
+---@alias FormaStorageListCallback fun(result: FormaStorageListCompletion)
+
+---@alias FormaStorageDeleteCallback fun(result: FormaStorageDeleteCompletion)
+
+---@alias FormaStorageCheckpointCallback fun(result: FormaStorageCheckpointCompletion)
+
+---@alias FormaStorageRestoreCallback fun(result: FormaStorageRestoreCompletion)
+
+---@alias FormaStorageGetRevisionCallback fun(result: FormaStorageGetRevisionCompletion)
+
 ---@alias FormaDatabaseExecuteCallback fun(result: FormaDatabaseExecuteCompletion)
 
 ---@alias FormaFilesReadCallback fun(result: FormaFilesReadCompletion)
 
 ---@alias FormaFilesWriteCallback fun(result: FormaFilesWriteCompletion)
+
+---@alias FormaFilesListCallback fun(result: FormaFilesListCompletion)
+
+---@alias FormaFilesDeleteCallback fun(result: FormaFilesDeleteCompletion)
 
 ---@alias FormaHTTPRequestCallback fun(result: FormaHTTPRequestCompletion)
 
@@ -309,7 +455,15 @@
 
 ---@alias FormaAIOrderCallback fun(result: FormaAIOrderCompletion)
 
+---@alias FormaAIOrderGroupCallback fun(result: FormaAIOrderGroupCompletion)
+
 ---@alias FormaNetworkRequestCallback fun(result: FormaNetworkRequestCompletion)
+
+---@alias FormaSessionSearchCallback fun(result: FormaSessionSearchCompletion)
+
+---@alias FormaSessionJoinCallback fun(result: FormaSessionJoinCompletion)
+
+---@alias FormaSessionLeaveCallback fun(result: FormaSessionLeaveCompletion)
 
 ---@alias FormaPlayerPossessCallback fun(result: FormaPlayerPossessCompletion)
 
@@ -323,13 +477,27 @@
 
 ---@alias FormaCharacterSaveCallback fun(result: FormaCharacterSaveCompletion)
 
+---@alias FormaCharacterGetSavedCallback fun(result: FormaCharacterGetSavedCompletion)
+
+---@alias FormaCharacterDeleteCallback fun(result: FormaCharacterDeleteCompletion)
+
 ---@alias FormaAppearanceApplyCallback fun(result: FormaAppearanceApplyCompletion)
+
+---@alias FormaClothingSaveOutfitCallback fun(result: FormaClothingSaveOutfitCompletion)
+
+---@alias FormaClothingListOutfitsCallback fun(result: FormaClothingListOutfitsCompletion)
+
+---@alias FormaClothingApplyOutfitCallback fun(result: FormaClothingApplyOutfitCompletion)
+
+---@alias FormaClothingDeleteOutfitCallback fun(result: FormaClothingDeleteOutfitCompletion)
 
 ---@alias FormaAnimationPlayCallback fun(result: FormaAnimationPlayCompletion)
 
 ---@alias FormaAnimationPlayMontageCallback fun(result: FormaAnimationPlayMontageCompletion)
 
 ---@alias FormaAnimationPlayOnCallback fun(result: FormaAnimationPlayOnCompletion)
+
+---@alias FormaMovementTraverseCallback fun(result: FormaMovementTraverseCompletion)
 
 ---@alias FormaConnectionsIsAllowedCallback fun(result: FormaConnectionsIsAllowedCompletion)
 
@@ -349,7 +517,11 @@
 
 ---@alias FormaInteractionsSynchronizeCallback fun(result: FormaInteractionsSynchronizeCompletion)
 
+---@alias FormaInteractionsUseCallback fun(result: FormaInteractionsUseCompletion)
+
 ---@alias FormaNavigationRequestPathCallback fun(result: FormaNavigationRequestPathCompletion)
+
+---@alias FormaNavigationFindPathCallback fun(result: FormaNavigationFindPathCompletion)
 
 ---@class FormaVector3
 ---@field x number
@@ -469,6 +641,7 @@
 ---@field persistentId? string
 ---@field parent? FormaEntityLink
 ---@field velocity? FormaVector3
+---@field revision integer
 
 ---@class FormaLocation
 ---@field id string
@@ -496,6 +669,7 @@
 ---@field target FormaEntityId
 ---@field slot? integer
 ---@field reservation? string
+---@field action string
 
 ---@class FormaVehicleSeat
 ---@field index integer
@@ -541,8 +715,8 @@
 ---@field position? integer
 
 ---@class FormaRecord
----@field value FormaPayload
 ---@field revision integer
+---@field value? FormaPayload
 
 ---@class FormaKey
 ---@field scope FormaScope
@@ -677,6 +851,7 @@
 ---@field provider? FormaResourceId
 ---@field interfaceVersion string
 ---@field fallback boolean
+---@field epoch integer
 
 ---@class FormaFeatureOffer
 ---@field interfaceVersion string
@@ -692,6 +867,7 @@
 ---@field resource? FormaResourceId
 ---@field zone? string
 ---@field action? string
+---@field key? string
 
 ---@class FormaAvatarDraft
 ---@field name string
@@ -727,6 +903,7 @@
 ---@field fallback FormaAssetId
 ---@field outfits FormaAssetId[]
 ---@field templates FormaAssetId[]
+---@field controller FormaAssetId
 
 ---@class FormaAttribute
 ---@field base number
@@ -770,6 +947,9 @@
 ---@field paused boolean
 ---@field layer string
 ---@field rate number
+---@field section? string
+---@field weight number
+---@field looping boolean
 
 ---@class FormaIKGoal
 ---@field chain FormaIKChain
@@ -862,6 +1042,7 @@
 ---@field seatCount integer
 ---@field wheels integer
 ---@field drive FormaDriveKind
+---@field profiles FormaAssetId[]
 
 ---@class FormaWheelState
 ---@field index integer
@@ -1067,6 +1248,293 @@
 ---@field revision string
 ---@field accepting boolean
 
+---@class FormaFocusAction
+---@field id string
+---@field label string
+---@field icon? FormaAssetId
+---@field holdMs integer
+---@field available boolean
+---@field defaultAction boolean
+
+---@class FormaFocusTarget
+---@field revision integer
+---@field entity? FormaEntityId
+---@field actions FormaFocusAction[]
+---@field distance? number
+---@field active? string
+---@field progress number
+
+---@class FormaComponentInfo
+---@field handle FormaComponentHandle
+---@field kind FormaComponentKind
+---@field revision integer
+---@field enabled boolean
+---@field config FormaComponentConfig
+
+---@class FormaComponentChange
+---@field revision integer
+---@field enabled? boolean
+---@field config? FormaComponentConfig
+
+---@class FormaPawnControl
+---@field player FormaPlayerId
+---@field pawn? FormaEntityId
+---@field controller? FormaAssetId
+---@field spectator? FormaEntityId
+---@field epoch integer
+---@field restricted FormaControl[]
+
+---@class FormaOutfit
+---@field body FormaAssetId
+---@field revision integer
+---@field layers FormaWearable[]
+---@field designs FormaDesign[]
+
+---@class FormaOutfitChange
+---@field name string
+---@field revision integer
+---@field outfit FormaOutfit
+
+---@class FormaSavedOutfit
+---@field name string
+---@field revision integer
+---@field outfit FormaOutfit
+
+---@class FormaDesignTemplate
+---@field id FormaAssetId
+---@field revision string
+---@field slot string
+---@field bodies FormaAssetId[]
+---@field images FormaAssetId[]
+---@field maxLayers integer
+
+---@class FormaMotionState
+---@field mode FormaMovementMode
+---@field grounded boolean
+---@field velocity FormaVector3
+---@field epoch integer
+---@field supported FormaMovementMode[]
+---@field traversing boolean
+
+---@class FormaTraversal
+---@field mode FormaMovementMode
+---@field target FormaVector3
+---@field profile FormaAssetId
+
+---@class FormaClipInfo
+---@field id FormaAssetId
+---@field seconds number
+---@field rig string
+---@field sections string[]
+---@field layers string[]
+---@field cues string[]
+---@field rootMotion boolean
+
+---@class FormaAnimationTrack
+---@field asset FormaAssetId
+---@field task FormaTaskHandle
+---@field state FormaPlaybackState
+
+---@class FormaRegionPage
+---@field regions FormaMapRegion[]
+---@field next? string
+
+---@class FormaClimate
+---@field clock FormaWorldClock
+---@field weather FormaWeatherState
+---@field lighting FormaLightState
+---@field gravity FormaVector3
+---@field revision integer
+
+---@class FormaInstanceInfo
+---@field id string
+---@field map FormaMapId
+---@field members FormaPlayerId[]
+---@field capacity integer
+
+---@class FormaVehicleSystems
+---@field engine boolean
+---@field lights boolean
+---@field openDoors integer[]
+---@field openWindows integer[]
+---@field indicators FormaIndicator
+---@field siren boolean
+---@field paint FormaColor
+---@field livery? FormaAssetId
+---@field systems FormaVehicleSystemsPatch
+
+---@class FormaFlightControls
+---@field gearDown? boolean
+---@field flaps? number
+---@field rotor? number
+
+---@class FormaMarineControls
+---@field anchor? boolean
+---@field trim? number
+
+---@class FormaDriveAssist
+---@field assist? number
+---@field differentialLock? boolean
+
+---@class FormaVehicleSystemsPatch
+---@field flight? FormaFlightControls
+---@field marine? FormaMarineControls
+---@field ground? FormaDriveAssist
+
+---@class FormaSquadOrder
+---@field agents FormaEntityId[]
+---@field order FormaBehaviourOrder
+---@field spacing number
+
+---@class FormaAgentState
+---@field behaviour FormaAssetId
+---@field faction string
+---@field order? FormaOrderKind
+---@field target? FormaEntityId
+---@field moving boolean
+
+---@class FormaPathOptions
+---@field profile FormaAssetId
+---@field radius number
+---@field avoid FormaAssetId[]
+
+---@class FormaWidget
+---@field id string
+---@field kind FormaWidgetKind
+---@field parent? string
+---@field text? string
+---@field image? FormaAssetId
+---@field value? number
+---@field enabled? boolean
+---@field weight? number
+
+---@class FormaLayout
+---@field title string
+---@field elements FormaWidget[]
+
+---@class FormaWidgetChange
+---@field id string
+---@field text? string
+---@field image? FormaAssetId
+---@field value? number
+---@field enabled? boolean
+
+---@class FormaWidgetEvent
+---@field id string
+---@field value? number
+---@field text? string
+
+---@class FormaViewState
+---@field ready boolean
+---@field visible boolean
+---@field focused boolean
+---@field size FormaVector2
+
+---@class FormaCameraState
+---@field pose FormaTransform
+---@field fov number
+---@field active boolean
+---@field target? FormaEntityId
+---@field id string
+
+---@class FormaSoundState
+---@field clip FormaAssetId
+---@field seconds number
+---@field duration number
+---@field paused boolean
+---@field loop boolean
+---@field gain number
+---@field pitch number
+---@field category string
+
+---@class FormaPlaylist
+---@field clips FormaAssetId[]
+---@field loop boolean
+---@field crossfadeMs integer
+---@field category string
+
+---@class FormaPageRequest
+---@field scope FormaScope
+---@field subject? string
+---@field prefix string
+---@field limit integer
+---@field cursor? string
+
+---@class FormaKeyRow
+---@field key FormaKey
+---@field revision integer
+
+---@class FormaKeyPage
+---@field entries FormaKeyRow[]
+---@field next? string
+
+---@class FormaCheckpoint
+---@field id string
+---@field schema integer
+---@field revision integer
+
+---@class FormaLobbyQuery
+---@field mode string
+---@field region string
+---@field maxPingMs integer
+
+---@class FormaLobby
+---@field id string
+---@field name string
+---@field map FormaMapId
+---@field online integer
+---@field capacity integer
+---@field pingMs integer
+
+---@class FormaStateRecord
+---@field value FormaPayload
+---@field revision integer
+
+---@class FormaAudience
+---@field players FormaPlayerId[]
+---@field revision integer
+
+---@class FormaAssetQuery
+---@field kind string
+---@field prefix string
+---@field limit integer
+---@field cursor? string
+
+---@class FormaAssetPage
+---@field entries FormaAssetInfo[]
+---@field next? string
+
+---@class FormaInputState
+---@field binding FormaAction
+---@field active boolean
+---@field value number
+
+---@class FormaFeatureState
+---@field slot FormaFeatureSlot
+---@field info FormaFeatureInfo
+
+---@class FormaMapPage
+---@field entries FormaMapInfo[]
+---@field next? string
+
+---@class FormaCombatState
+---@field weapon? FormaAssetId
+---@field cooldownMs integer
+---@field aiming boolean
+
+---@class FormaBodyPage
+---@field profiles FormaAppearanceProfile[]
+---@field next? string
+
+---@class FormaDamageOutcome
+---@field damage FormaDamageInfo
+---@field before FormaVitalState
+---@field after FormaVitalState
+
+---@class FormaLocalPose
+---@field pose FormaTransform
+---@field visible boolean
+
 ---@class FormaApplicationSuspendingEvent
 ---@field state string
 
@@ -1123,6 +1591,7 @@
 ---@field entity FormaEntityId
 ---@field current number
 ---@field maximum number
+---@field player? FormaPlayerId
 
 ---@class FormaDamageAppliedEvent
 ---@field entity FormaEntityId
@@ -1131,6 +1600,7 @@
 ---@class FormaHealthDiedEvent
 ---@field entity FormaEntityId
 ---@field source? FormaEntityId
+---@field player? FormaPlayerId
 
 ---@class FormaEntityCreatedEvent
 ---@field entity FormaEntityId
@@ -1153,6 +1623,7 @@
 ---@field player FormaPlayerId
 ---@field phase FormaPhase
 ---@field slot integer
+---@field action string
 
 ---@class FormaZoneEnteredEvent
 ---@field zone string
@@ -1231,6 +1702,8 @@
 ---@class FormaInteractionProgressEvent
 ---@field entity FormaEntityId
 ---@field progress number
+---@field action string
+---@field revision integer
 
 ---@class FormaUiReadyEvent
 ---@field view string
@@ -1238,6 +1711,157 @@
 ---@class FormaTravelFailedEvent
 ---@field player FormaPlayerId
 ---@field code string
+
+---@class FormaApplicationResumedEvent
+---@field epoch integer
+
+---@class FormaExperienceFailedEvent
+---@field code string
+
+---@class FormaWorldLeavingEvent
+---@field epoch integer
+---@field map FormaMapId
+
+---@class FormaPlayerPossessedEvent
+---@field player FormaPlayerId
+---@field entity FormaEntityId
+---@field epoch integer
+
+---@class FormaPlayerReleasedEvent
+---@field player FormaPlayerId
+---@field entity FormaEntityId
+---@field epoch integer
+
+---@class FormaCharacterCreatedEvent
+---@field player FormaPlayerId
+---@field character FormaCharacterId
+
+---@class FormaCharacterSavedEvent
+---@field player FormaPlayerId
+---@field character FormaCharacterId
+---@field revision integer
+
+---@class FormaCharacterDeletedEvent
+---@field player FormaPlayerId
+---@field character FormaCharacterId
+
+---@class FormaAppearanceChangedEvent
+---@field player FormaPlayerId
+---@field revision integer
+
+---@class FormaAttributeChangedEvent
+---@field entity FormaEntityId
+---@field key string
+---@field effective number
+---@field revision integer
+
+---@class FormaMotionLandedEvent
+---@field entity FormaEntityId
+---@field point FormaVector3
+
+---@class FormaMotionCorrectedEvent
+---@field entity FormaEntityId
+---@field epoch integer
+---@field velocity FormaVector3
+
+---@class FormaRagdollChangedEvent
+---@field entity FormaEntityId
+---@field active boolean
+
+---@class FormaEntityEnteredEvent
+---@field entity FormaEntityId
+
+---@class FormaEntityLeftEvent
+---@field entity FormaEntityId
+
+---@class FormaEntityMetadataEvent
+---@field entity FormaEntityId
+---@field revision integer
+
+---@class FormaComponentChangedEvent
+---@field entity FormaEntityId
+---@field kind FormaComponentKind
+---@field revision integer
+---@field removed boolean
+
+---@class FormaAttachmentChangedEvent
+---@field entity FormaEntityId
+---@field parent? FormaEntityId
+
+---@class FormaInteractionFocusEvent
+---@field target FormaFocusTarget
+
+---@class FormaInteractionAvailableEvent
+---@field entity FormaEntityId
+---@field action string
+---@field enabled boolean
+
+---@class FormaVehicleEngineEvent
+---@field entity FormaEntityId
+---@field running boolean
+
+---@class FormaVehicleSystemsEvent
+---@field entity FormaEntityId
+---@field state FormaVehicleSystems
+
+---@class FormaWeaponEquippedEvent
+---@field entity FormaEntityId
+---@field asset? FormaAssetId
+
+---@class FormaHealthRecoveredEvent
+---@field entity FormaEntityId
+---@field current number
+
+---@class FormaInputReboundEvent
+---@field action string
+---@field binding FormaAction
+
+---@class FormaCameraRestoredEvent
+---@field active boolean
+
+---@class FormaUiClosedEvent
+---@field view string
+
+---@class FormaAudioEndedEvent
+---@field clip FormaAssetId
+---@field cancelled boolean
+
+---@class FormaVoiceChangedEvent
+---@field player FormaPlayerId
+---@field speaking boolean
+
+---@class FormaNetworkDisconnectedEvent
+---@field reason string
+
+---@class FormaStateDeletedEvent
+---@field key string
+---@field revision integer
+
+---@class FormaInstanceChangedEvent
+---@field player FormaPlayerId
+---@field instance string
+
+---@class FormaStorageDeletedEvent
+---@field key FormaKey
+---@field revision integer
+
+---@class FormaTravelStartedEvent
+---@field player FormaPlayerId
+---@field destination FormaDestination
+
+---@class FormaFeatureChangedEvent
+---@field slot FormaFeatureSlot
+---@field info FormaFeatureInfo
+
+---@class FormaGameChangedEvent
+---@field state FormaGameState
+
+---@class FormaWeatherChangedEvent
+---@field revision integer
+
+---@class FormaAiPerceivedEvent
+---@field entity FormaEntityId
+---@field stimulus FormaSense
 
 ---@class FormaCharacterSpawnInput
 ---@field player FormaPlayerId
@@ -1267,6 +1891,7 @@
 ---@field source? FormaEntityId
 ---@field amount number
 ---@field kind string
+---@field player? FormaPlayerId
 
 ---@class FormaDamageApplyDecision
 ---@field action FormaHookAction
@@ -1276,8 +1901,10 @@
 ---@field amount? number
 
 ---@class FormaHealthChangeInput
----@field player FormaPlayerId
+---@field entity FormaEntityId
+---@field player? FormaPlayerId
 ---@field value number
+---@field maximum number
 
 ---@class FormaHealthChangeDecision
 ---@field action FormaHookAction
@@ -1362,7 +1989,7 @@
 
 ---@class FormaCameraChangeInput
 ---@field durationMs integer
----@field camera FormaCameraHandle
+---@field camera string
 
 ---@class FormaCameraChangeDecision
 ---@field action FormaHookAction
@@ -1371,9 +1998,190 @@
 ---@class FormaCameraChangePatch
 ---@field durationMs? integer
 
+---@class FormaPlayerPossessInput
+---@field player FormaPlayerId
+---@field entity FormaEntityId
+---@field profile FormaAssetId
+
+---@class FormaPlayerPossessDecision
+---@field action FormaHookAction
+---@field patch? FormaPlayerPossessPatch
+
+---@class FormaPlayerPossessPatch
+---@field profile? FormaAssetId
+
+---@class FormaPlayerTeleportInput
+---@field player FormaPlayerId
+---@field transform FormaTransform
+
+---@class FormaPlayerTeleportDecision
+---@field action FormaHookAction
+---@field patch? FormaPlayerTeleportPatch
+
+---@class FormaPlayerTeleportPatch
+---@field transform? FormaTransform
+
+---@class FormaClothingEquipInput
+---@field player FormaPlayerId
+---@field slot string
+---@field asset FormaAssetId
+
+---@class FormaClothingEquipDecision
+---@field action FormaHookAction
+---@field patch? FormaClothingEquipPatch
+
+---@class FormaClothingEquipPatch
+---@field asset? FormaAssetId
+
+---@class FormaAppearanceApplyInput
+---@field player FormaPlayerId
+---@field revision integer
+
+---@class FormaAppearanceApplyDecision
+---@field action FormaHookAction
+
+---@class FormaAttributeSetInput
+---@field entity FormaEntityId
+---@field key string
+---@field value number
+
+---@class FormaAttributeSetDecision
+---@field action FormaHookAction
+---@field patch? FormaAttributeSetPatch
+
+---@class FormaAttributeSetPatch
+---@field value? number
+
+---@class FormaVehicleEngineInput
+---@field entity FormaEntityId
+---@field running boolean
+
+---@class FormaVehicleEngineDecision
+---@field action FormaHookAction
+
+---@class FormaWeaponFireInput
+---@field player FormaPlayerId
+---@field direction FormaVector3
+
+---@class FormaWeaponFireDecision
+---@field action FormaHookAction
+
+---@class FormaWeaponReloadInput
+---@field entity FormaEntityId
+
+---@class FormaWeaponReloadDecision
+---@field action FormaHookAction
+
+---@class FormaMovementTraverseInput
+---@field entity FormaEntityId
+---@field mode FormaMovementMode
+---@field target FormaVector3
+
+---@class FormaMovementTraverseDecision
+---@field action FormaHookAction
+
+---@class FormaEntityTransformInput
+---@field entity FormaEntityId
+---@field transform FormaTransform
+
+---@class FormaEntityTransformDecision
+---@field action FormaHookAction
+---@field patch? FormaEntityTransformPatch
+
+---@class FormaEntityTransformPatch
+---@field transform? FormaTransform
+
+---@class FormaWorldTransitionInput
+---@field map FormaMapId
+---@field spawn string
+
+---@class FormaWorldTransitionDecision
+---@field action FormaHookAction
+---@field patch? FormaWorldTransitionPatch
+
+---@class FormaWorldTransitionPatch
+---@field spawn? string
+
+---@class FormaAiOrderInput
+---@field entity FormaEntityId
+---@field kind FormaOrderKind
+
+---@class FormaAiOrderDecision
+---@field action FormaHookAction
+
+---@class FormaStaticMeshComponentChange
+---@field revision integer
+---@field enabled? boolean
+---@field config? FormaMeshComponent
+
+---@class FormaSkeletalMeshComponentChange
+---@field revision integer
+---@field enabled? boolean
+---@field config? FormaRigComponent
+
+---@class FormaLightComponentChange
+---@field revision integer
+---@field enabled? boolean
+---@field config? FormaLightComponent
+
+---@class FormaAudioSourceComponentChange
+---@field revision integer
+---@field enabled? boolean
+---@field config? FormaSourceComponent
+
+---@class FormaCameraComponentChange
+---@field revision integer
+---@field enabled? boolean
+---@field config? FormaLensComponent
+
+---@class FormaCollisionComponentChange
+---@field revision integer
+---@field enabled? boolean
+---@field config? FormaVolumeComponent
+
+---@class FormaTriggerComponentChange
+---@field revision integer
+---@field enabled? boolean
+---@field config? FormaTriggerComponent
+
+---@class FormaInteractionComponentChange
+---@field revision integer
+---@field enabled? boolean
+---@field config? FormaInteractionComponent
+
+---@class FormaParticleComponentChange
+---@field revision integer
+---@field enabled? boolean
+---@field config? FormaParticleComponent
+
+---@class FormaPhysicsComponentChange
+---@field revision integer
+---@field enabled? boolean
+---@field config? FormaBodyOptions
+
+---@class FormaMovementComponentChange
+---@field revision integer
+---@field enabled? boolean
+---@field config? FormaMotionComponent
+
+---@class FormaAttributesComponentChange
+---@field revision integer
+---@field enabled? boolean
+---@field config? FormaStatsComponent
+
+---@class FormaHealthComponentChange
+---@field revision integer
+---@field enabled? boolean
+---@field config? FormaVitalComponent
+
+---@class FormaNavigationObstacleComponentChange
+---@field revision integer
+---@field enabled? boolean
+---@field config? FormaObstacleComponent
+
 ---@class FormaHookDecision
 ---@field action FormaHookAction
----@field patch? FormaCharacterSpawnPatch|FormaCharacterRespawnPatch|FormaDamageApplyPatch|FormaHealthChangePatch|FormaVehicleEnterPatch|FormaEntityCreatePatch|FormaWeaponEquipPatch|FormaMovementChangePatch|FormaCameraChangePatch
+---@field patch? FormaCharacterSpawnPatch|FormaCharacterRespawnPatch|FormaDamageApplyPatch|FormaHealthChangePatch|FormaVehicleEnterPatch|FormaEntityCreatePatch|FormaWeaponEquipPatch|FormaMovementChangePatch|FormaCameraChangePatch|FormaPlayerPossessPatch|FormaPlayerTeleportPatch|FormaClothingEquipPatch|FormaAttributeSetPatch|FormaEntityTransformPatch|FormaWorldTransitionPatch
 
 ---@class FormaResourcesGetDependenciesResult
 ---@field success boolean
@@ -1416,6 +2224,12 @@
 ---@field code FormaResultCode|string
 ---@field message string
 ---@field data? FormaTaskHandle
+
+---@class FormaAssetsListResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaAssetPage
 
 ---@class FormaEventsOnResult
 ---@field success boolean
@@ -1573,6 +2387,12 @@
 ---@field message string
 ---@field data? FormaSubscriptionHandle
 
+---@class FormaFeaturesListResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaFeatureState[]
+
 ---@class FormaNativeEventsSubscribeResult
 ---@field success boolean
 ---@field code FormaResultCode|string
@@ -1602,6 +2422,12 @@
 ---@field code FormaResultCode|string
 ---@field message string
 ---@field data? FormaSubscriptionHandle
+
+---@class FormaControlsGetResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaPawnControl
 
 ---@class FormaAttributesGetResult
 ---@field success boolean
@@ -1644,6 +2470,24 @@
 ---@field message string
 ---@field data? FormaComponentHandle
 
+---@class FormaComponentsListResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaComponentInfo[]
+
+---@class FormaComponentsGetResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaComponentInfo
+
+---@class FormaComponentsUpdateResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaComponentInfo
+
 ---@class FormaTagsGetResult
 ---@field success boolean
 ---@field code FormaResultCode|string
@@ -1685,6 +2529,12 @@
 ---@field code FormaResultCode|string
 ---@field message string
 ---@field data? FormaTaskHandle
+
+---@class FormaStreamingListResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaRegionPage
 
 ---@class FormaInteriorsEnterCompletion
 ---@field success boolean
@@ -1844,6 +2694,66 @@
 ---@field message string
 ---@field data? FormaTaskHandle
 
+---@class FormaStorageListCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaKeyPage
+
+---@class FormaStorageListResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
+---@class FormaStorageDeleteCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? integer
+
+---@class FormaStorageDeleteResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
+---@class FormaStorageCheckpointCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaCheckpoint
+
+---@class FormaStorageCheckpointResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
+---@class FormaStorageRestoreCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? integer
+
+---@class FormaStorageRestoreResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
+---@class FormaStorageGetRevisionCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? integer
+
+---@class FormaStorageGetRevisionResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
 ---@class FormaDatabaseExecuteCompletion
 ---@field success boolean
 ---@field code FormaResultCode|string
@@ -1874,6 +2784,29 @@
 ---@field message string
 
 ---@class FormaFilesWriteResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
+---@class FormaFilesListCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? string[]
+
+---@class FormaFilesListResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
+---@class FormaFilesDeleteCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+
+---@class FormaFilesDeleteResult
 ---@field success boolean
 ---@field code FormaResultCode|string
 ---@field message string
@@ -1933,6 +2866,12 @@
 ---@field message string
 ---@field data? FormaTelemetry
 
+---@class FormaVehiclesGetSystemsResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaVehicleSystems
+
 ---@class FormaWeaponsGetStateResult
 ---@field success boolean
 ---@field code FormaResultCode|string
@@ -1951,6 +2890,12 @@
 ---@field message string
 ---@field data? FormaTaskHandle
 
+---@class FormaWeaponsGetCombatResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaCombatState
+
 ---@class FormaDamageOnHitResult
 ---@field success boolean
 ---@field code FormaResultCode|string
@@ -1962,6 +2907,12 @@
 ---@field code FormaResultCode|string
 ---@field message string
 ---@field data? FormaDamageInfo
+
+---@class FormaDamageResolveResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaDamageOutcome
 
 ---@class FormaAIMoveCompletion
 ---@field success boolean
@@ -2003,6 +2954,23 @@
 ---@field message string
 ---@field data? FormaSubscriptionHandle
 
+---@class FormaAIGetStateResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaAgentState
+
+---@class FormaAIOrderGroupCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+
+---@class FormaAIOrderGroupResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
 ---@class FormaAudioPlayResult
 ---@field success boolean
 ---@field code FormaResultCode|string
@@ -2032,6 +3000,18 @@
 ---@field code FormaResultCode|string
 ---@field message string
 ---@field data? FormaSubscriptionHandle
+
+---@class FormaAudioGetStateResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaSoundState
+
+---@class FormaAudioPlaylistResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaSoundHandle
 
 ---@class FormaEffectsPlayResult
 ---@field success boolean
@@ -2111,11 +3091,52 @@
 ---@field message string
 ---@field data? FormaSubscriptionHandle
 
+---@class FormaSessionSearchCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaLobby[]
+
+---@class FormaSessionSearchResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
+---@class FormaSessionJoinCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaSessionInfo
+
+---@class FormaSessionJoinResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
+---@class FormaSessionLeaveCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+
+---@class FormaSessionLeaveResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
 ---@class FormaReplicationGetAuthorityResult
 ---@field success boolean
 ---@field code FormaResultCode|string
 ---@field message string
 ---@field data? FormaAuthorityInfo
+
+---@class FormaReplicationGetAudienceResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaAudience
 
 ---@class FormaStateSubscribeResult
 ---@field success boolean
@@ -2123,11 +3144,23 @@
 ---@field message string
 ---@field data? FormaSubscriptionHandle
 
+---@class FormaStateGetResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaStateRecord
+
 ---@class FormaInstancesCreateResult
 ---@field success boolean
 ---@field code FormaResultCode|string
 ---@field message string
 ---@field data? FormaInstanceHandle
+
+---@class FormaInstancesGetResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaInstanceInfo
 
 ---@class FormaPlayerGetLocalResult
 ---@field success boolean
@@ -2163,6 +3196,12 @@
 ---@field code FormaResultCode|string
 ---@field message string
 ---@field data? FormaSubscriptionHandle
+
+---@class FormaPlayerGetIdResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaPlayerId
 
 ---@class FormaPlayersListResult
 ---@field success boolean
@@ -2242,6 +3281,29 @@
 ---@field message string
 ---@field data? FormaTaskHandle
 
+---@class FormaCharacterGetSavedCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaCharacterInfo
+
+---@class FormaCharacterGetSavedResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
+---@class FormaCharacterDeleteCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+
+---@class FormaCharacterDeleteResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
 ---@class FormaAppearanceGetSchemaResult
 ---@field success boolean
 ---@field code FormaResultCode|string
@@ -2265,6 +3327,12 @@
 ---@field message string
 ---@field data? FormaTaskHandle
 
+---@class FormaAppearanceListBodiesResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaBodyPage
+
 ---@class FormaClothingIsCompatibleResult
 ---@field success boolean
 ---@field code FormaResultCode|string
@@ -2276,6 +3344,65 @@
 ---@field code FormaResultCode|string
 ---@field message string
 ---@field data? FormaDesign
+
+---@class FormaClothingGetOutfitResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaOutfit
+
+---@class FormaClothingGetTemplateResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaDesignTemplate
+
+---@class FormaClothingSaveOutfitCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaSavedOutfit
+
+---@class FormaClothingSaveOutfitResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
+---@class FormaClothingListOutfitsCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaSavedOutfit[]
+
+---@class FormaClothingListOutfitsResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
+---@class FormaClothingApplyOutfitCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaOutfit
+
+---@class FormaClothingApplyOutfitResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
+---@class FormaClothingDeleteOutfitCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+
+---@class FormaClothingDeleteOutfitResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
 
 ---@class FormaAnimationPlayCompletion
 ---@field success boolean
@@ -2328,6 +3455,18 @@
 ---@field message string
 ---@field data? FormaTaskHandle
 
+---@class FormaAnimationGetClipResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaClipInfo
+
+---@class FormaAnimationListResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaAnimationTrack[]
+
 ---@class FormaMovementModifyResult
 ---@field success boolean
 ---@field code FormaResultCode|string
@@ -2345,6 +3484,24 @@
 ---@field code FormaResultCode|string
 ---@field message string
 ---@field data? FormaSubscriptionHandle
+
+---@class FormaMovementGetStateResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaMotionState
+
+---@class FormaMovementTraverseCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaMotionState
+
+---@class FormaMovementTraverseResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
 
 ---@class FormaHealthGetResult
 ---@field success boolean
@@ -2370,6 +3527,12 @@
 ---@field message string
 ---@field data? FormaSubscriptionHandle
 
+---@class FormaInputGetResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaInputState
+
 ---@class FormaCameraCreateResult
 ---@field success boolean
 ---@field code FormaResultCode|string
@@ -2387,6 +3550,12 @@
 ---@field code FormaResultCode|string
 ---@field message string
 ---@field data? FormaSubscriptionHandle
+
+---@class FormaCameraGetStateResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaCameraState
 
 ---@class FormaVoiceActivityResult
 ---@field success boolean
@@ -2495,6 +3664,24 @@
 ---@field message string
 ---@field data? FormaSubscriptionHandle
 
+---@class FormaUICreateResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaUIHandle
+
+---@class FormaUIGetStateResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaViewState
+
+---@class FormaUIIdentifyResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? string
+
 ---@class FormaScreenGetSizeResult
 ---@field success boolean
 ---@field code FormaResultCode|string
@@ -2585,6 +3772,12 @@
 ---@field message string
 ---@field data? FormaSubscriptionHandle
 
+---@class FormaWorldGetClimateResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaClimate
+
 ---@class FormaMapsGetInfoResult
 ---@field success boolean
 ---@field code FormaResultCode|string
@@ -2602,6 +3795,12 @@
 ---@field code FormaResultCode|string
 ---@field message string
 ---@field data? FormaMapRequirement[]
+
+---@class FormaMapsListResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaMapPage
 
 ---@class FormaEntitiesCreateResult
 ---@field success boolean
@@ -2651,6 +3850,18 @@
 ---@field message string
 ---@field data? FormaEntityHandle
 
+---@class FormaEntitiesExistsResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? boolean
+
+---@class FormaEntitiesGetLocalResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaLocalPose
+
 ---@class FormaInteractionsRegisterResult
 ---@field success boolean
 ---@field code FormaResultCode|string
@@ -2681,6 +3892,29 @@
 ---@field message string
 
 ---@class FormaInteractionsSynchronizeResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
+
+---@class FormaInteractionsGetFocusResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaFocusTarget
+
+---@class FormaInteractionsOnFocusResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaSubscriptionHandle
+
+---@class FormaInteractionsUseCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+
+---@class FormaInteractionsUseResult
 ---@field success boolean
 ---@field code FormaResultCode|string
 ---@field message string
@@ -2751,6 +3985,18 @@
 ---@field code FormaResultCode|string
 ---@field message string
 ---@field data? FormaVector3
+
+---@class FormaNavigationFindPathCompletion
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaVector3[]
+
+---@class FormaNavigationFindPathResult
+---@field success boolean
+---@field code FormaResultCode|string
+---@field message string
+---@field data? FormaTaskHandle
 
 ---@class FormaMarkersCreateResult
 ---@field success boolean
@@ -2952,6 +4198,14 @@ function Forma.Assets.Load(id, kind, done) end
 ---@param asset FormaAssetHandle asset
 ---@return FormaResult
 function Forma.Assets.Unload(asset) end
+
+---Page visible catalog assets of one exact kind and ID prefix without loading content. Bind the cursor to catalog revision.
+---Proposal · proposed · native pending · core · 0.9.0 · standalone, client, server · local · assets.read
+---Runtime floors — standalone 0.9.0, client 0.9.0, server 0.9.0
+---Failures — budget_exceeded, conflict, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param query FormaAssetQuery query
+---@return FormaAssetsListResult
+function Forma.Assets.List(query) end
 
 ---@class FormaNSEvents
 Forma.Events = {}
@@ -3176,7 +4430,7 @@ Forma.Tasks = {}
 ---@return FormaResult
 function Forma.Tasks.Cancel(task) end
 
----Queue one non-yielding invocation on the next scheduler turn. Retire before calling and suppress on release.
+---Post one non-yielding callback for next scheduler turn, then invalidate the subscription before invocation. Release suppresses pending work.
 ---Proposal · proposed · native pending · core · 0.3.0 · standalone, client, server · local · tasks
 ---Runtime floors — standalone 0.3.0, client 0.3.0, server 0.7.0
 ---Failures — budget_exceeded, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
@@ -3275,6 +4529,13 @@ function Forma.Features.Get(slot) end
 ---@return FormaFeaturesRegisterResult
 function Forma.Features.Register(slot, offer, callback) end
 
+---List installed slots visible to this role in byte order, including disabled slots and the current provider generation.
+---Proposal · proposed · native pending · core · 0.3.0 · standalone, client, server · local · features.read
+---Runtime floors — standalone 0.3.0, client 0.3.0, server 0.7.0
+---Failures — budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@return FormaFeaturesListResult
+function Forma.Features.List() end
+
 ---@class FormaNSNativeEvents
 Forma.NativeEvents = {}
 
@@ -3324,6 +4585,44 @@ Forma.NativeEvents = {}
 ---@overload fun(event: "interaction.progress", filter: FormaEventFilter, callback: FormaInteractionProgressEventCallback): FormaNativeEventsSubscribeResult
 ---@overload fun(event: "ui.ready", filter: FormaEventFilter, callback: FormaUiReadyEventCallback): FormaNativeEventsSubscribeResult
 ---@overload fun(event: "travel.failed", filter: FormaEventFilter, callback: FormaTravelFailedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "application.resumed", filter: FormaEventFilter, callback: FormaApplicationResumedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "experience.failed", filter: FormaEventFilter, callback: FormaExperienceFailedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "world.leaving", filter: FormaEventFilter, callback: FormaWorldLeavingEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "player.possessed", filter: FormaEventFilter, callback: FormaPlayerPossessedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "player.released", filter: FormaEventFilter, callback: FormaPlayerReleasedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "character.created", filter: FormaEventFilter, callback: FormaCharacterCreatedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "character.saved", filter: FormaEventFilter, callback: FormaCharacterSavedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "character.deleted", filter: FormaEventFilter, callback: FormaCharacterDeletedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "appearance.changed", filter: FormaEventFilter, callback: FormaAppearanceChangedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "attribute.changed", filter: FormaEventFilter, callback: FormaAttributeChangedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "motion.landed", filter: FormaEventFilter, callback: FormaMotionLandedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "motion.corrected", filter: FormaEventFilter, callback: FormaMotionCorrectedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "ragdoll.changed", filter: FormaEventFilter, callback: FormaRagdollChangedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "entity.entered", filter: FormaEventFilter, callback: FormaEntityEnteredEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "entity.left", filter: FormaEventFilter, callback: FormaEntityLeftEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "entity.metadata", filter: FormaEventFilter, callback: FormaEntityMetadataEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "component.changed", filter: FormaEventFilter, callback: FormaComponentChangedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "attachment.changed", filter: FormaEventFilter, callback: FormaAttachmentChangedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "interaction.focus", filter: FormaEventFilter, callback: FormaInteractionFocusEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "interaction.available", filter: FormaEventFilter, callback: FormaInteractionAvailableEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "vehicle.engine", filter: FormaEventFilter, callback: FormaVehicleEngineEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "vehicle.systems", filter: FormaEventFilter, callback: FormaVehicleSystemsEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "weapon.equipped", filter: FormaEventFilter, callback: FormaWeaponEquippedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "health.recovered", filter: FormaEventFilter, callback: FormaHealthRecoveredEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "input.rebound", filter: FormaEventFilter, callback: FormaInputReboundEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "camera.restored", filter: FormaEventFilter, callback: FormaCameraRestoredEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "ui.closed", filter: FormaEventFilter, callback: FormaUiClosedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "audio.ended", filter: FormaEventFilter, callback: FormaAudioEndedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "voice.changed", filter: FormaEventFilter, callback: FormaVoiceChangedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "network.disconnected", filter: FormaEventFilter, callback: FormaNetworkDisconnectedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "state.deleted", filter: FormaEventFilter, callback: FormaStateDeletedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "instance.changed", filter: FormaEventFilter, callback: FormaInstanceChangedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "storage.deleted", filter: FormaEventFilter, callback: FormaStorageDeletedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "travel.started", filter: FormaEventFilter, callback: FormaTravelStartedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "feature.changed", filter: FormaEventFilter, callback: FormaFeatureChangedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "game.changed", filter: FormaEventFilter, callback: FormaGameChangedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "weather.changed", filter: FormaEventFilter, callback: FormaWeatherChangedEventCallback): FormaNativeEventsSubscribeResult
+---@overload fun(event: "ai.perceived", filter: FormaEventFilter, callback: FormaAiPerceivedEventCallback): FormaNativeEventsSubscribeResult
 ---@param event FormaNativeName Exact native registry topic
 ---@param filter FormaEventFilter Exact registry filter or empty when unfiltered
 ---@param callback FormaNativeCallback Non-yielding handler retained by this resource
@@ -3350,6 +4649,18 @@ Forma.Hooks = {}
 ---@overload fun(target: "weapon.equip", priority: integer, filter: FormaHookFilter, callback: FormaWeaponEquipPlanner): FormaHooksBeforeResult
 ---@overload fun(target: "movement.change", priority: integer, filter: FormaHookFilter, callback: FormaMovementChangePlanner): FormaHooksBeforeResult
 ---@overload fun(target: "camera.change", priority: integer, filter: FormaHookFilter, callback: FormaCameraChangePlanner): FormaHooksBeforeResult
+---@overload fun(target: "player.possess", priority: integer, filter: FormaHookFilter, callback: FormaPlayerPossessPlanner): FormaHooksBeforeResult
+---@overload fun(target: "player.teleport", priority: integer, filter: FormaHookFilter, callback: FormaPlayerTeleportPlanner): FormaHooksBeforeResult
+---@overload fun(target: "clothing.equip", priority: integer, filter: FormaHookFilter, callback: FormaClothingEquipPlanner): FormaHooksBeforeResult
+---@overload fun(target: "appearance.apply", priority: integer, filter: FormaHookFilter, callback: FormaAppearanceApplyPlanner): FormaHooksBeforeResult
+---@overload fun(target: "attribute.set", priority: integer, filter: FormaHookFilter, callback: FormaAttributeSetPlanner): FormaHooksBeforeResult
+---@overload fun(target: "vehicle.engine", priority: integer, filter: FormaHookFilter, callback: FormaVehicleEnginePlanner): FormaHooksBeforeResult
+---@overload fun(target: "weapon.fire", priority: integer, filter: FormaHookFilter, callback: FormaWeaponFirePlanner): FormaHooksBeforeResult
+---@overload fun(target: "weapon.reload", priority: integer, filter: FormaHookFilter, callback: FormaWeaponReloadPlanner): FormaHooksBeforeResult
+---@overload fun(target: "movement.traverse", priority: integer, filter: FormaHookFilter, callback: FormaMovementTraversePlanner): FormaHooksBeforeResult
+---@overload fun(target: "entity.transform", priority: integer, filter: FormaHookFilter, callback: FormaEntityTransformPlanner): FormaHooksBeforeResult
+---@overload fun(target: "world.transition", priority: integer, filter: FormaHookFilter, callback: FormaWorldTransitionPlanner): FormaHooksBeforeResult
+---@overload fun(target: "ai.order", priority: integer, filter: FormaHookFilter, callback: FormaAiOrderPlanner): FormaHooksBeforeResult
 ---@param target FormaHookTarget Approved native interception point
 ---@param priority integer Integer from -100 to 100, higher runs first
 ---@param filter FormaHookFilter Only subject IDs present in this target
@@ -3374,6 +4685,18 @@ function Forma.Hooks.Before(target, priority, filter, callback) end
 ---@overload fun(target: "weapon.equip", priority: integer, filter: FormaHookFilter, callback: FormaWeaponEquipObserver): FormaHooksAfterResult
 ---@overload fun(target: "movement.change", priority: integer, filter: FormaHookFilter, callback: FormaMovementChangeObserver): FormaHooksAfterResult
 ---@overload fun(target: "camera.change", priority: integer, filter: FormaHookFilter, callback: FormaCameraChangeObserver): FormaHooksAfterResult
+---@overload fun(target: "player.possess", priority: integer, filter: FormaHookFilter, callback: FormaPlayerPossessObserver): FormaHooksAfterResult
+---@overload fun(target: "player.teleport", priority: integer, filter: FormaHookFilter, callback: FormaPlayerTeleportObserver): FormaHooksAfterResult
+---@overload fun(target: "clothing.equip", priority: integer, filter: FormaHookFilter, callback: FormaClothingEquipObserver): FormaHooksAfterResult
+---@overload fun(target: "appearance.apply", priority: integer, filter: FormaHookFilter, callback: FormaAppearanceApplyObserver): FormaHooksAfterResult
+---@overload fun(target: "attribute.set", priority: integer, filter: FormaHookFilter, callback: FormaAttributeSetObserver): FormaHooksAfterResult
+---@overload fun(target: "vehicle.engine", priority: integer, filter: FormaHookFilter, callback: FormaVehicleEngineObserver): FormaHooksAfterResult
+---@overload fun(target: "weapon.fire", priority: integer, filter: FormaHookFilter, callback: FormaWeaponFireObserver): FormaHooksAfterResult
+---@overload fun(target: "weapon.reload", priority: integer, filter: FormaHookFilter, callback: FormaWeaponReloadObserver): FormaHooksAfterResult
+---@overload fun(target: "movement.traverse", priority: integer, filter: FormaHookFilter, callback: FormaMovementTraverseObserver): FormaHooksAfterResult
+---@overload fun(target: "entity.transform", priority: integer, filter: FormaHookFilter, callback: FormaEntityTransformObserver): FormaHooksAfterResult
+---@overload fun(target: "world.transition", priority: integer, filter: FormaHookFilter, callback: FormaWorldTransitionObserver): FormaHooksAfterResult
+---@overload fun(target: "ai.order", priority: integer, filter: FormaHookFilter, callback: FormaAiOrderObserver): FormaHooksAfterResult
 ---@param target FormaHookTarget Approved native interception point
 ---@param priority integer Integer from -100 to 100, higher runs first
 ---@param filter FormaHookFilter Only subject IDs present in this target
@@ -3394,6 +4717,12 @@ function Forma.Hooks.After(target, priority, filter, callback) end
 ---@overload fun(target: "weapon.equip", filter: FormaHookFilter, callback: FormaWeaponEquipPlanner): FormaHooksReplaceResult
 ---@overload fun(target: "movement.change", filter: FormaHookFilter, callback: FormaMovementChangePlanner): FormaHooksReplaceResult
 ---@overload fun(target: "camera.change", filter: FormaHookFilter, callback: FormaCameraChangePlanner): FormaHooksReplaceResult
+---@overload fun(target: "player.possess", filter: FormaHookFilter, callback: FormaPlayerPossessPlanner): FormaHooksReplaceResult
+---@overload fun(target: "player.teleport", filter: FormaHookFilter, callback: FormaPlayerTeleportPlanner): FormaHooksReplaceResult
+---@overload fun(target: "clothing.equip", filter: FormaHookFilter, callback: FormaClothingEquipPlanner): FormaHooksReplaceResult
+---@overload fun(target: "attribute.set", filter: FormaHookFilter, callback: FormaAttributeSetPlanner): FormaHooksReplaceResult
+---@overload fun(target: "entity.transform", filter: FormaHookFilter, callback: FormaEntityTransformPlanner): FormaHooksReplaceResult
+---@overload fun(target: "world.transition", filter: FormaHookFilter, callback: FormaWorldTransitionPlanner): FormaHooksReplaceResult
 ---@param target FormaHookTarget Approved native interception point
 ---@param filter FormaHookFilter Only subject IDs present in this target
 ---@param callback FormaHookDecisionCallback Non-yielding handler retained by this resource
@@ -3420,6 +4749,14 @@ Forma.Controls = {}
 ---@return FormaControlsRestrictResult
 function Forma.Controls.Restrict(player, controls) end
 
+---Read the visible pawn and control generation. Reveal restrictions and spectator target only to the controlling player or authorized authority.
+---Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · player.read
+---Runtime floors — standalone 0.4.0, client 0.4.0, server 0.7.0
+---Failures — budget_exceeded, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param player FormaPlayerId Participant in the current instance
+---@return FormaControlsGetResult
+function Forma.Controls.Get(player) end
+
 ---@class FormaNSAttributes
 Forma.Attributes = {}
 
@@ -3435,7 +4772,7 @@ function Forma.Attributes.Get(entity, key) end
 ---Compare revision and set a finite in-range base value before recalculating modifiers.
 ---Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · attributes.edit
 ---Runtime floors — standalone 0.4.0, server 0.7.0
----Failures — budget_exceeded, conflict, invalid_arguments, invalid_handle, missing_key, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, conflict, invalid_arguments, invalid_handle, missing_key, permission_denied, recursion_limit, resource_stopping, streamed_out, unavailable, unsupported_environment
 ---@param entity FormaEntityHandle entity
 ---@param key string key
 ---@param base number base
@@ -3520,6 +4857,46 @@ function Forma.Components.Add(entity, kind, config) end
 ---@return FormaResult
 function Forma.Components.Remove(component) end
 
+---Return only this resource’s dynamic components in creation order with detached configurations and live owner handles.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · components.read
+---Runtime floors — standalone 0.8.0, server 0.8.0
+---Failures — budget_exceeded, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---@param entity FormaEntityHandle entity
+---@return FormaComponentsListResult
+function Forma.Components.List(entity) end
+
+---Read an owned component configuration, activation state and revision without exposing the underlying engine object.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · components.read
+---Runtime floors — standalone 0.8.0, server 0.8.0
+---Failures — budget_exceeded, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param component FormaComponentHandle component
+---@return FormaComponentsGetResult
+function Forma.Components.Get(component) end
+
+---Compare revision, require original kind and atomically replace its full typed configuration or toggle activation. Keep handle and advance revision once. Require the same kind-specific grant as Add.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · components.add
+---Runtime floors — standalone 0.8.0, server 0.8.0
+---Failures — budget_exceeded, conflict, incompatible, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@overload fun(component: FormaComponentHandle, kind: "staticMesh", change: FormaStaticMeshComponentChange): FormaComponentsUpdateResult
+---@overload fun(component: FormaComponentHandle, kind: "skeletalMesh", change: FormaSkeletalMeshComponentChange): FormaComponentsUpdateResult
+---@overload fun(component: FormaComponentHandle, kind: "light", change: FormaLightComponentChange): FormaComponentsUpdateResult
+---@overload fun(component: FormaComponentHandle, kind: "audioSource", change: FormaAudioSourceComponentChange): FormaComponentsUpdateResult
+---@overload fun(component: FormaComponentHandle, kind: "camera", change: FormaCameraComponentChange): FormaComponentsUpdateResult
+---@overload fun(component: FormaComponentHandle, kind: "collision", change: FormaCollisionComponentChange): FormaComponentsUpdateResult
+---@overload fun(component: FormaComponentHandle, kind: "trigger", change: FormaTriggerComponentChange): FormaComponentsUpdateResult
+---@overload fun(component: FormaComponentHandle, kind: "interaction", change: FormaInteractionComponentChange): FormaComponentsUpdateResult
+---@overload fun(component: FormaComponentHandle, kind: "particle", change: FormaParticleComponentChange): FormaComponentsUpdateResult
+---@overload fun(component: FormaComponentHandle, kind: "physics", change: FormaPhysicsComponentChange): FormaComponentsUpdateResult
+---@overload fun(component: FormaComponentHandle, kind: "movement", change: FormaMovementComponentChange): FormaComponentsUpdateResult
+---@overload fun(component: FormaComponentHandle, kind: "attributes", change: FormaAttributesComponentChange): FormaComponentsUpdateResult
+---@overload fun(component: FormaComponentHandle, kind: "health", change: FormaHealthComponentChange): FormaComponentsUpdateResult
+---@overload fun(component: FormaComponentHandle, kind: "navigationObstacle", change: FormaNavigationObstacleComponentChange): FormaComponentsUpdateResult
+---@param component FormaComponentHandle component
+---@param kind FormaComponentKind kind
+---@param change FormaComponentChange change
+---@return FormaComponentsUpdateResult
+function Forma.Components.Update(component, kind, change) end
+
 ---@class FormaNSTags
 Forma.Tags = {}
 
@@ -3582,6 +4959,15 @@ function Forma.Streaming.GetRegion(region) end
 ---@param done FormaStreamingRequestCallback One completion on the owning game thread unless the state stops
 ---@return FormaStreamingRequestResult
 function Forma.Streaming.Request(region, done) end
+
+---Page visible region bounds and residency for the active map using its streaming revision.
+---Proposal · proposed · native pending · streaming · 0.9.0 · standalone, client, server · local · world.read
+---Runtime floors — standalone 0.9.0, client 0.9.0, server 0.9.0
+---Failures — budget_exceeded, conflict, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param limit integer limit
+---@param cursor? string cursor (default nil)
+---@return FormaStreamingListResult
+function Forma.Streaming.List(limit, cursor) end
 
 ---@class FormaNSInteriors
 Forma.Interiors = {}
@@ -3656,6 +5042,15 @@ Forma.Prompts = {}
 ---@param prompt FormaPrompt prompt
 ---@return FormaPromptsShowResult
 function Forma.Prompts.Show(target, prompt) end
+
+---Replace a live owned prompt in place after checking the target is still visible. Preserve its position in the prompt stack.
+---Proposal · proposed · native pending · core · 0.5.0 · standalone, client · presentation · prompts.show
+---Runtime floors — standalone 0.5.0, client 0.5.0
+---Failures — budget_exceeded, invalid_arguments, invalid_handle, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param prompt FormaSubscriptionHandle prompt
+---@param value FormaPrompt value
+---@return FormaResult
+function Forma.Prompts.Update(prompt, value) end
 
 ---@class FormaNSVehicleHandling
 Forma.VehicleHandling = {}
@@ -3754,10 +5149,19 @@ function Forma.Settings.Get(key) end
 ---@return FormaSettingsSetResult
 function Forma.Settings.Set(change) end
 
+---Forget an owned preference only at the matching live revision. Preserve the revision fence across recreation.
+---Proposal · proposed · native pending · core · 0.5.0 · standalone, client · presentation · settings.private
+---Runtime floors — standalone 0.5.0, client 0.5.0
+---Failures — budget_exceeded, conflict, invalid_arguments, missing_key, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param key string key
+---@param revision integer revision
+---@return FormaResult
+function Forma.Settings.Delete(key, revision) end
+
 ---@class FormaNSStorage
 Forma.Storage = {}
 
----Read a committed record and revision asynchronously. Missing keys have implicit revision zero.
+---Read a committed record. Never-created keys have revision zero. Deleted keys have an absent value and retain the tombstone revision.
 ---Proposal · proposed · native pending · core · 0.6.0 · standalone, server · authority · storage.read
 ---Runtime floors — standalone 0.6.0, server 0.7.0
 ---Failures — budget_exceeded, cancelled, invalid_arguments, invalid_payload, missing_key, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
@@ -3794,6 +5198,53 @@ function Forma.Storage.Transaction(writes, done) end
 ---@return FormaStorageMigrateResult
 function Forma.Storage.Migrate(version, writes, done) end
 
+---Page live key names and revisions by exact scope, subject and prefix. Reject stale cursors without leaking private values.
+---Proposal · proposed · native pending · core · 0.6.0 · standalone, server · authority · storage.read
+---Runtime floors — standalone 0.6.0, server 0.7.0
+---Failures — budget_exceeded, cancelled, conflict, invalid_arguments, invalid_payload, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param query FormaPageRequest query
+---@param done FormaStorageListCallback One completion on the owning game thread unless the state stops
+---@return FormaStorageListResult
+function Forma.Storage.List(query, done) end
+
+---Atomically tombstone a live key at its expected revision and return the new revision. Never reuse a deleted revision.
+---Proposal · proposed · native pending · core · 0.6.0 · standalone, server · authority · storage.write
+---Runtime floors — standalone 0.6.0, server 0.7.0
+---Failures — budget_exceeded, cancelled, conflict, invalid_arguments, invalid_payload, missing_key, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param key FormaKey key
+---@param revision integer revision
+---@param done FormaStorageDeleteCallback One completion on the owning game thread unless the state stops
+---@return FormaStorageDeleteResult
+function Forma.Storage.Delete(key, revision, done) end
+
+---Snapshot one authorized package partition at a consistent revision under an operator backup grant. No raw bytes or host paths leave the service.
+---Proposal · proposed · native pending · core · 0.6.0 · standalone, server · authority · storage.backup
+---Runtime floors — standalone 0.6.0, server 0.7.0
+---Failures — blocked, budget_exceeded, cancelled, conflict, invalid_arguments, invalid_payload, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param scope FormaScope scope
+---@param done FormaStorageCheckpointCallback One completion on the owning game thread unless the state stops
+---@return FormaStorageCheckpointResult
+function Forma.Storage.Checkpoint(scope, done) end
+
+---Restore a same-schema checkpoint under exclusive maintenance and host confirmation. Compare partition revision, advance every affected key and return the new partition revision.
+---Proposal · proposed · native pending · core · 0.6.0 · standalone, server · authority · storage.restore
+---Runtime floors — standalone 0.6.0, server 0.7.0
+---Failures — blocked, budget_exceeded, cancelled, conflict, invalid_arguments, invalid_payload, not_found, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param checkpoint string checkpoint
+---@param revision integer revision
+---@param done FormaStorageRestoreCallback One completion on the owning game thread unless the state stops
+---@return FormaStorageRestoreResult
+function Forma.Storage.Restore(checkpoint, revision, done) end
+
+---Read the monotonic package partition commit revision for coordinated maintenance without listing subjects.
+---Proposal · proposed · native pending · core · 0.6.0 · standalone, server · authority · storage.read
+---Runtime floors — standalone 0.6.0, server 0.7.0
+---Failures — blocked, budget_exceeded, cancelled, invalid_arguments, invalid_payload, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param scope FormaScope scope
+---@param done FormaStorageGetRevisionCallback One completion on the owning game thread unless the state stops
+---@return FormaStorageGetRevisionResult
+function Forma.Storage.GetRevision(scope, done) end
+
 ---@class FormaNSDatabase
 Forma.Database = {}
 
@@ -3828,6 +5279,24 @@ function Forma.Files.Read(path, done) end
 ---@param done FormaFilesWriteCallback One completion on the owning game thread unless the state stops
 ---@return FormaFilesWriteResult
 function Forma.Files.Write(path, text, done) end
+
+---Return at most 256 visible private file names matching a relative prefix in byte order. Fail on overflow or unsafe entries.
+---Proposal · proposed · native pending · core · 0.6.0 · standalone, client, server · local · files.read
+---Runtime floors — standalone 0.6.0, client 0.6.0, server 0.7.0
+---Failures — budget_exceeded, cancelled, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param prefix string prefix
+---@param done FormaFilesListCallback One completion on the owning game thread unless the state stops
+---@return FormaFilesListResult
+function Forma.Files.List(prefix, done) end
+
+---Remove one owned private data file under the same no-follow rules as Write. Never remove directories or loaded scripts.
+---Proposal · proposed · native pending · core · 0.6.0 · standalone, client, server · local · files.write
+---Runtime floors — standalone 0.6.0, client 0.6.0, server 0.7.0
+---Failures — budget_exceeded, cancelled, invalid_arguments, not_found, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param path string path
+---@param done FormaFilesDeleteCallback One completion on the owning game thread unless the state stops
+---@return FormaFilesDeleteResult
+function Forma.Files.Delete(path, done) end
 
 ---@class FormaNSSecrets
 Forma.Secrets = {}
@@ -3879,7 +5348,7 @@ Forma.Vehicles = {}
 ---Spawn an owned vehicle prefab with vacant indexed seats and engine off after clearance checks.
 ---Proposal · proposed · native pending · vehicles · 0.8.0 · standalone, server · authority · vehicles.create
 ---Runtime floors — standalone 0.8.0, server 0.8.0
----Failures — blocked, budget_exceeded, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, incompatible, invalid_arguments, permission_denied, quota_exceeded, recursion_limit, resource_stopping, unavailable, unsupported_environment
 ---@param asset FormaAssetId asset
 ---@param pose FormaTransform World transform in metres and degrees
 ---@return FormaVehiclesCreateResult
@@ -3914,7 +5383,7 @@ function Forma.Vehicles.Exit(player) end
 ---Change propulsion availability on an owned vehicle without assigning a driver.
 ---Proposal · proposed · native pending · vehicles · 0.8.0 · standalone, server · authority · vehicles.control
 ---Runtime floors — standalone 0.8.0, server 0.8.0
----Failures — budget_exceeded, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, invalid_arguments, invalid_handle, not_owned, permission_denied, recursion_limit, resource_stopping, streamed_out, unavailable, unsupported_environment
 ---@param vehicle FormaEntityHandle vehicle
 ---@param running boolean running
 ---@return FormaResult
@@ -3964,10 +5433,27 @@ function Forma.Vehicles.SetEquipment(vehicle, patch) end
 ---@return FormaResult
 function Forma.Vehicles.Repair(vehicle, amount, wheel) end
 
+---Snapshot switchable equipment and class controls from the last published vehicle revision. Unsupported class records are absent.
+---Proposal · proposed · native pending · vehicles · 0.8.0 · standalone, client, server · local · vehicles.read
+---Runtime floors — standalone 0.8.0, client 0.8.0, server 0.8.0
+---Failures — budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---@param vehicle FormaEntityHandle vehicle
+---@return FormaVehiclesGetSystemsResult
+function Forma.Vehicles.GetSystems(vehicle) end
+
+---Apply one compatible class patch to an authorized vehicle. Validate installed option keys and safety interlocks before committing any field.
+---Proposal · proposed · native pending · vehicles · 0.8.0 · standalone, server · authority · vehicles.control
+---Runtime floors — standalone 0.8.0, server 0.8.0
+---Failures — blocked, budget_exceeded, incompatible, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---@param vehicle FormaEntityHandle vehicle
+---@param patch FormaVehicleSystemsPatch patch
+---@return FormaResult
+function Forma.Vehicles.SetSystems(vehicle, patch) end
+
 ---@class FormaNSWeapons
 Forma.Weapons = {}
 
----Check loadout entitlement and replace the active weapon with its authored ammo state.
+---Check entitlement and restore the retained ammo snapshot for a holstered item. Use authored initial ammo only on first equip.
 ---Proposal · proposed · native pending · weapons · 0.8.0 · standalone, server · authority · weapons.control
 ---Runtime floors — standalone 0.8.0, server 0.8.0
 ---Failures — blocked, budget_exceeded, callback_error, invalid_arguments, not_owned, permission_denied, recursion_limit, resource_stopping, unavailable, unsupported_environment
@@ -3979,7 +5465,7 @@ function Forma.Weapons.Equip(player, weapon) end
 ---Validate cooldown, aim cone and ammo before tracing a normalized direction from the authoritative muzzle. Emit authored damage on hit.
 ---Proposal · proposed · native pending · weapons · 0.8.0 · standalone, server · authority · weapons.control
 ---Runtime floors — standalone 0.8.0, server 0.8.0
----Failures — blocked, budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, invalid_arguments, permission_denied, recursion_limit, resource_stopping, unavailable, unsupported_environment
 ---@param player FormaPlayerId Participant in the current instance
 ---@param direction FormaVector3 Normalized world-space direction
 ---@return FormaResult
@@ -4005,7 +5491,7 @@ function Forma.Weapons.Configure(entity, options) end
 ---Reserve available game ammo, fill at the authored cue and return the committed state. Interrupted precommit reload returns the reservation.
 ---Proposal · proposed · native pending · weapons · 0.8.0 · standalone, server · authority · weapons.control
 ---Runtime floors — standalone 0.8.0, server 0.8.0
----Failures — blocked, budget_exceeded, cancelled, conflict, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, timeout, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, cancelled, conflict, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, recursion_limit, resource_stopping, streamed_out, timeout, unavailable, unsupported_environment
 ---@param entity FormaEntityHandle entity
 ---@param done FormaWeaponsReloadCallback One completion on the owning game thread unless the state stops
 ---@return FormaWeaponsReloadResult
@@ -4019,6 +5505,22 @@ function Forma.Weapons.Reload(entity, done) end
 ---@param count integer count
 ---@return FormaResult
 function Forma.Weapons.SetReserve(entity, count) end
+
+---Holster an owned equipped weapon, stop firing and retain its inventory-independent ammo snapshot for the next equip of the same asset.
+---Proposal · proposed · native pending · weapons · 0.8.0 · standalone, server · authority · weapons.control
+---Runtime floors — standalone 0.8.0, server 0.8.0
+---Failures — budget_exceeded, conflict, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---@param entity FormaEntityHandle entity
+---@return FormaResult
+function Forma.Weapons.Unequip(entity) end
+
+---Read audience-visible equipped asset, aiming state and remaining cooldown in simulation milliseconds. Omit weapon when empty.
+---Proposal · proposed · native pending · weapons · 0.8.0 · standalone, client, server · local · weapons.read
+---Runtime floors — standalone 0.8.0, client 0.8.0, server 0.8.0
+---Failures — budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---@param entity FormaEntityHandle entity
+---@return FormaWeaponsGetCombatResult
+function Forma.Weapons.GetCombat(entity) end
 
 ---@class FormaNSDamage
 Forma.Damage = {}
@@ -4039,6 +5541,15 @@ function Forma.Damage.OnHit(callback) end
 ---@param request FormaDamageRequest request
 ---@return FormaDamageApplyResult
 function Forma.Damage.Apply(entity, request) end
+
+---Require health.control as well. Validate the hit and health plans together, subtract final accepted points once and publish one receipt. Skip Damage.OnHit on this path to avoid a second health debit.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · damage.apply + health.control
+---Runtime floors — standalone 0.8.0, server 0.8.0
+---Failures — blocked, budget_exceeded, callback_error, incompatible, invalid_arguments, invalid_handle, permission_denied, recursion_limit, resource_stopping, streamed_out, unavailable, unsupported_environment
+---@param entity FormaEntityHandle entity
+---@param request FormaDamageRequest request
+---@return FormaDamageResolveResult
+function Forma.Damage.Resolve(entity, request) end
 
 ---@class FormaNSAI
 Forma.AI = {}
@@ -4065,7 +5576,7 @@ function Forma.AI.SetBehaviour(npc, behaviour) end
 ---Spawn one owned agent using a compatible navigation, crowd, perception and behaviour profile. Reject occupied starts.
 ---Proposal · proposed · native pending · ai · 0.8.0 · standalone, server · authority · ai.control
 ---Runtime floors — standalone 0.8.0, server 0.8.0
----Failures — blocked, budget_exceeded, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, incompatible, invalid_arguments, permission_denied, quota_exceeded, recursion_limit, resource_stopping, unavailable, unsupported_environment
 ---@param asset FormaAssetId asset
 ---@param pose FormaTransform World transform in metres and degrees
 ---@param profile FormaAgentProfile profile
@@ -4075,7 +5586,7 @@ function Forma.AI.Spawn(asset, pose, profile) end
 ---Schedule one exclusive native follow, patrol, pursue or interaction order. Cancellation returns the agent to its previous behaviour.
 ---Proposal · proposed · native pending · ai · 0.8.0 · standalone, server · authority · ai.control
 ---Runtime floors — standalone 0.8.0, server 0.8.0
----Failures — blocked, budget_exceeded, cancelled, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, timeout, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, cancelled, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, recursion_limit, resource_stopping, streamed_out, timeout, unavailable, unsupported_environment
 ---@param agent FormaEntityHandle agent
 ---@param order FormaBehaviourOrder order
 ---@param done FormaAIOrderCallback One completion on the owning game thread unless the state stops
@@ -4099,6 +5610,23 @@ function Forma.AI.Perception(agent) end
 ---@param relation FormaRelation relation
 ---@return FormaAISetRelationResult
 function Forma.AI.SetRelation(faction, other, relation) end
+
+---Read current behaviour, faction, order and permitted target from an owned agent. Hide a lost target immediately.
+---Proposal · proposed · native pending · ai · 0.8.0 · standalone, server · authority · ai.read
+---Runtime floors — standalone 0.8.0, server 0.8.0
+---Failures — budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---@param agent FormaEntityHandle agent
+---@return FormaAIGetStateResult
+function Forma.AI.GetState(agent) end
+
+---Start a coordinated order for one to sixteen distinct owned agents in caller order. Reserve paths as a group and cancel remaining orders on first loss.
+---Proposal · proposed · native pending · ai · 0.8.0 · standalone, server · authority · ai.control
+---Runtime floors — standalone 0.8.0, server 0.8.0
+---Failures — blocked, budget_exceeded, callback_error, cancelled, conflict, incompatible, invalid_arguments, permission_denied, quota_exceeded, recursion_limit, resource_stopping, timeout, unavailable, unsupported_environment
+---@param group FormaSquadOrder group
+---@param done FormaAIOrderGroupCallback One completion on the owning game thread unless the state stops
+---@return FormaAIOrderGroupResult
+function Forma.AI.OrderGroup(group, done) end
 
 ---@class FormaNSAudio
 Forma.Audio = {}
@@ -4177,6 +5705,31 @@ function Forma.Audio.Control(sound, patch) end
 ---@return FormaAudioSetGroupResult
 function Forma.Audio.SetGroup(category, gain) end
 
+---Snapshot current clip seconds, duration, pause, looping, pitch and pre-bus gain of an owned source.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · audio.play
+---Runtime floors — standalone 0.8.0, client 0.8.0
+---Failures — budget_exceeded, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param sound FormaSoundHandle sound
+---@return FormaAudioGetStateResult
+function Forma.Audio.GetState(sound) end
+
+---Queue one to 32 approved local cues in order under one sound handle, with optional looping and bounded crossfade. Stop releases every queued pin.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · audio.play
+---Runtime floors — standalone 0.8.0, client 0.8.0
+---Failures — budget_exceeded, incompatible, invalid_arguments, not_found, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---@param playlist FormaPlaylist playlist
+---@return FormaAudioPlaylistResult
+function Forma.Audio.Playlist(playlist) end
+
+---Seek within the current seekable clip in seconds without changing the pause flag. Reject live or crossfading sources.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · audio.play
+---Runtime floors — standalone 0.8.0, client 0.8.0
+---Failures — budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param sound FormaSoundHandle sound
+---@param seconds number seconds
+---@return FormaResult
+function Forma.Audio.Seek(sound, seconds) end
+
 ---@class FormaNSEffects
 Forma.Effects = {}
 
@@ -4233,6 +5786,14 @@ Forma.Textures = {}
 ---@param layers FormaAssetId[] layers
 ---@return FormaTexturesComposeResult
 function Forma.Textures.Compose(layers) end
+
+---Drop one owned composition handle. Existing preview uses retain internal pins until disposal and render fence completion.
+---Proposal · proposed · native pending · composition · 0.8.0 · standalone, client · presentation · textures.create
+---Runtime floors — standalone 0.8.0, client 0.8.0
+---Failures — budget_exceeded, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param texture FormaTextureHandle texture
+---@return FormaResult
+function Forma.Textures.Release(texture) end
 
 ---@class FormaNSAttachments
 Forma.Attachments = {}
@@ -4361,6 +5922,32 @@ function Forma.Session.Get() end
 ---@return FormaSessionOnChangeResult
 function Forma.Session.OnChange(callback) end
 
+---Return up to 32 operator-listed compatible lobbies sorted by measured ping then public ID. Never expose endpoints or private lobbies.
+---Proposal · proposed · native pending · admission · 0.11.0 · client · client · session.search
+---Runtime floors — client 0.11.0
+---Failures — budget_exceeded, cancelled, disconnected, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param query FormaLobbyQuery query
+---@param done FormaSessionSearchCallback One completion on the owning game thread unless the state stops
+---@return FormaSessionSearchResult
+function Forma.Session.Search(query, done) end
+
+---Request a user-confirmed host-managed join by listed ID. Revalidate compatibility, admission and capacity before leaving the lobby. Exclude live character transfers.
+---Proposal · proposed · native pending · admission · 0.11.0 · client · client · session.join
+---Runtime floors — client 0.11.0
+---Failures — blocked, budget_exceeded, cancelled, conflict, disconnected, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param lobby string lobby
+---@param done FormaSessionJoinCallback One completion on the owning game thread unless the state stops
+---@return FormaSessionJoinResult
+function Forma.Session.Join(lobby, done) end
+
+---Ask the native menu to confirm leaving the active session and return to the local lobby. Denial keeps the peer connected.
+---Proposal · proposed · native pending · network · 0.7.0 · client · client · session.join
+---Runtime floors — client 0.7.0
+---Failures — blocked, budget_exceeded, cancelled, conflict, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param done FormaSessionLeaveCallback One completion on the owning game thread unless the state stops
+---@return FormaSessionLeaveResult
+function Forma.Session.Leave(done) end
+
 ---@class FormaNSReplication
 Forma.Replication = {}
 
@@ -4380,6 +5967,14 @@ function Forma.Replication.SetVisible(entity, players) end
 ---@param entity FormaEntityHandle entity
 ---@return FormaReplicationGetAuthorityResult
 function Forma.Replication.GetAuthority(entity) end
+
+---List current eligible peers for an owned entity after instance, interest and visibility filtering, with audience revision.
+---Proposal · proposed · native pending · network · 0.7.0 · server · server · replication.control
+---Runtime floors — server 0.7.0
+---Failures — budget_exceeded, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---@param entity FormaEntityHandle entity
+---@return FormaReplicationGetAudienceResult
+function Forma.Replication.GetAudience(entity) end
 
 ---@class FormaNSState
 Forma.State = {}
@@ -4402,6 +5997,23 @@ function Forma.State.Set(key, value) end
 ---@return FormaStateSubscribeResult
 function Forma.State.Subscribe(key, callback) end
 
+---Read the latest visible replicated value with its revision. Reject absent or withdrawn keys.
+---Proposal · proposed · native pending · core · 0.7.0 · standalone, client, server · local · state.read
+---Runtime floors — standalone 0.7.0, client 0.7.0, server 0.7.0
+---Failures — budget_exceeded, invalid_arguments, invalid_payload, missing_key, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---@param key string key
+---@return FormaStateGetResult
+function Forma.State.Get(key) end
+
+---Compare revision and publish a tombstone at the next revision. Retain the revision fence until the instance ends.
+---Proposal · proposed · native pending · core · 0.7.0 · standalone, server · authority · state.write
+---Runtime floors — standalone 0.7.0, server 0.7.0
+---Failures — budget_exceeded, conflict, invalid_arguments, invalid_payload, missing_key, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---@param key string key
+---@param revision integer revision
+---@return FormaResult
+function Forma.State.Delete(key, revision) end
+
 ---@class FormaNSInstances
 Forma.Instances = {}
 
@@ -4421,6 +6033,22 @@ function Forma.Instances.Create(map) end
 ---@param instance FormaInstanceHandle instance
 ---@return FormaResult
 function Forma.Instances.Move(player, instance) end
+
+---Read the owned isolated instance, authorized occupants and capacity before admitting players.
+---Proposal · proposed · native pending · instances · 0.7.0 · server · server · instances.control
+---Runtime floors — server 0.7.0
+---Failures — budget_exceeded, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param instance FormaInstanceHandle instance
+---@return FormaInstancesGetResult
+function Forma.Instances.Get(instance) end
+
+---Retire an empty owned instance after pending movement drains. Reject occupied instances and invalidate its handle on success.
+---Proposal · proposed · native pending · instances · 0.7.0 · server · server · instances.control
+---Runtime floors — server 0.7.0
+---Failures — budget_exceeded, conflict, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param instance FormaInstanceHandle instance
+---@return FormaResult
+function Forma.Instances.Destroy(instance) end
 
 ---@class FormaNSPlayer
 Forma.Player = {}
@@ -4443,7 +6071,7 @@ function Forma.Player.GetInfo(player) end
 ---Move the authoritative pawn only to a loaded collision-free pose in this instance. Clear velocity.
 ---Proposal · proposed · native pending · core · 0.3.0 · standalone, server · authority · player.control
 ---Runtime floors — standalone 0.3.0, server 0.7.0
----Failures — blocked, budget_exceeded, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, invalid_arguments, invalid_handle, permission_denied, recursion_limit, resource_stopping, unavailable, unsupported_environment
 ---@param player FormaPlayerHandle Participant in the current instance
 ---@param target FormaTransform target
 ---@return FormaResult
@@ -4460,7 +6088,7 @@ function Forma.Player.GetPawn(player) end
 ---Transfer control at a simulation boundary after checking driver lease, controller compatibility and vacant possession. Release the former pawn atomically.
 ---Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · player.possess
 ---Runtime floors — standalone 0.4.0, server 0.7.0
----Failures — blocked, budget_exceeded, cancelled, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, timeout, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, cancelled, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, recursion_limit, resource_stopping, streamed_out, timeout, unavailable, unsupported_environment
 ---@param player FormaPlayerId Participant in the current instance
 ---@param pawn FormaEntityHandle pawn
 ---@param controller FormaAssetId controller
@@ -4476,6 +6104,23 @@ function Forma.Player.Possess(player, pawn, controller, done) end
 ---@param target FormaEntityId target
 ---@return FormaPlayerSpectateResult
 function Forma.Player.Spectate(player, target) end
+
+---Compare control epoch and release possession into the safe spectator lobby without destroying the pawn. Reject unsafe dismounts.
+---Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · player.possess
+---Runtime floors — standalone 0.4.0, server 0.7.0
+---Failures — blocked, budget_exceeded, conflict, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param player FormaPlayerId Participant in the current instance
+---@param epoch integer epoch
+---@return FormaResult
+function Forma.Player.Unpossess(player, epoch) end
+
+---Resolve a visible authenticated participant token to its opaque player ID before selection and while unpossessed. No pawn or profile lookup is required.
+---Proposal · proposed · native pending · core · 0.3.0 · standalone, client, server · local · player.read
+---Runtime floors — standalone 0.3.0, client 0.3.0, server 0.7.0
+---Failures — budget_exceeded, invalid_arguments, invalid_handle, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param player FormaPlayerHandle Participant in the current instance
+---@return FormaPlayerGetIdResult
+function Forma.Player.GetId(player) end
 
 ---@class FormaNSPlayers
 Forma.Players = {}
@@ -4536,7 +6181,7 @@ function Forma.Character.Respawn(player, spawn, done) end
 ---@return FormaCharacterCreateResult
 function Forma.Character.Create(player, draft, done) end
 
----List at most 32 saved profiles for the authenticated owner in ID order, excluding previews.
+---List the authenticated owner’s saved profiles in ID order without previews. A roster is limited to 32 live characters.
 ---Proposal · proposed · native pending · core · 0.6.0 · standalone, server · authority · character.read
 ---Runtime floors — standalone 0.6.0, server 0.7.0
 ---Failures — budget_exceeded, cancelled, invalid_arguments, not_found, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
@@ -4554,6 +6199,27 @@ function Forma.Character.List(player, done) end
 ---@param done FormaCharacterSaveCallback One completion on the owning game thread unless the state stops
 ---@return FormaCharacterSaveResult
 function Forma.Character.Save(player, change, done) end
+
+---Read an owned saved appearance by stable roster ID without selecting the character or altering possession.
+---Proposal · proposed · native pending · core · 0.6.0 · standalone, server · authority · character.read
+---Runtime floors — standalone 0.6.0, server 0.7.0
+---Failures — budget_exceeded, cancelled, invalid_arguments, not_found, not_owned, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param player FormaPlayerId Participant in the current instance
+---@param id FormaCharacterId id
+---@param done FormaCharacterGetSavedCallback One completion on the owning game thread unless the state stops
+---@return FormaCharacterGetSavedResult
+function Forma.Character.GetSaved(player, id, done) end
+
+---Tombstone an inactive owned character after trusted host confirmation bound to player, ID and revision. Reject selected or transferring characters.
+---Proposal · proposed · native pending · core · 0.6.0 · standalone, server · authority · character.control
+---Runtime floors — standalone 0.6.0, server 0.7.0
+---Failures — blocked, budget_exceeded, cancelled, conflict, invalid_arguments, not_owned, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param player FormaPlayerId Participant in the current instance
+---@param id FormaCharacterId id
+---@param revision integer revision
+---@param done FormaCharacterDeleteCallback One completion on the owning game thread unless the state stops
+---@return FormaCharacterDeleteResult
+function Forma.Character.Delete(player, id, revision, done) end
 
 ---@class FormaNSAppearance
 Forma.Appearance = {}
@@ -4586,12 +6252,21 @@ function Forma.Appearance.GetProfile(body) end
 ---Resolve all supplied catalog IDs and approved sliders before swapping the look. Replicate one revision or leave the previous look intact.
 ---Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · appearance.edit
 ---Runtime floors — standalone 0.8.0, server 0.8.0
----Failures — blocked, budget_exceeded, cancelled, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, cancelled, incompatible, invalid_arguments, permission_denied, quota_exceeded, recursion_limit, resource_stopping, timeout, unavailable, unsupported_environment
 ---@param player FormaPlayerId Participant in the current instance
 ---@param patch FormaLookPatch patch
 ---@param done FormaAppearanceApplyCallback One completion on the owning game thread unless the state stops
 ---@return FormaAppearanceApplyResult
 function Forma.Appearance.Apply(player, patch, done) end
+
+---Page authorized cooked body profiles by asset ID, including their supported wearables and templates.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, client, server · local · appearance.read
+---Runtime floors — standalone 0.8.0, client 0.8.0, server 0.8.0
+---Failures — budget_exceeded, conflict, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param limit integer limit
+---@param cursor? string cursor (default nil)
+---@return FormaAppearanceListBodiesResult
+function Forma.Appearance.ListBodies(limit, cursor) end
 
 ---@class FormaNSClothing
 Forma.Clothing = {}
@@ -4609,7 +6284,7 @@ function Forma.Clothing.IsCompatible(body, slot, wearable) end
 ---Replace the default layer of one slot after entitlement and compatibility checks. Preserve compatible additional layers.
 ---Proposal · proposed · native pending · core · 0.3.0 · standalone, server · authority · clothing.edit
 ---Runtime floors — standalone 0.3.0, server 0.7.0
----Failures — budget_exceeded, incompatible, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, incompatible, invalid_arguments, invalid_handle, not_owned, permission_denied, recursion_limit, resource_stopping, unavailable, unsupported_environment
 ---@param player FormaPlayerHandle Participant in the current instance
 ---@param slot string Exact named slot exposed by the asset
 ---@param wearable FormaAssetId wearable
@@ -4647,13 +6322,69 @@ function Forma.Clothing.Unequip(player, slot, layer) end
 ---Replace a declared wearable layer on the active body. Check entitlement, occlusion masks and required underlayers before publishing one outfit revision.
 ---Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · clothing.edit
 ---Runtime floors — standalone 0.8.0, server 0.8.0
----Failures — blocked, budget_exceeded, incompatible, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, incompatible, invalid_arguments, permission_denied, recursion_limit, resource_stopping, unavailable, unsupported_environment
 ---@param player FormaPlayerId Participant in the current instance
 ---@param slot string Exact named slot exposed by the asset
 ---@param layer integer layer
 ---@param item FormaAssetId item
 ---@return FormaResult
 function Forma.Clothing.SetLayer(player, slot, layer, item) end
+
+---Return the visible committed outfit with body, ordered layers, design recipes and appearance revision.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, client, server · local · clothing.read
+---Runtime floors — standalone 0.8.0, client 0.8.0, server 0.8.0
+---Failures — budget_exceeded, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param player FormaPlayerId Participant in the current instance
+---@return FormaClothingGetOutfitResult
+function Forma.Clothing.GetOutfit(player) end
+
+---Read the exact active template revision, allowed images, compatible bodies, slot and decal limit.
+---Proposal · proposed · native pending · composition · 0.8.0 · standalone, client, server · local · clothing.read
+---Runtime floors — standalone 0.8.0, client 0.8.0, server 0.8.0
+---Failures — budget_exceeded, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param template FormaAssetId template
+---@return FormaClothingGetTemplateResult
+function Forma.Clothing.GetTemplate(template) end
+
+---Validate and persist one private named preset under its expected preset revision. Zero creates and does not equip.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · clothing.edit
+---Runtime floors — standalone 0.8.0, server 0.8.0
+---Failures — budget_exceeded, cancelled, conflict, incompatible, invalid_arguments, not_owned, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param player FormaPlayerId Participant in the current instance
+---@param change FormaOutfitChange change
+---@param done FormaClothingSaveOutfitCallback One completion on the owning game thread unless the state stops
+---@return FormaClothingSaveOutfitResult
+function Forma.Clothing.SaveOutfit(player, change, done) end
+
+---List the owner’s saved outfits by exact name, including unavailable recipes for repair. Maximum 32 presets.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · character.read
+---Runtime floors — standalone 0.8.0, server 0.8.0
+---Failures — budget_exceeded, cancelled, invalid_arguments, not_owned, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param player FormaPlayerId Participant in the current instance
+---@param done FormaClothingListOutfitsCallback One completion on the owning game thread unless the state stops
+---@return FormaClothingListOutfitsResult
+function Forma.Clothing.ListOutfits(player, done) end
+
+---Compare active appearance revision then revalidate body, all layers, designs and entitlements. Commit one new outfit revision or preserve the whole previous look.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · clothing.edit
+---Runtime floors — standalone 0.8.0, server 0.8.0
+---Failures — blocked, budget_exceeded, callback_error, cancelled, conflict, incompatible, invalid_arguments, not_owned, permission_denied, quota_exceeded, recursion_limit, resource_stopping, timeout, unavailable, unsupported_environment
+---@param player FormaPlayerId Participant in the current instance
+---@param outfit FormaOutfit outfit
+---@param done FormaClothingApplyOutfitCallback One completion on the owning game thread unless the state stops
+---@return FormaClothingApplyOutfitResult
+function Forma.Clothing.ApplyOutfit(player, outfit, done) end
+
+---Delete exactly one private preset by revision. Leave active and saved character appearances intact.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · clothing.edit
+---Runtime floors — standalone 0.8.0, server 0.8.0
+---Failures — budget_exceeded, cancelled, conflict, invalid_arguments, not_found, not_owned, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param player FormaPlayerId Participant in the current instance
+---@param name string name
+---@param revision integer revision
+---@param done FormaClothingDeleteOutfitCallback One completion on the owning game thread unless the state stops
+---@return FormaClothingDeleteOutfitResult
+function Forma.Clothing.DeleteOutfit(player, name, revision, done) end
 
 ---@class FormaNSAnimation
 Forma.Animation = {}
@@ -4717,6 +6448,22 @@ function Forma.Animation.SetPose(entity, profile) end
 ---@return FormaAnimationPlayOnResult
 function Forma.Animation.PlayOn(entity, clip, options, done) end
 
+---Discover cooked duration, rig, permitted layers, sections, ordered cues and motion policy for one visible animation.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · animation.play
+---Runtime floors — standalone 0.8.0, client 0.8.0
+---Failures — budget_exceeded, incompatible, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param clip FormaAssetId clip
+---@return FormaAnimationGetClipResult
+function Forma.Animation.GetClip(clip) end
+
+---List this resource’s active cosmetic tracks by layer with current task handles and blend state. Exclude private locomotion tracks.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · animation.play
+---Runtime floors — standalone 0.8.0, client 0.8.0
+---Failures — budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---@param entity FormaEntityHandle entity
+---@return FormaAnimationListResult
+function Forma.Animation.List(entity) end
+
 ---@class FormaNSMovement
 Forma.Movement = {}
 
@@ -4749,7 +6496,7 @@ function Forma.Movement.GetProfile(pawn) end
 ---Install exclusive validated locomotion tuning at the next prediction boundary. Unsupported modes cannot fall through to walking.
 ---Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · movement.control
 ---Runtime floors — standalone 0.8.0, server 0.8.0
----Failures — budget_exceeded, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, resource_stopping, streamed_out, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, recursion_limit, resource_stopping, streamed_out, unavailable, unsupported_environment
 ---@param pawn FormaEntityHandle pawn
 ---@param profile FormaMotionProfile profile
 ---@return FormaMovementApplyProfileResult
@@ -4763,6 +6510,24 @@ function Forma.Movement.ApplyProfile(pawn, profile) end
 ---@param velocity FormaVector3 velocity
 ---@return FormaResult
 function Forma.Movement.SetVelocity(pawn, velocity) end
+
+---Snapshot effective mode, supported transitions, velocity and authoritative prediction epoch from a visible pawn.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, client, server · local · movement.read
+---Runtime floors — standalone 0.8.0, client 0.8.0, server 0.8.0
+---Failures — budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---@param pawn FormaEntityHandle pawn
+---@return FormaMovementGetStateResult
+function Forma.Movement.GetState(pawn) end
+
+---Start one authored climb, mantle, slide or vault after reach and sweep checks. Recheck landing and return reconciled motion on completion.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · movement.control
+---Runtime floors — standalone 0.8.0, server 0.8.0
+---Failures — blocked, budget_exceeded, callback_error, cancelled, conflict, incompatible, invalid_arguments, invalid_handle, permission_denied, quota_exceeded, recursion_limit, resource_stopping, streamed_out, timeout, unavailable, unsupported_environment
+---@param pawn FormaEntityHandle pawn
+---@param request FormaTraversal request
+---@param done FormaMovementTraverseCallback One completion on the owning game thread unless the state stops
+---@return FormaMovementTraverseResult
+function Forma.Movement.Traverse(pawn, request, done) end
 
 ---@class FormaNSHealth
 Forma.Health = {}
@@ -4795,11 +6560,20 @@ function Forma.Health.GetState(entity) end
 ---Restore positive health up to maximum and lift downed state. Death requires the selected respawn policy.
 ---Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · health.control
 ---Runtime floors — standalone 0.8.0, server 0.8.0
----Failures — blocked, budget_exceeded, incompatible, invalid_arguments, invalid_handle, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, incompatible, invalid_arguments, invalid_handle, permission_denied, recursion_limit, resource_stopping, streamed_out, unavailable, unsupported_environment
 ---@param entity FormaEntityHandle entity
 ---@param amount number amount
 ---@return FormaResult
 function Forma.Health.Recover(entity, amount) end
+
+---Atomically apply a signed component-unit delta, clamp to limits and emit one changed event on actual change. Dead actors cannot be revived this way.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · health.control
+---Runtime floors — standalone 0.8.0, server 0.8.0
+---Failures — blocked, budget_exceeded, callback_error, incompatible, invalid_arguments, invalid_handle, permission_denied, recursion_limit, resource_stopping, streamed_out, unavailable, unsupported_environment
+---@param entity FormaEntityHandle entity
+---@param delta number delta
+---@return FormaResult
+function Forma.Health.Change(entity, delta) end
 
 ---@class FormaNSInput
 Forma.Input = {}
@@ -4830,6 +6604,14 @@ function Forma.Input.Rebind(name, binding) end
 ---@param actions string[] actions
 ---@return FormaInputPushContextResult
 function Forma.Input.PushContext(actions) end
+
+---Read an owned action after remapping, including context suppression and the last normalized sample.
+---Proposal · proposed · native pending · core · 0.3.0 · standalone, client · presentation · input.bind
+---Runtime floors — standalone 0.3.0, client 0.3.0
+---Failures — budget_exceeded, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param action string action
+---@return FormaInputGetResult
+function Forma.Input.Get(action) end
 
 ---@class FormaNSCamera
 Forma.Camera = {}
@@ -4907,6 +6689,14 @@ function Forma.Camera.Effect(camera, effect, weight) end
 ---@param camera FormaCameraHandle View returned by Camera.Create
 ---@return FormaResult
 function Forma.Camera.Destroy(camera) end
+
+---Copy the evaluated world pose, FOV, active flag and permitted tracked entity after the latest camera update.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, client · presentation · camera.control
+---Runtime floors — standalone 0.8.0, client 0.8.0
+---Failures — budget_exceeded, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param camera FormaCameraHandle View returned by Camera.Create
+---@return FormaCameraGetStateResult
+function Forma.Camera.GetState(camera) end
 
 ---@class FormaNSVoice
 Forma.Voice = {}
@@ -5072,7 +6862,7 @@ function Forma.UI.Progress(label, fraction) end
 ---@return FormaResult
 function Forma.UI.Update(view, fraction) end
 
----Dispose an owned bar, preview or web surface and release its focus and listeners. Requires ui.create for explicit disposal.
+---Dispose an owned layout, bar, preview or web surface. Release focus, child handlers and listeners.
 ---Proposal · proposed · native pending · core · 0.5.0 · standalone, client · presentation · ui.create
 ---Runtime floors — standalone 0.5.0, client 0.5.0
 ---Failures — budget_exceeded, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
@@ -5088,6 +6878,40 @@ function Forma.UI.Destroy(view) end
 ---@param capturePointer boolean capture pointer
 ---@return FormaUIFocusResult
 function Forma.UI.Focus(view, capturePointer) end
+
+---Mount a closed native widget tree and dispatch user changes by element ID until destroyed. Reserve the whole view before showing it.
+---Proposal · proposed · native pending · core · 0.5.0 · standalone, client · presentation · ui.create
+---Runtime floors — standalone 0.5.0, client 0.5.0
+---Failures — budget_exceeded, invalid_arguments, invalid_definition, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---@param layout FormaLayout layout
+---@param callback FormaWidgetCallback Non-yielding handler retained by this resource
+---@return FormaUICreateResult
+function Forma.UI.Create(layout, callback) end
+
+---Apply an ordered set of distinct widget edits as one redraw. No user callback is emitted for a scripted edit.
+---Proposal · proposed · native pending · core · 0.5.0 · standalone, client · presentation · ui.create
+---Runtime floors — standalone 0.5.0, client 0.5.0
+---Failures — budget_exceeded, incompatible, invalid_arguments, invalid_handle, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param view FormaUIHandle Surface owned by the current state
+---@param changes FormaWidgetChange[] changes
+---@return FormaResult
+function Forma.UI.Patch(view, changes) end
+
+---Read logical size, visibility, readiness and topmost focus of one owned surface, including a browser or preview. Require ui.create even for browser and preview surfaces.
+---Proposal · proposed · native pending · core · 0.5.0 · standalone, client · presentation · ui.create
+---Runtime floors — standalone 0.5.0, client 0.5.0
+---Failures — budget_exceeded, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param view FormaUIHandle Surface owned by the current state
+---@return FormaUIGetStateResult
+function Forma.UI.GetState(view) end
+
+---Get a private generation-scoped surface ID for matching ready, focus and closed events. IDs convey no view authority. Require ui.create even for browser and preview surfaces.
+---Proposal · proposed · native pending · core · 0.5.0 · standalone, client · presentation · ui.create
+---Runtime floors — standalone 0.5.0, client 0.5.0
+---Failures — budget_exceeded, invalid_arguments, invalid_handle, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param view FormaUIHandle Surface owned by the current state
+---@return FormaUIIdentifyResult
+function Forma.UI.Identify(view) end
 
 ---@class FormaNSHUD
 Forma.HUD = {}
@@ -5257,7 +7081,7 @@ function Forma.World.GetInfo() end
 ---Preflight the selected experience map, catalog and semantic spawn before switching the instance epoch. Keep the old world on preflight failure.
 ---Proposal · proposed · native pending · core · 0.9.0 · standalone, server · authority · world.transition
 ---Runtime floors — standalone 0.9.0, server 0.9.0
----Failures — blocked, budget_exceeded, cancelled, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, cancelled, incompatible, invalid_arguments, permission_denied, quota_exceeded, recursion_limit, resource_stopping, timeout, unavailable, unsupported_environment
 ---@param map FormaMapId map
 ---@param spawn string spawn
 ---@param done FormaWorldTransitionCallback One completion on the owning game thread unless the state stops
@@ -5280,6 +7104,13 @@ function Forma.World.SetGravity(gravity) end
 ---@return FormaWorldSetClockResult
 function Forma.World.SetClock(clock) end
 
+---Return the interpolated clock, weather, lighting and gravity with a revision for the current world.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, client, server · local · world.read
+---Runtime floors — standalone 0.8.0, client 0.8.0, server 0.8.0
+---Failures — budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@return FormaWorldGetClimateResult
+function Forma.World.GetClimate() end
+
 ---@class FormaNSMaps
 Forma.Maps = {}
 
@@ -5294,7 +7125,7 @@ function Forma.Maps.GetInfo(map) end
 ---Return all matching loaded anchors ordered by stable anchor ID. No matches yields an empty array.
 ---Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · maps.read
 ---Runtime floors — standalone 0.4.0, client 0.4.0, server 0.7.0
----Failures — budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+---Failures — budget_exceeded, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
 ---@param semantic string Exact case-sensitive map tag, independent of private engine paths
 ---@return FormaMapsFindResult
 function Forma.Maps.Find(semantic) end
@@ -5307,6 +7138,15 @@ function Forma.Maps.Find(semantic) end
 ---@param requirements FormaMapRequirement[] requirements
 ---@return FormaMapsCheckResult
 function Forma.Maps.Check(map, requirements) end
+
+---List compatible installed maps visible to the experience by ID without activating them.
+---Proposal · proposed · native pending · core · 0.9.0 · standalone, client, server · local · maps.read
+---Runtime floors — standalone 0.9.0, client 0.9.0, server 0.9.0
+---Failures — budget_exceeded, conflict, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param limit integer limit
+---@param cursor? string cursor (default nil)
+---@return FormaMapsListResult
+function Forma.Maps.List(limit, cursor) end
 
 ---@class FormaNSEntities
 Forma.Entities = {}
@@ -5339,7 +7179,7 @@ function Forma.Entities.GetInfo(entity) end
 ---Move an owned root with collision sweep. Keep the original pose if blocked.
 ---Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · entities.edit
 ---Runtime floors — standalone 0.4.0, server 0.7.0
----Failures — blocked, budget_exceeded, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, invalid_arguments, invalid_handle, not_owned, permission_denied, recursion_limit, resource_stopping, streamed_out, unavailable, unsupported_environment
 ---@param entity FormaEntityHandle entity
 ---@param pose FormaTransform World transform in metres and degrees
 ---@return FormaResult
@@ -5409,12 +7249,47 @@ function Forma.Entities.ResolvePersistent(persistentId) end
 ---Bind one spawn to a unique owner and save scoped key. Return persistentId through GetInfo. Reload requires explicit rehydration by the owner.
 ---Proposal · proposed · native pending · core · 0.6.0 · standalone, server · authority · entities.create
 ---Runtime floors — standalone 0.6.0, server 0.7.0
----Failures — budget_exceeded, conflict, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, conflict, incompatible, invalid_arguments, permission_denied, quota_exceeded, recursion_limit, resource_stopping, unavailable, unsupported_environment
 ---@param asset FormaAssetId asset
 ---@param pose FormaTransform World transform in metres and degrees
 ---@param key string key
 ---@return FormaEntitiesCreatePersistentResult
 function Forma.Entities.CreatePersistent(asset, pose, key) end
+
+---Return false for hidden, removed or nonresident IDs using the same visibility rules as Find. Never load a cell.
+---Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · entities.read
+---Runtime floors — standalone 0.4.0, client 0.4.0, server 0.7.0
+---Failures — budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@param id FormaEntityId id
+---@return FormaEntitiesExistsResult
+function Forma.Entities.Exists(id) end
+
+---Copy the pose and visibility of an owned local visual without allocating a replicated ID.
+---Proposal · proposed · native pending · core · 0.4.0 · standalone, client · presentation · entities.local
+---Runtime floors — standalone 0.4.0, client 0.4.0
+---Failures — budget_exceeded, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---@param entity FormaEntityHandle entity
+---@return FormaEntitiesGetLocalResult
+function Forma.Entities.GetLocal(entity) end
+
+---Move or hide an owned local visual within the loaded world. Preserve its nonblocking status.
+---Proposal · proposed · native pending · core · 0.4.0 · standalone, client · presentation · entities.local
+---Runtime floors — standalone 0.4.0, client 0.4.0
+---Failures — budget_exceeded, invalid_arguments, invalid_handle, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---@param entity FormaEntityHandle entity
+---@param value FormaLocalPose value
+---@return FormaResult
+function Forma.Entities.SetLocal(entity, value) end
+
+---Replace only public portable metadata up to 4096 bytes under entity revision comparison. Advance revision once and publish to visible peers.
+---Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · entities.edit
+---Runtime floors — standalone 0.4.0, server 0.7.0
+---Failures — budget_exceeded, conflict, invalid_arguments, invalid_handle, invalid_payload, not_owned, permission_denied, resource_stopping, streamed_out, unavailable, unsupported_environment
+---@param entity FormaEntityHandle entity
+---@param revision integer revision
+---@param value FormaPayload value
+---@return FormaResult
+function Forma.Entities.SetMetadata(entity, revision, value) end
 
 ---@class FormaNSInteractions
 Forma.Interactions = {}
@@ -5422,7 +7297,7 @@ Forma.Interactions = {}
 ---Offer a named action within a positive radius in metres. Reserve compatible smart slots before begin.
 ---Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · interactions.register
 ---Runtime floors — standalone 0.4.0, server 0.7.0
----Failures — budget_exceeded, conflict, duplicate_registration, invalid_arguments, not_found, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, conflict, duplicate_registration, invalid_arguments, not_found, permission_denied, quota_exceeded, recursion_limit, resource_stopping, unavailable, unsupported_environment
 ---@param target FormaEntityId target
 ---@param action string action
 ---@param radius number Interaction range in metres, greater than zero and at most ten
@@ -5497,7 +7372,7 @@ function Forma.Interactions.Reserve(interaction, player, index) end
 ---Commit all reserved actors and props at a common native tick after final reach, skeleton and clip checks. Abort the entire group on loss.
 ---Proposal · proposed · native pending · core · 0.8.0 · standalone, server · authority · interactions.register
 ---Runtime floors — standalone 0.8.0, server 0.8.0
----Failures — blocked, budget_exceeded, cancelled, conflict, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---Failures — blocked, budget_exceeded, callback_error, cancelled, conflict, incompatible, invalid_arguments, permission_denied, quota_exceeded, recursion_limit, resource_stopping, timeout, unavailable, unsupported_environment
 ---@param reservations FormaReservationHandle[] reservations
 ---@param scene FormaJointAction scene
 ---@param done FormaInteractionsSynchronizeCallback One completion on the owning game thread unless the state stops
@@ -5512,17 +7387,44 @@ function Forma.Interactions.Synchronize(reservations, scene, done) end
 ---@return FormaResult
 function Forma.Interactions.Release(reservation) end
 
+---Snapshot the local targeting revision and sorted public actions. A cleared target has no entity and an empty action list.
+---Proposal · proposed · native pending · core · 0.5.0 · standalone, client · presentation · interactions.focus
+---Runtime floors — standalone 0.5.0, client 0.5.0
+---Failures — budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+---@return FormaInteractionsGetFocusResult
+function Forma.Interactions.GetFocus() end
+
+---Deliver one initial snapshot next tick and subsequent target, eligibility, selection or hold changes. Deliver the cleared snapshot on loss.
+---Proposal · proposed · native pending · core · 0.5.0 · standalone, client · presentation · interactions.focus
+---Runtime floors — standalone 0.5.0, client 0.5.0
+---Failures — budget_exceeded, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---@param callback FormaFocusCallback Non-yielding handler retained by this resource
+---@return FormaInteractionsOnFocusResult
+function Forma.Interactions.OnFocus(callback) end
+
+---Submit one press, release or cancellation through native input. Check the local targeting revision and revalidate on authority. Completion acknowledges the input edge only.
+---Proposal · proposed · native pending · core · 0.5.0 · standalone, client · presentation · interactions.use
+---Runtime floors — standalone 0.5.0, client 0.5.0
+---Failures — blocked, budget_exceeded, callback_error, cancelled, conflict, disconnected, invalid_arguments, permission_denied, quota_exceeded, recursion_limit, resource_stopping, timeout, unavailable, unsupported_environment
+---@param revision integer revision
+---@param action string action
+---@param phase FormaUsePhase phase
+---@param done FormaInteractionsUseCallback One completion on the owning game thread unless the state stops
+---@return FormaInteractionsUseResult
+function Forma.Interactions.Use(revision, action, phase, done) end
+
 ---@class FormaNSZones
 Forma.Zones = {}
 
----Track pawn origins in the inclusive box. Emit true on first inclusion and false on departure.
+---Track pawn origins in the inclusive box. Emit true on first inclusion and false on departure. A named zone also emits the matching native enter and leave events.
 ---Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · zones.register
 ---Runtime floors — standalone 0.4.0, server 0.7.0
----Failures — budget_exceeded, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
+---Failures — budget_exceeded, duplicate_registration, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
 ---@param bounds FormaBounds Inclusive axis-aligned limits in world metres
 ---@param callback FormaZoneCallback Non-yielding handler retained by this resource
+---@param id? string Unique owner-local zone name. Omit for callback-only delivery. (default nil)
 ---@return FormaZonesRegisterResult
-function Forma.Zones.Register(bounds, callback) end
+function Forma.Zones.Register(bounds, callback, id) end
 
 ---@class FormaNSPhysics
 Forma.Physics = {}
@@ -5539,7 +7441,7 @@ function Forma.Physics.Raycast(origin, destination) end
 ---Return unique loaded colliders intersecting the box in ID order.
 ---Proposal · proposed · native pending · core · 0.4.0 · standalone, client, server · local · physics.read
 ---Runtime floors — standalone 0.4.0, client 0.4.0, server 0.7.0
----Failures — budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+---Failures — budget_exceeded, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
 ---@param bounds FormaBounds Inclusive axis-aligned limits in world metres
 ---@return FormaPhysicsOverlapResult
 function Forma.Physics.Overlap(bounds) end
@@ -5625,7 +7527,7 @@ Forma.Spawns = {}
 ---Filter matching loaded spawn anchors to unoccupied pawn volumes in ID order. Recheck on placement.
 ---Proposal · proposed · native pending · core · 0.4.0 · standalone, server · authority · spawns.read
 ---Runtime floors — standalone 0.4.0, server 0.7.0
----Failures — budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+---Failures — budget_exceeded, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
 ---@param semantic string Exact case-sensitive map tag, independent of private engine paths
 ---@return FormaSpawnsFindResult
 function Forma.Spawns.Find(semantic) end
@@ -5652,6 +7554,17 @@ function Forma.Navigation.RequestPath(origin, goal, done) end
 ---@param profile FormaAssetId profile
 ---@return FormaNavigationProjectResult
 function Forma.Navigation.Project(point, radius, profile) end
+
+---Find a path using a cooked agent profile and clearance radius excluding declared surface IDs. Reject partial or overlong paths.
+---Proposal · proposed · native pending · core · 0.8.0 · standalone, client, server · local · navigation.read
+---Runtime floors — standalone 0.8.0, client 0.8.0, server 0.8.0
+---Failures — blocked, budget_exceeded, cancelled, incompatible, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
+---@param origin FormaVector3 origin
+---@param goal FormaVector3 goal
+---@param options FormaPathOptions options
+---@param done FormaNavigationFindPathCallback One completion on the owning game thread unless the state stops
+---@return FormaNavigationFindPathResult
+function Forma.Navigation.FindPath(origin, goal, options, done) end
 
 ---@class FormaNSMarkers
 Forma.Markers = {}

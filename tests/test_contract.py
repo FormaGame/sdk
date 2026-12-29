@@ -123,12 +123,17 @@ class ContractTests(unittest.TestCase):
         for file in (ROOT / "lua/examples").glob("*.lua"):
             for key in c.references(file.read_text(), catalog):
                 self.assertEqual(catalog[key]["milestone"], "0.1.0")
+        profiles = c.read(BASE / "examples/profiles.json")["packages"]
+        import creator
+        creator.specialize(api["registry"],catalog)
+        inventory = c.example_inventory(BASE/"examples",catalog,sorted((BASE/"examples").rglob("*.lua")),api["registry"])
         for package in (BASE / "examples").glob("*/package.toml"):
             text = package.read_text()
             caps = json.loads(re.search(r"capabilities = (.*)", text)[1])
             used = set()
             for script in package.parent.rglob("*.lua"):
-                role = "standalone" if package.parent.name == "hunt" else script.parent.name
+                role = profiles[package.parent.name][script.parent.name]
+                used.update(inventory[script.relative_to(BASE / "examples").as_posix()]["capabilities"])
                 for key in c.references(script.read_text(), catalog):
                     self.assertIn(role, catalog[key]["environments"], key)
                     used.add(catalog[key]["capability"])

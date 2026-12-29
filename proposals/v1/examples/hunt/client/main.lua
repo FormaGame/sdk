@@ -23,7 +23,7 @@ local function finish(round)
     local read = Forma.Storage.Read(key,function(r)
         if not r.success and r.code ~= "missing_key" then return saved(r) end
         local old = r.data or {value=0,revision=0}
-        if old.value >= round.score then return saved({success=true}) end
+        if (old.value or 0) >= round.score then return saved({success=true}) end
         local write = Forma.Storage.Write({key=key,value=round.score,revision=old.revision},saved)
         if not write.success then saved(write) end
     end)

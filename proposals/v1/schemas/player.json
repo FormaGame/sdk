@@ -73,8 +73,10 @@
         ],
         "returns": "-",
         "errors": [
+          "blocked",
+          "callback_error",
           "invalid_handle",
-          "blocked"
+          "recursion_limit"
         ],
         "description": "Move the authoritative pawn only to a loaded collision-free pose in this instance. Clear velocity.",
         "example": "Forma.Player.RequestTeleport(player, spawn.transform)",
@@ -137,8 +139,10 @@
         "returns": "FormaTaskHandle",
         "errors": [
           "blocked",
+          "callback_error",
+          "conflict",
           "incompatible",
-          "conflict"
+          "recursion_limit"
         ],
         "capability": "player.possess",
         "authority": "authority",
@@ -185,6 +189,65 @@
         "description": "Grant an audience-checked spectator view without control. Revoke immediately on loss of visibility.",
         "example": "local result = Forma.Player.Spectate(viewerId,racerId)",
         "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
+      },
+      {
+        "name": "Unpossess",
+        "parameters": [
+          {
+            "name": "player",
+            "optional": false,
+            "type": "FormaPlayerId"
+          },
+          {
+            "name": "epoch",
+            "optional": false,
+            "type": "integer"
+          }
+        ],
+        "returns": "-",
+        "description": "Compare control epoch and release possession into the safe spectator lobby without destroying the pawn. Reject unsafe dismounts.",
+        "errors": [
+          "conflict",
+          "blocked"
+        ],
+        "capability": "player.possess",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Player.Unpossess(pilotId,control.epoch)"
+      },
+      {
+        "name": "GetId",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaPlayerId",
+        "capability": "player.read",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "authority": "local",
+        "errors": [
+          "not_found"
+        ],
+        "milestone": "0.3.0",
+        "feature": "core",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Resolve a visible authenticated participant token to its opaque player ID before selection and while unpossessed. No pawn or profile lookup is required.",
+        "example": "local id = Forma.Player.GetId(player)"
       }
     ],
     "Players": [
@@ -366,7 +429,8 @@
         "returns": "FormaTaskHandle",
         "errors": [
           "conflict",
-          "incompatible"
+          "incompatible",
+          "quota_exceeded"
         ],
         "capability": "character.control",
         "authority": "authority",
@@ -410,7 +474,7 @@
         "milestone": "0.6.0",
         "status": "proposed",
         "nativeStatus": "pending",
-        "description": "List at most 32 saved profiles for the authenticated owner in ID order, excluding previews.",
+        "description": "List the authenticated owner’s saved profiles in ID order without previews. A roster is limited to 32 live characters.",
         "example": "local result = Forma.Character.List(actor, function(r) if not r.success then return end end)",
         "completion": "FormaCharacterInfo[]"
       },
@@ -451,6 +515,88 @@
         "description": "Commit name and optional outfit using the expected revision and current validated look. A conflict preserves both snapshots.",
         "example": "local result = Forma.Character.Save(actor,{id=hero.id,revision=rev,name=\"Mira\"}, function(r) if not r.success then return end end)",
         "completion": "FormaCharacterInfo"
+      },
+      {
+        "name": "GetSaved",
+        "parameters": [
+          {
+            "name": "player",
+            "optional": false,
+            "type": "FormaPlayerId"
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "type": "FormaCharacterId"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Read an owned saved appearance by stable roster ID without selecting the character or altering possession.",
+        "errors": [
+          "not_found",
+          "not_owned"
+        ],
+        "capability": "character.read",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.6.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaCharacterInfo",
+        "example": "local result = Forma.Character.GetSaved(ownerId,characterId, function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "Delete",
+        "parameters": [
+          {
+            "name": "player",
+            "optional": false,
+            "type": "FormaPlayerId"
+          },
+          {
+            "name": "id",
+            "optional": false,
+            "type": "FormaCharacterId"
+          },
+          {
+            "name": "revision",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Tombstone an inactive owned character after trusted host confirmation bound to player, ID and revision. Reject selected or transferring characters.",
+        "errors": [
+          "conflict",
+          "not_owned",
+          "blocked"
+        ],
+        "capability": "character.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.6.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "nil",
+        "example": "local result = Forma.Character.Delete(playerId,old.id,old.revision, function(result) if result.success then accept(result.data) end end)"
       }
     ],
     "Appearance": [
@@ -560,8 +706,10 @@
         ],
         "returns": "FormaTaskHandle",
         "errors": [
+          "blocked",
+          "callback_error",
           "incompatible",
-          "blocked"
+          "recursion_limit"
         ],
         "capability": "appearance.edit",
         "authority": "authority",
@@ -576,6 +724,38 @@
         "description": "Resolve all supplied catalog IDs and approved sliders before swapping the look. Replicate one revision or leave the previous look intact.",
         "example": "local result = Forma.Appearance.Apply(actor,{eyes=\"demo.amber\",hair=\"demo.crop\"}, function(r) if not r.success then return end end)",
         "completion": "nil"
+      },
+      {
+        "name": "ListBodies",
+        "parameters": [
+          {
+            "name": "limit",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "cursor",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "returns": "FormaBodyPage",
+        "description": "Page authorized cooked body profiles by asset ID, including their supported wearables and templates.",
+        "errors": [
+          "conflict"
+        ],
+        "capability": "appearance.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Appearance.ListBodies(16)"
       }
     ],
     "Clothing": [
@@ -643,8 +823,11 @@
         ],
         "returns": "-",
         "errors": [
+          "blocked",
+          "callback_error",
           "incompatible",
-          "not_owned"
+          "not_owned",
+          "recursion_limit"
         ],
         "description": "Replace the default layer of one slot after entitlement and compatibility checks. Preserve compatible additional layers.",
         "example": "Forma.Clothing.Equip(player,\"head\",\"demo.cap\")",
@@ -781,8 +964,10 @@
         ],
         "returns": "-",
         "errors": [
+          "blocked",
+          "callback_error",
           "incompatible",
-          "blocked"
+          "recursion_limit"
         ],
         "capability": "clothing.edit",
         "authority": "authority",
@@ -796,6 +981,221 @@
         "nativeStatus": "pending",
         "description": "Replace a declared wearable layer on the active body. Check entitlement, occlusion masks and required underlayers before publishing one outfit revision.",
         "example": "local result = Forma.Clothing.SetLayer(actor,\"outer\",2,\"demo.coat\")"
+      },
+      {
+        "name": "GetOutfit",
+        "parameters": [
+          {
+            "name": "player",
+            "optional": false,
+            "type": "FormaPlayerId"
+          }
+        ],
+        "returns": "FormaOutfit",
+        "description": "Return the visible committed outfit with body, ordered layers, design recipes and appearance revision.",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "clothing.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Clothing.GetOutfit(actor)"
+      },
+      {
+        "name": "GetTemplate",
+        "parameters": [
+          {
+            "name": "template",
+            "optional": false,
+            "type": "FormaAssetId"
+          }
+        ],
+        "returns": "FormaDesignTemplate",
+        "description": "Read the exact active template revision, allowed images, compatible bodies, slot and decal limit.",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "clothing.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "composition",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Clothing.GetTemplate(\"demo.jacket\")"
+      },
+      {
+        "name": "SaveOutfit",
+        "parameters": [
+          {
+            "name": "player",
+            "optional": false,
+            "type": "FormaPlayerId"
+          },
+          {
+            "name": "change",
+            "optional": false,
+            "type": "FormaOutfitChange"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Validate and persist one private named preset under its expected preset revision. Zero creates and does not equip.",
+        "errors": [
+          "conflict",
+          "incompatible",
+          "not_owned",
+          "quota_exceeded"
+        ],
+        "capability": "clothing.edit",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaSavedOutfit",
+        "example": "local result = Forma.Clothing.SaveOutfit(actor,{name=\"rain\",revision=0,outfit=look}, function(result) if result.success then accept(result.data) end end)",
+        "cleanup": "Retain committed private revisions. Cancel pending work and suppress callbacks on teardown."
+      },
+      {
+        "name": "ListOutfits",
+        "parameters": [
+          {
+            "name": "player",
+            "optional": false,
+            "type": "FormaPlayerId"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "List the owner’s saved outfits by exact name, including unavailable recipes for repair. Maximum 32 presets.",
+        "errors": [
+          "not_owned"
+        ],
+        "capability": "character.read",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaSavedOutfit[]",
+        "example": "local result = Forma.Clothing.ListOutfits(actor, function(result) if result.success then accept(result.data) end end)",
+        "cleanup": "Retain committed private revisions. Cancel pending work and suppress callbacks on teardown."
+      },
+      {
+        "name": "ApplyOutfit",
+        "parameters": [
+          {
+            "name": "player",
+            "optional": false,
+            "type": "FormaPlayerId"
+          },
+          {
+            "name": "outfit",
+            "optional": false,
+            "type": "FormaOutfit"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Compare active appearance revision then revalidate body, all layers, designs and entitlements. Commit one new outfit revision or preserve the whole previous look.",
+        "errors": [
+          "blocked",
+          "callback_error",
+          "conflict",
+          "incompatible",
+          "not_owned",
+          "recursion_limit"
+        ],
+        "capability": "clothing.edit",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaOutfit",
+        "example": "local result = Forma.Clothing.ApplyOutfit(actor,look, function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "DeleteOutfit",
+        "parameters": [
+          {
+            "name": "player",
+            "optional": false,
+            "type": "FormaPlayerId"
+          },
+          {
+            "name": "name",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "revision",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Delete exactly one private preset by revision. Leave active and saved character appearances intact.",
+        "errors": [
+          "conflict",
+          "not_owned",
+          "not_found"
+        ],
+        "capability": "clothing.edit",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "nil",
+        "example": "local result = Forma.Clothing.DeleteOutfit(actor,\"rain\",3, function(result) if result.success then accept(result.data) end end)",
+        "cleanup": "Retain committed private revisions. Cancel pending work and suppress callbacks on teardown."
       }
     ],
     "Animation": [
@@ -1015,6 +1415,59 @@
         "description": "Play a cosmetic animation on an exposed skeletal component of a visible entity with no motion authority. Stream loss cancels playback.",
         "example": "local result = Forma.Animation.PlayOn(wolf,\"demo.howl\",options, function(r) if not r.success then return end end)",
         "completion": "nil"
+      },
+      {
+        "name": "GetClip",
+        "parameters": [
+          {
+            "name": "clip",
+            "optional": false,
+            "type": "FormaAssetId"
+          }
+        ],
+        "returns": "FormaClipInfo",
+        "description": "Discover cooked duration, rig, permitted layers, sections, ordered cues and motion policy for one visible animation.",
+        "errors": [
+          "not_found",
+          "incompatible"
+        ],
+        "capability": "animation.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Animation.GetClip(\"demo.wave\")"
+      },
+      {
+        "name": "List",
+        "parameters": [
+          {
+            "name": "entity",
+            "optional": false,
+            "type": "FormaEntityHandle"
+          }
+        ],
+        "returns": "FormaAnimationTrack[]",
+        "description": "List this resource’s active cosmetic tracks by layer with current task handles and blend state. Exclude private locomotion tracks.",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "animation.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Animation.List(wolf)"
       }
     ],
     "Movement": [
@@ -1127,8 +1580,11 @@
         ],
         "returns": "FormaSubscriptionHandle",
         "errors": [
+          "blocked",
+          "callback_error",
+          "conflict",
           "incompatible",
-          "conflict"
+          "recursion_limit"
         ],
         "capability": "movement.control",
         "authority": "authority",
@@ -1174,6 +1630,74 @@
         "nativeStatus": "pending",
         "description": "Set a finite metres-per-second target inside the active movement envelope. Native collision and reconciliation remain active.",
         "example": "local result = Forma.Movement.SetVelocity(drone,{x=0,y=0,z=3})"
+      },
+      {
+        "name": "GetState",
+        "parameters": [
+          {
+            "name": "pawn",
+            "optional": false,
+            "type": "FormaEntityHandle"
+          }
+        ],
+        "returns": "FormaMotionState",
+        "description": "Snapshot effective mode, supported transitions, velocity and authoritative prediction epoch from a visible pawn.",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "movement.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Movement.GetState(runner)"
+      },
+      {
+        "name": "Traverse",
+        "parameters": [
+          {
+            "name": "pawn",
+            "optional": false,
+            "type": "FormaEntityHandle"
+          },
+          {
+            "name": "request",
+            "optional": false,
+            "type": "FormaTraversal"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Start one authored climb, mantle, slide or vault after reach and sweep checks. Recheck landing and return reconciled motion on completion.",
+        "errors": [
+          "blocked",
+          "callback_error",
+          "conflict",
+          "incompatible",
+          "recursion_limit"
+        ],
+        "capability": "movement.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaMotionState",
+        "example": "local result = Forma.Movement.Traverse(runner,{mode=\"vault\",target=landing,profile=\"demo.low\"}, function(result) if result.success then accept(result.data) end end)"
       }
     ],
     "Health": [
@@ -1282,7 +1806,9 @@
         "returns": "-",
         "errors": [
           "blocked",
-          "incompatible"
+          "callback_error",
+          "incompatible",
+          "recursion_limit"
         ],
         "capability": "health.control",
         "authority": "authority",
@@ -1296,6 +1822,40 @@
         "nativeStatus": "pending",
         "description": "Restore positive health up to maximum and lift downed state. Death requires the selected respawn policy.",
         "example": "local result = Forma.Health.Recover(robot,10)"
+      },
+      {
+        "name": "Change",
+        "parameters": [
+          {
+            "name": "entity",
+            "optional": false,
+            "type": "FormaEntityHandle"
+          },
+          {
+            "name": "delta",
+            "optional": false,
+            "type": "number"
+          }
+        ],
+        "returns": "-",
+        "description": "Atomically apply a signed component-unit delta, clamp to limits and emit one changed event on actual change. Dead actors cannot be revived this way.",
+        "errors": [
+          "blocked",
+          "callback_error",
+          "incompatible",
+          "recursion_limit"
+        ],
+        "capability": "health.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Health.Change(robot,-8)"
       }
     ],
     "Input": [
@@ -1391,6 +1951,32 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "Get",
+        "parameters": [
+          {
+            "name": "action",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "FormaInputState",
+        "description": "Read an owned action after remapping, including context suppression and the last normalized sample.",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "input.bind",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.3.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Input.Get(\"demo.use\")"
       }
     ],
     "Camera": [
@@ -1659,6 +2245,30 @@
         "nativeStatus": "pending",
         "description": "Cancel camera tracks and restore the preceding live view before freeing the owned camera.",
         "example": "local result = Forma.Camera.Destroy(shot)"
+      },
+      {
+        "name": "GetState",
+        "parameters": [
+          {
+            "name": "camera",
+            "optional": false,
+            "type": "FormaCameraHandle"
+          }
+        ],
+        "returns": "FormaCameraState",
+        "description": "Copy the evaluated world pose, FOV, active flag and permitted tracked entity after the latest camera update.",
+        "errors": [],
+        "capability": "camera.control",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Camera.GetState(shot)"
       }
     ]
   }

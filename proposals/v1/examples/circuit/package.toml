@@ -1,0 +1,12 @@
+schema = 1
+[package]
+id = "demo.circuit"
+name = "Circuit"
+type = "resource"
+version = "1.0.0"
+runtime = "^0.8.0"
+capabilities = ["maps.read", "network.receive", "network.server", "notifications.show", "player.read", "server.read", "time.read", "vehicles.read", "zones.register"]
+
+[scripts]
+server = ["server/main.lua"]
+client = ["client/main.lua"]

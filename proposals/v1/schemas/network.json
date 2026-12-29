@@ -259,6 +259,97 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "Search",
+        "parameters": [
+          {
+            "name": "query",
+            "optional": false,
+            "type": "FormaLobbyQuery"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Return up to 32 operator-listed compatible lobbies sorted by measured ping then public ID. Never expose endpoints or private lobbies.",
+        "errors": [
+          "disconnected"
+        ],
+        "capability": "session.search",
+        "authority": "client",
+        "environments": [
+          "client"
+        ],
+        "feature": "admission",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaLobby[]",
+        "example": "local result = Forma.Session.Search({mode=\"race\",region=\"eu\",maxPingMs=120}, function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "Join",
+        "parameters": [
+          {
+            "name": "lobby",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Request a user-confirmed host-managed join by listed ID. Revalidate compatibility, admission and capacity before leaving the lobby. Exclude live character transfers.",
+        "errors": [
+          "blocked",
+          "disconnected",
+          "conflict"
+        ],
+        "capability": "session.join",
+        "authority": "client",
+        "environments": [
+          "client"
+        ],
+        "feature": "admission",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "FormaSessionInfo",
+        "example": "local result = Forma.Session.Join(listing.id, function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "Leave",
+        "parameters": [
+          {
+            "name": "done",
+            "optional": false,
+            "type": "FormaTaskCallback"
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "description": "Ask the native menu to confirm leaving the active session and return to the local lobby. Denial keeps the peer connected.",
+        "errors": [
+          "blocked",
+          "conflict"
+        ],
+        "capability": "session.join",
+        "authority": "client",
+        "environments": [
+          "client"
+        ],
+        "feature": "network",
+        "milestone": "0.7.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "completion": "nil",
+        "example": "local result = Forma.Session.Leave(function(result) if result.success then accept(result.data) end end)"
       }
     ],
     "Replication": [
@@ -318,6 +409,31 @@
         "nativeStatus": "pending",
         "description": "Read the visible simulation owner and control lease epoch. The snapshot grants no command privileges.",
         "example": "local result = Forma.Replication.GetAuthority(car)"
+      },
+      {
+        "name": "GetAudience",
+        "parameters": [
+          {
+            "name": "entity",
+            "optional": false,
+            "type": "FormaEntityHandle"
+          }
+        ],
+        "returns": "FormaAudience",
+        "description": "List current eligible peers for an owned entity after instance, interest and visibility filtering, with audience revision.",
+        "errors": [
+          "not_owned"
+        ],
+        "capability": "replication.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "0.7.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Replication.GetAudience(car)"
       }
     ],
     "State": [
@@ -381,6 +497,65 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "Get",
+        "parameters": [
+          {
+            "name": "key",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "returns": "FormaStateRecord",
+        "description": "Read the latest visible replicated value with its revision. Reject absent or withdrawn keys.",
+        "errors": [
+          "missing_key"
+        ],
+        "capability": "state.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.7.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.State.Get(\"round.score\")"
+      },
+      {
+        "name": "Delete",
+        "parameters": [
+          {
+            "name": "key",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "revision",
+            "optional": false,
+            "type": "integer"
+          }
+        ],
+        "returns": "-",
+        "description": "Compare revision and publish a tombstone at the next revision. Retain the revision fence until the instance ends.",
+        "errors": [
+          "missing_key",
+          "conflict"
+        ],
+        "capability": "state.write",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.7.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.State.Delete(\"round.score\",score.revision)"
       }
     ],
     "Instances": [
@@ -439,6 +614,57 @@
         "feature": "instances",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "Get",
+        "parameters": [
+          {
+            "name": "instance",
+            "optional": false,
+            "type": "FormaInstanceHandle"
+          }
+        ],
+        "returns": "FormaInstanceInfo",
+        "description": "Read the owned isolated instance, authorized occupants and capacity before admitting players.",
+        "errors": [
+          "not_owned"
+        ],
+        "capability": "instances.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "instances",
+        "milestone": "0.7.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Instances.Get(room)"
+      },
+      {
+        "name": "Destroy",
+        "parameters": [
+          {
+            "name": "instance",
+            "optional": false,
+            "type": "FormaInstanceHandle"
+          }
+        ],
+        "returns": "-",
+        "description": "Retire an empty owned instance after pending movement drains. Reject occupied instances and invalidate its handle on success.",
+        "errors": [
+          "conflict",
+          "not_owned"
+        ],
+        "capability": "instances.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "instances",
+        "milestone": "0.7.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "example": "local result = Forma.Instances.Destroy(room)"
       }
     ]
   }

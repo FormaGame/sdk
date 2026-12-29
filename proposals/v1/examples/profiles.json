@@ -5,8 +5,53 @@
     "24-travel.lua": "server"
   },
   "packages": {
-    "hunt": {"client": "standalone"},
-    "store": {"client": "client", "server": "server"},
-    "airport": {"client": "client", "server": "server"}
+    "hunt": {
+      "client": "standalone"
+    },
+    "store": {
+      "client": "client",
+      "server": "server"
+    },
+    "airport": {
+      "client": "client",
+      "server": "server"
+    },
+    "civic": {
+      "client": "client",
+      "server": "server"
+    },
+    "circuit": {
+      "server": "server",
+      "client": "client"
+    },
+    "workshop": {
+      "client": "standalone"
+    },
+    "haunt": {
+      "server": "server",
+      "client": "client"
+    },
+    "builder": {
+      "client": "standalone"
+    },
+    "arena": {
+      "server": "server",
+      "client": "client"
+    },
+    "tailor": {
+      "client": "standalone"
+    },
+    "housing": {
+      "server": "server"
+    },
+    "phone": {
+      "client": "standalone"
+    },
+    "flight": {
+      "client": "standalone"
+    },
+    "wild": {
+      "client": "standalone"
+    }
   }
 }

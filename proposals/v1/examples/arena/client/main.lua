@@ -1,0 +1,5 @@
+local bar = Forma.UI.Create({title="Arena",elements={{id="score",kind="label",text="0"}}},function() end)
+assert(bar.success)
+assert(Forma.State.Subscribe("eliminations",function(_,n)
+    Forma.UI.Patch(bar.data,{{id="score",text=tostring(n)}})
+end).success)
