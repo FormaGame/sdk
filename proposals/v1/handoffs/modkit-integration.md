@@ -1,20 +1,45 @@
-# Catalog and Mod Kit handoff
+# Catalog and Forma Mod Kit Engineering Handoff (Section 39)
 
-Export a versioned, integrity-bound catalog per role and target platform alongside cooked content. Include owner package ID and version, unique public asset ID, kind, cook ABI, compatible runtime range, catalog version, content digest, dependency IDs, size, platform and private mount locator. The runtime alone resolves locators. Require exact platform and ABI match, supported catalog major 1 and all package/runtime constraints before mounting. Reject cycles, duplicate claims and unsigned ownership changes. Test wrong platform and tampered digest before any load.
+## 1. Public Asset Kinds (All 21 Supported Categories)
 
-IDs follow package grammar with first segment assigned to publisher. A publisher allocates remaining path uniquely across its packages. Examples include forma.basic.tshirt, mycity.airport, mybrand.logo and myvehicles.sedan. Resolve only own catalog, locked direct dependencies and explicitly allowed built-ins. Fail ambiguity during validation. No implicit download or path fallback. Pin built-in map dependencies at world startup. For dynamic loads validate caller, kind and transitive closure before scheduling. Return not_found on missing ID, incompatible on kind/ABI mismatch. Share physical bytes by digest with distinct per-owner pins. Release after last pin, dependent and renderer fence. Enforce host memory budget before decoding.
+The Mod Kit must export signed, versioned, integrity-bound catalogs (`catalog major = 1`) for all 21 `FormaAssetKind` categories declared in `proposals/v1/schemas/types.json`:
 
-Export map ID, title, revision, tags and anchors. Each anchor has map-unique dotted ID, repeatable semantic name, world transform, optional entity ID resolved at load, spawn clearance and named action slots with approach, occupancy, animation and exit transforms. Reject duplicate IDs, dangling references and conflicting slot names. Semantic names use lowercase dotted words. airport.departure, hospital.entrance, banking.atm, clothing.preview and spawn.default need no engine path. Return all loaded matches in bytewise anchor order, empty success if absent. No fuzzy fallback. Resources needing one match select explicitly. Travel chooses first clear match or fails blocked. Exercise duplicate tags, unloaded cells, missing spawn, busy seat, skeleton mismatch and teardown on both platforms. Early releases use host-installed test catalogs. External cooking and mounting belong to native and Mod Kit teams.
+- **World & Geometry:** `map`, `interior`, `building`, `prop`, `staticMesh`, `skeletalMesh`, `navigation`, `interaction`
+- **Characters & Clothing:** `characterRig`, `clothing`, `animation`
+- **Vehicles & Combat:** `vehicle`, `vehiclePart`, `weapon`
+- **Materials, VFX & Media:** `material`, `texture`, `audio`, `video`, `particle`, `font`, `uiBundle`
 
-## Map interfaces
+## 2. Boundary: Ordinary SDK vs. Unreal-Based Cooking
 
-Use a versioned operator sidecar, outside schema-1 packages. Each entry in requirements is a FormaMapRequirement. Before starting the experience evaluate against the selected map's complete verified catalog. Count distinct compatible IDs by exact semantic and kind. minimum is a positive integer. Reject missing requirements with package, map ID, tag, kind, required count and observed count. Maps.Check provides the same read-only inspection later. Map swaps run preflight before disabling existing play. Do not require cells to be resident at preflight.
+- **Ordinary SDK (No Unreal Editor / Cooker required):**
+  - Lua gameplay scripts, JSON/TOML configuration, local HTML/CSS/JS/TS WebUI bundles (`uiBundle`), pure Lua math/frameworks, interaction definitions referencing existing catalog assets (`Interactions.RegisterByModel`, `RegisterByTag`), vehicle handling/visual presets referencing existing cooked catalogs, operator-approved 2D logo/decal PNGs validated against UV template masks.
+- **Requires Forma Mod Kit (Unreal Engine Cooking & Packaging):**
+  - Custom `map` (World Partition cells, Data Layers, Sublevels, semantic anchors, navmesh, ZoneGraph lanes), `interior`, `building`, `prop`, `staticMesh`, `skeletalMesh`, `characterRig` (including MetaHuman assemblies & authored morph target channel ranges), `clothing` (garment meshes, UV decal masks, body compatibility tables), `vehicle` & `vehiclePart` (Chaos Vehicle physics assets, wheel setups, body kit sockets, handling safety envelopes), `animation` (retargeted clips, montages, sections, cues), `weapon`, `material` (parameter allowlists), `particle` (Niagara systems), cooked `audio`/`video`/`font`.
+- **Hard Security Boundary:** Ordinary asset packages MUST NEVER contain executable native code (`.dll`, `.so`, `.dylib`, Blueprint native binaries, or arbitrary UClass reflection payloads). The runtime rejects unsigned or unverified packages at mount time.
+
+## 3. Catalog Metadata, Compatibility, Refcounting & Budgets
+
+Export per role (`client`/`server`/`standalone`) and target platform (`Win64`, `MacArm64`):
+- Owner package ID & SemVer, unique public `FormaAssetId` (dotted publisher grammar e.g. `forma.basic.tshirt`, `mycity.airport`, `myvehicles.sedan`), `FormaAssetKind`, `cookAbi`, compatible runtime range, SHA-256 content digest, transitive `dependencies`, optional cosmetic-only `fallback`, uncompressed & resident `sizeBytes`, platform, and private mount locator (resolved exclusively by C++).
+- **Discovery & Lifecycle APIs:** `Assets.Register`, `Assets.GetInfo`, `Assets.List`, `Assets.CheckCompatibility`, `Assets.Load`, `Assets.Preload`, `Assets.GetProgress`, `Assets.Unload`, `Assets.GetBudget`.
+- **Refcounting & Streaming:** Share physical bytes by digest with distinct per-owner pins; release GPU/RAM residency only after last owner pin, dependent asset, and renderer fence complete. Enforce host memory budget (`Assets.GetBudget`) before decoding.
+- **Fallback Rules:** Permit neutral cosmetic fallback (`incompatible` / missing optional cosmetic) ONLY when declared as a compatible asset of identical `FormaAssetKind`. Never silently substitute collision, gameplay geometry, navmesh, or interaction anchors.
+
+## 4. Map Interfaces, Anchors & Smart Object Exports
+
+Export `mapId`, `title`, `revision`, `tags`, `bounds`, `roads`, `dataLayers`, `sublevels`, `interiors`, and `anchors`. Each anchor has a map-unique dotted ID, repeatable semantic name (`airport.departure`, `airport.boarding`, `airport.arrival`, `hospital.entrance`, `banking.atm`, `clothing.preview`, `housing.interior`, `racing.start`, `racing.checkpoint`, `racing.finish`, `spawn.default`), world transform, optional live entity binding, spawn clearance, and Smart Object action slots (approach, entry, occupancy, animation, exit transforms).
 
 ```json
 {"version":1,"map":"city.track","requirements":[
-  {"semantic":"race.grid","kind":"spawn","minimum":4},
-  {"semantic":"race.checkpoint","kind":"anchor","minimum":2},
-  {"semantic":"race.finish","kind":"anchor","minimum":1}]}
+  {"semantic":"racing.start","kind":"spawn","minimum":1},
+  {"semantic":"racing.checkpoint","kind":"anchor","minimum":2},
+  {"semantic":"racing.finish","kind":"anchor","minimum":1}]}
 ```
 
-Airport requires departure and boarding interaction entities plus an arrival spawn. Map logic requests tags, never the hardcoded city name. Examples of catalog ID and kind pairs include studio.plaza map, studio.crate model, studio.paint material, studio.logo texture, studio.shirt wearable, studio.wave animation, studio.bell audio, studio.spark effect, studio.sit interaction and studio.coupe vehicle. Dependencies reference locked owners and compatible catalog versions. Fallbacks must be separately declared compatible IDs of the same type. Permit neutral cosmetic substitution only. Never replace collision, gameplay geometry or interaction anchors silently.
+Before world start or `World.Transition`, evaluate requirements via `Maps.Check` against the complete verified catalog without requiring all World Partition cells to be resident.
+
+## 5. MetaHuman, Clothing & Vehicle Catalog Requirements
+
+- **MetaHumans & Character Rigs:** Export explicit `FormaAppearanceChannel` descriptors (exact min/max morph ranges, cooked groom/hair/skin/eye asset IDs, rig compatibility class: fixed preset vs. parameterized body vs. custom non-human pawn). Never assume arbitrary runtime morph compilation.
+- **Clothing & Mannequin Studio:** Export `FormaDesignTemplate` (UV decal bounds, mask, allowed operator logos, max layers, target bodies, revision) and `FormaClothingCatalogItem` (category, slot, variants, layer index, compatible bodies).
+- **Vehicles:** Export `FormaVehicleSpec`, `FormaVehicleCustomizationCatalog` (wheels, body kits, spoilers, liveries, removable parts), and per-class cooked handling safety envelopes (min/max torque, RPM, suspension stiffness/travel, tire grip, brake force, aero, marine/aircraft/rotorcraft bounds).

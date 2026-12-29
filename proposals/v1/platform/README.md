@@ -2,7 +2,7 @@
 
 [Revision audit](review.md) · [Checklist](STATUS.md) · [Experience tests](experiences.md) · [Replacement and delivery](interception.md) · [Generated signatures](../generated/reference.md) · [Native inventory](../generated/bindings.json)
 
-The published v0.1.2 package supplies the frozen 0.1.0 contract. The [standalone candidate](../../../candidates/0.2.0/README.md) projects 34 calls. This proposal expands the previous 284-call design to 351 across 90 namespaces. The [coverage matrix](../generated/coverage.md) describes target support. None of the proposed additions has native execution evidence. The [development protocol](../../../protocols/development/v1/README.md) is a separate tool agreement. It grants no script capabilities.
+The published v0.1.2 package supplies the frozen 0.1.0 contract. The [standalone candidate](../../../candidates/0.2.0/README.md) projects 34 calls. This proposal expands the previous 351-call design to 679 across 91 namespaces. The [coverage matrix](../generated/coverage.md) describes target support. None of the proposed additions has native execution evidence. The [development protocol](../../../protocols/development/v1/README.md) is a separate tool agreement. It grants no script capabilities.
 
 The [Windows implementation entry point](../handoffs/claude-code.md) and [normative decisions](../specs/implementation.md) cover this revision. The [resource lab](../examples/creator-lab.md) supplies integration fixtures for every experience. The [Win64 verification plan](../conformance/native.md) separates test definitions from executed evidence.
 

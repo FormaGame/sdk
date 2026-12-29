@@ -550,11 +550,14 @@
       "camera.control",
       "character.control",
       "character.read",
+      "damage.apply",
+      "environment.control",
       "features.provide",
       "health.read",
       "input.bind",
       "interactions.focus",
       "log",
+      "map.markers",
       "movement.control",
       "native.observe",
       "notifications.show",
@@ -563,11 +566,30 @@
       "runtime.read",
       "subscriptions.remove",
       "tasks",
+      "weapons.control",
       "world.transition"
     ],
     "minimumRuntime": "0.9.0",
     "features": [
-      "core"
+      "core",
+      "weapons"
+    ]
+  },
+  "30-voice-provider.lua": {
+    "role": "server",
+    "calls": [
+      "Features.Register",
+      "Voice.CreateChannel"
+    ],
+    "capabilities": [
+      "features.provide",
+      "voice.control"
+    ],
+    "minimumRuntime": "0.11.0",
+    "features": [
+      "core",
+      "network",
+      "voice"
     ]
   },
   "airport/client/main.lua": {
@@ -634,6 +656,35 @@
     "packageRuntime": "^0.11.0",
     "excludedUpperBound": "0.12.0"
   },
+  "apartments/server/main.lua": {
+    "role": "server",
+    "calls": [
+      "Commands.Register",
+      "Commands.Unregister",
+      "Instances.Configure",
+      "Instances.Create",
+      "Instances.Destroy",
+      "Instances.Move",
+      "Instances.RemovePlayer",
+      "Interiors.Configure",
+      "Resources.OnStop"
+    ],
+    "capabilities": [
+      "commands",
+      "instances.control",
+      "instances.create",
+      "interiors.control",
+      "resources"
+    ],
+    "minimumRuntime": "0.9.0",
+    "features": [
+      "core",
+      "instances",
+      "network"
+    ],
+    "packageRuntime": "^0.9.0",
+    "excludedUpperBound": "0.10.0"
+  },
   "arena/client/main.lua": {
     "role": "client",
     "calls": [
@@ -683,6 +734,34 @@
     "packageRuntime": "^0.8.0",
     "excludedUpperBound": "0.9.0"
   },
+  "banking/server/main.lua": {
+    "role": "server",
+    "calls": [
+      "Commands.Register",
+      "Commands.Unregister",
+      "Log.Info",
+      "Log.Warn",
+      "Resources.OnStop",
+      "Storage.Transaction",
+      "Storage.Watch",
+      "Subscriptions.Unsubscribe"
+    ],
+    "capabilities": [
+      "commands",
+      "log",
+      "resources",
+      "storage.read",
+      "storage.write",
+      "subscriptions.remove"
+    ],
+    "minimumRuntime": "0.7.0",
+    "features": [
+      "core",
+      "network"
+    ],
+    "packageRuntime": "^0.7.0",
+    "excludedUpperBound": "0.8.0"
+  },
   "builder/client/main.lua": {
     "role": "standalone",
     "calls": [
@@ -704,6 +783,36 @@
       "input.bind",
       "log",
       "spawns.read"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "core"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "character-creator/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Appearance.GetChannels",
+      "Appearance.SetExpression",
+      "Appearance.SetFeature",
+      "Character.ListPresets",
+      "Player.GetId",
+      "Player.GetLocal",
+      "Player.GetPawn",
+      "Previews.Create",
+      "Resources.OnStop",
+      "UI.Destroy"
+    ],
+    "capabilities": [
+      "appearance.edit",
+      "appearance.read",
+      "character.read",
+      "player.read",
+      "previews.create",
+      "resources",
+      "ui.create"
     ],
     "minimumRuntime": "0.8.0",
     "features": [
@@ -806,6 +915,89 @@
     "packageRuntime": "^0.7.0",
     "excludedUpperBound": "0.8.0"
   },
+  "custom-combat/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Commands.Register",
+      "Commands.Unregister",
+      "Hooks.Before",
+      "Hooks.Remove",
+      "Player.GetInfo",
+      "Player.GetLocal",
+      "Player.GetPawn",
+      "Resources.OnStop",
+      "Weapons.RegisterDefinition",
+      "Weapons.SpawnProjectile"
+    ],
+    "capabilities": [
+      "commands",
+      "damage.apply",
+      "hooks.before",
+      "hooks.remove",
+      "player.read",
+      "resources",
+      "weapons.control"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "core",
+      "weapons"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "dynamic-weather/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Environment.SetCalendar",
+      "Environment.SetSky",
+      "Resources.OnStop",
+      "Subscriptions.Unsubscribe",
+      "Weather.RegisterZone",
+      "Weather.SetPreset",
+      "Weather.TriggerLightning"
+    ],
+    "capabilities": [
+      "environment.control",
+      "resources",
+      "subscriptions.remove"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "core"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "farming/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Entities.CreateBatch",
+      "Entities.Destroy",
+      "Environment.GetSunState",
+      "Interactions.RegisterByTag",
+      "Interactions.Unregister",
+      "Log.Info",
+      "Resources.OnStop",
+      "Zones.RegisterShape",
+      "Zones.Remove"
+    ],
+    "capabilities": [
+      "entities.create",
+      "entities.destroy",
+      "interactions.register",
+      "log",
+      "resources",
+      "world.read",
+      "zones.register"
+    ],
+    "minimumRuntime": "0.4.0",
+    "features": [
+      "core"
+    ],
+    "packageRuntime": "^0.4.0",
+    "excludedUpperBound": "0.5.0"
+  },
   "flight/client/main.lua": {
     "role": "standalone",
     "calls": [
@@ -837,6 +1029,55 @@
     "minimumRuntime": "0.8.0",
     "features": [
       "core"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "furniture/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Interactions.RegisterByModel",
+      "Interactions.RegisterByTag",
+      "Interactions.RegisterWorld",
+      "Interactions.Unregister",
+      "Log.Info",
+      "Resources.OnStop"
+    ],
+    "capabilities": [
+      "interactions.register",
+      "log",
+      "resources"
+    ],
+    "minimumRuntime": "0.4.0",
+    "features": [
+      "core"
+    ],
+    "packageRuntime": "^0.4.0",
+    "excludedUpperBound": "0.5.0"
+  },
+  "garage/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Entities.Destroy",
+      "Resources.OnStop",
+      "Vehicles.Create",
+      "Vehicles.GetCustomizationCatalog",
+      "Vehicles.PreviewVisuals",
+      "Vehicles.RestoreVisuals",
+      "Vehicles.SetPlate",
+      "Vehicles.SetVisuals"
+    ],
+    "capabilities": [
+      "entities.destroy",
+      "resources",
+      "vehicles.control",
+      "vehicles.create",
+      "vehicles.read"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "core",
+      "vehicles"
     ],
     "packageRuntime": "^0.8.0",
     "excludedUpperBound": "0.9.0"
@@ -885,6 +1126,27 @@
     ],
     "packageRuntime": "^0.8.0",
     "excludedUpperBound": "0.9.0"
+  },
+  "hello/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Commands.Register",
+      "Commands.Unregister",
+      "Log.Info",
+      "Resources.OnStart",
+      "Resources.OnStop"
+    ],
+    "capabilities": [
+      "commands",
+      "log",
+      "resources"
+    ],
+    "minimumRuntime": "0.1.0",
+    "features": [
+      "core"
+    ],
+    "packageRuntime": "^0.1.0",
+    "excludedUpperBound": "0.2.0"
   },
   "housing/server/main.lua": {
     "role": "server",
@@ -958,6 +1220,150 @@
     "packageRuntime": "^0.6.0",
     "excludedUpperBound": "0.7.0"
   },
+  "lobby/server/main.lua": {
+    "role": "server",
+    "calls": [
+      "Connections.Decide",
+      "Connections.Defer",
+      "Connections.OnRequest",
+      "Connections.SetProgress",
+      "Game.GetState",
+      "Game.SetPhase",
+      "NativeEvents.Subscribe",
+      "Network.SendToGroup",
+      "Player.SetTeam",
+      "Resources.OnStop",
+      "Subscriptions.Unsubscribe"
+    ],
+    "capabilities": [
+      "connections.admit",
+      "game.control",
+      "game.read",
+      "native.observe",
+      "network.server",
+      "player.control",
+      "player.read",
+      "resources",
+      "subscriptions.remove"
+    ],
+    "minimumRuntime": "0.11.0",
+    "features": [
+      "admission",
+      "core",
+      "network"
+    ],
+    "packageRuntime": "^0.11.0",
+    "excludedUpperBound": "0.12.0"
+  },
+  "medical/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Commands.Register",
+      "Commands.Unregister",
+      "Health.Revive",
+      "Log.Info",
+      "NativeEvents.Subscribe",
+      "Player.GetLocal",
+      "Player.GetPawn",
+      "Resources.OnStop",
+      "StatusEffects.Register",
+      "StatusEffects.Remove",
+      "Subscriptions.Unsubscribe"
+    ],
+    "capabilities": [
+      "commands",
+      "health.control",
+      "log",
+      "native.observe",
+      "player.read",
+      "resources",
+      "status.control",
+      "subscriptions.remove"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "core"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "minimal-replacement/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Features.Register",
+      "HUD.SetVisible",
+      "MapUI.ConfigureMinimap",
+      "Resources.OnStop",
+      "Subscriptions.Unsubscribe"
+    ],
+    "capabilities": [
+      "camera.control",
+      "damage.apply",
+      "environment.control",
+      "features.provide",
+      "hud.control",
+      "map.markers",
+      "resources",
+      "subscriptions.remove",
+      "weapons.control"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "core",
+      "weapons"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "npc-traffic/server/main.lua": {
+    "role": "server",
+    "calls": [
+      "AI.RegisterProfile",
+      "AI.SetPopulation",
+      "AI.SetRelation",
+      "Navigation.AddDynamicLink",
+      "Resources.OnStop",
+      "Subscriptions.Unsubscribe"
+    ],
+    "capabilities": [
+      "ai.control",
+      "navigation.read",
+      "resources",
+      "subscriptions.remove"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "ai",
+      "core",
+      "network"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "parkour/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Movement.AddModifier",
+      "Movement.ApplyProfile",
+      "Movement.RegisterProfile",
+      "Movement.RemoveModifier",
+      "Movement.ResetProfile",
+      "Player.GetLocal",
+      "Player.GetPawn",
+      "Resources.OnStop"
+    ],
+    "capabilities": [
+      "movement.control",
+      "player.read",
+      "resources"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "core"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
   "phone/client/main.lua": {
     "role": "standalone",
     "calls": [
@@ -980,6 +1386,94 @@
     ],
     "packageRuntime": "^0.5.0",
     "excludedUpperBound": "0.6.0"
+  },
+  "phone-webui/client/main.lua": {
+    "role": "client",
+    "calls": [
+      "Input.Register",
+      "Log.Warn",
+      "Network.On",
+      "Network.Send",
+      "Resources.OnStop",
+      "Subscriptions.Unsubscribe",
+      "WebUI.Configure",
+      "WebUI.Create",
+      "WebUI.Destroy",
+      "WebUI.On",
+      "WebUI.OnError",
+      "WebUI.Send",
+      "WebUI.SetFocus",
+      "WebUI.SetVisible"
+    ],
+    "capabilities": [
+      "input.bind",
+      "log",
+      "network.client",
+      "network.receive",
+      "resources",
+      "subscriptions.remove",
+      "webui.create",
+      "webui.message"
+    ],
+    "minimumRuntime": "0.7.0",
+    "features": [
+      "core",
+      "network",
+      "webui"
+    ],
+    "packageRuntime": "^0.7.0",
+    "excludedUpperBound": "0.8.0"
+  },
+  "phone-webui/server/main.lua": {
+    "role": "server",
+    "calls": [
+      "Network.On",
+      "Network.SendTo",
+      "Resources.OnStop",
+      "Subscriptions.Unsubscribe"
+    ],
+    "capabilities": [
+      "network.receive",
+      "network.server",
+      "resources",
+      "subscriptions.remove"
+    ],
+    "minimumRuntime": "0.7.0",
+    "features": [
+      "core",
+      "network"
+    ],
+    "packageRuntime": "^0.7.0",
+    "excludedUpperBound": "0.8.0"
+  },
+  "police/server/main.lua": {
+    "role": "server",
+    "calls": [
+      "Commands.Register",
+      "Commands.Unregister",
+      "Permissions.HasRole",
+      "Player.SetFrozen",
+      "Resources.OnStop",
+      "Server.Audit",
+      "Voice.CreateChannel",
+      "Voice.DestroyChannel"
+    ],
+    "capabilities": [
+      "commands",
+      "permissions.check",
+      "player.control",
+      "resources",
+      "server.admin",
+      "voice.control"
+    ],
+    "minimumRuntime": "0.11.0",
+    "features": [
+      "core",
+      "network",
+      "voice"
+    ],
+    "packageRuntime": "^0.11.0",
+    "excludedUpperBound": "0.12.0"
   },
   "storage.lua": {
     "role": "standalone",
@@ -1054,14 +1548,51 @@
     "packageRuntime": "^0.7.0",
     "excludedUpperBound": "0.8.0"
   },
+  "survival/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Health.SetRegeneration",
+      "Player.GetInfo",
+      "Player.GetLocal",
+      "Player.GetPawn",
+      "Resources.OnStop",
+      "StatusEffects.Apply",
+      "StatusEffects.Register",
+      "Timers.Clear",
+      "Timers.SetInterval",
+      "Weather.GetLocalState"
+    ],
+    "capabilities": [
+      "health.control",
+      "player.read",
+      "resources",
+      "status.control",
+      "timers",
+      "world.read"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "core"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
   "tailor/client/main.lua": {
     "role": "standalone",
     "calls": [
       "Character.Get",
+      "Clothing.ApplyDesign",
+      "Clothing.ApplyOutfit",
+      "Clothing.GetOutfit",
       "Clothing.GetTemplate",
+      "Clothing.IsCompatible",
+      "Clothing.PreviewOnMannequin",
       "Clothing.ValidateDesign",
+      "Entities.Create",
+      "Entities.Destroy",
       "Log.Warn",
       "Notifications.Show",
+      "Player.GetId",
       "Player.GetLocal",
       "Previews.Create",
       "Previews.ShowDesign",
@@ -1071,7 +1602,10 @@
     ],
     "capabilities": [
       "character.read",
+      "clothing.edit",
       "clothing.read",
+      "entities.create",
+      "entities.destroy",
       "log",
       "notifications.show",
       "player.read",
@@ -1083,6 +1617,96 @@
     "features": [
       "composition",
       "core"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "top-down/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Camera.Blend",
+      "Camera.Configure",
+      "Camera.Create",
+      "Camera.Destroy",
+      "Camera.Restore",
+      "Camera.SetMode",
+      "Cursor.SetVisible",
+      "Input.Register",
+      "Physics.Raycast",
+      "Resources.OnStop",
+      "Screen.Deproject",
+      "Subscriptions.Unsubscribe"
+    ],
+    "capabilities": [
+      "camera.control",
+      "cursor.control",
+      "input.bind",
+      "physics.read",
+      "resources",
+      "screen.read",
+      "subscriptions.remove"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "core"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "transit/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "AI.Despawn",
+      "AI.QueueSequence",
+      "AI.Spawn",
+      "Entities.Destroy",
+      "Log.Info",
+      "Resources.OnStop",
+      "Vehicles.Create",
+      "Vehicles.RegisterDefinition"
+    ],
+    "capabilities": [
+      "ai.control",
+      "entities.destroy",
+      "log",
+      "resources",
+      "vehicles.create"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "ai",
+      "core",
+      "vehicles"
+    ],
+    "packageRuntime": "^0.8.0",
+    "excludedUpperBound": "0.9.0"
+  },
+  "vehicle-tuning/client/main.lua": {
+    "role": "standalone",
+    "calls": [
+      "Entities.Destroy",
+      "Log.Info",
+      "Resources.OnStop",
+      "Subscriptions.Unsubscribe",
+      "VehicleHandling.Apply",
+      "VehicleHandling.Get",
+      "VehicleHandling.GetProperty",
+      "VehicleHandling.Validate",
+      "Vehicles.Create"
+    ],
+    "capabilities": [
+      "entities.destroy",
+      "log",
+      "resources",
+      "subscriptions.remove",
+      "vehicles.create",
+      "vehicles.read",
+      "vehicles.tune"
+    ],
+    "minimumRuntime": "0.8.0",
+    "features": [
+      "core",
+      "vehicles"
     ],
     "packageRuntime": "^0.8.0",
     "excludedUpperBound": "0.9.0"

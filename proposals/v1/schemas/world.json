@@ -134,6 +134,33 @@
         "status": "proposed",
         "nativeStatus": "pending",
         "example": "local result = Forma.World.GetClimate()"
+      },
+      {
+        "name": "SetVariant",
+        "parameters": [
+          {
+            "name": "variant",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found",
+          "incompatible"
+        ],
+        "capability": "world.transition",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.9.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Activate a supported cooked world variant on the current map.",
+        "example": "local r = Forma.World.SetVariant(\"winter\")"
       }
     ],
     "Maps": [
@@ -254,6 +281,87 @@
         "status": "proposed",
         "nativeStatus": "pending",
         "example": "local result = Forma.Maps.List(12)"
+      },
+      {
+        "name": "Register",
+        "parameters": [
+          {
+            "name": "definition",
+            "type": "FormaMapDefinition",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "duplicate_registration",
+          "incompatible"
+        ],
+        "capability": "maps.read",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.9.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Register a map descriptor and default spawn semantic in the active experience catalog.",
+        "example": "local r = Forma.Maps.Register(mapDef)"
+      },
+      {
+        "name": "GetNamedLocations",
+        "parameters": [
+          {
+            "name": "map",
+            "type": "FormaMapId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaLocation[]",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "maps.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "List authored named locations, interiors, and teleport destinations for a map.",
+        "example": "local r = Forma.Maps.GetNamedLocations(\"city.default\")"
+      },
+      {
+        "name": "GetRoads",
+        "parameters": [
+          {
+            "name": "map",
+            "type": "FormaMapId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaRoadSegment[]",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "maps.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Read road and path centerline segments exported with the map catalog.",
+        "example": "local r = Forma.Maps.GetRoads(\"city.default\")"
       }
     ],
     "Entities": [
@@ -758,6 +866,506 @@
         "status": "proposed",
         "nativeStatus": "pending",
         "example": "local result = Forma.Entities.SetMetadata(gate,info.revision,{open=true})"
+      },
+      {
+        "name": "RegisterDefinition",
+        "parameters": [
+          {
+            "name": "definition",
+            "type": "FormaEntityDefinition",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "duplicate_registration",
+          "incompatible"
+        ],
+        "capability": "entities.create",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Register a named entity definition binding a cooked asset, default tags, and simulation policy.",
+        "example": "local r = Forma.Entities.RegisterDefinition(crateDef)"
+      },
+      {
+        "name": "CreateAsync",
+        "parameters": [
+          {
+            "name": "asset",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "pose",
+            "type": "FormaTransform",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "not_found",
+          "incompatible",
+          "blocked"
+        ],
+        "capability": "entities.create",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Asynchronously load and spawn an authoritative entity, returning a cancellable task handle.",
+        "example": "local r = Forma.Entities.CreateAsync(\"demo.crate\", pose, onSpawned)",
+        "completion": "FormaEntityHandle"
+      },
+      {
+        "name": "CreateBatch",
+        "parameters": [
+          {
+            "name": "items",
+            "type": "FormaEntitySpawnItem[]",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityHandle[]",
+        "errors": [
+          "not_found",
+          "incompatible",
+          "blocked"
+        ],
+        "capability": "entities.create",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Spawn up to 64 authoritative entities in one bounded batch.",
+        "example": "local r = Forma.Entities.CreateBatch(spawnList)"
+      },
+      {
+        "name": "Clone",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "pose",
+            "type": "FormaTransform",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityHandle",
+        "errors": [
+          "incompatible",
+          "blocked"
+        ],
+        "capability": "entities.create",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Clone a supported entity with its approved properties at a new world transform.",
+        "example": "local r = Forma.Entities.Clone(sourceEntity, targetPose)"
+      },
+      {
+        "name": "GetNetworkId",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "integer",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "entities.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.7.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Read the authoritative multiplayer network identifier assigned to a replicated entity.",
+        "example": "local r = Forma.Entities.GetNetworkId(entity)"
+      },
+      {
+        "name": "FindByNetworkId",
+        "parameters": [
+          {
+            "name": "networkId",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityHandle",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "entities.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.7.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Resolve a visible replicated entity handle by its multiplayer network identifier.",
+        "example": "local r = Forma.Entities.FindByNetworkId(netId)"
+      },
+      {
+        "name": "ReleaseControl",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_owned"
+        ],
+        "capability": "entities.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.7.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Voluntarily release an active bounded control lease on an entity.",
+        "example": "local r = Forma.Entities.ReleaseControl(entity)"
+      },
+      {
+        "name": "TransferOwnership",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaAuthorityInfo",
+        "errors": [
+          "not_found",
+          "conflict"
+        ],
+        "capability": "entities.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.7.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Transfer network control ownership of a replicated entity to an authorized player.",
+        "example": "local r = Forma.Entities.TransferOwnership(entity, playerId)"
+      },
+      {
+        "name": "FindByTag",
+        "parameters": [
+          {
+            "name": "tag",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "limit",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityInfo[]",
+        "errors": [],
+        "capability": "entities.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Query visible entities carrying an exact tag up to the bounded limit.",
+        "example": "local r = Forma.Entities.FindByTag(\"collectible\", 32)"
+      },
+      {
+        "name": "FindByDefinition",
+        "parameters": [
+          {
+            "name": "definitionId",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "limit",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityInfo[]",
+        "errors": [],
+        "capability": "entities.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Query visible entities spawned from a registered definition identifier.",
+        "example": "local r = Forma.Entities.FindByDefinition(\"demo.crate\", 32)"
+      },
+      {
+        "name": "FindClosest",
+        "parameters": [
+          {
+            "name": "center",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "radius",
+            "type": "number",
+            "optional": false
+          },
+          {
+            "name": "tag",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityInfo",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "entities.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Find the nearest visible entity matching a tag within search radius in metres.",
+        "example": "local r = Forma.Entities.FindClosest(pos, 25, \"bench\")"
+      },
+      {
+        "name": "FindInZone",
+        "parameters": [
+          {
+            "name": "zoneId",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "limit",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityInfo[]",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "entities.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Query visible entities currently inside a registered named zone.",
+        "example": "local r = Forma.Entities.FindInZone(\"market.square\", 64)"
+      },
+      {
+        "name": "MoveSmooth",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "pose",
+            "type": "FormaTransform",
+            "optional": false
+          },
+          {
+            "name": "durationMs",
+            "type": "integer",
+            "optional": false
+          },
+          {
+            "name": "easing",
+            "type": "FormaEasing",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "blocked",
+          "conflict"
+        ],
+        "capability": "entities.edit",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Smoothly interpolate an entity transform over durationMs using the selected easing curve.",
+        "example": "local r = Forma.Entities.MoveSmooth(entity, targetPose, 500, \"easeInOutQuad\")"
+      },
+      {
+        "name": "Teleport",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "pose",
+            "type": "FormaTransform",
+            "optional": false
+          },
+          {
+            "name": "options",
+            "type": "FormaTeleportOptions",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "blocked"
+        ],
+        "capability": "entities.edit",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Teleport an entity with explicit ground alignment, surface alignment, and velocity preservation rules.",
+        "example": "local r = Forma.Entities.Teleport(entity, targetPose, tpOpts)"
+      },
+      {
+        "name": "SetRenderProperties",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "patch",
+            "type": "FormaEntityRenderPatch",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "conflict"
+        ],
+        "capability": "entities.edit",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Update closed entity visibility, opacity, collision, gravity, freeze, damageability, shadow, LOD, and draw distance properties.",
+        "example": "local r = Forma.Entities.SetRenderProperties(entity, renderPatch)"
+      },
+      {
+        "name": "GetBounds",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaEntityBoundsInfo",
+        "errors": [],
+        "capability": "entities.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Read world bounding box, pivot point, and orthonormal forward/right/up basis vectors.",
+        "example": "local r = Forma.Entities.GetBounds(entity)"
       }
     ],
     "Interactions": [
@@ -1194,6 +1802,266 @@
         "nativeStatus": "pending",
         "completion": "nil",
         "example": "local result = Forma.Interactions.Use(focus.revision,\"demo.inspect\",\"press\", function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "RegisterGroup",
+        "parameters": [
+          {
+            "name": "target",
+            "type": "FormaEntityId",
+            "optional": false
+          },
+          {
+            "name": "group",
+            "type": "FormaInteractionGroup",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaInteractionCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaInteractionHandle",
+        "errors": [
+          "not_found",
+          "duplicate_registration"
+        ],
+        "capability": "interactions.register",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Register a multi-option interaction group with priority, LOS, permission, and state conditions.",
+        "example": "local r = Forma.Interactions.RegisterGroup(entityId, atmGroup, onInteract)"
+      },
+      {
+        "name": "RegisterWorld",
+        "parameters": [
+          {
+            "name": "position",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "options",
+            "type": "FormaActionOptions",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaInteractionCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaInteractionHandle",
+        "errors": [],
+        "capability": "interactions.register",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Register a world-space coordinate interaction not tied to a single dynamic entity.",
+        "example": "local r = Forma.Interactions.RegisterWorld(pos, doorOpts, onUse)"
+      },
+      {
+        "name": "RegisterZone",
+        "parameters": [
+          {
+            "name": "zoneId",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "options",
+            "type": "FormaActionOptions",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaInteractionCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaInteractionHandle",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "interactions.register",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Register an interaction available whenever an eligible player stands inside a named zone.",
+        "example": "local r = Forma.Interactions.RegisterZone(\"shop.counter\", shopOpts, onShop)"
+      },
+      {
+        "name": "RegisterByModel",
+        "parameters": [
+          {
+            "name": "asset",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "options",
+            "type": "FormaActionOptions",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaInteractionCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaInteractionHandle",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "interactions.register",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Bind a creator-defined interaction across all instances of an approved model asset without C++.",
+        "example": "local r = Forma.Interactions.RegisterByModel(\"forma.prop.bench\", sitOpts, onSit)"
+      },
+      {
+        "name": "RegisterByTag",
+        "parameters": [
+          {
+            "name": "tag",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "options",
+            "type": "FormaActionOptions",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaInteractionCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaInteractionHandle",
+        "errors": [],
+        "capability": "interactions.register",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Bind an interaction definition to all entities carrying an exact tag.",
+        "example": "local r = Forma.Interactions.RegisterByTag(\"vending\", vendOpts, onVend)"
+      },
+      {
+        "name": "UpdateOptions",
+        "parameters": [
+          {
+            "name": "interaction",
+            "type": "FormaInteractionHandle",
+            "optional": false
+          },
+          {
+            "name": "options",
+            "type": "FormaActionOptions",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "interactions.register",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Dynamically update an active interaction's label, icon, hold duration, radius, or slot count.",
+        "example": "local r = Forma.Interactions.UpdateOptions(handle, updatedOpts)"
+      },
+      {
+        "name": "GetOccupancy",
+        "parameters": [
+          {
+            "name": "interaction",
+            "type": "FormaInteractionHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaOccupancyInfo",
+        "errors": [],
+        "capability": "interactions.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Inspect current Smart Object slot capacity, reservations, and active occupants.",
+        "example": "local r = Forma.Interactions.GetOccupancy(handle)"
+      },
+      {
+        "name": "SetAlignment",
+        "parameters": [
+          {
+            "name": "interaction",
+            "type": "FormaInteractionHandle",
+            "optional": false
+          },
+          {
+            "name": "alignment",
+            "type": "FormaInteractionAlignment",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "interactions.register",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Configure character entry and exit alignment transforms for a Smart Object interaction.",
+        "example": "local r = Forma.Interactions.SetAlignment(handle, alignCfg)"
       }
     ],
     "Zones": [
@@ -1234,6 +2102,87 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "RegisterShape",
+        "parameters": [
+          {
+            "name": "shape",
+            "type": "FormaZoneShape",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaZoneCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "duplicate_registration"
+        ],
+        "capability": "zones.register",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Register a box, sphere, polygon, cylinder, capsule, moving, nested, or height-restricted zone.",
+        "example": "local r = Forma.Zones.RegisterShape(polyZone, onZone)"
+      },
+      {
+        "name": "Remove",
+        "parameters": [
+          {
+            "name": "zone",
+            "type": "FormaSubscriptionHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "zones.register",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Remove an active registered zone and stop occupancy callbacks.",
+        "example": "local r = Forma.Zones.Remove(zoneHandle)"
+      },
+      {
+        "name": "GetOccupants",
+        "parameters": [
+          {
+            "name": "zoneId",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaZoneOccupants",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "zones.register",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Snapshot players and entities currently inside a named registered zone.",
+        "example": "local r = Forma.Zones.GetOccupants(\"market.square\")"
       }
     ],
     "Physics": [
@@ -1483,6 +2432,284 @@
         "nativeStatus": "pending",
         "description": "Apply a bounded world torque in newton metres over one physics step. Reject kinematic bodies.",
         "example": "local result = Forma.Physics.ApplyTorque(wheel,turn)"
+      },
+      {
+        "name": "RaycastMulti",
+        "parameters": [
+          {
+            "name": "origin",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "destination",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "limit",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSurfaceHit[]",
+        "errors": [],
+        "capability": "physics.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Perform an ordered multi-hit line trace returning surface materials and blocking flags.",
+        "example": "local r = Forma.Physics.RaycastMulti(a, b, 8)"
+      },
+      {
+        "name": "GroundCheck",
+        "parameters": [
+          {
+            "name": "position",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "maxDistance",
+            "type": "number",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSurfaceHit",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "physics.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Probe downward from position to detect ground elevation, normal, and physical surface material.",
+        "example": "local r = Forma.Physics.GroundCheck(pos, 5)"
+      },
+      {
+        "name": "SetVelocity",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "velocity",
+            "type": "FormaVector3",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "physics.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Set linear velocity in m/s on a simulated physics body.",
+        "example": "local r = Forma.Physics.SetVelocity(entity, {x=0,y=0,z=5})"
+      },
+      {
+        "name": "SetAngularVelocity",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "angularVelocity",
+            "type": "FormaVector3",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "physics.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Set angular velocity in deg/s on a simulated physics body.",
+        "example": "local r = Forma.Physics.SetAngularVelocity(entity, {x=0,y=0,z=90})"
+      },
+      {
+        "name": "SetSleeping",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "sleeping",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "physics.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Wake or put to sleep a simulated physics body.",
+        "example": "local r = Forma.Physics.SetSleeping(entity, false)"
+      },
+      {
+        "name": "SetCollisionFilter",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "filter",
+            "type": "FormaCollisionFilter",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "physics.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Assign collision group, channel mask, and contact event policy on an entity.",
+        "example": "local r = Forma.Physics.SetCollisionFilter(entity, filterCfg)"
+      },
+      {
+        "name": "CreateConstraint",
+        "parameters": [
+          {
+            "name": "config",
+            "type": "FormaConstraintConfig",
+            "optional": false
+          }
+        ],
+        "returns": "FormaConstraintHandle",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "physics.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Create a fixed, hinge, spring, slider, ballJoint, or cable physics constraint between two bodies.",
+        "example": "local r = Forma.Physics.CreateConstraint(hingeCfg)"
+      },
+      {
+        "name": "ReleaseConstraint",
+        "parameters": [
+          {
+            "name": "constraint",
+            "type": "FormaConstraintHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "physics.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Release and destroy an active physics constraint handle.",
+        "example": "local r = Forma.Physics.ReleaseConstraint(constraintHandle)"
+      },
+      {
+        "capability": "physics.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "milestone": "0.4.0",
+        "nativeStatus": "pending",
+        "feature": "core",
+        "status": "proposed",
+        "name": "ApplyForceAt",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "force",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "point",
+            "type": "FormaVector3",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "description": "Apply a world force in newtons at a world point in metres for one physics step. Reject non-simulated bodies and lever arms over 100 m.",
+        "example": "local result = Forma.Physics.ApplyForceAt(body, {x=10,y=0,z=0}, {x=0,y=1,z=0})",
+        "errors": [
+          "not_owned",
+          "conflict",
+          "not_found",
+          "incompatible"
+        ]
       }
     ],
     "Environment": [
@@ -1553,6 +2780,73 @@
         "description": "Lease an authored physical and visual surface pair on a mutable slot. Replicate the approved asset ID only.",
         "example": "local result = Forma.Environment.SetSurface(road,\"lane\",\"demo.ice\")",
         "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
+      },
+      {
+        "name": "SetCalendar",
+        "parameters": [
+          {
+            "name": "calendar",
+            "type": "FormaCalendarConfig",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "environment.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Configure world date, calendar time, time speed scale, and freeze state.",
+        "example": "local r = Forma.Environment.SetCalendar(calCfg)"
+      },
+      {
+        "name": "GetSunState",
+        "parameters": [],
+        "returns": "FormaSunState",
+        "errors": [],
+        "capability": "world.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Read sunrise hour, sunset hour, sun direction vector, and normalized daylight factor.",
+        "example": "local r = Forma.Environment.GetSunState()"
+      },
+      {
+        "name": "SetSky",
+        "parameters": [
+          {
+            "name": "sky",
+            "type": "FormaSkyConfig",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "environment.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Configure cloud coverage, atmospheric density, visibility range, and sky tint.",
+        "example": "local r = Forma.Environment.SetSky(skyCfg)"
       }
     ],
     "Spawns": [
@@ -1703,6 +2997,99 @@
         "nativeStatus": "pending",
         "completion": "FormaVector3[]",
         "example": "local result = Forma.Navigation.FindPath(start,finish,{profile=\"demo.wolf\",radius=0.4,avoid={}}, function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "ValidatePath",
+        "parameters": [
+          {
+            "name": "points",
+            "type": "FormaVector3[]",
+            "optional": false
+          },
+          {
+            "name": "profile",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "boolean",
+        "errors": [],
+        "capability": "navigation.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Validate whether an ordered sequence of waypoints remains navigable for the agent profile.",
+        "example": "local r = Forma.Navigation.ValidatePath(route, \"demo.walker\")"
+      },
+      {
+        "name": "FindReachable",
+        "parameters": [
+          {
+            "name": "origin",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "radius",
+            "type": "number",
+            "optional": false
+          },
+          {
+            "name": "profile",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaVector3",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "navigation.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Find a reachable navmesh position within radius metres of origin.",
+        "example": "local r = Forma.Navigation.FindReachable(pos, 12, \"demo.walker\")"
+      },
+      {
+        "name": "AddDynamicLink",
+        "parameters": [
+          {
+            "name": "link",
+            "type": "FormaNavLink",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "duplicate_registration"
+        ],
+        "capability": "navigation.read",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Register a temporary runtime navigation link connecting two navmesh positions.",
+        "example": "local r = Forma.Navigation.AddDynamicLink(bridgeLink)"
       }
     ],
     "Markers": [

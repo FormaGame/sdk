@@ -1,0 +1,1427 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "value0": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "value1": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "value2": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)$"
+    },
+    "value3": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "value4": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "value5": {
+      "type": "string",
+      "enum": [
+        "standalone",
+        "server",
+        "client"
+      ]
+    },
+    "value6": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "maxItems": 64
+    },
+    "value7": {
+      "type": "string",
+      "enum": [
+        "unsupported_version",
+        "unauthorized",
+        "invalid_request",
+        "wrong_experience",
+        "not_found",
+        "incompatible",
+        "integrity",
+        "stale",
+        "busy",
+        "denied",
+        "timeout",
+        "cancelled",
+        "already_committed",
+        "reload_failed",
+        "restart_required",
+        "internal"
+      ]
+    },
+    "value8": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "value9": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "value10": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "object",
+            "properties": {
+              "resource": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[a-z0-9]+(-+[a-z0-9]+)*([.][a-z0-9]+(-+[a-z0-9]+)*)+$"
+              },
+              "generation": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "discovered",
+                  "validating",
+                  "ready",
+                  "starting",
+                  "running",
+                  "stopping",
+                  "stopped",
+                  "disabled",
+                  "failed"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "resource",
+              "generation",
+              "state"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96,
+            "pattern": "^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)$"
+          },
+          "dependenciesReady": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "summary",
+          "version",
+          "dependenciesReady"
+        ]
+      },
+      "maxItems": 32
+    },
+    "value11": {
+      "type": "boolean"
+    },
+    "value12": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(-+[a-z0-9]+)*([.][a-z0-9]+(-+[a-z0-9]+)*)+$"
+    },
+    "value13": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+      },
+      "maxItems": 3,
+      "minItems": 3
+    },
+    "value14": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": -360000,
+        "maximum": 360000
+      },
+      "maxItems": 3,
+      "minItems": 3
+    },
+    "value15": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "dropped": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "rateLimit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "topic",
+          "dropped",
+          "rateLimit"
+        ]
+      },
+      "maxItems": 64
+    },
+    "value16": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "p50Us": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "p95Us": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "maxUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "count",
+          "p50Us",
+          "p95Us",
+          "maxUs"
+        ]
+      },
+      "maxItems": 32
+    },
+    "value17": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-z0-9]+(-+[a-z0-9]+)*([.][a-z0-9]+(-+[a-z0-9]+)*)+$"
+          },
+          "generation": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "discovered",
+              "validating",
+              "ready",
+              "starting",
+              "running",
+              "stopping",
+              "stopped",
+              "disabled",
+              "failed"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "resource",
+          "generation",
+          "state"
+        ]
+      },
+      "maxItems": 64
+    },
+    "value18": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-z0-9]+(-+[a-z0-9]+)*([.][a-z0-9]+(-+[a-z0-9]+)*)+$"
+          },
+          "generation": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "checksum": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "resource",
+          "generation",
+          "checksum"
+        ]
+      },
+      "maxItems": 64
+    },
+    "value19": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "maxItems": 64
+    },
+    "value20": {
+      "type": "string",
+      "enum": [
+        "info",
+        "warn",
+        "error"
+      ]
+    },
+    "value21": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "line",
+          "name"
+        ]
+      },
+      "maxItems": 16
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.runtime"
+        },
+        "body": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.runtime"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "runtime": {
+              "$ref": "#/$defs/value2"
+            },
+            "contract": {
+              "$ref": "#/$defs/value2"
+            },
+            "engine": {
+              "$ref": "#/$defs/value3"
+            },
+            "fingerprint": {
+              "$ref": "#/$defs/value4"
+            },
+            "role": {
+              "$ref": "#/$defs/value5"
+            },
+            "features": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "runtime",
+            "contract",
+            "engine",
+            "fingerprint",
+            "role",
+            "features"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.runtime"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value7"
+            },
+            "message": {
+              "$ref": "#/$defs/value8"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.resources"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "offset": {
+              "$ref": "#/$defs/value9"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "offset"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.resources"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "entries": {
+              "$ref": "#/$defs/value10"
+            },
+            "more": {
+              "$ref": "#/$defs/value11"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "entries",
+            "more"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.resources"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value7"
+            },
+            "message": {
+              "$ref": "#/$defs/value8"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.entity"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value12"
+            },
+            "generation": {
+              "$ref": "#/$defs/value1"
+            },
+            "entity": {
+              "$ref": "#/$defs/value3"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "generation",
+            "entity"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.entity"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "owner": {
+              "$ref": "#/$defs/value12"
+            },
+            "networkId": {
+              "$ref": "#/$defs/value9"
+            },
+            "positionMm": {
+              "$ref": "#/$defs/value13"
+            },
+            "rotationMilliDeg": {
+              "$ref": "#/$defs/value14"
+            },
+            "scaleMilli": {
+              "$ref": "#/$defs/value13"
+            },
+            "components": {
+              "$ref": "#/$defs/value6"
+            },
+            "tags": {
+              "$ref": "#/$defs/value6"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "owner",
+            "networkId",
+            "positionMm",
+            "rotationMilliDeg",
+            "scaleMilli",
+            "components",
+            "tags"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.entity"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value7"
+            },
+            "message": {
+              "$ref": "#/$defs/value8"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.network"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value12"
+            },
+            "generation": {
+              "$ref": "#/$defs/value1"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "generation"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.network"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "rttMs": {
+              "$ref": "#/$defs/value9"
+            },
+            "bytesIn": {
+              "$ref": "#/$defs/value9"
+            },
+            "bytesOut": {
+              "$ref": "#/$defs/value9"
+            },
+            "topics": {
+              "$ref": "#/$defs/value15"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "rttMs",
+            "bytesIn",
+            "bytesOut",
+            "topics"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.network"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value7"
+            },
+            "message": {
+              "$ref": "#/$defs/value8"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.scheduler"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value12"
+            },
+            "generation": {
+              "$ref": "#/$defs/value1"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "generation"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.scheduler"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "handlers": {
+              "$ref": "#/$defs/value9"
+            },
+            "subscriptions": {
+              "$ref": "#/$defs/value9"
+            },
+            "timers": {
+              "$ref": "#/$defs/value9"
+            },
+            "hooks": {
+              "$ref": "#/$defs/value9"
+            },
+            "handles": {
+              "$ref": "#/$defs/value9"
+            },
+            "pendingTasks": {
+              "$ref": "#/$defs/value9"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "handlers",
+            "subscriptions",
+            "timers",
+            "hooks",
+            "handles",
+            "pendingTasks"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.scheduler"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value7"
+            },
+            "message": {
+              "$ref": "#/$defs/value8"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.profile"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value12"
+            },
+            "generation": {
+              "$ref": "#/$defs/value1"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "generation"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.profile"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "memoryBytes": {
+              "$ref": "#/$defs/value9"
+            },
+            "tickCpuUs": {
+              "$ref": "#/$defs/value9"
+            },
+            "callbacks": {
+              "$ref": "#/$defs/value16"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "memoryBytes",
+            "tickCpuUs",
+            "callbacks"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.profile"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value7"
+            },
+            "message": {
+              "$ref": "#/$defs/value8"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "request"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.reloadTree"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value12"
+            },
+            "generation": {
+              "$ref": "#/$defs/value1"
+            },
+            "lock": {
+              "$ref": "#/$defs/value4"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "generation",
+            "lock"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.reloadTree"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "stopped": {
+              "$ref": "#/$defs/value17"
+            },
+            "started": {
+              "$ref": "#/$defs/value18"
+            },
+            "configKeys": {
+              "$ref": "#/$defs/value19"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "stopped",
+            "started",
+            "configKeys"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.reloadTree"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/value7"
+            },
+            "message": {
+              "$ref": "#/$defs/value8"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "id",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "kind": {
+          "const": "event"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "diag.logs"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value12"
+            },
+            "generation": {
+              "$ref": "#/$defs/value1"
+            },
+            "level": {
+              "$ref": "#/$defs/value20"
+            },
+            "message": {
+              "$ref": "#/$defs/value8"
+            },
+            "stack": {
+              "$ref": "#/$defs/value21"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "generation",
+            "level",
+            "message",
+            "stack"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "kind",
+        "seq",
+        "method",
+        "body"
+      ]
+    }
+  ]
+}

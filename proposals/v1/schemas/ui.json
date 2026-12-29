@@ -335,6 +335,175 @@
         "status": "proposed",
         "nativeStatus": "pending",
         "example": "local result = Forma.UI.Identify(panel)"
+      },
+      {
+        "name": "PromptText",
+        "parameters": [
+          {
+            "name": "title",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "maxLength",
+            "type": "integer",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [],
+        "capability": "ui.create",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Display a modal text input dialog returning the submitted string or cancelled.",
+        "example": "local r = Forma.UI.PromptText(\"Rename\", \"Enter name\", 32, onText)",
+        "completion": "string"
+      },
+      {
+        "name": "PromptNumber",
+        "parameters": [
+          {
+            "name": "title",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "minimum",
+            "type": "number",
+            "optional": false
+          },
+          {
+            "name": "maximum",
+            "type": "number",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [],
+        "capability": "ui.create",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Display a bounded numeric input dialog returning a finite number or cancelled.",
+        "example": "local r = Forma.UI.PromptNumber(\"Deposit\", 1, 10000, onAmount)",
+        "completion": "number"
+      },
+      {
+        "name": "ShowContextMenu",
+        "parameters": [
+          {
+            "name": "title",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "options",
+            "type": "FormaMenuOption[]",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [],
+        "capability": "ui.create",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Open a contextual menu returning the selected option ID.",
+        "example": "local r = Forma.UI.ShowContextMenu(\"Vehicle\", menuOpts, onPick)",
+        "completion": "string"
+      },
+      {
+        "name": "ShowRadialMenu",
+        "parameters": [
+          {
+            "name": "options",
+            "type": "FormaMenuOption[]",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [],
+        "capability": "ui.create",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Open a radial wheel selection menu returning the selected option ID.",
+        "example": "local r = Forma.UI.ShowRadialMenu(radialOpts, onPick)",
+        "completion": "string"
+      },
+      {
+        "name": "SetLoadingScreen",
+        "parameters": [
+          {
+            "name": "screen",
+            "type": "FormaLoadingScreen",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "ui.create",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Show, update progress on, or hide a branded local loading screen.",
+        "example": "local r = Forma.UI.SetLoadingScreen(loadCfg)"
       }
     ],
     "HUD": [
@@ -363,6 +532,90 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "SetElementVisible",
+        "parameters": [
+          {
+            "name": "element",
+            "type": "FormaHudElement",
+            "optional": false
+          },
+          {
+            "name": "visible",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "hud.control",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Show or hide an individual default HUD element such as minimap, health, ammo, or crosshair.",
+        "example": "local r = Forma.HUD.SetElementVisible(\"minimap\", false)"
+      },
+      {
+        "name": "RegisterElement",
+        "parameters": [
+          {
+            "name": "config",
+            "type": "FormaHudElementConfig",
+            "optional": false
+          }
+        ],
+        "returns": "FormaUIHandle",
+        "errors": [
+          "duplicate_registration"
+        ],
+        "capability": "hud.control",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Register a custom anchored HUD container with safe-area, layer, scaling, and opacity rules.",
+        "example": "local r = Forma.HUD.RegisterElement(hudCfg)"
+      },
+      {
+        "name": "UpdateElement",
+        "parameters": [
+          {
+            "name": "handle",
+            "type": "FormaUIHandle",
+            "optional": false
+          },
+          {
+            "name": "config",
+            "type": "FormaHudElementConfig",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "hud.control",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Animate or update anchor, offset, scale, layer, visibility, or opacity of a custom HUD element.",
+        "example": "local r = Forma.HUD.UpdateElement(hudHandle, hudCfg)"
       }
     ],
     "Cursor": [
@@ -457,6 +710,78 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "Deproject",
+        "parameters": [
+          {
+            "name": "pixel",
+            "type": "FormaVector2",
+            "optional": false
+          }
+        ],
+        "returns": "FormaRay",
+        "errors": [],
+        "capability": "screen.read",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Convert a 2D viewport pixel coordinate into a world-space origin and unit direction ray.",
+        "example": "local r = Forma.Screen.Deproject({x=640,y=360})"
+      },
+      {
+        "name": "Fade",
+        "parameters": [
+          {
+            "name": "fade",
+            "type": "FormaScreenFade",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "screen.read",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Animate a full-screen color fade transition within comfort limits.",
+        "example": "local r = Forma.Screen.Fade(fadeCfg)"
+      },
+      {
+        "name": "SetPostProcess",
+        "parameters": [
+          {
+            "name": "config",
+            "type": "FormaPostProcessConfig",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [],
+        "capability": "screen.read",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Apply bounded color grading and post-processing overrides respecting accessibility limits.",
+        "example": "local r = Forma.Screen.SetPostProcess(ppCfg)"
       }
     ],
     "WebUI": [
@@ -721,6 +1046,183 @@
         "description": "Map a ready owned browser to one approved mesh slot with optional native hit testing. Clear focus on stream loss.",
         "example": "local result = Forma.WebUI.Mount(phone,screen)",
         "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
+      },
+      {
+        "name": "Destroy",
+        "parameters": [
+          {
+            "name": "view",
+            "type": "FormaUIHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "webui.create",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "webui",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Destroy a WebUI view, cancel in-flight bridge requests, and release renderer memory.",
+        "example": "local r = Forma.WebUI.Destroy(view)"
+      },
+      {
+        "name": "SetVisible",
+        "parameters": [
+          {
+            "name": "view",
+            "type": "FormaUIHandle",
+            "optional": false
+          },
+          {
+            "name": "visible",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "webui.create",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "webui",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Show or hide a WebUI view without tearing down its local DOM state.",
+        "example": "local r = Forma.WebUI.SetVisible(view, true)"
+      },
+      {
+        "name": "Navigate",
+        "parameters": [
+          {
+            "name": "view",
+            "type": "FormaUIHandle",
+            "optional": false
+          },
+          {
+            "name": "path",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found",
+          "blocked"
+        ],
+        "capability": "webui.create",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "webui",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Navigate a WebUI view to another approved local packaged HTML entry inside the owning resource.",
+        "example": "local r = Forma.WebUI.Navigate(view, \"ui/settings.html\")"
+      },
+      {
+        "name": "SetFocus",
+        "parameters": [
+          {
+            "name": "view",
+            "type": "FormaUIHandle",
+            "optional": false
+          },
+          {
+            "name": "keyboard",
+            "type": "boolean",
+            "optional": false
+          },
+          {
+            "name": "cursor",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "webui.create",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "webui",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Configure keyboard focus and cursor capture for a ready WebUI view while keeping system escape active.",
+        "example": "local r = Forma.WebUI.SetFocus(view, true, true)"
+      },
+      {
+        "name": "Configure",
+        "parameters": [
+          {
+            "name": "view",
+            "type": "FormaUIHandle",
+            "optional": false
+          },
+          {
+            "name": "config",
+            "type": "FormaWebUIConfig",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "webui.create",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "webui",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Configure WebUI screen position, size, resolution, opacity, and z-order layer.",
+        "example": "local r = Forma.WebUI.Configure(view, webCfg)"
+      },
+      {
+        "name": "OnError",
+        "parameters": [
+          {
+            "name": "view",
+            "type": "FormaUIHandle",
+            "optional": false
+          },
+          {
+            "name": "callback",
+            "type": "FormaErrorCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [],
+        "capability": "webui.message",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "webui",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Observe local asset load failures, bridge timeouts, and script errors reported by a WebUI view.",
+        "example": "local r = Forma.WebUI.OnError(view, onWebErr)"
       }
     ],
     "Previews": [

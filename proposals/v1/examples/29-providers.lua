@@ -103,3 +103,8 @@ assert(Forma.Features.Register("respawn",{interfaceVersion="1.0.0"},function(act
     end
     return success()
 end).success)
+
+assert(Forma.Features.Register("combat",{interfaceVersion="1.0.0"},success).success)
+assert(Forma.Features.Register("damage",{interfaceVersion="1.0.0"},success).success)
+assert(Forma.Features.Register("weather",{interfaceVersion="1.0.0"},success).success)
+assert(Forma.Features.Register("minimap",{interfaceVersion="1.0.0"},success).success)

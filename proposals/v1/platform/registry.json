@@ -887,6 +887,394 @@
         "stimulus": "FormaSense"
       },
       "frequency": "edge"
+    },
+    "player.ready": {
+      "authority": "authority",
+      "source": "Session",
+      "gate": "Players.List",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId"
+      },
+      "frequency": "edge"
+    },
+    "player.team": {
+      "authority": "local",
+      "source": "Player",
+      "gate": "Player.GetContext",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "team": "string"
+      },
+      "frequency": "edge"
+    },
+    "player.frozen": {
+      "authority": "local",
+      "source": "Player",
+      "gate": "Player.GetContext",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "frozen": "boolean"
+      },
+      "frequency": "edge"
+    },
+    "character.despawned": {
+      "authority": "authority",
+      "source": "Character",
+      "gate": "Character.Despawn",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "character": "FormaCharacterId"
+      },
+      "frequency": "edge"
+    },
+    "character.cloned": {
+      "authority": "authority",
+      "source": "Character",
+      "gate": "Character.Clone",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "character": "FormaCharacterId"
+      },
+      "frequency": "edge"
+    },
+    "entity.ownership": {
+      "authority": "local",
+      "source": "Entities",
+      "gate": "Replication.GetAuthority",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "controller?": "FormaPlayerId",
+        "epoch": "integer"
+      },
+      "frequency": "edge"
+    },
+    "entity.cloned": {
+      "authority": "authority",
+      "source": "Entities",
+      "gate": "Entities.Clone",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "source": "FormaEntityId"
+      },
+      "frequency": "edge"
+    },
+    "physics.constraintbroken": {
+      "authority": "authority",
+      "source": "Physics",
+      "gate": "Physics.CreateConstraint",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "kind": "FormaConstraintKind"
+      },
+      "frequency": "edge"
+    },
+    "vehicle.door": {
+      "authority": "local",
+      "source": "Vehicles",
+      "gate": "Vehicles.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "part": "FormaDoorPart",
+        "action": "FormaPartAction"
+      },
+      "frequency": "edge"
+    },
+    "vehicle.window": {
+      "authority": "local",
+      "source": "Vehicles",
+      "gate": "Vehicles.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "index": "integer",
+        "action": "FormaPartAction"
+      },
+      "frequency": "edge"
+    },
+    "vehicle.lights": {
+      "authority": "local",
+      "source": "Vehicles",
+      "gate": "Vehicles.GetSystems",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "lights": "FormaVehicleLights"
+      },
+      "frequency": "edge"
+    },
+    "vehicle.trailer": {
+      "authority": "local",
+      "source": "Vehicles",
+      "gate": "Vehicles.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "trailer?": "FormaEntityId"
+      },
+      "frequency": "edge"
+    },
+    "vehicle.handling": {
+      "authority": "local",
+      "source": "Vehicles",
+      "gate": "VehicleHandling.Get",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "property": "FormaHandlingProperty",
+        "value": "number"
+      },
+      "frequency": "edge"
+    },
+    "vehicle.visuals": {
+      "authority": "local",
+      "source": "Vehicles",
+      "gate": "Vehicles.GetVisuals",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "revision": "integer"
+      },
+      "frequency": "edge"
+    },
+    "health.incapacitated": {
+      "authority": "authority",
+      "source": "Health",
+      "gate": "Health.Incapacitate",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "reason": "string"
+      },
+      "frequency": "edge"
+    },
+    "health.revived": {
+      "authority": "authority",
+      "source": "Health",
+      "gate": "Health.Revive",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "health": "number"
+      },
+      "frequency": "edge"
+    },
+    "status.applied": {
+      "authority": "local",
+      "source": "StatusEffects",
+      "gate": "StatusEffects.List",
+      "filter": "effect",
+      "fields": {
+        "entity": "FormaEntityId",
+        "effect": "string",
+        "stacks": "integer"
+      },
+      "frequency": "edge"
+    },
+    "status.removed": {
+      "authority": "local",
+      "source": "StatusEffects",
+      "gate": "StatusEffects.List",
+      "filter": "effect",
+      "fields": {
+        "entity": "FormaEntityId",
+        "effect": "string"
+      },
+      "frequency": "edge"
+    },
+    "status.expired": {
+      "authority": "local",
+      "source": "StatusEffects",
+      "gate": "StatusEffects.List",
+      "filter": "effect",
+      "fields": {
+        "entity": "FormaEntityId",
+        "effect": "string"
+      },
+      "frequency": "edge"
+    },
+    "weapon.holstered": {
+      "authority": "local",
+      "source": "Weapons",
+      "gate": "Weapons.GetState",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "holstered": "boolean"
+      },
+      "frequency": "edge"
+    },
+    "weapon.projectileimpact": {
+      "authority": "authority",
+      "source": "Weapons",
+      "gate": "Weapons.SpawnProjectile",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "point": "FormaVector3",
+        "target?": "FormaEntityId"
+      },
+      "frequency": "edge"
+    },
+    "weapon.meleehit": {
+      "authority": "authority",
+      "source": "Weapons",
+      "gate": "Weapons.MeleeAttack",
+      "filter": "entity",
+      "fields": {
+        "entity": "FormaEntityId",
+        "target": "FormaEntityId"
+      },
+      "frequency": "edge"
+    },
+    "input.device": {
+      "authority": "presentation",
+      "source": "Input",
+      "gate": "Input.GetActiveDevice",
+      "filter": null,
+      "fields": {
+        "device": "FormaInputDevice"
+      },
+      "frequency": "edge"
+    },
+    "camera.mode": {
+      "authority": "presentation",
+      "source": "Camera",
+      "gate": "Camera.SetMode",
+      "filter": null,
+      "fields": {
+        "mode": "FormaCameraMode"
+      },
+      "frequency": "edge"
+    },
+    "weather.lightning": {
+      "authority": "local",
+      "source": "Weather",
+      "gate": "World.GetClimate",
+      "filter": null,
+      "fields": {
+        "position": "FormaVector3",
+        "intensity": "number"
+      },
+      "frequency": "edge"
+    },
+    "environment.calendar": {
+      "authority": "local",
+      "source": "Environment",
+      "gate": "World.GetInfo",
+      "filter": null,
+      "fields": {
+        "calendar": "FormaCalendarConfig"
+      },
+      "frequency": "edge"
+    },
+    "audio.zone": {
+      "authority": "presentation",
+      "source": "Audio",
+      "gate": "Audio.RegisterZone",
+      "filter": "zone",
+      "fields": {
+        "zone": "string",
+        "entered": "boolean"
+      },
+      "frequency": "edge"
+    },
+    "voice.channel": {
+      "authority": "server",
+      "source": "Voice",
+      "gate": "Voice.CreateChannel",
+      "filter": "channel",
+      "fields": {
+        "channel": "string",
+        "player": "FormaPlayerId",
+        "joined": "boolean"
+      },
+      "frequency": "edge"
+    },
+    "voice.muted": {
+      "authority": "server",
+      "source": "Voice",
+      "gate": "Voice.SetMuted",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "muted": "boolean"
+      },
+      "frequency": "edge"
+    },
+    "instance.created": {
+      "authority": "server",
+      "source": "Instances",
+      "gate": "Instances.Create",
+      "filter": "instance",
+      "fields": {
+        "instance": "string",
+        "map": "FormaMapId"
+      },
+      "frequency": "edge"
+    },
+    "instance.destroyed": {
+      "authority": "server",
+      "source": "Instances",
+      "gate": "Instances.Destroy",
+      "filter": "instance",
+      "fields": {
+        "instance": "string"
+      },
+      "frequency": "edge"
+    },
+    "server.maintenance": {
+      "authority": "server",
+      "source": "Server",
+      "gate": "Server.SetMaintenance",
+      "filter": null,
+      "fields": {
+        "enabled": "boolean",
+        "reason": "string"
+      },
+      "frequency": "edge"
+    },
+    "server.moderation": {
+      "authority": "server",
+      "source": "Server",
+      "gate": "Server.Ban",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "action": "FormaModerationAction",
+        "reason": "string"
+      },
+      "frequency": "edge"
+    },
+    "resource.reloaded": {
+      "authority": "local",
+      "source": "Resources",
+      "gate": "Resources.GetState",
+      "filter": "resource",
+      "fields": {
+        "resource": "FormaResourceId",
+        "generation": "integer"
+      },
+      "frequency": "edge"
+    },
+    "travel.cancelled": {
+      "authority": "server",
+      "source": "Travel",
+      "gate": "Travel.Cancel",
+      "filter": "player",
+      "fields": {
+        "player": "FormaPlayerId",
+        "transferId": "string"
+      },
+      "frequency": "edge"
     }
   },
   "hooks": {
@@ -1180,6 +1568,178 @@
       "mutable": [],
       "cancellable": true,
       "replaceable": false
+    },
+    "connection.decide": {
+      "gate": "Connections.Decide",
+      "fields": {
+        "request": "string",
+        "allow": "boolean"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false
+    },
+    "server.kick": {
+      "gate": "Server.Kick",
+      "fields": {
+        "player": "FormaPlayerId",
+        "reason": "string"
+      },
+      "mutable": [
+        "reason"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "server.announce": {
+      "gate": "Server.Announce",
+      "fields": {
+        "message": "string",
+        "category": "string"
+      },
+      "mutable": [
+        "message"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "health.incapacitate": {
+      "gate": "Health.Incapacitate",
+      "fields": {
+        "entity": "FormaEntityId",
+        "reason": "string"
+      },
+      "mutable": [
+        "reason"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "status.apply": {
+      "gate": "StatusEffects.Apply",
+      "fields": {
+        "entity": "FormaEntityId",
+        "effect": "string",
+        "amount": "integer"
+      },
+      "mutable": [
+        "amount"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "vehicle.handling": {
+      "gate": "VehicleHandling.Apply",
+      "fields": {
+        "entity": "FormaEntityId",
+        "profile": "FormaAssetId"
+      },
+      "mutable": [
+        "profile"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "vehicle.repair": {
+      "gate": "Vehicles.Repair",
+      "fields": {
+        "entity": "FormaEntityId",
+        "amount": "number"
+      },
+      "mutable": [
+        "amount"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "weapon.projectile": {
+      "gate": "Weapons.SpawnProjectile",
+      "fields": {
+        "entity": "FormaEntityId",
+        "asset": "FormaAssetId",
+        "amount": "number"
+      },
+      "mutable": [
+        "amount"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "weather.change": {
+      "gate": "Weather.Transition",
+      "fields": {
+        "durationMs": "integer",
+        "profile": "FormaAssetId"
+      },
+      "mutable": [
+        "durationMs"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "environment.calendar": {
+      "gate": "Environment.SetCalendar",
+      "fields": {
+        "hour": "number",
+        "frozen": "boolean"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false
+    },
+    "instance.move": {
+      "gate": "Instances.Move",
+      "fields": {
+        "player": "FormaPlayerId",
+        "instance": "string"
+      },
+      "mutable": [
+        "instance"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "travel.request": {
+      "gate": "Travel.Transfer",
+      "fields": {
+        "player": "FormaPlayerId",
+        "destination": "FormaDestination",
+        "spawn": "string"
+      },
+      "mutable": [
+        "spawn"
+      ],
+      "cancellable": true,
+      "replaceable": true
+    },
+    "entity.ownership": {
+      "gate": "Entities.TransferOwnership",
+      "fields": {
+        "entity": "FormaEntityId",
+        "player": "FormaPlayerId"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false
+    },
+    "physics.constraint": {
+      "gate": "Physics.CreateConstraint",
+      "fields": {
+        "entity": "FormaEntityId",
+        "kind": "FormaConstraintKind"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false
+    },
+    "resource.reload": {
+      "gate": "Resources.Reload",
+      "fields": {
+        "resource": "FormaResourceId"
+      },
+      "mutable": [],
+      "cancellable": true,
+      "replaceable": false
     }
   },
   "components": {
@@ -1252,6 +1812,71 @@
       "config": "FormaObstacleComponent",
       "gate": "Navigation.Project",
       "parent": "scene"
+    },
+    "transform": {
+      "config": "FormaTransformComponent",
+      "gate": "Entities.SetTransform",
+      "parent": "scene"
+    },
+    "physicsConstraint": {
+      "config": "FormaConstraintComponent",
+      "gate": "Physics.CreateConstraint",
+      "parent": "body"
+    },
+    "animation": {
+      "config": "FormaAnimationComponent",
+      "gate": "Animation.PlayOn",
+      "parent": "rig"
+    },
+    "damageReceiver": {
+      "config": "FormaDamageReceiverComponent",
+      "gate": "Damage.Apply",
+      "parent": "entity"
+    },
+    "inventoryAttachment": {
+      "config": "FormaInventoryAttachmentComponent",
+      "gate": "Entities.Configure",
+      "parent": "entity"
+    },
+    "equipmentAttachment": {
+      "config": "FormaEquipmentAttachmentComponent",
+      "gate": "Weapons.Equip",
+      "parent": "character"
+    },
+    "vehicleSeat": {
+      "config": "FormaVehicleSeatComponent",
+      "gate": "Vehicles.Enter",
+      "parent": "vehicle"
+    },
+    "wheel": {
+      "config": "FormaWheelComponent",
+      "gate": "VehicleHandling.Apply",
+      "parent": "vehicle"
+    },
+    "socket": {
+      "config": "FormaSocketComponent",
+      "gate": "Attachments.Bind",
+      "parent": "scene"
+    },
+    "worldUI": {
+      "config": "FormaWorldUIComponent",
+      "gate": "WebUI.Mount",
+      "parent": "scene"
+    },
+    "decal": {
+      "config": "FormaDecalComponent",
+      "gate": "Effects.SpawnDecal",
+      "parent": "scene"
+    },
+    "replicatedState": {
+      "config": "FormaReplicatedStateComponent",
+      "gate": "State.SetScoped",
+      "parent": "entity"
+    },
+    "scriptData": {
+      "config": "FormaScriptDataComponent",
+      "gate": "Entities.SetMetadata",
+      "parent": "entity"
     }
   },
   "slots": {
@@ -1308,6 +1933,36 @@
       "default": "humanoid",
       "version": "1.0.0",
       "profileRequired": true
+    },
+    "combat": {
+      "gate": "Weapons.Fire",
+      "default": "combat",
+      "version": "1.0.0",
+      "profileRequired": false
+    },
+    "damage": {
+      "gate": "Damage.Resolve",
+      "default": "damage",
+      "version": "1.0.0",
+      "profileRequired": false
+    },
+    "weather": {
+      "gate": "Weather.Transition",
+      "default": "weather",
+      "version": "1.0.0",
+      "profileRequired": false
+    },
+    "minimap": {
+      "gate": "MapUI.ConfigureMinimap",
+      "default": "minimap",
+      "version": "1.0.0",
+      "profileRequired": false
+    },
+    "voice": {
+      "gate": "Voice.SetChannel",
+      "default": "voice",
+      "version": "1.0.0",
+      "profileRequired": false
     }
   }
 }

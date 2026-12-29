@@ -1,0 +1,11 @@
+schema = 1
+[package]
+id = "demo.medical"
+name = "Medical Response"
+type = "resource"
+version = "1.0.0"
+runtime = "^0.8.0"
+capabilities = ["commands", "health.control", "log", "native.observe", "player.read", "resources", "status.control", "subscriptions.remove"]
+
+[scripts]
+client = ["client/main.lua"]

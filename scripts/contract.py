@@ -291,7 +291,7 @@ def compile_api(base, api):
         require(re.fullmatch(r"[a-z]+", feature), feature)
         version(minimum)
     for file in sorted((base / "schemas").glob("*.json")):
-        if file.name == "types.json":
+        if file.name in ("types.json", "properties.json"):
             continue
         module = read(file)
         shape(module, schema[0], file.name)
@@ -397,6 +397,12 @@ def compile_api(base, api):
             f["cleanup"] += ", retain durable commits"
         if f["name"].startswith(("Get","Has","Is","List")) and "completion" not in f and f["milestone"] not in ("0.1.0","0.2.0"):
             f["cleanup"] = "discard detached snapshot, expire any borrowed token with its owner generation"
+    # Reject unbounded generic table configs on new proposal functions (post-0.2.0)
+    for key, f in catalog.items():
+        if f["milestone"] not in ("0.1.0", "0.2.0") and f["name"] in ("Configure", "SetVisuals", "SetRenderProperties", "SetMaterial", "SetFeature", "Apply", "SetSystems", "SetEquipment"):
+            for p in f["parameters"]:
+                require(p["type"] != "table" and not p["type"].startswith("table<"),
+                        f"Unbounded generic config parameter {p['name']} in {key}")
     known = validate_types(api)
     for f in catalog.values():
         signature(f, known)
@@ -489,12 +495,18 @@ def references(source, catalog):
     return calls
 
 
-def report(api, catalog, examples, cases):
+def report(api, catalog, examples, cases, properties=None, req_summary=None):
     info = {k: len(api[k]) for k in ("namespaces", "types", "handles", "aliases", "enums", "callbacks", "capabilities")}
-    info.update(functions=len(catalog), snippets=len(catalog), examples=len(examples), fixtures=len(cases))
+    info.update(functions=len(catalog), snippets=len(catalog), examples=len(examples), fixtures=len(cases),
+                properties=len(properties) if properties else 0)
+    if req_summary:
+        info["requirements"] = req_summary
     for field in ("milestone", "nativeStatus", "status"):
         info[field] = Counter(f[field] for f in catalog.values())
     info["environments"] = Counter(e for f in catalog.values() for e in f["environments"])
+    info["roleMatrixSlots"] = len(catalog) * len(ROLES["local"])
+    info["roleSupportedCombinations"] = sum(len(f["environments"]) for f in catalog.values())
+    info["roleUnsupportedCombinations"] = info["roleMatrixSlots"] - info["roleSupportedCombinations"]
     info["baselineSourceBindings"] = len(read(Path(__file__).resolve().parents[1] / "compatibility/native-inventory.json")["bindings"])
     info["existingBindings"] = sum(f["nativeStatus"] in ("implemented", "verified", "partially_supported") for f in catalog.values())
     info["missingEvidence"] = sum(not f.get("evidence") for f in catalog.values())
@@ -564,7 +576,11 @@ def build(base, current):
         if "error" in case:
             require(case["error"] in f["errors"], case)
     lua, doc = render(api)
-    md, data = report(api, catalog, examples, cases)
+    import requirements as req_mod
+    props_by_id, props_md, props_json = req_mod.compile_properties(base, api, catalog, cases)
+    req_summary, req_md, req_json = req_mod.compile_requirements(base, api, catalog, cases, props_by_id)
+    req_mod.check_backlog(base, catalog, props_by_id)
+    md, data = report(api, catalog, examples, cases, props_by_id, req_summary)
     methods = read(base / "bridge/methods.json")
     bridge = (base / "bridge/forma.d.ts.in").read_text(encoding="utf8")
     bridge = bridge.replace("  /* methods */", "\n".join("  " + k + v for k, v in methods.items()))
@@ -574,6 +590,9 @@ def build(base, current):
         grants.extend(f"- `{f['qualifiedName']}` — {f['summary']}" for f in catalog.values() if f["capability"] == cap or cap in f.get("additionalGrants",[]))
         grants.append("")
     docs = documentation(api,catalog)
+    for pid, p in props_by_id.items():
+        docs["pages"]["property/" + pid] = dict(title=pid, kind="property", group=p["group"],
+            keywords=[p["group"], p["name"]], contract=p, functions=["function/Forma." + p["api"]])
     extra = creator.outputs(api, catalog, cases, docs, inventory)
     grants += ["## Target-specific grants", "", "The following grants apply in addition to each base operation. See [target rules](registries.md).", ""]
     for target in targets.values():
@@ -582,11 +601,19 @@ def build(base, current):
             if more:
                 grants.append(f"- {key} · {target['id']} · {', '.join(sorted(more))}")
     grants.append("")
-    return {**extra, "docs.json":dump(docs), "examples.json": dump(inventory), "capabilities.md": "\n".join(grants), "forma.d.ts": bridge, "api.json": dump(api), "lua/forma.lua": lua, "reference.md": doc,
+    result_files = {**extra, "docs.json":dump(docs), "examples.json": dump(inventory), "capabilities.md": "\n".join(grants), "forma.d.ts": bridge, "api.json": dump(api), "lua/forma.lua": lua, "reference.md": doc,
             "coverage.md": md, "coverage.json": dump(data),
             "compatibility.json": dump(dict(target=api["version"], status="proposal", lua="5.4", manifest=1,
                 features=api["features"], requirements={k: {n: f[n] for n in ("runtime", "runtimeByEnvironment", "minimumRuntime", "feature", "requiredFeatures", "authority", "capability", "environments", "nativeStatus", "status")}
                                                         for k, f in catalog.items()}))}
+    if props_by_id:
+        result_files["properties.json"] = props_json
+        result_files["properties.md"] = props_md
+    if req_summary is not None:
+        result_files["requirements.json"] = req_json
+        result_files["requirements.md"] = req_md
+    result_files.update(req_mod.traceability(base, api, catalog, props_by_id, inventory, result_files))
+    return result_files
 
 
 def generate(root, api, check, compiler):

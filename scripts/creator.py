@@ -39,6 +39,21 @@ HOOK_GATES = {
     'entity.transform':'Entities.SetTransform',
     'world.transition':'World.Transition',
     'ai.order':'AI.Order',
+    'connection.decide':'Connections.Decide',
+    'server.kick':'Server.Kick',
+    'server.announce':'Server.Announce',
+    'health.incapacitate':'Health.Incapacitate',
+    'status.apply':'StatusEffects.Apply',
+    'vehicle.handling':'VehicleHandling.Apply',
+    'vehicle.repair':'Vehicles.Repair',
+    'weapon.projectile':'Weapons.SpawnProjectile',
+    'weather.change':'Weather.Transition',
+    'environment.calendar':'Environment.SetCalendar',
+    'instance.move':'Instances.Move',
+    'travel.request':'Travel.Transfer',
+    'entity.ownership':'Entities.TransferOwnership',
+    'physics.constraint':'Physics.CreateConstraint',
+    'resource.reload':'Resources.Reload',
 }
 
 
@@ -50,7 +65,7 @@ def compile_registry(base, api, catalog):
     enums = dict(events='NativeName', hooks='HookTarget', components='ComponentKind', slots='FeatureSlot')
     require(reg.keys() == enums.keys(), 'Registry sections')
     require(reg['hooks'].keys()==HOOK_GATES.keys(), 'Hook allowlist')
-    require(reg['slots'].keys()==set('hud interaction respawn camera selection movement map input controller'.split()),
+    require(reg['slots'].keys()==set('hud interaction respawn camera selection movement map input controller combat damage weather minimap voice'.split()),
             'Feature allowlist')
     selection(read(base / 'platform/selection.json'), reg)
     for group, entries in reg.items():
@@ -67,7 +82,7 @@ def compile_registry(base, api, catalog):
                 require(isinstance(e['fields'],dict) and e['fields'], name)
                 require(e['authority'] in ROLES and set(ROLES[e['authority']]) <= set(gate['environments']), name)
                 require(re.fullmatch('[A-Z][A-Za-z]+', e['source']) and e['frequency'] in ('edge','sample'), name)
-                require(e['filter'] in (None, 'entity','player','resource','zone','action','key') and
+                require(e['filter'] in (None, 'entity','player','resource','zone','action','key','instance','channel','effect') and
                         (e['filter'] or e['frequency']=='edge'), name)
                 if e['filter']:
                     k = e['filter']
@@ -80,11 +95,12 @@ def compile_registry(base, api, catalog):
                 e.update(payload=payload, callback=payload+'Callback')
             elif group == 'hooks':
                 require(e['gate']==HOOK_GATES[name], name)
-                require(gate['authority'] == ('presentation' if name=='camera.change' else 'authority'), name)
+                require(gate['authority'] in ('presentation', 'authority', 'server') and
+                        (gate['authority'] == 'presentation') == (name == 'camera.change'), name)
                 require(type(e['mutable']) is list and type(e['cancellable']) is bool and
                         e['replaceable'] is bool(e['mutable']), name)
                 distinct(e['mutable'])
-                editable = {'profile','spawn','amount','value','seat','transform','asset','mode','durationMs'}
+                editable = {'profile','spawn','amount','value','seat','transform','asset','mode','durationMs','reason','message','instance'}
                 require(set(e['mutable']) <= editable & e['fields'].keys(), name)
                 ctx = stem+'Input'
                 require(ctx not in types, name)
@@ -102,7 +118,7 @@ def compile_registry(base, api, catalog):
                 callbacks[e['callback']] = f'fun(ctx: {ctx}): {decision}'
                 callbacks[e['observer']] = f'fun(ctx: {ctx})'
             elif group == 'components':
-                require(e['config'] in types and e['parent'] in ('prop','rig','scene','socket','body','pawn','agent'), name)
+                require(e['config'] in types and e['parent'] in ('prop','rig','scene','socket','body','pawn','agent','vehicle','character','entity'), name)
                 e['change'] = stem+'ComponentChange'
                 require(e['change'] not in types, name)
                 types[e['change']] = dict(types['FormaComponentChange'], **{'config?':e['config']})
@@ -174,7 +190,7 @@ def specialize(reg, catalog):
 ADAPTERS = {
     'Runtime':'Log Commands Resources Events Exports Timers Config Permissions Runtime Tasks Localization Debug Game Experience Time Features NativeEvents Hooks Subscriptions',
     'Scene':'Assets Entities Attachments Components Tags World Maps Spawns Environment Weather Lighting Streaming Interiors Physics Math Navigation Zones Interactions',
-    'Actors':'Player Players Character Appearance Clothing Attributes Health Damage Movement Animation IK Ragdoll Controls Vehicles VehicleHandling AI Weapons',
+    'Actors':'Player Players Character Appearance Clothing Attributes Health Damage StatusEffects Movement Animation IK Ragdoll Controls Vehicles VehicleHandling AI Weapons',
     'Presentation':'UI WebUI HUD Cursor Screen Drawing MapUI Notifications Previews Prompts Camera Cinematics Audio Voice Media Input Effects Materials Textures Markers',
     'Online':'Network Server Session Connections Identity Replication State Instances Travel',
     'Persistence':'Storage Database Files HTTP JSON Secrets Settings'
@@ -258,7 +274,8 @@ def outputs(api, catalog, cases, docs, inventory):
     runtime = runtime_contract.bundle(api, catalog, cases, bindings)
     data = dict(schema=1,target=api['version'],status='proposal',types='api.json',registry='registry.json',
                 errors=api['errors'],features=api['features'],bindings=bindings)
-    return {'runtime.json':dump(runtime),'bindings.json':dump(data),'registry.json':dump(reg),'registries.md':'\n'.join(lines)+'\n'}
+    scenarios = list(runtime_contract.role_scenarios(bindings, api['registry'], cases))
+    return {'role-scenarios.json':dump(scenarios), 'runtime.json':dump(runtime),'bindings.json':dump(data),'registry.json':dump(reg),'registries.md':'\n'.join(lines)+'\n'}
 
 
 def check_examples(reg, inventory, files, directory):

@@ -3,6 +3,18 @@
   "version": "1.0.0",
   "status": "proposal",
   "recordRanges": {
+    "FormaWheelCondition.wear": [
+      0,
+      1
+    ],
+    "FormaWheelCondition.damage": [
+      0,
+      1
+    ],
+    "FormaWheelCondition.brakeWear": [
+      0,
+      1
+    ],
     "FormaActionOptions.holdMs": [
       0,
       10000

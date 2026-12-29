@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Forma Phone</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #111827; color: #f9fafb; padding: 16px; }
+    .card { background: #1f2937; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    button { background: #2563eb; color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h3>Forma Phone</h3>
+    <div id="status">Connecting...</div>
+  </div>
+  <div class="card">
+    <input id="to" placeholder="Recipient player ID" />
+    <input id="body" placeholder="Message" />
+    <button id="send">Send SMS</button>
+  </div>
+  <script type="module" src="phone.js"></script>
+</body>
+</html>

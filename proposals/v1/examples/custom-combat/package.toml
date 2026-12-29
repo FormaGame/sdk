@@ -1,0 +1,11 @@
+schema = 1
+[package]
+id = "demo.custom-combat"
+name = "Custom Non-Lethal Combat & Projectiles"
+type = "resource"
+version = "1.0.0"
+runtime = "^0.8.0"
+capabilities = ["commands", "damage.apply", "hooks.before", "hooks.remove", "player.read", "resources", "weapons.control"]
+
+[scripts]
+client = ["client/main.lua"]

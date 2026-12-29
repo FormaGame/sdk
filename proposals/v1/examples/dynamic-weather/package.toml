@@ -1,0 +1,11 @@
+schema = 1
+[package]
+id = "demo.dynamic-weather"
+name = "Dynamic Weather & Climate"
+type = "resource"
+version = "1.0.0"
+runtime = "^0.8.0"
+capabilities = ["environment.control", "resources", "subscriptions.remove"]
+
+[scripts]
+client = ["client/main.lua"]

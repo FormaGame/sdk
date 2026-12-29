@@ -248,6 +248,246 @@
         "nativeStatus": "pending",
         "description": "Resolve a visible authenticated participant token to its opaque player ID before selection and while unpossessed. No pawn or profile lookup is required.",
         "example": "local id = Forma.Player.GetId(player)"
+      },
+      {
+        "name": "GetConnection",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaPlayerConnection",
+        "errors": [],
+        "capability": "player.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.7.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Inspect non-sensitive connection state, latency in ms, and connection duration.",
+        "example": "local r = Forma.Player.GetConnection(player)"
+      },
+      {
+        "name": "GetContext",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerHandle",
+            "optional": false
+          }
+        ],
+        "returns": "FormaPlayerContext",
+        "errors": [],
+        "capability": "player.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Snapshot current character, controlled entity, vehicle, seat, world, instance, team, and group.",
+        "example": "local r = Forma.Player.GetContext(player)"
+      },
+      {
+        "name": "SetFrozen",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "frozen",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "player.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.3.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Freeze or unfreeze authoritative pawn movement for a player while keeping system safety menus reachable.",
+        "example": "local r = Forma.Player.SetFrozen(playerId, true)"
+      },
+      {
+        "name": "StopSpectating",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found",
+          "conflict"
+        ],
+        "capability": "player.possess",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Disable spectator mode and return the player to unpossessed or prior control state.",
+        "example": "local r = Forma.Player.StopSpectating(playerId)"
+      },
+      {
+        "name": "SetTeam",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "team",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "player.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Assign a player to a named gameplay team.",
+        "example": "local r = Forma.Player.SetTeam(playerId, \"blue\")"
+      },
+      {
+        "name": "SetGroup",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "player.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Assign a player to a named gameplay group or squad.",
+        "example": "local r = Forma.Player.SetGroup(playerId, \"alpha\")"
+      },
+      {
+        "name": "SetSpawn",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "spawn",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "player.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Set the preferred semantic spawn location tag for a player's next spawn or respawn.",
+        "example": "local r = Forma.Player.SetSpawn(playerId, \"hospital.entrance\")"
+      },
+      {
+        "capability": "player.possess",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "milestone": "0.4.0",
+        "nativeStatus": "pending",
+        "feature": "core",
+        "status": "proposed",
+        "name": "TransferPossession",
+        "parameters": [
+          {
+            "name": "source",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "destination",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "pawn",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "description": "Atomically move a pawn from its current player to an unpossessed player in the same instance. Revoke old input before one released and one possessed event. Reject stale ownership or occupied destination.",
+        "example": "local result = Forma.Player.TransferPossession(p1, p2, pawn)",
+        "errors": [
+          "not_owned",
+          "conflict",
+          "not_found",
+          "incompatible"
+        ]
       }
     ],
     "Players": [
@@ -297,6 +537,86 @@
         "nativeStatus": "pending",
         "ownership": "host owns participant, caller owns lookup token",
         "cleanup": "Invalidate on disconnect, instance exit or stop."
+      },
+      {
+        "name": "Count",
+        "parameters": [],
+        "returns": "integer",
+        "errors": [],
+        "capability": "player.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.3.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Count players currently visible in the active session or instance.",
+        "example": "local r = Forma.Players.Count()"
+      },
+      {
+        "name": "FindNearby",
+        "parameters": [
+          {
+            "name": "center",
+            "type": "FormaVector3",
+            "optional": false
+          },
+          {
+            "name": "radius",
+            "type": "number",
+            "optional": false
+          },
+          {
+            "name": "limit",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "FormaPlayerInfo[]",
+        "errors": [],
+        "capability": "player.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.3.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Find connected players within radius metres of a world position.",
+        "example": "local r = Forma.Players.FindNearby(pos, 20, 16)"
+      },
+      {
+        "name": "FindBySession",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaPlayerHandle",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "player.read",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.7.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Resolve a connected player handle from their ephemeral session identifier.",
+        "example": "local r = Forma.Players.FindBySession(\"sess-1042\")"
       }
     ],
     "Character": [
@@ -597,6 +917,192 @@
         "nativeStatus": "pending",
         "completion": "nil",
         "example": "local result = Forma.Character.Delete(playerId,old.id,old.revision, function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "RegisterArchetype",
+        "parameters": [
+          {
+            "name": "archetype",
+            "type": "FormaCharacterArchetype",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "duplicate_registration",
+          "incompatible"
+        ],
+        "capability": "character.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Register an approved human, non-human, or custom avatar skeleton archetype.",
+        "example": "local r = Forma.Character.RegisterArchetype(wolfArchetype)"
+      },
+      {
+        "name": "ListArchetypes",
+        "parameters": [],
+        "returns": "FormaCharacterArchetype[]",
+        "errors": [],
+        "capability": "character.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "List available human, non-human, and custom character archetypes.",
+        "example": "local r = Forma.Character.ListArchetypes()"
+      },
+      {
+        "name": "ListPresets",
+        "parameters": [
+          {
+            "name": "body",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaCharacterPreset[]",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "character.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.6.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Discover approved character presets compatible with a cooked body profile.",
+        "example": "local r = Forma.Character.ListPresets(\"forma.body.default\")"
+      },
+      {
+        "name": "Clone",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "sourceId",
+            "type": "FormaCharacterId",
+            "optional": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "not_found",
+          "not_owned"
+        ],
+        "capability": "character.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.6.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Clone an owned saved character into a new draft under authorized roster limits.",
+        "example": "local r = Forma.Character.Clone(playerId, charId, \"Alt\", onCloned)",
+        "completion": "FormaCharacterInfo"
+      },
+      {
+        "name": "Spawn",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "character",
+            "type": "FormaCharacterId",
+            "optional": false
+          },
+          {
+            "name": "pose",
+            "type": "FormaTransform",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "not_found",
+          "blocked",
+          "incompatible"
+        ],
+        "capability": "character.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Spawn a selected character pawn at a validated world transform.",
+        "example": "local r = Forma.Character.Spawn(playerId, charId, spawnPose, onSpawned)",
+        "completion": "FormaEntityHandle"
+      },
+      {
+        "name": "Despawn",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "character.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Despawn a player's active character pawn cleanly without deleting saved roster data.",
+        "example": "local r = Forma.Character.Despawn(playerId)"
       }
     ],
     "Appearance": [
@@ -756,6 +1262,123 @@
         "status": "proposed",
         "nativeStatus": "pending",
         "example": "local result = Forma.Appearance.ListBodies(16)"
+      },
+      {
+        "name": "GetChannels",
+        "parameters": [
+          {
+            "name": "body",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaAppearanceChannel[]",
+        "errors": [
+          "not_found",
+          "incompatible"
+        ],
+        "capability": "appearance.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Discover cooked MetaHuman or body customization channels, numeric ranges, and compatible assets.",
+        "example": "local r = Forma.Appearance.GetChannels(\"forma.body.default\")"
+      },
+      {
+        "name": "SetFeature",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "patch",
+            "type": "FormaAppearanceFeaturePatch",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found",
+          "incompatible"
+        ],
+        "capability": "appearance.edit",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Apply granular appearance controls (body, skin, face, eyes, hair, makeup, tattoos, scars, accessories) within cooked body limits.",
+        "example": "local r = Forma.Appearance.SetFeature(playerId, featurePatch)"
+      },
+      {
+        "name": "SetExpression",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "expression",
+            "type": "FormaExpressionState",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "appearance.edit",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Blend an authored facial expression preset on a compatible character rig.",
+        "example": "local r = Forma.Appearance.SetExpression(entity, exprState)"
+      },
+      {
+        "name": "Reset",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "appearance.edit",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Reset transient appearance overrides back to the saved character baseline.",
+        "example": "local r = Forma.Appearance.Reset(playerId)"
       }
     ],
     "Clothing": [
@@ -1196,6 +1819,188 @@
         "completion": "nil",
         "example": "local result = Forma.Clothing.DeleteOutfit(actor,\"rain\",3, function(result) if result.success then accept(result.data) end end)",
         "cleanup": "Retain committed private revisions. Cancel pending work and suppress callbacks on teardown."
+      },
+      {
+        "name": "ListCatalog",
+        "parameters": [
+          {
+            "name": "body",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaClothingCatalogItem[]",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "clothing.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Discover clothing categories, slots, variants, and layer metadata compatible with a body profile.",
+        "example": "local r = Forma.Clothing.ListCatalog(\"forma.body.default\", \"tops\")"
+      },
+      {
+        "name": "HideSlot",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "slot",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "clothing.edit",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Temporarily hide a clothing slot visually without removing equipped item ownership.",
+        "example": "local r = Forma.Clothing.HideSlot(playerId, \"hat\")"
+      },
+      {
+        "name": "RestoreSlot",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "slot",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "clothing.edit",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Restore visibility of a previously hidden clothing slot.",
+        "example": "local r = Forma.Clothing.RestoreSlot(playerId, \"hat\")"
+      },
+      {
+        "name": "SetMaterial",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "patch",
+            "type": "FormaClothingMaterialPatch",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found",
+          "incompatible"
+        ],
+        "capability": "clothing.edit",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Customize clothing material, fabric, color channels, pattern, logo, text, wear, dirt, and physics profile.",
+        "example": "local r = Forma.Clothing.SetMaterial(playerId, matPatch)"
+      },
+      {
+        "name": "PreviewOnMannequin",
+        "parameters": [
+          {
+            "name": "mannequin",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "outfit",
+            "type": "FormaOutfit",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "clothing.edit",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Apply a complete outfit and custom designs to an in-game mannequin entity for live inspection.",
+        "example": "local r = Forma.Clothing.PreviewOnMannequin(mannequinEntity, draftOutfit)"
+      },
+      {
+        "name": "SerializeOutfit",
+        "parameters": [
+          {
+            "name": "outfit",
+            "type": "FormaOutfit",
+            "optional": false
+          }
+        ],
+        "returns": "string",
+        "errors": [],
+        "capability": "clothing.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Serialize a validated outfit structure into a canonical portable JSON representation.",
+        "example": "local r = Forma.Clothing.SerializeOutfit(outfit)"
       }
     ],
     "Animation": [
@@ -1468,6 +2273,325 @@
         "status": "proposed",
         "nativeStatus": "pending",
         "example": "local result = Forma.Animation.List(wolf)"
+      },
+      {
+        "name": "Register",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "clip",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "duplicate_registration",
+          "not_found"
+        ],
+        "capability": "animation.play",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Register a named animation, emote, or gesture alias pointing to an approved cooked clip.",
+        "example": "local r = Forma.Animation.Register(\"wave\", \"demo.wave\", \"emote\")"
+      },
+      {
+        "name": "Stop",
+        "parameters": [
+          {
+            "name": "task",
+            "type": "FormaTaskHandle",
+            "optional": false
+          },
+          {
+            "name": "blendOutMs",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "animation.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Stop an active animation playback task with an explicit blend-out duration in ms.",
+        "example": "local r = Forma.Animation.Stop(animTask, 200)"
+      },
+      {
+        "name": "PlayEmote",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "emoteId",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "not_found",
+          "incompatible"
+        ],
+        "capability": "animation.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Play a registered emote or gesture on a compatible character entity.",
+        "example": "local r = Forma.Animation.PlayEmote(entity, \"wave\", onEmoteDone)",
+        "completion": "nil"
+      },
+      {
+        "name": "SetLocomotionOverride",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "profile",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "not_found",
+          "incompatible"
+        ],
+        "capability": "animation.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Override the base locomotion animation set on a compatible entity.",
+        "example": "local r = Forma.Animation.SetLocomotionOverride(entity, \"demo.stealth.loco\")"
+      },
+      {
+        "name": "GetBones",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "string[]",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "animation.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Enumerate bone names exposed by an entity's skeletal mesh.",
+        "example": "local r = Forma.Animation.GetBones(entity)"
+      },
+      {
+        "name": "GetBoneTransform",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "bone",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "space",
+            "type": "FormaFrameDirection",
+            "optional": false
+          }
+        ],
+        "returns": "FormaBoneTransform",
+        "errors": [
+          "not_found",
+          "incompatible"
+        ],
+        "capability": "animation.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Read the current world or local transform of a named skeleton bone.",
+        "example": "local r = Forma.Animation.GetBoneTransform(entity, \"head\", \"world\")"
+      },
+      {
+        "name": "SetBoneOffset",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "offset",
+            "type": "FormaBoneOffset",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "not_found",
+          "incompatible"
+        ],
+        "capability": "animation.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Apply a bounded procedural bone offset on an approved skeleton.",
+        "example": "local r = Forma.Animation.SetBoneOffset(entity, boneOffset)"
+      },
+      {
+        "name": "ClearBoneOffsets",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "animation.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Clear all caller-owned procedural bone offsets on an entity.",
+        "example": "local r = Forma.Animation.ClearBoneOffsets(entity)"
+      },
+      {
+        "name": "SetAimOffset",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "aim",
+            "type": "FormaAimOffset",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "animation.play",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Apply an additive upper-body aim offset in degrees.",
+        "example": "local r = Forma.Animation.SetAimOffset(entity, {yawDeg=15,pitchDeg=-5,weight=1})"
+      },
+      {
+        "name": "CheckCompatibility",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "clip",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSkeletonCompatibility",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "animation.play",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Verify whether an animation asset is compatible with an entity's skeleton rig.",
+        "example": "local r = Forma.Animation.CheckCompatibility(entity, \"demo.wave\")"
       }
     ],
     "Movement": [
@@ -1698,6 +2822,204 @@
         "nativeStatus": "pending",
         "completion": "FormaMotionState",
         "example": "local result = Forma.Movement.Traverse(runner,{mode=\"vault\",target=landing,profile=\"demo.low\"}, function(result) if result.success then accept(result.data) end end)"
+      },
+      {
+        "name": "RegisterProfile",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "profile",
+            "type": "FormaMotionProfile",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "duplicate_registration",
+          "incompatible"
+        ],
+        "capability": "movement.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Register a named reusable locomotion profile validated against cooked safety envelopes.",
+        "example": "local r = Forma.Movement.RegisterProfile(\"parkour.runner\", parkourProfile)"
+      },
+      {
+        "name": "ResetProfile",
+        "parameters": [
+          {
+            "name": "pawn",
+            "type": "FormaEntityHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "movement.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Restore the pawn's default movement profile and clear caller-owned overrides.",
+        "example": "local r = Forma.Movement.ResetProfile(pawn)"
+      },
+      {
+        "name": "AddModifier",
+        "parameters": [
+          {
+            "name": "pawn",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "modifier",
+            "type": "FormaMovementModifier",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "conflict"
+        ],
+        "capability": "movement.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Apply a stackable movement modifier with priority and optional expiry.",
+        "example": "local r = Forma.Movement.AddModifier(pawn, sprintBoost)"
+      },
+      {
+        "name": "RemoveModifier",
+        "parameters": [
+          {
+            "name": "modifier",
+            "type": "FormaSubscriptionHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "movement.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Remove an active stackable movement modifier and recompute effective speeds.",
+        "example": "local r = Forma.Movement.RemoveModifier(modHandle)"
+      },
+      {
+        "name": "AddImpulse",
+        "parameters": [
+          {
+            "name": "pawn",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "impulse",
+            "type": "FormaVector3",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "movement.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Apply an authoritative instantaneous velocity impulse to a pawn's locomotion controller.",
+        "example": "local r = Forma.Movement.AddImpulse(pawn, {x=0,y=0,z=6})"
+      },
+      {
+        "name": "SetRootMotion",
+        "parameters": [
+          {
+            "name": "pawn",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "mode",
+            "type": "FormaRootMotion",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "incompatible"
+        ],
+        "capability": "movement.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Configure root motion handling policy on an authoritative pawn.",
+        "example": "local r = Forma.Movement.SetRootMotion(pawn, \"authored\")"
+      },
+      {
+        "name": "RegisterController",
+        "parameters": [
+          {
+            "name": "definition",
+            "type": "FormaMovementControllerDef",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "duplicate_registration",
+          "incompatible"
+        ],
+        "capability": "movement.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Register a supported custom native movement controller definition with prediction capabilities.",
+        "example": "local r = Forma.Movement.RegisterController(customCtrl)"
       }
     ],
     "Health": [
@@ -1856,6 +3178,218 @@
         "status": "proposed",
         "nativeStatus": "pending",
         "example": "local result = Forma.Health.Change(robot,-8)"
+      },
+      {
+        "name": "SetMaximum",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "maximum",
+            "type": "number",
+            "optional": false
+          }
+        ],
+        "returns": "FormaVitalState",
+        "errors": [],
+        "capability": "health.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Set the maximum health ceiling for an entity and clamp current health if required.",
+        "example": "local r = Forma.Health.SetMaximum(entity, 150)"
+      },
+      {
+        "name": "SetRegeneration",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "regen",
+            "type": "FormaVitalRegen",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "health.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Configure passive health regeneration rate and post-damage delay.",
+        "example": "local r = Forma.Health.SetRegeneration(entity, {ratePerSecond=2,delayMs=5000,enabled=true})"
+      },
+      {
+        "name": "SetResistance",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "resistance",
+            "type": "FormaDamageResistance",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "health.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Set a damage multiplier or resistance for a damage kind and optional body region.",
+        "example": "local r = Forma.Health.SetResistance(entity, {damageKind=\"fire\",multiplier=0.5})"
+      },
+      {
+        "name": "SetImmunity",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "immune",
+            "type": "boolean",
+            "optional": false
+          },
+          {
+            "name": "durationMs",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "health.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Grant or revoke temporary damage immunity on an entity.",
+        "example": "local r = Forma.Health.SetImmunity(entity, true, 3000)"
+      },
+      {
+        "name": "Incapacitate",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaVitalState",
+        "errors": [
+          "conflict"
+        ],
+        "capability": "health.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Transition a living entity into the downed/incapacitated life state.",
+        "example": "local r = Forma.Health.Incapacitate(entity, \"bleeding\")"
+      },
+      {
+        "name": "Revive",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "health",
+            "type": "number",
+            "optional": false
+          }
+        ],
+        "returns": "FormaVitalState",
+        "errors": [
+          "conflict"
+        ],
+        "capability": "health.control",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Revive an incapacitated entity back to the alive state with the specified health.",
+        "example": "local r = Forma.Health.Revive(entity, 50)"
+      },
+      {
+        "name": "GetDamageHistory",
+        "parameters": [
+          {
+            "name": "entity",
+            "type": "FormaEntityHandle",
+            "optional": false
+          },
+          {
+            "name": "limit",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "FormaDamageInfo[]",
+        "errors": [],
+        "capability": "damage.read",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Read recent validated damage attribution entries recorded on an entity.",
+        "example": "local r = Forma.Health.GetDamageHistory(entity, 10)"
       }
     ],
     "Input": [
@@ -1977,6 +3511,256 @@
         "status": "proposed",
         "nativeStatus": "pending",
         "example": "local result = Forma.Input.Get(\"demo.use\")"
+      },
+      {
+        "name": "Unregister",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "input.bind",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.3.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Unregister a previously registered input action owned by this resource.",
+        "example": "local r = Forma.Input.Unregister(\"interact\")"
+      },
+      {
+        "name": "RegisterContext",
+        "parameters": [
+          {
+            "name": "context",
+            "type": "FormaInputContextDef",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "duplicate_registration"
+        ],
+        "capability": "input.bind",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.3.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Register a named input mapping context with explicit priority and consumption policy.",
+        "example": "local r = Forma.Input.RegisterContext(drivingCtx)"
+      },
+      {
+        "name": "ActivateContext",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "input.bind",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.3.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Activate a registered input mapping context while preserving OS and safety bindings.",
+        "example": "local r = Forma.Input.ActivateContext(\"driving\")"
+      },
+      {
+        "name": "DeactivateContext",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "input.bind",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.3.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Deactivate a previously activated input mapping context.",
+        "example": "local r = Forma.Input.DeactivateContext(\"driving\")"
+      },
+      {
+        "name": "ResetBinding",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "input.bind",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.3.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Restore an input action to its declared default keyboard and gamepad binding.",
+        "example": "local r = Forma.Input.ResetBinding(\"interact\")"
+      },
+      {
+        "name": "GetGlyph",
+        "parameters": [
+          {
+            "name": "action",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaInputGlyph",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "input.bind",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.3.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Read the localized display label and device-specific glyph asset for an action's active binding.",
+        "example": "local r = Forma.Input.GetGlyph(\"interact\")"
+      },
+      {
+        "name": "GetActiveDevice",
+        "parameters": [],
+        "returns": "FormaInputDevice",
+        "errors": [],
+        "capability": "input.bind",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.3.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Query the player's currently active input device class.",
+        "example": "local r = Forma.Input.GetActiveDevice()"
+      },
+      {
+        "name": "SetVibration",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "FormaVibrationRequest",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "input.bind",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.5.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Trigger comfort-capped controller rumble within user haptic accessibility settings.",
+        "example": "local r = Forma.Input.SetVibration({lowFrequency=0.4,highFrequency=0.2,durationMs=250})"
+      },
+      {
+        "name": "Consume",
+        "parameters": [
+          {
+            "name": "action",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "input.bind",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.3.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Consume the current frame's input action so lower-priority contexts do not receive it.",
+        "example": "local r = Forma.Input.Consume(\"interact\")"
+      },
+      {
+        "name": "GetAxis",
+        "parameters": [
+          {
+            "name": "action",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaInputAxisState",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "input.bind",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.3.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Read normalized 2D analog stick, mouse delta, or trigger axis values and magnitude.",
+        "example": "local r = Forma.Input.GetAxis(\"move\")"
       }
     ],
     "Camera": [
@@ -2269,6 +4053,235 @@
         "status": "proposed",
         "nativeStatus": "pending",
         "example": "local result = Forma.Camera.GetState(shot)"
+      },
+      {
+        "name": "SetMode",
+        "parameters": [
+          {
+            "name": "camera",
+            "type": "FormaCameraHandle",
+            "optional": false
+          },
+          {
+            "name": "mode",
+            "type": "FormaCameraMode",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "camera.control",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Switch a camera view between supported gameplay modes (firstPerson, thirdPerson, topDown, isometric, orbit, vehicle, drone, security, etc.).",
+        "example": "local r = Forma.Camera.SetMode(cam, \"isometric\")"
+      },
+      {
+        "name": "Configure",
+        "parameters": [
+          {
+            "name": "camera",
+            "type": "FormaCameraHandle",
+            "optional": false
+          },
+          {
+            "name": "config",
+            "type": "FormaCameraConfig",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "camera.control",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Configure closed camera properties including mode, FOV, zoom, aspect, near clip, DOF, aperture, exposure, lag, spring arm, collision, and shoulder offset.",
+        "example": "local r = Forma.Camera.Configure(cam, camConfig)"
+      },
+      {
+        "name": "LookAt",
+        "parameters": [
+          {
+            "name": "camera",
+            "type": "FormaCameraHandle",
+            "optional": false
+          },
+          {
+            "name": "target",
+            "type": "FormaVector3",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "camera.control",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Aim a camera toward a world-space point in metres.",
+        "example": "local r = Forma.Camera.LookAt(cam, {x=0,y=0,z=2})"
+      },
+      {
+        "name": "SetLimits",
+        "parameters": [
+          {
+            "name": "camera",
+            "type": "FormaCameraHandle",
+            "optional": false
+          },
+          {
+            "name": "limits",
+            "type": "FormaCameraLimits",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "camera.control",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Clamp pitch, yaw, and zoom ranges for an owned camera.",
+        "example": "local r = Forma.Camera.SetLimits(cam, camLimits)"
+      },
+      {
+        "name": "Shake",
+        "parameters": [
+          {
+            "name": "camera",
+            "type": "FormaCameraHandle",
+            "optional": false
+          },
+          {
+            "name": "shake",
+            "type": "FormaCameraShake",
+            "optional": false
+          }
+        ],
+        "returns": "FormaSubscriptionHandle",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "camera.control",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Trigger a comfort-capped camera shake using an approved shake profile.",
+        "example": "local r = Forma.Camera.Shake(cam, shakeReq)"
+      },
+      {
+        "name": "SetPriority",
+        "parameters": [
+          {
+            "name": "camera",
+            "type": "FormaCameraHandle",
+            "optional": false
+          },
+          {
+            "name": "priority",
+            "type": "integer",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "camera.control",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.4.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Set stack override priority in [-100, 100] for an owned camera view.",
+        "example": "local r = Forma.Camera.SetPriority(cam, 50)"
+      },
+      {
+        "name": "CreateRenderTarget",
+        "parameters": [
+          {
+            "name": "camera",
+            "type": "FormaCameraHandle",
+            "optional": false
+          },
+          {
+            "name": "config",
+            "type": "FormaRenderTargetConfig",
+            "optional": false
+          }
+        ],
+        "returns": "FormaRenderTargetHandle",
+        "errors": [],
+        "capability": "camera.control",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Create a bounded secondary render target for a security monitor or vehicle reverse camera.",
+        "example": "local r = Forma.Camera.CreateRenderTarget(cam, rtConfig)"
+      },
+      {
+        "name": "DestroyRenderTarget",
+        "parameters": [
+          {
+            "name": "target",
+            "type": "FormaRenderTargetHandle",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "camera.control",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "core",
+        "milestone": "0.8.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Destroy a camera render target and release GPU buffers immediately.",
+        "example": "local r = Forma.Camera.DestroyRenderTarget(rtHandle)"
       }
     ]
   }

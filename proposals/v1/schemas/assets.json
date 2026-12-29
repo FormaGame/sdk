@@ -122,6 +122,145 @@
         "status": "proposed",
         "nativeStatus": "pending",
         "example": "local result = Forma.Assets.List({kind=\"animation\",prefix=\"demo.\",limit=16})"
+      },
+      {
+        "name": "Register",
+        "parameters": [
+          {
+            "name": "descriptor",
+            "type": "FormaAssetDescriptor",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "duplicate_registration",
+          "incompatible"
+        ],
+        "capability": "assets.load",
+        "authority": "authority",
+        "environments": [
+          "standalone",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.9.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Register a validated cooked asset descriptor with dependencies, fallback, and byte size.",
+        "example": "local r = Forma.Assets.Register(propDesc)"
+      },
+      {
+        "name": "CheckCompatibility",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "FormaAssetId",
+            "optional": false
+          },
+          {
+            "name": "kind",
+            "type": "FormaAssetKind",
+            "optional": false
+          }
+        ],
+        "returns": "FormaAssetCompatibility",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "assets.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.9.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Verify cook ABI, platform variant, and asset kind compatibility before loading.",
+        "example": "local r = Forma.Assets.CheckCompatibility(\"demo.coupe\", \"vehicle\")"
+      },
+      {
+        "name": "Preload",
+        "parameters": [
+          {
+            "name": "ids",
+            "type": "FormaAssetId[]",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "not_found",
+          "incompatible"
+        ],
+        "capability": "assets.load",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.9.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Asynchronously preload up to 32 catalog assets into resident memory with refcounting.",
+        "example": "local r = Forma.Assets.Preload(assetList, onPreloaded)",
+        "completion": "FormaAssetHandle[]"
+      },
+      {
+        "name": "GetProgress",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "FormaAssetId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaAssetProgress",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "assets.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.9.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Inspect resident load progress [0, 1] and active reference count for a catalog asset.",
+        "example": "local r = Forma.Assets.GetProgress(\"demo.coupe\")"
+      },
+      {
+        "name": "GetBudget",
+        "parameters": [],
+        "returns": "FormaAssetBudget",
+        "errors": [],
+        "capability": "assets.read",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.9.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Inspect resident asset memory usage, configured budget ceiling, and pinned asset count.",
+        "example": "local r = Forma.Assets.GetBudget()"
       }
     ]
   }

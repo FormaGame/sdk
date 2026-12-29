@@ -1,0 +1,12 @@
+schema = 1
+[package]
+id = "demo.phone-webui"
+name = "Smartphone WebUI Application"
+type = "resource"
+version = "1.0.0"
+runtime = "^0.7.0"
+capabilities = ["input.bind", "log", "network.client", "network.receive", "network.server", "resources", "subscriptions.remove", "webui.create", "webui.message"]
+
+[scripts]
+client = ["client/main.lua"]
+server = ["server/main.lua"]

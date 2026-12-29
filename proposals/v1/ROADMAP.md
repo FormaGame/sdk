@@ -40,3 +40,28 @@ Use [Claude Code instructions](handoffs/claude-code.md) and generate the [Win64 
 - **0.7–0.8** verify interest intersection, state tombstones, room evacuation, conditionally committed damage, coordinated AI, equipment interlocks, ordered outfit changes, movement correction and component reconfiguration.
 - **0.9–0.11** confirm catalog cursors, map transitions and media teardown, release compatibility and user-confirmed lobby, voice and travel flows.
 - **0.12–1.0** require full Win64 report, independent artifact review, platform evidence, grant and migration review before selecting any supported subset.
+
+## Incremental Native Work Packages (`handoffs/backlog.json`)
+
+To keep native Unreal implementation incremental and auditable, all 679 operations, 500 granular properties, 27 components, 115 events, 40 hooks, and 14 replacement slots are partitioned into 18 work packages in [backlog.json](handoffs/backlog.json) (preserving all milestone floors above):
+
+| Work Package | Domain | Milestone | Adapter | Reference Experience |
+|---|---|---|---|---|
+| `WP-01` | Foundation & 0.1/0.2 Core Runtime | 0.1.0–0.2.0 | Runtime | [hello](examples/hello/client/main.lua) |
+| `WP-02` | Experience, Clocks, 14 Slots, 115 Events & 40 Hooks | 0.3.0–0.4.0 | Runtime | [minimal-replacement](examples/minimal-replacement/client/main.lua) |
+| `WP-03` | Spatial Math & Pure Lua Library | 0.4.0 | Scene | [forma_math.lua](lua/forma_math.lua) |
+| `WP-04` | Player Roster, Controls & Possession Epochs | 0.3.0–0.4.0 | Actors | [flight](examples/flight/client/main.lua) |
+| `WP-05` | Characters, MetaHuman Appearance & Clothing Studio | 0.3.0–0.8.0 | Actors | [character-creator](examples/character-creator/client/main.lua) |
+| `WP-06` | Movement (25 Modes), Animation, IK & Ragdoll | 0.3.0–0.8.0 | Actors | [parkour](examples/parkour/client/main.lua) |
+| `WP-07` | Entities, Attachments, Tags & 27 Components | 0.4.0–0.8.0 | Scene | [builder](examples/builder/client/main.lua) |
+| `WP-08` | Interactions, Smart Objects & Prompts | 0.4.0–0.8.0 | Scene | [furniture](examples/furniture/client/main.lua) |
+| `WP-09` | World, Maps, Spawns, 8 Zone Shapes, Streaming & Interiors | 0.4.0–0.9.0 | Scene | [farming](examples/farming/client/main.lua) |
+| `WP-10` | Environment, Weather, Lighting, VFX & Materials | 0.4.0–0.9.0 | Presentation | [dynamic-weather](examples/dynamic-weather/client/main.lua) |
+| `WP-11` | Physics Sweeps, Body Tuning & 6 Constraint Kinds | 0.4.0–0.8.0 | Scene | [builder](examples/builder/client/main.lua) |
+| `WP-12` | Vehicles (11 Classes), 73 Handling & 24 Visual Properties | 0.8.0 | Actors | [vehicle-tuning](examples/vehicle-tuning/client/main.lua) |
+| `WP-13` | Health, Damage, Attributes, StatusEffects & Weapons | 0.8.0 | Actors | [custom-combat](examples/custom-combat/client/main.lua) |
+| `WP-14` | NPCs (18 Tasks), Perception, Crowd & Navigation | 0.8.0 | Actors | [npc-traffic](examples/npc-traffic/server/main.lua) |
+| `WP-15` | Camera (14 Modes), Cinematics, Input, UI, HUD, Drawing, MapUI & WebUI | 0.3.0–0.9.0 | Presentation | [phone-webui](examples/phone-webui/client/main.lua) |
+| `WP-16` | Audio, Media & Privacy-Gated Voice | 0.8.0–0.11.0 | Presentation | [police](examples/police/server/main.lua) |
+| `WP-17` | Storage (8 Scopes), Database, Files, JSON, Secrets, HTTP & Settings | 0.5.0–0.6.0 | Persistence | [banking](examples/banking/server/main.lua) |
+| `WP-18` | Networking, 9-Scope State, Replication, Instances, Admin, 21 Assets & Travel | 0.7.0–0.11.0 | Online | [airport](examples/airport/server/main.lua) |

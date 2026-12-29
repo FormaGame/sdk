@@ -1,6 +1,10 @@
 {
   "post": "<K extends keyof R & string>(topic: K, payload: R[K]['input']): void",
-  "request": "<K extends keyof R & string>(topic: K, payload: R[K]['input']): Promise<Result<R[K]['output']>>",
+  "request": "<K extends keyof R & string>(topic: K, payload: R[K]['input'], options?: RequestOptions): Promise<Result<R[K]['output']>>",
+  "cancel": "(requestId: string): void",
   "on": "<K extends keyof R & string>(topic: K, listener: (payload: R[K]['input']) => void): () => void",
-  "handle": "<K extends keyof R & string>(topic: K, listener: (payload: R[K]['input']) => Result<R[K]['output']> | Promise<Result<R[K]['output']>>): () => void"
+  "handle": "<K extends keyof R & string>(topic: K, listener: (payload: R[K]['input']) => Result<R[K]['output']> | Promise<Result<R[K]['output']>>): () => void",
+  "onReady": "(listener: () => void): () => void",
+  "onError": "(listener: (error: BridgeError) => void): () => void",
+  "onShutdown": "(listener: () => void): () => void"
 }

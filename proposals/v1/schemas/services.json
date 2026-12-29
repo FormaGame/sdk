@@ -114,6 +114,159 @@
         "description": "Apply an approved local receive filter to an opted-in channel after mute checks. Never expose raw audio.",
         "example": "local result = Forma.Voice.Effect(\"squad\",\"demo.radio\")",
         "cleanup": "Unsubscribe or release on owner stop, target loss or map exit. Restore prior valid state."
+      },
+      {
+        "name": "CreateChannel",
+        "parameters": [
+          {
+            "name": "config",
+            "type": "FormaVoiceChannelConfig",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "duplicate_registration"
+        ],
+        "capability": "voice.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "voice",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Create a server-managed radio, call, or team voice channel.",
+        "example": "local r = Forma.Voice.CreateChannel(radioCfg)"
+      },
+      {
+        "name": "DestroyChannel",
+        "parameters": [
+          {
+            "name": "channel",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "voice.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "voice",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Destroy a server-managed voice channel and disconnect its members.",
+        "example": "local r = Forma.Voice.DestroyChannel(\"dispatch.1\")"
+      },
+      {
+        "name": "GetMembers",
+        "parameters": [
+          {
+            "name": "channel",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaPlayerId[]",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "voice.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "voice",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "List players currently assigned to a voice channel.",
+        "example": "local r = Forma.Voice.GetMembers(\"dispatch.1\")"
+      },
+      {
+        "name": "SetMuted",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "muted",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "voice.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "voice",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Apply or lift an authoritative server voice mute without overriding a user's local self-mute.",
+        "example": "local r = Forma.Voice.SetMuted(playerId, true)"
+      },
+      {
+        "name": "SetDeafened",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "deafened",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "voice.control",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "voice",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Apply or lift an authoritative server deafen state for a player.",
+        "example": "local r = Forma.Voice.SetDeafened(playerId, false)"
+      },
+      {
+        "name": "GetState",
+        "parameters": [],
+        "returns": "FormaVoiceState",
+        "errors": [],
+        "capability": "voice.activity",
+        "authority": "presentation",
+        "environments": [
+          "standalone",
+          "client"
+        ],
+        "feature": "voice",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Inspect local push-to-talk, mute, deafen, proximity range, and OS microphone consent state without exposing audio samples.",
+        "example": "local r = Forma.Voice.GetState()"
       }
     ],
     "Identity": [
@@ -268,6 +421,120 @@
         "feature": "admission",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "Defer",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "message",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found",
+          "conflict"
+        ],
+        "capability": "connections.admit",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "admission",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Defer an incoming connection request while performing asynchronous whitelist or queue checks.",
+        "example": "local r = Forma.Connections.Defer(reqId, \"Checking whitelist...\")"
+      },
+      {
+        "name": "SetProgress",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "message",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "fraction",
+            "type": "number",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "connections.admit",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "admission",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Update the user-visible connection progress message and normalized fraction for a deferred request.",
+        "example": "local r = Forma.Connections.SetProgress(reqId, \"Loading character\", 0.5)"
+      },
+      {
+        "name": "GetQueue",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaQueueStatus",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "connections.admit",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "admission",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Inspect a queued player's position, total queue length, and estimated wait time.",
+        "example": "local r = Forma.Connections.GetQueue(playerId)"
+      },
+      {
+        "name": "SetWhitelist",
+        "parameters": [
+          {
+            "name": "enabled",
+            "type": "boolean",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [],
+        "capability": "connections.admit",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "admission",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Enable or disable strict operator whitelist enforcement during admission.",
+        "example": "local r = Forma.Connections.SetWhitelist(true)"
       }
     ],
     "Travel": [
@@ -351,6 +618,129 @@
         "description": "Resolve a registry destination into a public map and compatibility revision. Keep endpoints and admission secrets server-side.",
         "example": "local result = Forma.Travel.Resolve(\"hub.north\", function(r) if not r.success then return end end)",
         "completion": "FormaRouteInfo"
+      },
+      {
+        "name": "GetNetworkInfo",
+        "parameters": [],
+        "returns": "FormaNetworkIdentity",
+        "errors": [],
+        "capability": "travel.transfer",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "travel",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Read operator network identity, current server identity, region, and connected server count.",
+        "example": "local r = Forma.Travel.GetNetworkInfo()"
+      },
+      {
+        "name": "ListDestinations",
+        "parameters": [
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [],
+        "capability": "travel.transfer",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "travel",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Discover connected operator network destinations with live capacity, queue depth, and availability.",
+        "example": "local r = Forma.Travel.ListDestinations(onDests)",
+        "completion": "FormaDestinationInfo[]"
+      },
+      {
+        "name": "Cancel",
+        "parameters": [
+          {
+            "name": "transferId",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found",
+          "already_committed"
+        ],
+        "capability": "travel.transfer",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "travel",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Cancel a pending cross-server transfer before its commit point and release the reservation.",
+        "example": "local r = Forma.Travel.Cancel(\"xfer-9001\")"
+      },
+      {
+        "name": "GetStatus",
+        "parameters": [
+          {
+            "name": "transferId",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTransferStatus",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "travel.transfer",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "travel",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Inspect transfer state, destination, arrival anchor, and lease expiry timestamp.",
+        "example": "local r = Forma.Travel.GetStatus(\"xfer-9001\")"
+      },
+      {
+        "name": "RecoverTransfer",
+        "parameters": [
+          {
+            "name": "player",
+            "type": "FormaPlayerId",
+            "optional": false
+          },
+          {
+            "name": "done",
+            "type": "FormaTaskCallback",
+            "optional": false
+          }
+        ],
+        "returns": "FormaTaskHandle",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "travel.transfer",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "travel",
+        "milestone": "0.11.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Reconcile a failed or reconnecting cross-server transfer and restore single-writer character ownership.",
+        "example": "local r = Forma.Travel.RecoverTransfer(playerId, onRecovered)",
+        "completion": "FormaTransferStatus"
       }
     ]
   }

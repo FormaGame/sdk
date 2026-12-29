@@ -1,0 +1,11 @@
+schema = 1
+[package]
+id = "demo.farming"
+name = "Farming Simulator"
+type = "resource"
+version = "1.0.0"
+runtime = "^0.4.0"
+capabilities = ["entities.create", "entities.destroy", "interactions.register", "log", "resources", "world.read", "zones.register"]
+
+[scripts]
+client = ["client/main.lua"]

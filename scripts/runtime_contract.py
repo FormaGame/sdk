@@ -20,7 +20,10 @@ OMISSION = {
     'Vehicles.Repair.wheel':'repair body integrity only',
     'Previews.Create.appearance':'catalog default pose and materials',
     'Zones.Register.id':'private callback only, no named native events',
-    'Physics.ApplyImpulse.point':'centre of mass'
+    'Physics.ApplyImpulse.point':'centre of mass',
+    'HTTP.Send.secret':'no credential, endpoint must permit anonymous access',
+    'HTTP.SendWebhook.secret':'no credential, endpoint must permit anonymous access',
+    'Permissions.HasRole.player':'current trusted actor, then standalone local player, otherwise false'
 }
 # A hook is bound to a gameplay transition, including equivalent high-level paths.
 CROSSINGS = {
@@ -31,9 +34,11 @@ CROSSINGS = {
     'Entities.CreatePersistent':['entity.create'], 'Vehicles.Create':['entity.create'],
     'AI.Spawn':['entity.create'], 'AI.OrderGroup':['ai.order'],
     'Clothing.SetLayer':['clothing.equip'], 'Clothing.ApplyOutfit':['appearance.apply'],
-    'Movement.ApplyProfile':['movement.change']
+    'Movement.ApplyProfile':['movement.change'],
+    'VehicleHandling.SetProperty':['vehicle.handling'], 'VehicleHandling.Reset':['vehicle.handling']
 }
 RANGES = {
+    'Vehicles.SelectGear.gear':[-1,10], 'Vehicles.SetWheelCondition.index':[0,63],
     'Time.SetScale.scale': [0,4], 'Hooks.Before.priority': [-100,100],
     'Hooks.After.priority': [-100,100], 'Movement.Modify.speedScale': [0.1,2],
     'Entities.RequestControl.durationMs': [1,10000], 'Math.Interpolate.alpha': [0,1],
@@ -55,6 +60,7 @@ LENGTHS = {
     'UI.Select.choices':[1,32]
 }
 RECORD_LIMITS = {
+    'FormaWheelCondition.wear':[0,1], 'FormaWheelCondition.damage':[0,1], 'FormaWheelCondition.brakeWear':[0,1],
     'FormaActionOptions.holdMs':[0,10000], 'FormaActionOptions.slots':[1,8],
     'FormaActionOptions.participants?':[1,8], 'FormaMotionOptions.rate':[0.25,2],
     'FormaMotionOptions.blendMs':[0,2000], 'FormaAudioOptions.pitch':[0.5,2],
@@ -81,6 +87,14 @@ RECORD_LENGTHS = {
 
 def validate_pairs(catalog, cases):
     index = {case['id']: case for case in cases}
+    distinct([c["id"] for c in cases])
+    for case in cases:
+        if "property" in case:
+            prefix = "reject" if "error" in case else "accept"
+            require(case["id"]=="prop-"+prefix+"-"+case["property"].replace(".", "-")
+                    and case["api"] in catalog and
+                    (prefix=="accept" or case["error"] in catalog[case["api"]]["errors"])
+                    and catalog[case["api"]]["capability"] in case["capabilities"], "Invalid property scenario")
     for key, f in catalog.items():
         yes, no = (index.get(prefix+key) for prefix in ('accept-','reject-'))
         require(yes and no and yes['api']==no['api']==key, 'Missing paired cases for '+key)
@@ -184,6 +198,8 @@ def bundle(api, catalog, cases, bindings):
                                           if v['gate']==key and k!='interaction.begin'])
         require(set(d['hookPoints'])<=registry['hooks'].keys(), key+' hook points')
         if d['hookPoints']:
+            d['errors']=sorted(set(d['errors']) | {'blocked','recursion_limit','callback_error'})
+            f['errors']=d['errors']
             require({'blocked','recursion_limit','callback_error'} <= set(d['errors']),key+' hook failures')
         d['deadline']='none'
         if 'completion' in d:
@@ -213,7 +229,42 @@ def bundle(api, catalog, cases, bindings):
                 instructions='../handoffs/claude-code.md')
 
 
-def matrix(bindings, registry, cases):
+def role_scenarios(bindings, registry, cases):
+    """Bind positive seeds and fault injections to the actual role, including selector floors."""
+    index = {c["id"]:c for c in cases}
+    targets = {v["id"]:v for group in registry.values() for v in group.values()}
+    for name, binding in bindings.items():
+        seed = index["accept-"+name]
+        for role in binding["environments"]:
+            grants = set(binding["requiredGrants"])
+            features = set(binding["requiredFeatures"][role])
+            floor = binding["minimumRuntime"][role]
+            selector = seed.get("registry")
+            action, expected = seed["input"], seed["expected"]
+            if selector:
+                def eligible_target(key):
+                    return role in targets[key]["operations"][name]["floors"]
+                if not eligible_target(selector):
+                    selector = next(k for k in binding["selectors"] if eligible_target(k))
+                    action = "Invoke "+name+" for "+selector+" using its exact registry shape"
+                    expected = "Resolve only "+selector+" under "+role+" authority and enforce its lifecycle"
+                rule = targets[selector]["operations"][name]
+                grants.update(rule["grants"])
+                features.update(rule["features"][role])
+                floor = max(floor, rule["floors"][role], key=version)
+            errors = binding["errors"]
+            checks = {"accept":"ok", "reload":"ok",
+                      "malformed":"invalid_arguments" if "invalid_arguments" in errors else "lua_error"}
+            for code in ("invalid_handle", "not_owned", "not_owner", "streamed_out"):
+                if code in errors:
+                    checks[code] = code
+            yield dict(id="scenario/"+name+"/"+role, api=name, environment=role,
+                       minimumRuntime=floor, features=sorted(features), capabilities=sorted(grants),
+                       registry=selector, fixture=seed["id"], input=action, expected=expected,
+                       cleanup=binding["cleanup"], checks=checks)
+
+
+def matrix(bindings, registry, cases, properties=None):
     """Yield mandatory Win64 profile rows. The native runner supplies the observations."""
     for case in cases:
         yield 'case/'+case['id']+'/'+case['environment'], case.get('error','lua_error' if case.get('raises') else 'ok')
@@ -243,15 +294,25 @@ def matrix(bindings, registry, cases):
                     yield stem,'ok'
                     for cap in rules['grants']:
                         yield stem+'/deny/'+cap,'permission_denied'
+    for scenario in role_scenarios(bindings, registry, cases):
+        for check, code in scenario["checks"].items():
+            yield scenario["id"]+"/"+check, code
+    if properties:
+        case_index = {c['id']: c for c in cases}
+        for prop in properties:
+            for role in prop['roles']:
+                yield 'property/'+prop['id']+'/'+role+'/accept', 'ok'
+                neg = case_index[prop['negativeTest']]
+                yield 'property/'+prop['id']+'/'+role+'/reject', neg.get('error', 'lua_error')
 
 
 def digest(base):
-    files=['generated/'+n+'.json' for n in ('api','bindings','runtime','registry')]+['conformance/cases.json']
+    files=['generated/'+n+'.json' for n in ('api','bindings','runtime','registry','properties','role-scenarios')]+['conformance/cases.json','conformance/property-values.json']
     return hashlib.sha256(b''.join((base/p).read_bytes().replace(b'\r\n', b'\n') for p in files)).hexdigest()
 
 
-def verify(report, expected, fingerprint):
-    require(report.get('contract')==fingerprint and report.get('platform')=='Win64','Wrong contract or platform')
+def verify(report, expected, fingerprint, platform='Win64'):
+    require(report.get('contract')==fingerprint and platform in ('Win64','Mac') and report.get('platform')==platform,'Wrong contract or platform')
     require(re.fullmatch('[0-9a-f]{40}',report.get('revision','')), 'Missing engine revision')
     rows=report['observations']
     distinct([row['id'] for row in rows])
@@ -266,15 +327,18 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--verify',type=Path)
     parser.add_argument('--plan',action='store_true')
+    parser.add_argument('--platform',choices=['Win64','Mac'],default='Win64')
     args=parser.parse_args()
     bindings=read(BASE/'generated/bindings.json')['bindings']
-    rows=list(matrix(bindings,read(BASE/'generated/registry.json'),read(BASE/'conformance/cases.json')))
+    props_path=BASE/'generated/properties.json'
+    props=read(props_path)['properties'] if props_path.exists() else None
+    rows=list(matrix(bindings,read(BASE/'generated/registry.json'),read(BASE/'conformance/cases.json'),props))
     distinct([name for name,_ in rows])
     fingerprint=digest(BASE)
     if args.verify:
-        verify(read(args.verify),dict(rows),fingerprint)
+        verify(read(args.verify),dict(rows),fingerprint,args.platform)
         print('Native report structure and expectations match. Review evidence separately.')
     elif args.plan:
-        print(dump(dict(contract=fingerprint,expected=dict(rows))),end='')
+        print(dump(dict(contract=fingerprint,platform=args.platform,expected=dict(rows))),end='')
     else:
         print(len(rows),'required observations, contract',fingerprint)

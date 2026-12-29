@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "baselineCommit": "5615c96",
+  "baselineMetrics": {
+    "namespaces": 90,
+    "functions": 351,
+    "types": 637,
+    "callbacks": 217,
+    "capabilities": 138,
+    "handles": 16,
+    "enums": 33,
+    "events": 80,
+    "hooks": 25,
+    "slots": 9,
+    "components": 14,
+    "properties": 0,
+    "conformanceCases": 784,
+    "examples": 51,
+    "examplePackages": 14
+  },
+  "finalMetrics": {
+    "namespaces": 91,
+    "functions": 679,
+    "types": 1073,
+    "callbacks": 316,
+    "capabilities": 141,
+    "handles": 20,
+    "enums": 59,
+    "events": 115,
+    "hooks": 40,
+    "slots": 14,
+    "components": 27,
+    "properties": 500,
+    "conformanceCases": 2440,
+    "examples": 73,
+    "examplePackages": 34,
+    "guides": 13,
+    "officialPackInterfaces": 22,
+    "nativeWorkPackages": 18,
+    "trackedRequirementGroups": 86,
+    "briefItems": 1852,
+    "roleScenarios": 1489
+  },
+  "domains": [
+    {
+      "id": "inventory_and_comparison",
+      "section": "4-5",
+      "status": "sdk_artifacts_present",
+      "notes": "Creator workflow comparison matrix and validated machine-readable requirements inventory complete",
+      "nativeExecution": "unverified",
+      "shippingExecution": "unverified"
+    },
+    {
+      "id": "compiler_and_properties",
+      "section": "2,6,45",
+      "status": "sdk_artifacts_present",
+      "notes": "Property schema compiler, requirements validator, unbounded generic config check, role & property matrix complete",
+      "nativeExecution": "unverified",
+      "shippingExecution": "unverified"
+    },
+    {
+      "id": "math_spatial",
+      "section": "7",
+      "status": "sdk_artifacts_present",
+      "notes": "Math namespace expanded + pure Lua forma_math.lua",
+      "nativeExecution": "unverified",
+      "shippingExecution": "unverified"
+    },
+    {
+      "id": "entities_components",
+      "section": "8-9",
+      "status": "sdk_artifacts_present",
+      "notes": "Entities/Attachments/Tags expanded + all 27 typed Component contracts",
+      "nativeExecution": "unverified",
+      "shippingExecution": "unverified"
+    },
+    {
+      "id": "players_characters_clothing",
+      "section": "10-12",
+      "status": "sdk_artifacts_present",
+      "notes": "Player/Players/Character/Appearance/Clothing expanded + 37 appearance/clothing properties",
+      "nativeExecution": "unverified",
+      "shippingExecution": "unverified"
+    },
+    {
+      "id": "movement_animation_camera_input_interactions",
+      "section": "13-17",
+      "status": "sdk_artifacts_present",
+      "notes": "25 movement modes, 25 movement properties, Animation/IK, 14 camera modes & 14 properties, Input contexts/glyphs/rumble, Interactions",
+      "nativeExecution": "unverified",
+      "shippingExecution": "unverified"
+    },
+    {
+      "id": "world_environment_physics",
+      "section": "18-20",
+      "status": "sdk_artifacts_present",
+      "notes": "World/Maps/Streaming/Interiors/8 Zone shapes, Environment/Weather (20 properties), Physics & 6 constraint kinds (10 properties)",
+      "nativeExecution": "unverified",
+      "shippingExecution": "unverified"
+    },
+    {
+      "id": "vehicles_core_handling_visuals",
+      "section": "21-23",
+      "status": "sdk_artifacts_present",
+      "notes": "11 vehicle classes, 73 granular VehicleHandling properties (incl. marine/aircraft/rotorcraft), 24 VehicleVisuals properties",
+      "nativeExecution": "unverified",
+      "shippingExecution": "unverified"
+    },
+    {
+      "id": "health_status_weapons_ai",
+      "section": "24-26",
+      "status": "sdk_artifacts_present",
+      "notes": "Health/Damage expanded, StatusEffects namespace added, Weapons projectiles/melee, AI 18 tasks & population, Navigation",
+      "nativeExecution": "unverified",
+      "shippingExecution": "unverified"
+    },
+    {
+      "id": "ui_webui_audio_vfx",
+      "section": "27-30",
+      "status": "sdk_artifacts_present",
+      "notes": "12 draw shapes, granular HUD, UI dialogs/menus, WebUI + expanded TS bridge + Smartphone WebUI app, Audio/Voice/Media, Effects/Lights/Materials/Screen",
+      "nativeExecution": "unverified",
+      "shippingExecution": "unverified"
+    },
+    {
+      "id": "networking_instances_admin_data_io_resources",
+      "section": "31-36",
+      "status": "sdk_artifacts_present",
+      "notes": "Network/9-scope State/Replication (8 properties), Instances, Server Admin, 8-scope Storage/Database, Files/HTTP, Resources/Exports/Config/Debug",
+      "nativeExecution": "unverified",
+      "shippingExecution": "unverified"
+    },
+    {
+      "id": "events_hooks_slots_assets_travel_dev",
+      "section": "37-40,42",
+      "status": "sdk_artifacts_present",
+      "notes": "115 NativeEvents, 40 Hooks, 14 Slots + 36-system evaluation matrix, 21 Asset kinds, Connected Travel, Dev Protocol v1.1 diagnostics",
+      "nativeExecution": "unverified",
+      "shippingExecution": "unverified"
+    },
+    {
+      "id": "experiences_guides_conformance",
+      "section": "43-45",
+      "status": "sdk_artifacts_present",
+      "notes": "All 30 mandatory reference experiences (34 total packages), 13 developer guides, 2,440 conformance cases, SDK unit tests",
+      "nativeExecution": "unverified",
+      "shippingExecution": "unverified"
+    },
+    {
+      "id": "handoffs_packs_roadmap_verification",
+      "section": "39,41,46-47,50",
+      "status": "sdk_artifacts_present",
+      "notes": "22 official pack interfaces, Mod Kit/CLI/Claude Code handoffs, 18-package incremental native backlog, updated roadmap, SDK verification only",
+      "nativeExecution": "unverified",
+      "shippingExecution": "unverified"
+    }
+  ]
+}

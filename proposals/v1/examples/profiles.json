@@ -2,7 +2,8 @@
   "roles": {
     "19-multiplayer.lua": "client",
     "19-server.lua": "server",
-    "24-travel.lua": "server"
+    "24-travel.lua": "server",
+    "30-voice-provider.lua": "server"
   },
   "packages": {
     "hunt": {
@@ -51,6 +52,67 @@
       "client": "standalone"
     },
     "wild": {
+      "client": "standalone"
+    },
+    "hello": {
+      "client": "standalone"
+    },
+    "furniture": {
+      "client": "standalone"
+    },
+    "character-creator": {
+      "client": "standalone"
+    },
+    "garage": {
+      "client": "standalone"
+    },
+    "vehicle-tuning": {
+      "client": "standalone"
+    },
+    "survival": {
+      "client": "standalone"
+    },
+    "farming": {
+      "client": "standalone"
+    },
+    "police": {
+      "server": "server"
+    },
+    "medical": {
+      "client": "standalone"
+    },
+    "banking": {
+      "server": "server"
+    },
+    "phone-webui": {
+      "client": "client",
+      "server": "server"
+    },
+    "transit": {
+      "client": "standalone"
+    },
+    "top-down": {
+      "client": "standalone"
+    },
+    "lobby": {
+      "server": "server"
+    },
+    "apartments": {
+      "server": "server"
+    },
+    "npc-traffic": {
+      "server": "server"
+    },
+    "dynamic-weather": {
+      "client": "standalone"
+    },
+    "parkour": {
+      "client": "standalone"
+    },
+    "custom-combat": {
+      "client": "standalone"
+    },
+    "minimal-replacement": {
       "client": "standalone"
     }
   }

@@ -9,3 +9,7 @@ GitHub main and local sources reviewed for this revision:
 - FormaGame/packs has no commits (GitHub empty repository). Local uncommitted resources, bundles, playground and compatibility fixtures illustrate naming and direct dependencies. They provide no published guarantee.
 
 This review supersedes old assumptions about the availability of CLI installation and local Developer Mode. Keep older snapshots tied to their recorded revisions. Do not derive native verification from SDK generation, packaging, plugin availability or an editor test declaration.
+
+## Expansion review
+
+Read-only client source inspection on the default branch found the Lua opener in Source/Forma/Private/Lua/FormaLuaBindings.cpp (blob e28003bd2b46bd9e9ae7ee413983d212d03688b1) and command registration in FormaLuaRuntime.cpp (blob 38e41534e2a7ec40a0be7c6d47eb70aebe1b1026). Preserve these owner and budget checks. The local CLI reference at 9e74553df08f5d72ee1a79f49c4853c1575fc8de still checks compatibility in src/developer/sdk.rs. The reference is not a v1 execution report.

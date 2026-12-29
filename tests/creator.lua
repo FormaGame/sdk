@@ -122,14 +122,21 @@ do
     assert(score=="1")
 end
 do
-    local disposed,sold
-    run("tailor/client",{Player={GetLocal=function() return ok("A") end},
+    local disposed,sold,restored,released
+    run("tailor/client",{Player={GetLocal=function() return ok("A") end,GetId=function() return ok("p1") end},
         Character={Get=function() return ok({body="demo.base"}) end},
-        Clothing={GetTemplate=function() return ok({id="demo.shirt",revision="v1",slot="upper"}) end,
+        Entities={Create=function() return ok("dummy") end,Destroy=function(id) released=id end},
+        Clothing={GetTemplate=function() return ok({id="demo.shirt",revision="v1",slot="upper",images={"demo.stripe","demo.logo"}}) end,
+            GetOutfit=function() return ok({body="demo.base",revision=4,layers={},designs={}}) end,
+            IsCompatible=function() return ok(true) end,
+            PreviewOnMannequin=function(_,draft) assert(#draft.designs[1].layers==2) return ok() end,
+            ApplyDesign=function(_,design) assert(design.layers[2].rotation==12) return ok() end,
+            ApplyOutfit=function(_,outfit,cb) restored=outfit cb(ok()) return ok() end,
             ValidateDesign=function(_,recipe) return ok(recipe) end},
         Previews={Create=function() return ok("view") end,ShowDesign=ok},
         UI={Confirm=function(_,cb) cb(ok(true)) return ok() end,Destroy=function(v) disposed=v end},
-        Storage={Write=function(write) sold=write return ok() end}})
+        Notifications={Show=ok},Storage={Write=function(write,cb) sold=write cb(ok()) return ok() end}})
+    assert(restored.revision==4 and released=="dummy")
     assert(disposed=="view" and sold.value.price==10 and sold.revision==0)
 end
 do

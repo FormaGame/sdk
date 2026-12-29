@@ -56,7 +56,7 @@ class CreatorTests(unittest.TestCase):
 
     def test_registry(self):
         self.assertEqual(self.reg,contract.read(BASE/'generated/registry.json'))
-        self.assertEqual(len(self.reg['components']),14)
+        self.assertEqual(len(self.reg['components']),27)
         for group,entries in self.reg.items():
             for name,e in entries.items():
                 self.assertEqual(e['id'],'forma.'+group+'.'+name)

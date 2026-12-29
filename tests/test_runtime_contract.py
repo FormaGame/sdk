@@ -87,7 +87,7 @@ class RuntimeContract(unittest.TestCase):
 
     def test_every_provider_has_consumer_code(self):
         samples=BASE/'examples'
-        sources={'demo.instruments':'27-hud.lua','demo.pilot':'29-providers.lua','demo.civic':'civic/client/main.lua'}
+        sources={'demo.instruments':'27-hud.lua','demo.pilot':'29-providers.lua','demo.civic':'civic/client/main.lua','demo.voice':'30-voice-provider.lua'}
         selection=contract.read(BASE/'platform/selection.json')
         self.assertEqual(selection['slots'].keys(),self.registry['slots'].keys())
         for slot,choice in selection['slots'].items():

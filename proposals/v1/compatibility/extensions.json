@@ -113,6 +113,124 @@
         "feature": "core",
         "status": "proposed",
         "nativeStatus": "pending"
+      },
+      {
+        "name": "GetDependents",
+        "parameters": [],
+        "returns": "FormaResourceId[]",
+        "errors": [],
+        "capability": "resources",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.3.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "List visible direct dependent resource IDs currently referencing this resource.",
+        "example": "local r = Forma.Resources.GetDependents()"
+      },
+      {
+        "name": "GetMetadata",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "FormaResourceId",
+            "optional": false
+          }
+        ],
+        "returns": "FormaResourceMetadata",
+        "errors": [
+          "not_found"
+        ],
+        "capability": "resources",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.3.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Inspect public manifest version, state, direct dependencies, optional dependencies, and granted capabilities.",
+        "example": "local r = Forma.Resources.GetMetadata(\"demo.catalog\")"
+      },
+      {
+        "name": "GetOwnedObjects",
+        "parameters": [],
+        "returns": "FormaOwnedObjects",
+        "errors": [],
+        "capability": "resources",
+        "authority": "local",
+        "environments": [
+          "standalone",
+          "client",
+          "server"
+        ],
+        "feature": "core",
+        "milestone": "0.3.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Inspect live counts of handles, timers, subscriptions, hooks, entities, and UI views owned by the caller.",
+        "example": "local r = Forma.Resources.GetOwnedObjects()"
+      },
+      {
+        "name": "Restart",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "FormaResourceId",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found",
+          "conflict"
+        ],
+        "capability": "server.admin",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "0.7.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Request an authorized server-side stop and clean restart of a managed resource.",
+        "example": "local r = Forma.Resources.Restart(\"demo.shop\")"
+      },
+      {
+        "name": "Reload",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "FormaResourceId",
+            "optional": false
+          }
+        ],
+        "returns": "-",
+        "errors": [
+          "not_found",
+          "conflict",
+          "blocked"
+        ],
+        "capability": "server.admin",
+        "authority": "server",
+        "environments": [
+          "server"
+        ],
+        "feature": "network",
+        "milestone": "0.7.0",
+        "status": "proposed",
+        "nativeStatus": "pending",
+        "description": "Reload a managed resource and notify dependents through lifecycle callbacks.",
+        "example": "local r = Forma.Resources.Reload(\"demo.shop\")"
       }
     ],
     "Commands": [

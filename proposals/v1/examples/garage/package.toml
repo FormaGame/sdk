@@ -1,0 +1,11 @@
+schema = 1
+[package]
+id = "demo.garage"
+name = "Vehicle Customization Garage"
+type = "resource"
+version = "1.0.0"
+runtime = "^0.8.0"
+capabilities = ["entities.destroy", "resources", "vehicles.control", "vehicles.create", "vehicles.read"]
+
+[scripts]
+client = ["client/main.lua"]

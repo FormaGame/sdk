@@ -1,0 +1,2527 @@
+{
+  "state": {
+    "walk": 2,
+    "run": 6,
+    "sprint": 10,
+    "torque": 520,
+    "idleRpm": 900,
+    "maxRpm": 8000
+  },
+  "fixtures": {
+    "VehicleHandling.engineTorque": {
+      "accept": 2525.0,
+      "reject": 5001.0
+    },
+    "VehicleHandling.torqueCurve": {
+      "accept": {
+        "easing": "linear",
+        "keys": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 1,
+            "value": 1
+          }
+        ]
+      },
+      "reject": {
+        "easing": "linear",
+        "keys": [
+          {
+            "time": 1,
+            "value": 1
+          },
+          {
+            "time": 0,
+            "value": 0
+          }
+        ]
+      }
+    },
+    "VehicleHandling.horsepower": {
+      "accept": 1505.0,
+      "reject": 3001.0
+    },
+    "VehicleHandling.maxRpm": {
+      "accept": 10750.0,
+      "reject": 20001.0
+    },
+    "VehicleHandling.idleRpm": {
+      "accept": 1700.0,
+      "reject": 3001.0
+    },
+    "VehicleHandling.engineBraking": {
+      "accept": 1.0,
+      "reject": 3.0
+    },
+    "VehicleHandling.throttleResponse": {
+      "accept": 2.55,
+      "reject": 6.0
+    },
+    "VehicleHandling.flywheelInertia": {
+      "accept": 2.525,
+      "reject": 6.0
+    },
+    "VehicleHandling.forcedInductionBoost": {
+      "accept": 2.0,
+      "reject": 5.0
+    },
+    "VehicleHandling.transmissionType": {
+      "accept": "automatic",
+      "reject": "__invalid"
+    },
+    "VehicleHandling.gearRatios": {
+      "accept": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "reject": [
+        1,
+        2
+      ]
+    },
+    "VehicleHandling.finalDriveRatio": {
+      "accept": 4.75,
+      "reject": 9.0
+    },
+    "VehicleHandling.clutchStrength": {
+      "accept": 5.05,
+      "reject": 11.0
+    },
+    "VehicleHandling.shiftDurationMs": {
+      "accept": 760,
+      "reject": 1501
+    },
+    "VehicleHandling.differentialType": {
+      "accept": "open",
+      "reject": "__invalid"
+    },
+    "VehicleHandling.drivetrain": {
+      "accept": "front",
+      "reject": "__invalid"
+    },
+    "VehicleHandling.frontTorqueSplit": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "VehicleHandling.steeringAngle": {
+      "accept": 42.5,
+      "reject": 76.0
+    },
+    "VehicleHandling.steeringSensitivity": {
+      "accept": 1.6,
+      "reject": 4.0
+    },
+    "VehicleHandling.steeringSpeed": {
+      "accept": 375.0,
+      "reject": 721.0
+    },
+    "VehicleHandling.steeringAssist": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "VehicleHandling.rideHeight": {
+      "accept": 0.15000000000000002,
+      "reject": 1.45
+    },
+    "VehicleHandling.suspensionStiffness": {
+      "accept": 127500.0,
+      "reject": 250001.0
+    },
+    "VehicleHandling.suspensionDamping": {
+      "accept": 25250.0,
+      "reject": 50001.0
+    },
+    "VehicleHandling.suspensionCompression": {
+      "accept": 1.05,
+      "reject": 3.0
+    },
+    "VehicleHandling.suspensionRebound": {
+      "accept": 1.05,
+      "reject": 3.0
+    },
+    "VehicleHandling.suspensionTravel": {
+      "accept": 0.42000000000000004,
+      "reject": 1.8
+    },
+    "VehicleHandling.antiRollStiffness": {
+      "accept": 50000.0,
+      "reject": 100001.0
+    },
+    "VehicleHandling.wheelRadius": {
+      "accept": 0.825,
+      "reject": 2.5
+    },
+    "VehicleHandling.wheelWidth": {
+      "accept": 0.42500000000000004,
+      "reject": 1.8
+    },
+    "VehicleHandling.wheelMass": {
+      "accept": 127.0,
+      "reject": 251.0
+    },
+    "VehicleHandling.tirePressurePsi": {
+      "accept": 65.0,
+      "reject": 121.0
+    },
+    "VehicleHandling.tireGrip": {
+      "accept": 1.85,
+      "reject": 4.5
+    },
+    "VehicleHandling.tireFriction": {
+      "accept": 1.8,
+      "reject": 4.5
+    },
+    "VehicleHandling.brakeForce": {
+      "accept": 30250.0,
+      "reject": 60001.0
+    },
+    "VehicleHandling.brakeBias": {
+      "accept": 0.5,
+      "reject": 1.8
+    },
+    "VehicleHandling.handbrakeForce": {
+      "accept": 20250.0,
+      "reject": 40001.0
+    },
+    "VehicleHandling.absEnabled": {
+      "accept": true,
+      "reject": 1
+    },
+    "VehicleHandling.chassisMass": {
+      "accept": 30040.0,
+      "reject": 60001.0
+    },
+    "VehicleHandling.centerOfMass": {
+      "accept": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "reject": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "VehicleHandling.dragCoefficient": {
+      "accept": 1.275,
+      "reject": 3.5
+    },
+    "VehicleHandling.downforce": {
+      "accept": 2.5,
+      "reject": 6.0
+    },
+    "VehicleHandling.tractionControl": {
+      "accept": true,
+      "reject": 1
+    },
+    "VehicleHandling.stabilityControl": {
+      "accept": true,
+      "reject": 1
+    },
+    "VehicleHandling.cruiseControlKph": {
+      "accept": 125.0,
+      "reject": 251.0
+    },
+    "VehicleHandling.speedLimitKph": {
+      "accept": 255.0,
+      "reject": 501.0
+    },
+    "VehicleHandling.marineBuoyancy": {
+      "accept": 2.55,
+      "reject": 6.0
+    },
+    "VehicleHandling.aircraftLiftCoefficient": {
+      "accept": 2.55,
+      "reject": 6.0
+    },
+    "VehicleHandling.rotorcraftCollectiveLift": {
+      "accept": 2.1,
+      "reject": 5.0
+    },
+    "VehicleVisuals.primaryPaint": {
+      "accept": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "reject": {
+        "r": -0.1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    "VehicleVisuals.secondaryPaint": {
+      "accept": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "reject": {
+        "r": -0.1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    "VehicleVisuals.paintFinish": {
+      "accept": "gloss",
+      "reject": "__invalid"
+    },
+    "VehicleVisuals.windowTint": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "VehicleVisuals.wheelAsset": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "VehicleVisuals.bodyKit": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "VehicleVisuals.spoiler": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "VehicleVisuals.livery": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "VehicleVisuals.dirtLevel": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "VehicleVisuals.plateText": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "Movement.walkSpeed": {
+      "accept": 5.25,
+      "reject": 11.0
+    },
+    "Movement.jogSpeed": {
+      "accept": 4.0,
+      "reject": 7
+    },
+    "Movement.runSpeed": {
+      "accept": 6.0,
+      "reject": 11
+    },
+    "Movement.sprintSpeed": {
+      "accept": 15.5,
+      "reject": 26.0
+    },
+    "Movement.acceleration": {
+      "accept": 30.5,
+      "reject": 61.0
+    },
+    "Movement.braking": {
+      "accept": 40.5,
+      "reject": 81.0
+    },
+    "Movement.groundFriction": {
+      "accept": 10.0,
+      "reject": 21.0
+    },
+    "Movement.airControl": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "Movement.gravityScale": {
+      "accept": 2.0,
+      "reject": 5.0
+    },
+    "Movement.jumpSpeed": {
+      "accept": 10.0,
+      "reject": 21.0
+    },
+    "Movement.maxJumps": {
+      "accept": 2,
+      "reject": 6
+    },
+    "Movement.stepHeight": {
+      "accept": 0.625,
+      "reject": 2.2
+    },
+    "Movement.slopeDegrees": {
+      "accept": 44.5,
+      "reject": 90.0
+    },
+    "Movement.capsuleRadius": {
+      "accept": 1.075,
+      "reject": 3.0
+    },
+    "Movement.staminaCostScale": {
+      "accept": 2.5,
+      "reject": 6.0
+    },
+    "Camera.fov": {
+      "accept": 85,
+      "reject": 179
+    },
+    "Camera.zoom": {
+      "accept": 5.125,
+      "reject": 11.0
+    },
+    "Camera.nearClip": {
+      "accept": 2.51,
+      "reject": 6.0
+    },
+    "Camera.focusDistance": {
+      "accept": 500.05,
+      "reject": 1001.0
+    },
+    "Camera.aperture": {
+      "accept": 11.6,
+      "reject": 23.0
+    },
+    "Camera.exposure": {
+      "accept": 0.0,
+      "reject": 5.0
+    },
+    "Camera.dofIntensity": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "Camera.cameraLag": {
+      "accept": 25.0,
+      "reject": 51.0
+    },
+    "Camera.rotationLag": {
+      "accept": 25.0,
+      "reject": 51.0
+    },
+    "Camera.springArmLength": {
+      "accept": 20.0,
+      "reject": 41.0
+    },
+    "Camera.collisionTest": {
+      "accept": true,
+      "reject": 1
+    },
+    "Camera.shoulderOffset": {
+      "accept": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "reject": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "CharacterAppearance.heightScale": {
+      "accept": 1.0,
+      "reject": 2.15
+    },
+    "CharacterAppearance.skinTone": {
+      "accept": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "reject": {
+        "r": -0.1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    "CharacterAppearance.facePreset": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "CharacterAppearance.eyeColor": {
+      "accept": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "reject": {
+        "r": -0.1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    "CharacterAppearance.hairStyle": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "CharacterAppearance.hairColor": {
+      "accept": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "reject": {
+        "r": -0.1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    "CharacterAppearance.facialHairStyle": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "CharacterAppearance.makeupOpacity": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "CharacterAppearance.tattoo": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "CharacterAppearance.facialExpression": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "ClothingMaterial.fabric": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "ClothingMaterial.primaryColor": {
+      "accept": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "reject": {
+        "r": -0.1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    "ClothingMaterial.pattern": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "ClothingMaterial.logo": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "ClothingMaterial.labelText": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "ClothingMaterial.wearLevel": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "ClothingMaterial.dirtLevel": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "EntityRender.opacity": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "EntityRender.hidden": {
+      "accept": true,
+      "reject": 1
+    },
+    "EntityRender.gravity": {
+      "accept": true,
+      "reject": 1
+    },
+    "EntityRender.frozen": {
+      "accept": true,
+      "reject": 1
+    },
+    "EntityRender.damageable": {
+      "accept": true,
+      "reject": 1
+    },
+    "EntityRender.tickPolicy": {
+      "accept": "default",
+      "reject": "__invalid"
+    },
+    "EntityRender.drawDistance": {
+      "accept": 1000.5,
+      "reject": 2001.0
+    },
+    "EntityRender.castShadow": {
+      "accept": true,
+      "reject": 1
+    },
+    "EntityRender.lodBias": {
+      "accept": 1,
+      "reject": 5
+    },
+    "PhysicsBody.mass": {
+      "accept": 50000.005,
+      "reject": 100001.0
+    },
+    "PhysicsBody.linearDamping": {
+      "accept": 50.0,
+      "reject": 101.0
+    },
+    "PhysicsBody.angularDamping": {
+      "accept": 50.0,
+      "reject": 101.0
+    },
+    "PhysicsBody.simulated": {
+      "accept": true,
+      "reject": 1
+    },
+    "PhysicsBody.collisionProfile": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "EnvironmentWeather.rain": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "EnvironmentWeather.snow": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "EnvironmentWeather.fog": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "EnvironmentWeather.cloudCoverage": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "EnvironmentWeather.visibilityMetres": {
+      "accept": 25005.0,
+      "reject": 50001.0
+    },
+    "EnvironmentWeather.timeFrozen": {
+      "accept": true,
+      "reject": 1
+    },
+    "DynamicLight.intensity": {
+      "accept": 50000.0,
+      "reject": 100001.0
+    },
+    "DynamicLight.radius": {
+      "accept": 50.05,
+      "reject": 101.0
+    },
+    "DynamicLight.temperatureK": {
+      "accept": 6850.0,
+      "reject": 12001.0
+    },
+    "DynamicLight.castShadows": {
+      "accept": true,
+      "reject": 1
+    },
+    "WebUIConfig.opacity": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "WebUIConfig.layer": {
+      "accept": 0,
+      "reject": 101
+    },
+    "WebUIConfig.resolution": {
+      "accept": {
+        "x": 800,
+        "y": 600
+      },
+      "reject": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "WebUIConfig.size": {
+      "accept": {
+        "x": 1,
+        "y": 1
+      },
+      "reject": {
+        "x": -1,
+        "y": -1
+      }
+    },
+    "ReplicationPolicy.relevancyDistanceMetres": {
+      "accept": 2502.5,
+      "reject": 5001.0
+    },
+    "ReplicationPolicy.frequencyHz": {
+      "accept": 30.25,
+      "reject": 61.0
+    },
+    "ReplicationPolicy.dormancy": {
+      "accept": "awake",
+      "reject": "__invalid"
+    },
+    "IKSetHeadTracking.target": {
+      "accept": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "reject": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "IKSetHeadTracking.weight": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "IKSetHeadTracking.maxAngleDeg": {
+      "accept": 90.0,
+      "reject": 181.0
+    },
+    "EnvironmentWeather.profile": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "EnvironmentWeather.wind": {
+      "accept": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "reject": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "DynamicLight.kind": {
+      "accept": "point",
+      "reject": "__invalid"
+    },
+    "DynamicLight.pose": {
+      "accept": {
+        "position": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "rotation": {
+          "pitch": 1,
+          "yaw": 1,
+          "roll": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "reject": 42
+    },
+    "DynamicLight.color": {
+      "accept": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "reject": {
+        "r": -0.1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    "DynamicLight.coneAngleDeg": {
+      "accept": 90.0,
+      "reject": 181.0
+    },
+    "InteriorsConfigure.interior": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteriorsConfigure.enabled": {
+      "accept": true,
+      "reject": 1
+    },
+    "InteriorsConfigure.variant": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "VehicleHandling.suspension": {
+      "accept": 127500.0,
+      "reject": 250001.0
+    },
+    "VehicleHandling.traction": {
+      "accept": 1.8,
+      "reject": 4.5
+    },
+    "VehicleHandling.steeringCurve": {
+      "accept": {
+        "easing": "linear",
+        "keys": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 1,
+            "value": 1
+          }
+        ]
+      },
+      "reject": {
+        "easing": "linear",
+        "keys": [
+          {
+            "time": 1,
+            "value": 1
+          },
+          {
+            "time": 0,
+            "value": 0
+          }
+        ]
+      }
+    },
+    "VehicleHandling.tireProfile": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "VehicleHandling.brakePressureKpa": {
+      "accept": 15000.0,
+      "reject": 30001.0
+    },
+    "VehicleHandling.weightFrontRatio": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "VehicleHandling.simulationProfile": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "VehicleHandling.inductionCurve": {
+      "accept": {
+        "easing": "linear",
+        "keys": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 1,
+            "value": 1
+          }
+        ]
+      },
+      "reject": {
+        "easing": "linear",
+        "keys": [
+          {
+            "time": 1,
+            "value": 1
+          },
+          {
+            "time": 0,
+            "value": 0
+          }
+        ]
+      }
+    },
+    "VehicleHandling.maxThrustNewtons": {
+      "accept": 5000000.0,
+      "reject": 10000001.0
+    },
+    "VehicleHandling.rudderAuthority": {
+      "accept": 2.0,
+      "reject": 5.0
+    },
+    "VehicleHandling.hullDrag": {
+      "accept": 2.0,
+      "reject": 5.0
+    },
+    "VehicleHandling.reverseThrustRatio": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "VehicleHandling.ballastKg": {
+      "accept": 50000.0,
+      "reject": 100001.0
+    },
+    "VehicleHandling.aircraftMaxThrustNewtons": {
+      "accept": 5000000.0,
+      "reject": 10000001.0
+    },
+    "VehicleHandling.aircraftDragCoefficient": {
+      "accept": 2.0,
+      "reject": 5.0
+    },
+    "VehicleHandling.aileronRateDeg": {
+      "accept": 720.0,
+      "reject": 1441.0
+    },
+    "VehicleHandling.elevatorRateDeg": {
+      "accept": 720.0,
+      "reject": 1441.0
+    },
+    "VehicleHandling.rudderRateDeg": {
+      "accept": 720.0,
+      "reject": 1441.0
+    },
+    "VehicleHandling.stallSpeedKph": {
+      "accept": 750.0,
+      "reject": 1501.0
+    },
+    "VehicleHandling.maxRotorRpm": {
+      "accept": 2500.5,
+      "reject": 5001.0
+    },
+    "VehicleHandling.cyclicPitchRate": {
+      "accept": 720.0,
+      "reject": 1441.0
+    },
+    "VehicleHandling.cyclicRollRate": {
+      "accept": 720.0,
+      "reject": 1441.0
+    },
+    "VehicleHandling.tailRotorAuthority": {
+      "accept": 720.0,
+      "reject": 1441.0
+    },
+    "VehicleHandling.hoverAssist": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "MapUIConfigureMinimap.visible": {
+      "accept": true,
+      "reject": 1
+    },
+    "MapUIConfigureMinimap.zoom": {
+      "accept": 5.0,
+      "reject": 11.0
+    },
+    "MapUIConfigureMinimap.rotateWithCamera": {
+      "accept": true,
+      "reject": 1
+    },
+    "MapUIConfigureMinimap.overlayImage": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "MediaControl.paused": {
+      "accept": true,
+      "reject": 1
+    },
+    "MediaControl.seconds": {
+      "accept": 43200.0,
+      "reject": 86401.0
+    },
+    "MediaControl.gain": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "MediaControl.loop": {
+      "accept": true,
+      "reject": 1
+    },
+    "VehiclesConfigure.lights": {
+      "accept": true,
+      "reject": 1
+    },
+    "VehiclesConfigure.openDoors": {
+      "accept": [
+        1
+      ],
+      "reject": [
+        false
+      ]
+    },
+    "VehiclesConfigure.paint": {
+      "accept": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "reject": {
+        "r": -0.1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    "VehiclesSetEquipment.windows": {
+      "accept": [
+        1
+      ],
+      "reject": [
+        false
+      ]
+    },
+    "VehiclesSetEquipment.indicators": {
+      "accept": "off",
+      "reject": "__invalid"
+    },
+    "VehiclesSetEquipment.hornMs": {
+      "accept": 1000,
+      "reject": 2001
+    },
+    "VehiclesSetEquipment.siren": {
+      "accept": true,
+      "reject": 1
+    },
+    "VehiclesSetEquipment.livery": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "VehiclesSetSystems.flight": {
+      "accept": {
+        "gearDown": true
+      },
+      "reject": 42
+    },
+    "VehiclesSetSystems.marine": {
+      "accept": {
+        "anchor": true
+      },
+      "reject": 42
+    },
+    "VehiclesSetSystems.ground": {
+      "accept": {
+        "assist": 1
+      },
+      "reject": 42
+    },
+    "VehicleVisuals.pearlescentTint": {
+      "accept": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "reject": {
+        "r": -0.1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    "VehicleVisuals.interiorColor": {
+      "accept": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "reject": {
+        "r": -0.1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    "VehicleVisuals.wheelColor": {
+      "accept": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "reject": {
+        "r": -0.1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    "VehicleVisuals.bumperFront": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "VehicleVisuals.bumperRear": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "VehicleVisuals.exhaust": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "VehicleVisuals.roofMod": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "VehicleVisuals.hoodMod": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "VehicleVisuals.headlightColor": {
+      "accept": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "reject": {
+        "r": -0.1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    "VehicleVisuals.visualPlateText": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "VehicleVisuals.plateStyle": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "VehicleVisuals.decals": {
+      "accept": [
+        {
+          "image": "demo.asset",
+          "offset": {
+            "x": 1,
+            "y": 1
+          },
+          "scale": {
+            "x": 1,
+            "y": 1
+          },
+          "rotation": 1
+        }
+      ],
+      "reject": [
+        false
+      ]
+    },
+    "VehicleVisuals.hiddenParts": {
+      "accept": [
+        "demo"
+      ],
+      "reject": [
+        false
+      ]
+    },
+    "WeaponsConfigure.mode": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "WeaponsConfigure.recoil": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "WeaponsConfigure.spread": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "WeaponsConfigure.projectile": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "WeaponsConfigure.attachments": {
+      "accept": [
+        "demo.asset"
+      ],
+      "reject": [
+        false
+      ]
+    },
+    "WeaponsConfigure.skin": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "WeaponsSetAim.aiming": {
+      "accept": true,
+      "reject": 1
+    },
+    "WeaponsSetAim.scopeZoom": {
+      "accept": 5.0,
+      "reject": 11.0
+    },
+    "WeaponsSetAim.crosshairVisible": {
+      "accept": true,
+      "reject": 1
+    },
+    "WeaponsSetAim.crosshairStyle": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AISetPerceptionConfig.sightRangeMetres": {
+      "accept": 5000.005,
+      "reject": 10001.0
+    },
+    "AISetPerceptionConfig.sightFovDegrees": {
+      "accept": 90.0,
+      "reject": 181.0
+    },
+    "AISetPerceptionConfig.hearingRangeMetres": {
+      "accept": 5000.005,
+      "reject": 10001.0
+    },
+    "AISetPerceptionConfig.memorySeconds": {
+      "accept": 43200.0,
+      "reject": 86401.0
+    },
+    "AISetPerceptionConfig.alertnessDecay": {
+      "accept": 5.0,
+      "reject": 11.0
+    },
+    "AISetPopulation.zoneId": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AISetPopulation.pedestrianDensity": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "AISetPopulation.trafficDensity": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "AISetPopulation.maxActiveNpcs": {
+      "accept": 512,
+      "reject": 1025
+    },
+    "AISetPopulation.maxActiveVehicles": {
+      "accept": 512,
+      "reject": 1025
+    },
+    "AudioPlayLoop.pitch": {
+      "accept": 1.25,
+      "reject": 3.0
+    },
+    "AudioPlayLoop.loop": {
+      "accept": true,
+      "reject": 1
+    },
+    "AudioPlayLoop.fadeMs": {
+      "accept": 5000,
+      "reject": 10001
+    },
+    "AudioPlayLoop.category": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AudioPlayLocal.pitch": {
+      "accept": 1.25,
+      "reject": 3.0
+    },
+    "AudioPlayLocal.loop": {
+      "accept": true,
+      "reject": 1
+    },
+    "AudioPlayLocal.fadeMs": {
+      "accept": 5000,
+      "reject": 10001
+    },
+    "AudioPlayLocal.category": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AudioAttach.pitch": {
+      "accept": 1.25,
+      "reject": 3.0
+    },
+    "AudioAttach.loop": {
+      "accept": true,
+      "reject": 1
+    },
+    "AudioAttach.fadeMs": {
+      "accept": 5000,
+      "reject": 10001
+    },
+    "AudioAttach.category": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AudioControl.paused": {
+      "accept": true,
+      "reject": 1
+    },
+    "AudioControl.pitch": {
+      "accept": 1.25,
+      "reject": 3.0
+    },
+    "AudioControl.gain": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "AudioControl.fadeMs": {
+      "accept": 5000,
+      "reject": 10001
+    },
+    "AudioControl.attenuation": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "AudioControl.rate": {
+      "accept": 1.125,
+      "reject": 3.0
+    },
+    "AudioControl.occlusion": {
+      "accept": true,
+      "reject": 1
+    },
+    "AudioControl.reverb": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "AudioControl.seconds": {
+      "accept": 43200.0,
+      "reject": 86401.0
+    },
+    "AudioControl.fadeOutMs": {
+      "accept": 5000,
+      "reject": 10001
+    },
+    "EffectsSpawnDecal.material": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "EffectsSpawnDecal.pose": {
+      "accept": {
+        "position": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "rotation": {
+          "pitch": 1,
+          "yaw": 1,
+          "roll": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "reject": 42
+    },
+    "EffectsSpawnDecal.size": {
+      "accept": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "reject": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "EffectsSpawnDecal.lifetimeMs": {
+      "accept": 300000,
+      "reject": 600001
+    },
+    "ServerSetConfig.name": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "ServerSetConfig.capacity": {
+      "accept": 2048,
+      "reject": 4097
+    },
+    "ServerSetConfig.tags": {
+      "accept": [
+        "demo"
+      ],
+      "reject": [
+        false
+      ]
+    },
+    "ServerSetConfig.region": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "ServerSetConfig.maintenance": {
+      "accept": true,
+      "reject": 1
+    },
+    "ReplicationPolicy.visualDormancy": {
+      "accept": "awake",
+      "reject": "__invalid"
+    },
+    "ReplicationPolicy.alwaysRelevant": {
+      "accept": true,
+      "reject": 1
+    },
+    "InstancesConfigure.visible": {
+      "accept": true,
+      "reject": 1
+    },
+    "InstancesConfigure.populationEnabled": {
+      "accept": true,
+      "reject": 1
+    },
+    "InstancesConfigure.weather": {
+      "accept": {
+        "profile": "demo.asset",
+        "rain": 1,
+        "snow": 1,
+        "fog": 1,
+        "wind": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "reject": 42
+    },
+    "InstancesConfigure.clock": {
+      "accept": {
+        "hour": 1,
+        "daySeconds": 1
+      },
+      "reject": 42
+    },
+    "InstancesConfigure.requiredPermission": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AppearanceApply.hair": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "AppearanceApply.skin": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "AppearanceApply.eyes": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "AppearanceApply.sliders": {
+      "accept": {
+        "jaw": 0.3
+      },
+      "reject": 42
+    },
+    "AppearanceApply.outfit": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "CharacterAppearance.bodyProportions": {
+      "accept": {
+        "jaw": 0.3
+      },
+      "reject": 42
+    },
+    "CharacterAppearance.skinTexture": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "CharacterAppearance.faceMorphs": {
+      "accept": {
+        "jaw": 0.3
+      },
+      "reject": 42
+    },
+    "CharacterAppearance.eyeShape": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "CharacterAppearance.eyebrows": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "CharacterAppearance.facialHairColor": {
+      "accept": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "reject": {
+        "r": -0.1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    "CharacterAppearance.makeup": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "CharacterAppearance.scar": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "CharacterAppearance.blemish": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "CharacterAppearance.accessory": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "CharacterAppearance.materialVariant": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "CharacterAppearance.weight": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "CharacterAppearance.blendMs": {
+      "accept": 5000,
+      "reject": 10001
+    },
+    "ClothingMaterial.slot": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "ClothingMaterial.material": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "ClothingMaterial.secondaryColor": {
+      "accept": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "reject": {
+        "r": -0.1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    "ClothingMaterial.accentColor": {
+      "accept": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "reject": {
+        "r": -0.1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    "ClothingMaterial.physicsProfile": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "ClothingMaterial.texture": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "ClothingMaterial.decals": {
+      "accept": [
+        {
+          "image": "demo.asset",
+          "offset": {
+            "x": 1,
+            "y": 1
+          },
+          "scale": {
+            "x": 1,
+            "y": 1
+          },
+          "rotation": 1
+        }
+      ],
+      "reject": [
+        false
+      ]
+    },
+    "AnimationPlayMontage.rate": {
+      "accept": 1.125,
+      "reject": 3.0
+    },
+    "AnimationPlayMontage.blendMs": {
+      "accept": 1000,
+      "reject": 2001
+    },
+    "AnimationPlayMontage.loop": {
+      "accept": true,
+      "reject": 1
+    },
+    "AnimationPlayMontage.layer": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AnimationPlayMontage.section": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AnimationPlayMontage.blendOutMs": {
+      "accept": 1000,
+      "reject": 2001
+    },
+    "AnimationPlayMontage.blendCurve": {
+      "accept": {
+        "easing": "linear",
+        "keys": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 1,
+            "value": 1
+          }
+        ]
+      },
+      "reject": {
+        "easing": "linear",
+        "keys": [
+          {
+            "time": 1,
+            "value": 1
+          },
+          {
+            "time": 0,
+            "value": 0
+          }
+        ]
+      }
+    },
+    "AnimationPlayMontage.mask": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "AnimationPlayMontage.group": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AnimationPlayMontage.slot": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AnimationPlayMontage.additive": {
+      "accept": true,
+      "reject": 1
+    },
+    "AnimationPlayMontage.reverse": {
+      "accept": true,
+      "reject": 1
+    },
+    "AnimationControl.paused": {
+      "accept": true,
+      "reject": 1
+    },
+    "AnimationControl.rate": {
+      "accept": 1.125,
+      "reject": 3.0
+    },
+    "AnimationControl.seconds": {
+      "accept": 43200.0,
+      "reject": 86401.0
+    },
+    "AnimationControl.section": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AnimationControl.weight": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "AnimationPlayOn.rate": {
+      "accept": 1.125,
+      "reject": 3.0
+    },
+    "AnimationPlayOn.blendMs": {
+      "accept": 1000,
+      "reject": 2001
+    },
+    "AnimationPlayOn.loop": {
+      "accept": true,
+      "reject": 1
+    },
+    "AnimationPlayOn.layer": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AnimationPlayOn.section": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AnimationPlayOn.blendOutMs": {
+      "accept": 1000,
+      "reject": 2001
+    },
+    "AnimationPlayOn.blendCurve": {
+      "accept": {
+        "easing": "linear",
+        "keys": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 1,
+            "value": 1
+          }
+        ]
+      },
+      "reject": {
+        "easing": "linear",
+        "keys": [
+          {
+            "time": 1,
+            "value": 1
+          },
+          {
+            "time": 0,
+            "value": 0
+          }
+        ]
+      }
+    },
+    "AnimationPlayOn.mask": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "AnimationPlayOn.group": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AnimationPlayOn.slot": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AnimationPlayOn.additive": {
+      "accept": true,
+      "reject": 1
+    },
+    "AnimationPlayOn.reverse": {
+      "accept": true,
+      "reject": 1
+    },
+    "Movement.mode": {
+      "accept": "walk",
+      "reject": "__invalid"
+    },
+    "Movement.facing": {
+      "accept": "velocity",
+      "reject": "__invalid"
+    },
+    "Movement.custom": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "Movement.deceleration": {
+      "accept": 50.0,
+      "reject": 101.0
+    },
+    "Movement.jumpHoldMs": {
+      "accept": 5000,
+      "reject": 10001
+    },
+    "Movement.rotationRateDeg": {
+      "accept": 720.0,
+      "reject": 1441.0
+    },
+    "Movement.turnSpeedDeg": {
+      "accept": 720.0,
+      "reject": 1441.0
+    },
+    "Movement.capsuleHalfHeight": {
+      "accept": 2.5,
+      "reject": 6.0
+    },
+    "Movement.groundClearance": {
+      "accept": 2.5,
+      "reject": 6.0
+    },
+    "Movement.surfaceFrictionScale": {
+      "accept": 2.0,
+      "reject": 5.0
+    },
+    "Camera.mode": {
+      "accept": "firstPerson",
+      "reject": "__invalid"
+    },
+    "Camera.aspectRatio": {
+      "accept": 5.0,
+      "reject": 11.0
+    },
+    "CameraCreateRenderTarget.resolution": {
+      "accept": {
+        "x": 800,
+        "y": 600
+      },
+      "reject": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "CameraCreateRenderTarget.fpsLimit": {
+      "accept": 60,
+      "reject": 121
+    },
+    "CameraCreateRenderTarget.fov": {
+      "accept": 87.5,
+      "reject": 171.0
+    },
+    "VoiceCreateChannel.channel": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "VoiceCreateChannel.kind": {
+      "accept": "proximity",
+      "reject": "__invalid"
+    },
+    "VoiceCreateChannel.maxMembers": {
+      "accept": 128,
+      "reject": 257
+    },
+    "VoiceCreateChannel.spatial": {
+      "accept": true,
+      "reject": 1
+    },
+    "HUDRegisterElement.id": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "HUDRegisterElement.anchor": {
+      "accept": "topLeft",
+      "reject": "__invalid"
+    },
+    "HUDRegisterElement.offset": {
+      "accept": {
+        "x": 1,
+        "y": 1
+      },
+      "reject": {
+        "x": -1,
+        "y": -1
+      }
+    },
+    "HUDRegisterElement.size": {
+      "accept": {
+        "x": 1,
+        "y": 1
+      },
+      "reject": {
+        "x": -1,
+        "y": -1
+      }
+    },
+    "HUDRegisterElement.layer": {
+      "accept": 0,
+      "reject": 101
+    },
+    "HUDRegisterElement.scale": {
+      "accept": 5.05,
+      "reject": 11.0
+    },
+    "HUDRegisterElement.safeArea": {
+      "accept": true,
+      "reject": 1
+    },
+    "HUDRegisterElement.visible": {
+      "accept": true,
+      "reject": 1
+    },
+    "HUDRegisterElement.opacity": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "HUDUpdateElement.id": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "HUDUpdateElement.anchor": {
+      "accept": "topLeft",
+      "reject": "__invalid"
+    },
+    "HUDUpdateElement.offset": {
+      "accept": {
+        "x": 1,
+        "y": 1
+      },
+      "reject": {
+        "x": -1,
+        "y": -1
+      }
+    },
+    "HUDUpdateElement.size": {
+      "accept": {
+        "x": 1,
+        "y": 1
+      },
+      "reject": {
+        "x": -1,
+        "y": -1
+      }
+    },
+    "HUDUpdateElement.layer": {
+      "accept": 0,
+      "reject": 101
+    },
+    "HUDUpdateElement.scale": {
+      "accept": 5.05,
+      "reject": 11.0
+    },
+    "HUDUpdateElement.safeArea": {
+      "accept": true,
+      "reject": 1
+    },
+    "HUDUpdateElement.visible": {
+      "accept": true,
+      "reject": 1
+    },
+    "HUDUpdateElement.opacity": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "ScreenSetPostProcess.exposure": {
+      "accept": 0.0,
+      "reject": 11.0
+    },
+    "ScreenSetPostProcess.saturation": {
+      "accept": 5.0,
+      "reject": 11.0
+    },
+    "ScreenSetPostProcess.contrast": {
+      "accept": 5.0,
+      "reject": 11.0
+    },
+    "ScreenSetPostProcess.vignette": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "ScreenSetPostProcess.bloomIntensity": {
+      "accept": 5.0,
+      "reject": 11.0
+    },
+    "ScreenSetPostProcess.colorGrade": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "WebUIConfig.position": {
+      "accept": {
+        "x": 1,
+        "y": 1
+      },
+      "reject": {
+        "x": -1,
+        "y": -1
+      }
+    },
+    "EntitiesConfigure.visible": {
+      "accept": true,
+      "reject": 1
+    },
+    "EntitiesConfigure.collision": {
+      "accept": true,
+      "reject": 1
+    },
+    "EntitiesConfigure.metadata": {
+      "accept": {
+        "category": "demo"
+      },
+      "reject": [
+        null
+      ]
+    },
+    "EntitiesTeleport.alignToGround": {
+      "accept": true,
+      "reject": 1
+    },
+    "EntitiesTeleport.alignToSurface": {
+      "accept": true,
+      "reject": 1
+    },
+    "EntitiesTeleport.preserveVelocity": {
+      "accept": true,
+      "reject": 1
+    },
+    "EntityRender.visible": {
+      "accept": true,
+      "reject": 1
+    },
+    "EntityRender.collision": {
+      "accept": true,
+      "reject": 1
+    },
+    "EntityRender.simulated": {
+      "accept": true,
+      "reject": 1
+    },
+    "InteractionsRegisterProfile.label": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterProfile.icon": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "InteractionsRegisterProfile.holdMs": {
+      "accept": 5000,
+      "reject": 10001
+    },
+    "InteractionsRegisterProfile.radius": {
+      "accept": 5000.005,
+      "reject": 10001.0
+    },
+    "InteractionsRegisterProfile.slots": {
+      "accept": 4,
+      "reject": 9
+    },
+    "InteractionsRegisterProfile.defaultAction": {
+      "accept": true,
+      "reject": 1
+    },
+    "InteractionsRegisterProfile.lineOfSight": {
+      "accept": true,
+      "reject": 1
+    },
+    "InteractionsRegisterProfile.participants": {
+      "accept": 4,
+      "reject": 9
+    },
+    "InteractionsRegisterWorld.label": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterWorld.icon": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "InteractionsRegisterWorld.holdMs": {
+      "accept": 5000,
+      "reject": 10001
+    },
+    "InteractionsRegisterWorld.radius": {
+      "accept": 5000.005,
+      "reject": 10001.0
+    },
+    "InteractionsRegisterWorld.slots": {
+      "accept": 4,
+      "reject": 9
+    },
+    "InteractionsRegisterWorld.defaultAction": {
+      "accept": true,
+      "reject": 1
+    },
+    "InteractionsRegisterWorld.lineOfSight": {
+      "accept": true,
+      "reject": 1
+    },
+    "InteractionsRegisterWorld.participants": {
+      "accept": 4,
+      "reject": 9
+    },
+    "InteractionsRegisterZone.label": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterZone.icon": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "InteractionsRegisterZone.holdMs": {
+      "accept": 5000,
+      "reject": 10001
+    },
+    "InteractionsRegisterZone.radius": {
+      "accept": 5000.005,
+      "reject": 10001.0
+    },
+    "InteractionsRegisterZone.slots": {
+      "accept": 4,
+      "reject": 9
+    },
+    "InteractionsRegisterZone.defaultAction": {
+      "accept": true,
+      "reject": 1
+    },
+    "InteractionsRegisterZone.lineOfSight": {
+      "accept": true,
+      "reject": 1
+    },
+    "InteractionsRegisterZone.participants": {
+      "accept": 4,
+      "reject": 9
+    },
+    "InteractionsRegisterByModel.label": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterByModel.icon": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "InteractionsRegisterByModel.holdMs": {
+      "accept": 5000,
+      "reject": 10001
+    },
+    "InteractionsRegisterByModel.radius": {
+      "accept": 5000.005,
+      "reject": 10001.0
+    },
+    "InteractionsRegisterByModel.slots": {
+      "accept": 4,
+      "reject": 9
+    },
+    "InteractionsRegisterByModel.defaultAction": {
+      "accept": true,
+      "reject": 1
+    },
+    "InteractionsRegisterByModel.lineOfSight": {
+      "accept": true,
+      "reject": 1
+    },
+    "InteractionsRegisterByModel.participants": {
+      "accept": 4,
+      "reject": 9
+    },
+    "InteractionsRegisterByTag.label": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterByTag.icon": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "InteractionsRegisterByTag.holdMs": {
+      "accept": 5000,
+      "reject": 10001
+    },
+    "InteractionsRegisterByTag.radius": {
+      "accept": 5000.005,
+      "reject": 10001.0
+    },
+    "InteractionsRegisterByTag.slots": {
+      "accept": 4,
+      "reject": 9
+    },
+    "InteractionsRegisterByTag.defaultAction": {
+      "accept": true,
+      "reject": 1
+    },
+    "InteractionsRegisterByTag.lineOfSight": {
+      "accept": true,
+      "reject": 1
+    },
+    "InteractionsRegisterByTag.participants": {
+      "accept": 4,
+      "reject": 9
+    },
+    "InteractionsUpdateOptions.label": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsUpdateOptions.icon": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "InteractionsUpdateOptions.holdMs": {
+      "accept": 5000,
+      "reject": 10001
+    },
+    "InteractionsUpdateOptions.radius": {
+      "accept": 5000.005,
+      "reject": 10001.0
+    },
+    "InteractionsUpdateOptions.slots": {
+      "accept": 4,
+      "reject": 9
+    },
+    "InteractionsUpdateOptions.defaultAction": {
+      "accept": true,
+      "reject": 1
+    },
+    "InteractionsUpdateOptions.lineOfSight": {
+      "accept": true,
+      "reject": 1
+    },
+    "InteractionsUpdateOptions.participants": {
+      "accept": 4,
+      "reject": 9
+    },
+    "PhysicsCreateConstraint.kind": {
+      "accept": "fixed",
+      "reject": "__invalid"
+    },
+    "PhysicsCreateConstraint.entityA": {
+      "accept": {
+        "fixtureHandle": "FormaEntityHandle"
+      },
+      "reject": 42
+    },
+    "PhysicsCreateConstraint.entityB": {
+      "accept": {
+        "fixtureHandle": "FormaEntityHandle"
+      },
+      "reject": 42
+    },
+    "PhysicsCreateConstraint.anchorA": {
+      "accept": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "reject": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "PhysicsCreateConstraint.anchorB": {
+      "accept": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "reject": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "PhysicsCreateConstraint.linearLimit": {
+      "accept": 5000.005,
+      "reject": 10001.0
+    },
+    "PhysicsCreateConstraint.angularLimitDeg": {
+      "accept": 90.0,
+      "reject": 181.0
+    },
+    "PhysicsCreateConstraint.stiffness": {
+      "accept": 500000.0,
+      "reject": 1000001.0
+    },
+    "PhysicsCreateConstraint.damping": {
+      "accept": 50000.0,
+      "reject": 100001.0
+    },
+    "PhysicsCreateConstraint.breakForce": {
+      "accept": 5000000.0,
+      "reject": 10000001.0
+    },
+    "EnvironmentWeather.year": {
+      "accept": 5000,
+      "reject": 10000
+    },
+    "EnvironmentWeather.month": {
+      "accept": 6,
+      "reject": 13
+    },
+    "EnvironmentWeather.day": {
+      "accept": 16,
+      "reject": 32
+    },
+    "EnvironmentWeather.hour": {
+      "accept": 12.0,
+      "reject": 25.0
+    },
+    "EnvironmentWeather.timeScale": {
+      "accept": 2.0,
+      "reject": 5.0
+    },
+    "EnvironmentWeather.atmosphericDensity": {
+      "accept": 2.0,
+      "reject": 5.0
+    },
+    "EnvironmentWeather.skyTint": {
+      "accept": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "reject": {
+        "r": -0.1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    "NavigationFindPath.profile": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "NavigationFindPath.radius": {
+      "accept": 5000.005,
+      "reject": 10001.0
+    },
+    "NavigationFindPath.avoid": {
+      "accept": [
+        "demo.asset"
+      ],
+      "reject": [
+        false
+      ]
+    },
+    "VehiclesSetWheelCondition.wear": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "VehiclesSetWheelCondition.damage": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "VehiclesSetWheelCondition.brakeWear": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "EnvironmentWeather.temperatureC": {
+      "accept": 0.0,
+      "reject": 101.0
+    },
+    "EnvironmentWeather.wetness": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "EnvironmentWeather.snowDepthMetres": {
+      "accept": 5.0,
+      "reject": 11.0
+    },
+    "EnvironmentWeather.thunder": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "EnvironmentWeather.ambientLoop": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "VehiclesSetEquipment.extras": {
+      "accept": [
+        "demo"
+      ],
+      "reject": [
+        false
+      ]
+    },
+    "VehiclesSetEquipment.ignition": {
+      "accept": true,
+      "reject": 1
+    },
+    "VehicleVisuals.damageAppearance": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "WeaponsConfigure.accuracy": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "WeaponsConfigure.impactEffect": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "ReplicationPolicy.prediction": {
+      "accept": true,
+      "reject": 1
+    },
+    "ReplicationPolicy.interpolationMs": {
+      "accept": 250,
+      "reject": 501
+    },
+    "ReplicationPolicy.correctionMetres": {
+      "accept": 5.0,
+      "reject": 11.0
+    },
+    "AnimationPlayMontage.syncGroup": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AnimationPlayMontage.nextSection": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AnimationPlayMontage.aimOffset": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "AnimationPlayMontage.equipment": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "AnimationPlayOn.syncGroup": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AnimationPlayOn.nextSection": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "AnimationPlayOn.aimOffset": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "AnimationPlayOn.equipment": {
+      "accept": "demo.asset",
+      "reject": ""
+    },
+    "InteractionsRegisterProfile.inputAction": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterProfile.priority": {
+      "accept": 0,
+      "reject": 101
+    },
+    "InteractionsRegisterProfile.requiredRole": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterProfile.requiredState": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterProfile.socket": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterProfile.progressLabel": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterWorld.inputAction": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterWorld.priority": {
+      "accept": 0,
+      "reject": 101
+    },
+    "InteractionsRegisterWorld.requiredRole": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterWorld.requiredState": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterWorld.socket": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterWorld.progressLabel": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterZone.inputAction": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterZone.priority": {
+      "accept": 0,
+      "reject": 101
+    },
+    "InteractionsRegisterZone.requiredRole": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterZone.requiredState": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterZone.socket": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterZone.progressLabel": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterByModel.inputAction": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterByModel.priority": {
+      "accept": 0,
+      "reject": 101
+    },
+    "InteractionsRegisterByModel.requiredRole": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterByModel.requiredState": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterByModel.socket": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterByModel.progressLabel": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterByTag.inputAction": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterByTag.priority": {
+      "accept": 0,
+      "reject": 101
+    },
+    "InteractionsRegisterByTag.requiredRole": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterByTag.requiredState": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterByTag.socket": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsRegisterByTag.progressLabel": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsUpdateOptions.inputAction": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsUpdateOptions.priority": {
+      "accept": 0,
+      "reject": 101
+    },
+    "InteractionsUpdateOptions.requiredRole": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsUpdateOptions.requiredState": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsUpdateOptions.socket": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "InteractionsUpdateOptions.progressLabel": {
+      "accept": "demo",
+      "reject": "\u0000"
+    },
+    "PhysicsBody.densityKgM3": {
+      "accept": 15000.5,
+      "reject": 30001.0
+    },
+    "PhysicsBody.centerOfMass": {
+      "accept": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "reject": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "PhysicsBody.friction": {
+      "accept": 2.0,
+      "reject": 5.0
+    },
+    "PhysicsBody.restitution": {
+      "accept": 0.5,
+      "reject": 2.0
+    },
+    "PhysicsBody.gravity": {
+      "accept": true,
+      "reject": 1
+    }
+  }
+}

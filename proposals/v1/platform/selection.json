@@ -35,6 +35,26 @@
     "input": {
       "provider": "demo.pilot",
       "version": "1.0.0"
+    },
+    "combat": {
+      "provider": "demo.pilot",
+      "version": "1.0.0"
+    },
+    "damage": {
+      "provider": "demo.pilot",
+      "version": "1.0.0"
+    },
+    "weather": {
+      "provider": "demo.pilot",
+      "version": "1.0.0"
+    },
+    "minimap": {
+      "provider": "demo.pilot",
+      "version": "1.0.0"
+    },
+    "voice": {
+      "provider": "demo.voice",
+      "version": "1.0.0"
     }
   },
   "replacements": {

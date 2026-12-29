@@ -1,3 +1,7 @@
+# Historical architecture checklist
+
+For the current proposal use the [expansion tracker](expansion-progress.md). The figures below describe the prior revision.
+
 # Creator architecture working checklist
 
 - [x] 1–4 Review public platform boundaries, repositories and protected tracks. See [review](review.md).

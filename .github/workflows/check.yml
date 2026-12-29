@@ -30,6 +30,10 @@ jobs:
           for file in proposals/v1/bridge/examples/ui/*.js; do node --check "$file"; done
           node --input-type=module --check < proposals/v1/bridge/examples/vue/inventory.js
       - run: npx --yes --package typescript@5.9.3 tsc --noEmit --strict --target es2020 --moduleResolution node --allowJs --checkJs tests/bridge.ts proposals/v1/generated/forma.d.ts proposals/v1/examples/store/ui/shop.js
+      - run: |
+          npx --yes --package typescript@5.9.3 tsc --strict --target es2020 --moduleResolution node proposals/v1/examples/phone-webui/ui/phone.ts
+          git diff --exit-code -- proposals/v1/examples/phone-webui/ui/phone.js
+      - run: lua5.4 tests/expansion.lua
       - run: lua5.4 tests/examples.lua
       - run: lua5.4 tests/shop.lua
       - run: lua5.4 tests/creator.lua
