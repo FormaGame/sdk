@@ -378,6 +378,129 @@
     ]
   },
   {
+    "id": "open_install_confirm",
+    "mode": "base",
+    "result": "closed",
+    "records": [
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.hello",
+          "body": {
+            "versions": [
+              2,
+              1
+            ],
+            "contract": "1.0.0",
+            "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.ready",
+          "body": {
+            "selected": 2,
+            "contract": "1.0.0",
+            "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 2,
+          "method": "resource.inspect",
+          "body": {
+            "resource": "demo.hello"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 2,
+          "method": "resource.inspected",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 1,
+            "checksum": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 3,
+          "method": "resource.reload",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 1,
+            "checksum": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "lock": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 3,
+          "method": "resource.reloaded",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 2,
+            "checksum": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 4,
+          "method": "session.stop",
+          "body": {}
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 4,
+          "method": "session.stopped",
+          "body": {}
+        }
+      }
+    ],
+    "setup": {
+      "guard": "connected CLI",
+      "journal": "active",
+      "diskLock": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "otherReader": "busy"
+    },
+    "after": {
+      "journal": "committed",
+      "diskLock": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  },
+  {
     "id": "rollback_prestop_recover",
     "mode": "base",
     "result": "closed",
@@ -890,7 +1013,7 @@
           "body": {
             "runtime": "1.0.0",
             "contract": "1.0.0",
-            "fingerprint": "ad046f15d70cdcfa1028c1be59e0c8ca17897354c8ab6a79292c47a3414921cc",
+            "fingerprint": "41bf9a1dd0a9424f669d42f0c7afc13c68d00b10171e66a6bfa96663b52375eb",
             "engine": "fixture",
             "role": "standalone",
             "features": [

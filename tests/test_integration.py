@@ -17,7 +17,7 @@ import feedback
 def profile(name):
     build=dict(revision='a'*40,buildId=name,binarySha256='b'*64)
     if not name.endswith('-cli'):
-        build.update(unrealRevision='c'*40,runnerSha256='d'*64)
+        build.update(engine=dict(distribution='source',version='5.8.4',changelist=0,metadata='local-source'),unrealRevision='c'*40,runnerSha256='d'*64)
     if name.endswith('-network'):
         build.update(peerBuild=name.replace('-network','-native'))
     return build
@@ -52,8 +52,8 @@ def simulated(lock,name,gate):
                 records=[dict(frame=m,sender='cli' if m['method'] in feedback.consent.REQUESTS else 'runtime')
                          for m in messages]
             for r in records:
-                r['frame']['session']='a'*32
-            evidence.update(frames=records,external=True,aliveAfterDisconnect=True)
+                r['frame']['session']=pins.package.digest(key.encode())[:32]
+            evidence.update(seconds=121,frames=records,external=True,aliveAfterDisconnect=True)
         rows.append(dict(id=key,evidence=evidence,actual=actual))
     return dict(meta=meta,observations=rows)
 
@@ -161,7 +161,7 @@ class Integration(unittest.TestCase):
             spec=dict(profile('Mac-native'),binarySha256=pins.file_hash(binary),runnerSha256=pins.file_hash(runner))
             lock=pins.resolved({'Mac-native':spec})
             simulated_run=simulated(lock,'Mac-native','06')
-            with patch.object(pins,'validate_assets'),patch.object(sys,'platform','darwin'),patch.object(tool.subprocess,'run') as run:
+            with patch.object(pins.package,'git',return_value=lock['sdk']['revision']), patch.object(pins,'validate_assets'),patch.object(sys,'platform','darwin'),patch.object(tool.subprocess,'run') as run:
                 run.return_value.stdout=pins.encode(simulated_run)
                 self.assertEqual(tool.execute(lock,'Mac-native','06',None,binary,runner,None),simulated_run)
                 binary.write_bytes(b'stale')
@@ -227,7 +227,7 @@ class Integration(unittest.TestCase):
             probes.validate_gates(catalog,probes.GATES,bad_policies)
 
     def test_standalone_milestone_keeps_client_and_server_blocked(self):
-        standalone_builds=[p+'-'+k for p in ('Mac','Win64') for k in ('cli','editor','native','shipping')]
+        standalone_builds=[p+'-'+k for p in ('Mac','Win64') for k in ('cli','native','shipping')]
         lock=pins.resolved({b:profile(b) for b in standalone_builds})
         results=[simulated(lock,b,'06') for b in standalone_builds]
         report=tool.report(lock,results)

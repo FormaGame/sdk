@@ -230,6 +230,15 @@ def clarifications():
             ('runtime','resource.inspected',dict(resource='demo.hello',generation=1,checksum=old_sum)),
             stop_req,stop_ack,
         ]),
+        dict(build('open_install_confirm','base','closed',[
+            hello,ready,
+            ('cli','resource.inspect',dict(resource='demo.hello')),
+            ('runtime','resource.inspected',dict(resource='demo.hello',generation=1,checksum=old_sum)),
+            ('cli','resource.reload',dict(resource='demo.hello',generation=1,checksum=good_sum,lock=lock3)),
+            ('runtime','resource.reloaded',dict(resource='demo.hello',generation=2,checksum=good_sum)),
+            stop_req,stop_ack,
+        ]),setup=dict(guard='connected CLI',journal='active',diskLock=lock3,otherReader='busy'),
+             after=dict(journal='committed',diskLock=lock3)),
         build('rollback_prestop_recover','base','closed',[
             hello,ready,
             ('cli','resource.inspect',dict(resource='demo.hello')),
@@ -291,6 +300,12 @@ def verify_clarifications(cases=None):
     for case in cases:
         profiles=[PROFILE] if case['mode']=='diagnostics' else []
         require(exchange(case['records'],profiles,profiles)==case['result'],case['id'])
+        if case['id']=='open_install_confirm':
+            frames=[r['frame'] for r in case['records']]
+            proposed=frames[4]['body']['lock']
+            require(case['setup']==dict(guard='connected CLI',journal='active',diskLock=proposed,otherReader='busy')
+                    and proposed!=frames[0]['body']['lock'] and frames[5]['method']=='resource.reloaded'
+                    and case['after']==dict(journal='committed',diskLock=proposed),'Open installation drift')
         if case['mode']=='base':
             require(consent.exchange([r['frame'] for r in case['records']])==case['result'],case['id']+' base')
     return cases

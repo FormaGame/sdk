@@ -203,7 +203,7 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.Config.Get` — Read a dotted path from the immutable startup snapshot
 - `Forma.Config.Has` — Test visible snapshot membership
 - `Forma.Config.List` — List visible configuration keys in byte order for the calling resource and role.
-- `Forma.Config.OnReload` — Observe dynamic operator configuration reloads affecting visible resource keys.
+- `Forma.Config.OnReload` — Notify the new running generation once after commit of changed visible settings
 
 ## connections.admit
 
@@ -356,7 +356,7 @@ Each grant permits the following operations subject to role, ownership, module a
 
 ## experience.read
 
-- `Forma.Experience.GetInfo` — Read immutable launch identity and visible direct root IDs without filesystem paths.
+- `Forma.Experience.GetInfo` — Read immutable launch identity and visible direct root IDs without filesystem paths
 
 ## exports.call
 
@@ -364,14 +364,14 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.Exports.Has` — Return false for missing, invisible or stopped providers
 - `Forma.Exports.Request` — Queue an asynchronous dependency request for next tick
 - `Forma.Exports.List` — Discover registered synchronous and asynchronous exports on a running direct dependency.
-- `Forma.Exports.CheckCompatibility` — Check whether a direct dependency's versioned export satisfies a SemVer range.
+- `Forma.Exports.CheckCompatibility` — Check whether a direct dependency's versioned export satisfies a SemVer range
 
 ## exports.register
 
 - `Forma.Exports.Register` — Publish a synchronous handler to declared dependents
 - `Forma.Exports.Unregister` — Withdraw this provider's name before the next lookup
 - `Forma.Exports.RegisterAsync` — Register one deferred responder sharing the provider name registry
-- `Forma.Exports.RegisterVersioned` — Register a SemVer-versioned synchronous cross-resource export.
+- `Forma.Exports.RegisterVersioned` — Register a SemVer-versioned synchronous cross-resource export
 
 ## features.provide
 
@@ -400,7 +400,7 @@ Each grant permits the following operations subject to role, ownership, module a
 
 ## game.control
 
-- `Forma.Game.SetPhase` — Compare phase revision and advance one allowed edge of the selected game profile
+- `Forma.Game.SetPhase` — Advance lobby to running, running to finished or finished to lobby
 
 ## game.read
 

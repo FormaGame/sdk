@@ -11,6 +11,7 @@ import sys
 import tempfile
 
 import feedback
+import shipping
 import probes
 import scenarios
 import integration_lock as pins
@@ -26,8 +27,10 @@ CLI_ARGS={'cli/validate':['validate','packages/hello'],'cli/offline':['install',
 def identity(lock,name,gate):
     b=lock['builds'][name]
     require(b['buildId'],'Unresolved build '+name)
-    return dict(build=name,gate=gate,lock=digest(encode(lock)),contract=pins.FP,
-                sdk=pins.SDK,producer=b,peer=lock['builds'].get(b['peerBuild']))
+    require(not lock['replay06'] or gate=='06','Historical evidence only applies to 06')
+    require(gate=='all' or name.split('-')[1] in probes.GATES[gate],'Unsupported milestone producer')
+    return dict(build=name,gate=gate,lock=digest(encode(lock)),contract=lock['sdk']['fingerprint'],
+                sdk=lock['sdk']['revision'],producer=b,peer=lock['builds'].get(b['peerBuild']))
 
 
 def clean_env():
@@ -35,13 +38,13 @@ def clean_env():
             {'PATH','TEMP','TMP','TMPDIR','SYSTEMROOT','WINDIR','LANG','LOCALAPPDATA','HOME'}}
 
 
-def cli_run(binary,ids,assets,folder):
+def cli_run(binary,ids,assets,folder,artifacts):
     sdk=folder/'sdk'
     sdk.mkdir()
     archive='forma-sdk-1.0.0.zip'
     blob=pins.package.bounded(assets/archive,8*pins.package.MIB)
     manifest=pins.package.bounded(assets/'manifest.json',16384)
-    require(digest(blob)==pins.PINS[archive] and digest(manifest)==pins.PINS['manifest.json'],
+    require(digest(blob)==artifacts[archive] and digest(manifest)==artifacts['manifest.json'],
             'Changed SDK input')
     verified=pins.package.unpack(blob,pins.package.parse(manifest))
     for relative,data in verified.items():
@@ -62,21 +65,27 @@ def cli_run(binary,ids,assets,folder):
     return rows
 
 
-def execute(lock,name,gate,assets,binary,runner,peer):
+def execute(lock,name,gate,assets,binary,runner,peer,records=None,records_sha=None,receipt=None):
     validate_lock(lock)
-    pins.validate_assets(assets)
+    pins.validate_assets(assets,lock['replay06'])
     meta=identity(lock,name,gate)
     require(sys.platform=='darwin' and meta['producer']['platform']=='Mac' or
             sys.platform=='win32' and meta['producer']['platform']=='Win64','Wrong runner platform')
     b=meta['producer']
     adapter=b['adapter']
+    if b['receiptSha256']:
+        require(receipt and file_hash(receipt)==b['receiptSha256'],'Missing or stale producer receipt')
+    if records or records_sha:
+        require(records and records_sha and adapter=='shipping' and gate=='06','Records only for Shipping 06')
+    if lock['replay06'] and adapter=='shipping':
+        require(records,'Supply reviewed devsession records')
     ids=probes.selected(adapter,gate)
     require(ids,'No mandatory probes in selected suite')
     require(file_hash(binary)==b['binarySha256'],'Stale binary')
     with tempfile.TemporaryDirectory() as tmp:
         folder=Path(tmp)
         if adapter=='cli':
-            rows=cli_run(binary.resolve(),ids,assets,folder)
+            rows=cli_run(binary.resolve(),ids,assets,folder,lock['sdk']['artifacts'])
         else:
             require(runner and file_hash(runner)==b['runnerSha256'],'Untrusted adapter')
             args=[runner.resolve(),binary.resolve()]
@@ -85,13 +94,16 @@ def execute(lock,name,gate,assets,binary,runner,peer):
                 args.append(peer.resolve())
             if adapter=='shipping':
                 require(runner.resolve()!=binary.resolve(),'External smoke adapter required')
-            request=dict(meta=meta,teardown=probes.PHASES,probes=[
-                {k:v for k,v in probes.catalog()[key].items() if k!='expected'} for key in ids])
-            result=subprocess.run(args,input=encode(request),cwd=folder,env=clean_env(),
-                                  capture_output=True,timeout=max(120,10*len(ids)),check=True)
-            response=json.loads(result.stdout.decode('utf8'),object_pairs_hook=unique)
-            require(encode(response['meta'])==encode(meta),'Adapter identity mismatch')
-            rows=response['observations']
+            if lock['replay06'] and adapter=='native':
+                require(runner.name.lower()=='gate06.cmd','Expected gate06.cmd')
+            if runner.suffix.lower()=='.cmd':
+                require(sys.version_info>=(3,11) and adapter=='native' and gate=='06','Use Python 3.11+ with gate06.cmd')
+                args=[sys.executable,'-I','-B','-x',*args]
+            if records:
+                require(sys.version_info>=(3,11),'Use Python 3.11+ with devsession.py')
+                rows=shipping.read(records,records_sha,ids,binary,b)
+            else:
+                rows=shipping.dispatch(args,meta,ids,probes.catalog(),probes.PHASES,folder,clean_env())
     require(file_hash(binary)==b['binarySha256'],'Changed binary')
     if adapter!='cli':
         require(file_hash(runner)==b['runnerSha256'],'Changed runner')
@@ -120,7 +132,26 @@ def observed(row,obs,meta):
                 key+' missing external process observation')
         frames=evidence['frames']
         require(type(frames)==list and frames,key+' missing frames')
-        require([r['frame']['method'] for r in frames]==row['stimulus'],key+' wrong exchange')
+        methods=[r['frame']['method'] for r in frames]
+        if meta.get('contract')==pins.ARCHIVED_FP:
+            require(re.fullmatch(pins.DIGEST,evidence.get('recordSha256','')) and
+                    type(evidence.get('seconds')) in (int,float) and 0<evidence['seconds']<=shipping.budget(key),
+                    'Missing external recording provenance')
+            shutdown=evidence.get('shutdown')
+            tail=['session.stop','session.stopped'] if key in ('shipping/reload','shipping/rollback') else []
+            require(type(shutdown)==list and [r['frame']['method'] for r in shutdown]==tail
+                    and feedback.exchange(frames+shutdown)=='closed','Incomplete recorder shutdown')
+        expected=row['stimulus']
+        if key in ('shipping/reload','shipping/revocation','shipping/rollback','shipping/stop'):
+            methods=[m for m in methods if m!='session.pending']
+            expected=[m for m in expected if m!='session.pending']
+        require(methods==expected,key+' wrong exchange')
+        code={'shipping/rollback':'reload_failed','shipping/failure':'wrong_experience'}.get(key)
+        if code:
+            require(frames[-1]['frame']['body']['code']==code,key+' wrong failure code')
+        if key=='shipping/timeout':
+            require(type(evidence.get('seconds')) in (float,int) and
+                    120<=evidence['seconds']<=shipping.budget(key),'Timeout duration')
         require(frames[0]['frame']['session']!='1'*32,'Static example session')
         profiles=[feedback.PROFILE] if key=='shipping/diagnostics' else []
         require(feedback.exchange(frames,profiles,profiles)==actual['state'],key+' state')
@@ -170,6 +201,10 @@ def verify(lock,result):
     require(type(rows)==list and ids,'Empty run')
     distinct([o['id'] for o in rows])
     require(set(ids)=={o['id'] for o in rows},'Missing or unexpected evidence IDs')
+    if meta['producer']['adapter']=='shipping':
+        require(all(type(o['evidence'].get('frames'))==list and o['evidence']['frames'] for o in rows),
+                'Missing shipping frames')
+        distinct([o['evidence']['frames'][0]['frame']['session'] for o in rows])
     return {o['id']:observed(probes.catalog()[o['id']],o,meta) for o in rows}
 
 
@@ -212,6 +247,8 @@ def report(lock,results):
                                  reason='missing build' if not b['buildId'] else 'assertion failed' if state=='failed'
                                  else 'unavailable' if (name,key) in statuses else 'missing evidence'))
         for gate,suite in probes.GATES.items():
+            if name.endswith('-editor') or (lock['replay06'] and gate!='06'):
+                continue
             for key in suite.get(adapter,[]):
                 state=statuses.get((name,key),'blocked')
                 gates[gate][state]+=1
@@ -253,7 +290,21 @@ def report(lock,results):
                 by_role[r]=summarize_counts(gate_roles[gate][r])
             else:
                 by_role[r]=dict(passed=0,failed=0,blocked=roles[r]['blocked'],verified=False,
-                                status='blocked',reason='Deferred beyond gate '+gate)
+                                status='blocked',reason='Deferred beyond gate '+gate,applicability='unsupported role for this milestone')
+        for platform,summary_row in by_platform.items():
+            reasons=Counter()
+            if lock['replay06'] and gate!='06':
+                summary_row.update(status='inapplicable',reason='Historical replay only',partial=False)
+                continue
+            for adapter,keys in probes.GATES[gate].items():
+                name=platform+'-'+adapter
+                for key in keys:
+                    state=statuses.get((name,key))
+                    if state!='passed':
+                        reasons['failed assertion' if state=='failed' else 'future dependency' if state=='blocked'
+                                else 'missing producer' if not lock['builds'][name]['buildId'] else 'missing evidence']+=1
+            summary_row.update(reasons=dict(reasons),partial=bool(summary_row['blocked'] and
+                               (summary_row['passed'] or summary_row['failed'])))
         milestones[gate]=dict(title=policy['title'],scope=policy['scope'],
                               releaseAcceptance=policy['releaseAcceptance'],
                               allowedRoles=allowed_roles,blockedRoles=blocked_roles,
@@ -262,7 +313,9 @@ def report(lock,results):
                               byRole=by_role,passed=summary['verified'])
     submitted=[dict(build=b,id=k,state=v,role=catalog[k]['role'],owner=catalog[k]['owner'])
                for (b,k),v in sorted(statuses.items())]
-    return dict(contract=pins.FP,lock=digest(encode(lock)),releaseEligible=False,counts=dict(totals),
+    return dict(contract=lock['sdk']['fingerprint'],replay06=lock['replay06'],
+                fullConformanceVerified=not lock['replay06'] and summarize_counts(totals)['verified'],
+                lock=digest(encode(lock)),releaseEligible=False,counts=dict(totals),
                 roles=roles,milestones=milestones,submitted=submitted,
                 cells=grid,gaps=gaps,next=next_items,gates={k:dict(v) for k,v in gates.items()})
 
@@ -280,6 +333,9 @@ def main():
     parser.add_argument('--gaps',type=Path,help='Optional standalone gap list for validate')
     parser.add_argument('--assets',type=Path)
     parser.add_argument('--receipt',type=Path)
+    parser.add_argument('--replay06',action='store_true')
+    parser.add_argument('--records',type=Path)
+    parser.add_argument('--records-sha')
     parser.add_argument('--lock',type=Path)
     parser.add_argument('--lock-sha')
     parser.add_argument('--build')
@@ -290,14 +346,16 @@ def main():
         parser.add_argument('--'+k,type=Path)
     parser.add_argument('--result',nargs=2,action='append',default=[],metavar=('FILE','TRUSTED_SHA256'))
     a=parser.parse_args()
+    require(not a.replay06 or a.mode=='lock','--replay06 is a lock option')
+    require(not (a.records or a.records_sha) or a.mode=='run','Use records only with run')
     if a.mode=='artifact':
         return pins.artifact(a.out,a.assets)
     if a.mode=='lock':
-        require(a.assets,'Supply verified 01 assets')
-        pins.validate_assets(a.assets)
+        require(a.assets,'Supply verified SDK assets')
+        pins.validate_assets(a.assets,a.replay06)
         if a.receipt:
-            require(file_hash(a.receipt)==pins.RECEIPT,'Wrong 01 receipt')
-        return save(a.out,pins.resolved(pins.package.parse(a.profiles.read_bytes()) if a.profiles else {}))
+            require(a.replay06 and file_hash(a.receipt)==pins.RECEIPT,'Wrong 01 receipt')
+        return save(a.out,pins.resolved(pins.package.parse(a.profiles.read_bytes()) if a.profiles else {},a.replay06))
     if a.mode=='plan':
         catalog=probes.catalog()
         rows=catalog if a.gate=='all' else {k:catalog[k] for suite in probes.GATES[a.gate].values() for k in suite}
@@ -312,9 +370,11 @@ def main():
     require(a.lock and a.lock_sha,'Use an independently pinned lock')
     lock=load_pinned(a.lock,a.lock_sha)
     validate_lock(lock)
+    require(not lock['replay06'] or (a.gate=='06' and (a.mode=='run' or a.platform=='Win64')),
+            'Use historical results only for Win64 gate 06')
     if a.mode=='run':
         require(a.build and a.assets and a.binary,'Supply build, assets and binary')
-        result=execute(lock,a.build,a.gate,a.assets,a.binary,a.runner,a.peer)
+        result=execute(lock,a.build,a.gate,a.assets,a.binary,a.runner,a.peer,a.records,a.records_sha,a.receipt)
         states=verify(lock,result)
         save(a.out,result)
         print(Counter(states.values()))
@@ -345,5 +405,5 @@ def main():
 if __name__=='__main__':
     try:
         main()
-    except (KeyError,ValueError,TypeError,OSError,subprocess.SubprocessError) as e:
+    except (KeyError,IndexError,AttributeError,ValueError,TypeError,OSError,subprocess.SubprocessError) as e:
         sys.exit('Rejected: '+str(e))

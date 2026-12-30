@@ -1,0 +1,35 @@
+{
+  "Win64-cli": {
+    "buildId": "cli-win64-8b865e8d",
+    "revision": "6788403f0a14a318185e6a9fd52a57173c48fc45",
+    "binarySha256": "8b865e8da114b650b26c7b682e89dc697af3135db96bafaf61fe6bcfa1f8c261"
+  },
+  "Win64-native": {
+    "buildId": "windows-development-a093575e",
+    "revision": "08757854380862f5a2c98fd50dee0f594668a987",
+    "patchSha256": "2a781d8991abcea329526605bd289c52b6cce521914f9c8e14e1aa8e39405552",
+    "receiptSha256": "f02bfb264f312498f9b5311ee5537676f13cd0ec721014a5c3a12492e3078699",
+    "binarySha256": "a093575e9d8ebb1f167de189a4067f2bed1081ca96a003b8e2fddc6e7f5b07d8",
+    "runnerSha256": "35c612025ab67b5a8be486aee875000143a56dfb3e96faa8bbf496ccadaa2709",
+    "engine": {
+      "distribution": "installed",
+      "version": "5.8.4",
+      "changelist": 58902052,
+      "metadata": "5.8.4-58902052+++UE5+Release-5.8"
+    }
+  },
+  "Win64-shipping": {
+    "buildId": "windows-shipping-f6f11006",
+    "revision": "08757854380862f5a2c98fd50dee0f594668a987",
+    "patchSha256": "2a781d8991abcea329526605bd289c52b6cce521914f9c8e14e1aa8e39405552",
+    "receiptSha256": "78f5a4dbc29b0b542c057d855d9a43ffd250c1ff9c98ec6bae9591eacb40f788",
+    "binarySha256": "f6f1100623f163efc026ad9be410c18685e73aa5eab966c953bfe87db3fd5c3e",
+    "runnerSha256": "824cac753421e3b12e9dc51f3103afe37c32eb9227c77873c68ee30cb0450233",
+    "engine": {
+      "distribution": "installed",
+      "version": "5.8.4",
+      "changelist": 58902052,
+      "metadata": "5.8.4-58902052+++UE5+Release-5.8"
+    }
+  }
+}

@@ -6,4 +6,4 @@ The [contract](contract/v1/README.md) owns generator inputs. Run the [validation
 
 ## Cross-repository engineering checks
 
-The [integration runner](integration/README.md) pins the reviewed 01 distribution and accepts independent producer results. The [negotiated diagnostics extension](protocols/development/v2/diagnostics.md) is a separately versioned test and integration artifact. Neither changes the public contract fingerprint.
+The [integration runner](integration/README.md) pins the current distribution. See [06/07 migration](integration/maintenance.md), [Windows replay](integration/windows06.md) and [08 multiplayer](contract/v1/handoffs/networking.md). The [negotiated diagnostics extension](protocols/development/v2/diagnostics.md) is a separately versioned test and integration artifact. Neither changes the public contract fingerprint.

@@ -8812,14 +8812,14 @@ local report = Forma.Events.Emit("round.end", 42)
 
 Public · public · native pending · core · 1.0.0 · standalone, client, server · local · events.publish
 
-Queue copied notifications for authorized direct dependents in this role. Return recipient count after atomic queue admission.
+Queue copied notifications for authorized direct dependents in this role. Return recipient count after atomic queue admission. After payload validation reject causal depth >=16 before checking each queue (64). On refusal enqueue nothing and retain once listeners.
 
 Minimum runtime by role — standalone 1.0.0, client 1.0.0, server 1.0.0
 
 - `event` → `string` Exact dotted name in this resource state
 - `payload` → `FormaPayload` Portable value copied across the boundary before dispatch
 - Returns `FormaEventsPublishResult`
-- Failures budget_exceeded, invalid_arguments, invalid_payload, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Failures budget_exceeded, invalid_arguments, invalid_payload, permission_denied, quota_exceeded, recursion_limit, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
 - Related Events.On, Events.Once, Events.Off
 
@@ -8969,7 +8969,7 @@ local task = Forma.Exports.Request("demo.catalog","lookup","cap",function(r) For
 
 Public · public · native pending · core · 1.0.0 · standalone, client, server · local · exports.register
 
-Register a SemVer-versioned synchronous cross-resource export.
+Register a SemVer-versioned synchronous cross-resource export. Check duplicate name before shared registration quota.
 
 Minimum runtime by role — standalone 1.0.0, client 1.0.0, server 1.0.0
 
@@ -8977,7 +8977,7 @@ Minimum runtime by role — standalone 1.0.0, client 1.0.0, server 1.0.0
 - `version` → `string` version
 - `callback` → `FormaExportCallback` Non-yielding handler retained by this resource
 - Returns `FormaResult`
-- Failures budget_exceeded, duplicate_registration, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+- Failures budget_exceeded, duplicate_registration, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
 - Related Exports.Register, Exports.Unregister, Exports.Call
 
@@ -9007,7 +9007,7 @@ local r = Forma.Exports.List("demo.catalog")
 
 Public · public · native pending · core · 1.0.0 · standalone, client, server · local · exports.call
 
-Check whether a direct dependency's versioned export satisfies a SemVer range.
+Check whether a direct dependency's versioned export satisfies a SemVer range. A stopped direct provider has no visible registration (missing_export). A range mismatch succeeds with false.
 
 Minimum runtime by role — standalone 1.0.0, client 1.0.0, server 1.0.0
 
@@ -9155,7 +9155,7 @@ local r = Forma.Config.List()
 
 Public · public · native pending · core · 1.0.0 · standalone, client, server · local · config.read
 
-Observe dynamic operator configuration reloads affecting visible resource keys.
+Notify the new running generation once after commit of changed visible settings. Never notify on initial start, unchanged restart or rollback.
 
 Minimum runtime by role — standalone 1.0.0, client 1.0.0, server 1.0.0
 
@@ -9408,7 +9408,7 @@ local result = Forma.Game.GetState()
 
 Public · public · native pending · core · 1.0.0 · standalone, server · authority · game.control
 
-Compare phase revision and advance one allowed edge of the selected game profile. Reject stale writes.
+Advance lobby to running, running to finished or finished to lobby. Reject unknown names with invalid_arguments and skipped edges or stale revisions with conflict.
 
 Minimum runtime by role — standalone 1.0.0, server 1.0.0
 
@@ -9420,14 +9420,14 @@ Minimum runtime by role — standalone 1.0.0, server 1.0.0
 - Related Game.GetState
 
 ```lua
-local result = Forma.Game.SetPhase("playing",snapshot.revision)
+local result = Forma.Game.SetPhase("running",snapshot.revision)
 ```
 
 ## `Forma.Experience.GetInfo()`
 
 Public · public · native pending · core · 1.0.0 · standalone, client, server · local · experience.read
 
-Read immutable launch identity and visible direct root IDs without filesystem paths.
+Read immutable launch identity and visible direct root IDs without filesystem paths. Manifest v1 version is 0.0.0+ followed by the first 12 lowercase hex digits of SHA-256 of committed forma.lock bytes for this epoch.
 
 Minimum runtime by role — standalone 1.0.0, client 1.0.0, server 1.0.0
 
@@ -9791,7 +9791,7 @@ local result = Forma.Hooks.After("vehicle.enter",0,{},function(ctx) recordSeat(c
 
 Public · public · native pending · core · 1.0.0 · standalone, client, server · local · hooks.replace
 
-Install the single selected pure replacement planner. Return a replacement field patch for native validation. Fall back to native planning on pass.
+Install the single selected pure replacement planner. Return a replacement field patch for native validation. Fall back to native planning on pass. Require exact operator selection, otherwise conflict. Remove after three consecutive callback failures. Resume native planning on the next action.
 
 Minimum runtime by role — standalone 1.0.0, client 1.0.0, server 1.0.0
 

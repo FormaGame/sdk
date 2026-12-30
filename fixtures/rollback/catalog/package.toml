@@ -1,0 +1,10 @@
+schema = 1
+[package]
+id = "demo.catalog"
+name = "Rollback source"
+version = "1.0.0"
+type = "resource"
+runtime = "^1.0.0"
+capabilities = ["log"]
+[scripts]
+client = ["client/main.lua"]

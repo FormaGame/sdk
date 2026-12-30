@@ -1,0 +1,31 @@
+{
+  "loads": {
+    "standalone": {"standalone": ["shared", "client"]},
+    "listen": {"server": ["shared", "server"], "client": ["shared", "client"]},
+    "dedicated": {"server": ["shared", "server"]},
+    "remote": {"client": ["shared", "client"]}
+  },
+  "route": {"resource":"demo.shop","topic":"buy","fields":{"quantity":"integer"},"reply":{"accepted":"boolean"}},
+  "limits": {"bytes":16384,"messagesPerSecond":20,"bytesPerSecond":65536,"queued":64,"pending":8,"cache":1024,"cacheMs":30000},
+  "cases": [
+    ["client", {"quantity":1}, {}, "ok"],
+    ["standalone", {"quantity":1}, {}, "unsupported_environment"],
+    ["server", {"quantity":1}, {}, "unsupported_environment"],
+    ["client", {"quantity":1}, {"granted":false}, "permission_denied"],
+    ["client", {"quantity":1}, {"connected":false}, "disconnected"],
+    ["client", {"quantity":1}, {"sameInstance":false}, "permission_denied"],
+    ["client", {"quantity":1}, {"resource":"demo.other"}, "permission_denied"],
+    ["client", {"quantity":1}, {"topic":"unknown"}, "permission_denied"],
+    ["client", {"quantity":1,"sender":"victim"}, {}, "invalid_payload"],
+    ["client", {"quantity":1,"requestId":"mine"}, {}, "invalid_payload"],
+    ["client", {"quantity":true}, {}, "invalid_payload"],
+    ["client", {"quantity":"1"}, {}, "invalid_payload"],
+    ["client", {}, {}, "invalid_payload"],
+    ["client", {"quantity":1}, {"bytes":16385}, "invalid_payload"],
+    ["client", {"quantity":1}, {"bytes":16384,"bytesPerSecond":49152,"messagesPerSecond":19,"pending":7,"queued":63}, "ok"],
+    ["client", {"quantity":1}, {"bytes":16384,"bytesPerSecond":49153}, "quota_exceeded"],
+    ["client", {"quantity":1}, {"messagesPerSecond":20}, "quota_exceeded"],
+    ["client", {"quantity":1}, {"queued":64}, "quota_exceeded"],
+    ["client", {"quantity":1}, {"pending":8}, "quota_exceeded"]
+  ]
+}

@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def check(binary, compiler):
+    require(binary.is_file(),'Supply --cli pointing at a built Forma CLI executable')
+    require(compiler.is_file(),'Supply --luac pointing at a Lua 5.4 compiler')
     binary = binary.resolve(strict=True)
     work = ROOT / 'dist'
     work.mkdir(exist_ok=True)
@@ -41,6 +43,20 @@ def check(binary, compiler):
                     run('inspect',str(file))
                 packages+=1
                 archives+=len(files)
+        hud=root/'hud-provider'
+        shutil.copytree(ROOT/'examples/hud-provider',hud)
+        run('validate',str(hud))
+        run('build',str(hud),'--split')
+        files=sorted((hud/'dist').glob('*.forma'))
+        require(len(files)==3,'Expected three HUD package archives')
+        for file in files:
+            run('inspect',str(file))
+        packages+=1
+        archives+=len(files)
+        rollback=root/'rollback'
+        shutil.copytree(ROOT/'fixtures/rollback',rollback)
+        run('install','--offline',cwd=rollback)
+        run('install','--frozen',cwd=rollback)
         experience=root/'commerce/experience'
         run('install','--offline',cwd=experience)
         run('tree',cwd=experience)

@@ -33,7 +33,7 @@ def main():
     directory=ROOT/'dist'
     directory.mkdir(exist_ok=True)
     require(directory.resolve()==directory,'Unsafe output directory')
-    path=directory/'01-results.json'
+    path=directory/'framework-results.json'
     require(not path.is_symlink() and (not path.exists() or path.stat().st_nlink==1),'Unsafe report')
     path.write_bytes(dump(result).encode())
 

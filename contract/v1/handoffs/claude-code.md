@@ -15,3 +15,5 @@ py -3 scripts/runtime_contract.py --platform Win64 --verify C:\Build\observation
 ```
 
 Use the native adapter only in a test build. Feed each independent JSON scenario over stdin and return its exact result on stdout. For the full plan run Editor, packaged Development and supported Shipping configurations separately. Record executable revision and evidence files per ID, including unsupported and blocked roles. Supply a dedicated authority build for server probes. Exercise real process launch, prior-peer rejection, first approval, changed grants, timeout, stop and rollback. A static plan or self-generated passing report supplies no native evidence.
+
+For 06 and 07 regenerate the pin in Tools/contract.py and all generated native inputs from the coordinated SDK checkout. Run the migration tests in specs/runtime.md, then 08 using the networking handoff. Record new executable hashes and receipts. Never transfer old execution evidence to the changed contract.

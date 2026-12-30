@@ -1,0 +1,12 @@
+schema = 1
+[package]
+id = "demo.shop"
+name = "Rollback observer"
+version = "1.0.0"
+type = "resource"
+runtime = "^1.0.0"
+capabilities = ["log", "native.observe", "resources"]
+[scripts]
+client = ["client/main.lua"]
+[dependencies]
+"demo.catalog" = "^1.0.0"

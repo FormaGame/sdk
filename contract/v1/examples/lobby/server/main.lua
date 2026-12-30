@@ -11,7 +11,7 @@ local subJoin = Forma.NativeEvents.Subscribe("player.joined", {}, function(ev)
 end)
 
 local state = Forma.Game.GetState()
-if state.success then
+if state.success and state.data.phase == "finished" then
     Forma.Game.SetPhase("lobby", state.data.revision)
 end
 

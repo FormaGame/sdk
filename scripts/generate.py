@@ -11,6 +11,9 @@ def main():
     cli.add_argument('--check',action='store_true')
     cli.add_argument('--luac')
     args=cli.parse_args()
+    if args.luac:
+        from preflight import executable
+        args.luac=executable(args.luac,'Lua syntax validation')
     require((ROOT/'VERSION').read_text().strip()==VERSION,'Version drift')
     files=build(BASE,read(BASE/'foundation.json'))
     outputs(BASE,files,args.check)

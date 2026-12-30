@@ -4,9 +4,9 @@ Run from a reviewed SDK tools checkout on Mac or Windows. This runner never auth
 
 ## Shared distribution
 
-The SDK checks workflow retains forma-sdk-internal-1.0.0 plus tooling SHA and attempt for 14 days. Download one successful trusted run on both machines. Avoid pull requests from untrusted forks. Extract the outer Actions download to a fresh folder. Inside, source.json distinguishes the producing tools checkout from the exact reviewed 01 SDK revision. The four internal/1.0.0 files reproduce the original bytes even when the tooling revision advances. The fingerprint, integration lock and diagnostics sidecar are siblings outside that directory. Use the tooling bundle for runner code. Keep signing keys and existing installs untouched.
+The SDK checks workflow retains forma-sdk-internal-1.0.0 plus tooling SHA and attempt for 14 days. Download one successful trusted run on both machines. Avoid pull requests from untrusted forks. Extract the outer Actions download to a fresh folder. Inside, source.json pins the tools and SDK checkout. The four internal/1.0.0 files must match a deterministic rebuild at that revision. The fingerprint, integration lock and diagnostics sidecar are siblings outside that directory. Use the tooling bundle for runner code. Keep signing keys and existing installs untouched.
 
-Set A to the downloaded internal/1.0.0 directory. To reproduce offline, run the following from a clean tools checkout. Each output path must be new. On Windows use py -3 in place of python3. The pinned lock generator verifies all four hashes in scripts/integration_lock.py and the signed manifest before use. A local original receipt can also be supplied with --receipt.
+Set A to the downloaded internal/1.0.0 directory. To reproduce offline, run the following from a clean tools checkout. Each output path must be new. On Windows use py -3 in place of python3. The lock generator verifies the signed manifest and all four hashes against local regeneration. Only [Win64 replay](windows06.md) uses the historical 01 hashes and receipt.
 
 ```sh
 python3 scripts/feedback.py --check
@@ -20,11 +20,11 @@ python3 scripts/integration.py plan --out dist/all.json
 python3 scripts/integration.py pure --out dist/oracles.json
 ```
 
-Compare the unresolved lock with the trusted workflow lock. For isolated local extraction use the [fixture verification command](../CONTRIBUTING.md) with the downloaded directory. Do not import the fixture key into an installer. The CLI and runtime must independently reject SDK or executable identity drift. Do not fetch a published fallback. Normal package checks on the tools commit identify that commit in their manifest. Use only the reproduced 01 set for cross-repository results.
+Compare the unresolved lock with the trusted workflow lock. For isolated local extraction use the [fixture verification command](../CONTRIBUTING.md) with the downloaded directory. Do not import the fixture key into an installer. The CLI and runtime must independently reject SDK or executable identity drift. Do not fetch a published fallback. Normal package checks on the tools commit identify that commit in their manifest. Use matching reviewed source, plan and assets together. See [migration](maintenance.md).
 
 ## Producer pins and evidence
 
-The integration owner assembles a reviewed JSON object mapping build names to metadata. Missing builds stay null in the resulting lock. Use Mac or Win64 followed by -cli, -editor, -native, -shipping or -network. Supply revision (full producer Git SHA), buildId (unique immutable identifier), binarySha256, and for Unreal executables unrealRevision (full Git SHA) and runnerSha256. The dedicated network build also needs peerBuild equal to the same platform's -native entry with matching producer and Unreal revisions. Pin the actual inner executable, never a launcher. Use the same reviewed lock across all producers. A changed lock invalidates prior results. Duplicate build IDs and mixed profiles fail.
+The integration owner assembles a reviewed JSON object mapping build names to metadata. Missing builds stay null in the resulting lock. Use Mac or Win64 followed by -cli, -editor, -native, -shipping or -network. Supply revision (full producer Git SHA), buildId (unique immutable identifier), binarySha256, and for Unreal executables engine provenance and runnerSha256 as described below. The dedicated network build also needs peerBuild equal to the same platform's -native entry with matching producer and Unreal revisions. Pin the actual inner executable, never a launcher. Use the same reviewed lock across all producers. A changed lock invalidates prior results. Duplicate build IDs and mixed profiles fail.
 
 ```sh
 python3 scripts/integration.py lock --assets "$A" --profiles reviewed.json --out dist/run.lock
@@ -66,3 +66,19 @@ Every observation has exactly id, actual and evidence. The generated plan lists 
 - **Full conformance (`--gate all`):** Complete framework release acceptance across all 679 APIs, 500 properties, 3 roles, 52 standalone scenarios, CLI checks and Shipping flows. No partial gate authorizes release (`releaseEligible` stays `false` on internal fixture locks). For single-role native contract verification outside the integration runner, `scripts/runtime_contract.py --plan|--verify --role standalone` validates all standalone rows while explicitly reporting `client` and `server` as blocked. See [IPC 2 clarifications](../protocols/development/v2/clarifications.md) for cross-repository handshake, rollback and capability semantics.
 
 The report separates role declarations, per-role summaries, per-gate milestone status, observed binding, executions, passes, failures, blocks and justified exclusions. A successful negative role check proves refusal only. CLI and external smoke have separate IDs and cannot claim API execution. The gap list includes exact build, role, probe, reason and WP or adapter owner. Pure checks exercise value and policy oracles only. Missing binary or test services remain explicit blockers until producers supply independently reviewed evidence. Repeat full validation on the final lock before gate 22.
+
+## Dependencies and provenance
+
+Run `python3 scripts/preflight.py integration` before validation, or use `windows` on Win64. Git 2+, Python 3.9+ and Node 18+ with Ed25519 support are required for packaging and current locks. Use Python 3.11+ x64 for the Windows adapters. The validation scope also checks Lua and luac 5.4, TypeScript 5.9.3, Ruby with YAML and actionlint. Use the supplied compiler path for check_resources.py and a matching CLI executable. Cargo with locked dependencies is only needed to build the CLI from source. No dependency is automatically installed.
+
+Schema 2 requires engine.distribution, version, integer changelist and build metadata. Installed distributions use a positive changelist, full launcher build string and null unrealRevision. See [reviewed Windows profiles](windows06.json). A source build requires a full 40-hex unrealRevision and actual metadata, with zero changelist permitted for local source builds. For example use the following shape with actual reviewed build values.
+
+```json
+{"distribution":"source","version":"5.8.4","changelist":0,"metadata":"local-source"}
+```
+
+Dedicated requires source. Match the paired native client's engine, producer revision and patch digest. Platform, producer and configuration are fixed by profile. For dirty producers bind patchSha256, for reviewed receipts bind receiptSha256 and provide --receipt to run. Verify all pins independently. A version never substitutes for executable or adapter SHA-256. CLI is launched directly. The lock digest covers metadata and the suite. Never mix old executables with new SDK claims.
+
+Gate 06 requires 4 CLI, 10 Development and 7 Shipping observations per platform. Gate 10 needs five Development and one Shipping observation. Gate 22 needs six Development and four paired network observations. Editor is only required for full acceptance. Inspect byPlatform reasons and partial, byRole exclusions, fullConformanceVerified and releaseEligible separately. Failed assertions, missing producers, missing evidence and unavailable future dependencies remain distinct. A successful milestone never enables a release.
+
+Shipping stdio adapters receive one probe per invocation with a fresh session and observed elapsed seconds for timeout. Budget seconds are 90 startup, 125 approval (130 intentional timeout), 120 work for reload/rollback or 45 otherwise, 15 shutdown and 15 teardown. The monotonic aggregate cap is the lesser of their sum and six hours. Each adapter owns its children and must clean up on termination. For the separate recorder workflow use the Windows guide.

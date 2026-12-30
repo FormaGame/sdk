@@ -150,9 +150,11 @@
         ],
         "returns": "integer",
         "errors": [
-          "invalid_payload"
+          "invalid_payload",
+          "recursion_limit",
+          "quota_exceeded"
         ],
-        "description": "Queue copied notifications for authorized direct dependents in this role. Return recipient count after atomic queue admission.",
+        "description": "Queue copied notifications for authorized direct dependents in this role. Return recipient count after atomic queue admission. After payload validation reject causal depth >=16 before checking each queue (64). On refusal enqueue nothing and retain once listeners.",
         "example": "local sent = Forma.Events.Publish(\"stock.v1\",{count=2})",
         "milestone": "1.0.0",
         "feature": "core",
@@ -439,7 +441,8 @@
         ],
         "returns": "-",
         "errors": [
-          "duplicate_registration"
+          "duplicate_registration",
+          "quota_exceeded"
         ],
         "capability": "exports.register",
         "authority": "local",
@@ -452,7 +455,7 @@
         "milestone": "1.0.0",
         "status": "public",
         "nativeStatus": "pending",
-        "description": "Register a SemVer-versioned synchronous cross-resource export.",
+        "description": "Register a SemVer-versioned synchronous cross-resource export. Check duplicate name before shared registration quota.",
         "example": "local r = Forma.Exports.RegisterVersioned(\"quote\", \"1.0.0\", onQuote)"
       },
       {
@@ -518,7 +521,7 @@
         "milestone": "1.0.0",
         "status": "public",
         "nativeStatus": "pending",
-        "description": "Check whether a direct dependency's versioned export satisfies a SemVer range.",
+        "description": "Check whether a direct dependency's versioned export satisfies a SemVer range. A stopped direct provider has no visible registration (missing_export). A range mismatch succeeds with false.",
         "example": "local r = Forma.Exports.CheckCompatibility(\"demo.catalog\", \"quote\", \"^1.0.0\")"
       }
     ],
@@ -732,7 +735,9 @@
           }
         ],
         "returns": "FormaSubscriptionHandle",
-        "errors": [],
+        "errors": [
+          "quota_exceeded"
+        ],
         "capability": "config.read",
         "authority": "local",
         "environments": [
@@ -744,7 +749,7 @@
         "milestone": "1.0.0",
         "status": "public",
         "nativeStatus": "pending",
-        "description": "Observe dynamic operator configuration reloads affecting visible resource keys.",
+        "description": "Notify the new running generation once after commit of changed visible settings. Never notify on initial start, unchanged restart or rollback.",
         "example": "local r = Forma.Config.OnReload(onCfgReload)"
       }
     ],

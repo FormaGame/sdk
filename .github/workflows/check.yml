@@ -34,6 +34,8 @@ jobs:
       - run: lua5.4 tests/shop.lua
       - run: lua5.4 tests/framework.lua
       - run: lua5.4 tests/creator.lua
+      - run: lua5.4 tests/hud.lua
+      - run: lua5.4 tests/rollback.lua
       - run: python3 scripts/runtime_contract.py
       - run: python3 scripts/acceptance.py
       - run: python3 scripts/feedback.py --check

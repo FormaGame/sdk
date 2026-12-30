@@ -17,6 +17,7 @@ from policy import shape
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = ROOT / 'distribution/manifest.schema.json'
 MIB = 1024 * 1024
+from preflight import executable
 from framework import PUBLIC, VERSION, BASE, fingerprint, public
 
 INCLUDED = {
@@ -162,7 +163,7 @@ def crypto(mode, data, *args):
     env = os.environ.copy()
     if mode != 'release':
         env.pop('SDK_SIGNING_KEY', None)
-    result = subprocess.run(['node', str(ROOT/'scripts/sdk-sign.cjs'), mode, *args],
+    result = subprocess.run([executable('node','SDK signing and verification'), str(ROOT/'scripts/sdk-sign.cjs'), mode, *args],
                             input=data, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
     require(result.returncode == 0, 'SDK signing or verification failed')
     return result.stdout.decode()
@@ -231,7 +232,7 @@ def write(directory, entries):
 
 
 def git(*args):
-    return subprocess.check_output(['git',*args], cwd=ROOT, text=True).strip()
+    return subprocess.check_output([executable('git','SDK revision lookup'),*args], cwd=ROOT, text=True).strip()
 
 
 def validate_sources():
@@ -259,7 +260,7 @@ def main():
         require(not git('status','--porcelain') and git('rev-parse','refs/tags/v'+VERSION+'^{commit}')==commit,
                 'Production requires clean tagged HEAD')
     validate_sources()
-    dest=args.output or ROOT/'dist'/('release' if args.production else 'internal')/VERSION
+    dest=args.output or ROOT/'dist'/('release' if args.production else 'framework')/VERSION
     require(dest.absolute()==dest.resolve() and (ROOT/'dist') in dest.resolve().parents, 'Use a local dist subdirectory')
     def make():
         return assets(*build(commit,args.production),production=args.production)

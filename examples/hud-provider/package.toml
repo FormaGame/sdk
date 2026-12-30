@@ -1,0 +1,11 @@
+schema = 1
+[package]
+id = "demo.hud-provider"
+name = "HUD handover"
+type = "resource"
+version = "1.0.0"
+runtime = "^1.0.0"
+capabilities = ["features.provide", "hud.control", "log"]
+
+[scripts]
+client = ["client/main.lua"]

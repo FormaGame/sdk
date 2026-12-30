@@ -7308,10 +7308,10 @@ function Forma.Events.Off(subscription) end
 ---@return FormaEventsEmitResult
 function Forma.Events.Emit(event, payload) end
 
----Queue copied notifications for authorized direct dependents in this role. Return recipient count after atomic queue admission.
+---Queue copied notifications for authorized direct dependents in this role. Return recipient count after atomic queue admission. After payload validation reject causal depth >=16 before checking each queue (64). On refusal enqueue nothing and retain once listeners.
 ---Public · public · native pending · core · 1.0.0 · standalone, client, server · local · events.publish
 ---Runtime floors — standalone 1.0.0, client 1.0.0, server 1.0.0
----Failures — budget_exceeded, invalid_arguments, invalid_payload, permission_denied, resource_stopping, unavailable, unsupported_environment
+---Failures — budget_exceeded, invalid_arguments, invalid_payload, permission_denied, quota_exceeded, recursion_limit, resource_stopping, unavailable, unsupported_environment
 ---@param event string Exact dotted name in this resource state
 ---@param payload FormaPayload Portable value copied across the boundary before dispatch
 ---@return FormaEventsPublishResult
@@ -7387,10 +7387,10 @@ function Forma.Exports.RegisterAsync(name, callback) end
 ---@return FormaExportsRequestResult
 function Forma.Exports.Request(provider, name, payload, done) end
 
----Register a SemVer-versioned synchronous cross-resource export.
+---Register a SemVer-versioned synchronous cross-resource export. Check duplicate name before shared registration quota.
 ---Public · public · native pending · core · 1.0.0 · standalone, client, server · local · exports.register
 ---Runtime floors — standalone 1.0.0, client 1.0.0, server 1.0.0
----Failures — budget_exceeded, duplicate_registration, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
+---Failures — budget_exceeded, duplicate_registration, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
 ---@param name string name
 ---@param version string version
 ---@param callback FormaExportCallback Non-yielding handler retained by this resource
@@ -7405,7 +7405,7 @@ function Forma.Exports.RegisterVersioned(name, version, callback) end
 ---@return FormaExportsListResult
 function Forma.Exports.List(provider) end
 
----Check whether a direct dependency's versioned export satisfies a SemVer range.
+---Check whether a direct dependency's versioned export satisfies a SemVer range. A stopped direct provider has no visible registration (missing_export). A range mismatch succeeds with false.
 ---Public · public · native pending · core · 1.0.0 · standalone, client, server · local · exports.call
 ---Runtime floors — standalone 1.0.0, client 1.0.0, server 1.0.0
 ---Failures — budget_exceeded, dependency_failed, invalid_arguments, missing_export, permission_denied, resource_stopping, unavailable, unsupported_environment
@@ -7479,7 +7479,7 @@ function Forma.Config.Has(key) end
 ---@return FormaConfigListResult
 function Forma.Config.List() end
 
----Observe dynamic operator configuration reloads affecting visible resource keys.
+---Notify the new running generation once after commit of changed visible settings. Never notify on initial start, unchanged restart or rollback.
 ---Public · public · native pending · core · 1.0.0 · standalone, client, server · local · config.read
 ---Runtime floors — standalone 1.0.0, client 1.0.0, server 1.0.0
 ---Failures — budget_exceeded, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
@@ -7610,7 +7610,7 @@ Forma.Game = {}
 ---@return FormaGameGetStateResult
 function Forma.Game.GetState() end
 
----Compare phase revision and advance one allowed edge of the selected game profile. Reject stale writes.
+---Advance lobby to running, running to finished or finished to lobby. Reject unknown names with invalid_arguments and skipped edges or stale revisions with conflict.
 ---Public · public · native pending · core · 1.0.0 · standalone, server · authority · game.control
 ---Runtime floors — standalone 1.0.0, server 1.0.0
 ---Failures — budget_exceeded, conflict, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
@@ -7622,7 +7622,7 @@ function Forma.Game.SetPhase(phase, revision) end
 ---@class FormaNSExperience
 Forma.Experience = {}
 
----Read immutable launch identity and visible direct root IDs without filesystem paths.
+---Read immutable launch identity and visible direct root IDs without filesystem paths. Manifest v1 version is 0.0.0+ followed by the first 12 lowercase hex digits of SHA-256 of committed forma.lock bytes for this epoch.
 ---Public · public · native pending · core · 1.0.0 · standalone, client, server · local · experience.read
 ---Runtime floors — standalone 1.0.0, client 1.0.0, server 1.0.0
 ---Failures — budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
@@ -7908,7 +7908,7 @@ function Forma.Hooks.Before(target, priority, filter, callback) end
 ---@return FormaHooksAfterResult
 function Forma.Hooks.After(target, priority, filter, callback) end
 
----Install the single selected pure replacement planner. Return a replacement field patch for native validation. Fall back to native planning on pass.
+---Install the single selected pure replacement planner. Return a replacement field patch for native validation. Fall back to native planning on pass. Require exact operator selection, otherwise conflict. Remove after three consecutive callback failures. Resume native planning on the next action.
 ---Public · public · native pending · core · 1.0.0 · standalone, client, server · local · hooks.replace
 ---Runtime floors — standalone 1.0.0, client 1.0.0, server 1.0.0
 ---Failures — budget_exceeded, conflict, incompatible, invalid_arguments, invalid_definition, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment

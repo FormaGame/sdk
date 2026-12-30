@@ -4501,11 +4501,13 @@
           "invalid_arguments",
           "invalid_payload",
           "permission_denied",
+          "quota_exceeded",
+          "recursion_limit",
           "resource_stopping",
           "unavailable",
           "unsupported_environment"
         ],
-        "description": "Queue copied notifications for authorized direct dependents in this role. Return recipient count after atomic queue admission.",
+        "description": "Queue copied notifications for authorized direct dependents in this role. Return recipient count after atomic queue admission. After payload validation reject causal depth >=16 before checking each queue (64). On refusal enqueue nothing and retain once listeners.",
         "example": "local sent = Forma.Events.Publish(\"stock.v1\",{count=2})",
         "milestone": "1.0.0",
         "feature": "core",
@@ -4547,7 +4549,7 @@
         "returnArity": 1,
         "failureMode": "result",
         "summary": "Queue copied notifications for authorized direct dependents in this role",
-        "behaviour": "Queue copied notifications for authorized direct dependents in this role. Return recipient count after atomic queue admission."
+        "behaviour": "Queue copied notifications for authorized direct dependents in this role. Return recipient count after atomic queue admission. After payload validation reject causal depth >=16 before checking each queue (64). On refusal enqueue nothing and retain once listeners."
       },
       "deprecated": null,
       "migration": "handoffs/migration.md",
@@ -5287,6 +5289,7 @@
           "duplicate_registration",
           "invalid_arguments",
           "permission_denied",
+          "quota_exceeded",
           "resource_stopping",
           "unavailable",
           "unsupported_environment"
@@ -5302,7 +5305,7 @@
         "milestone": "1.0.0",
         "status": "public",
         "nativeStatus": "pending",
-        "description": "Register a SemVer-versioned synchronous cross-resource export.",
+        "description": "Register a SemVer-versioned synchronous cross-resource export. Check duplicate name before shared registration quota.",
         "example": "local r = Forma.Exports.RegisterVersioned(\"quote\", \"1.0.0\", onQuote)",
         "namespace": "Exports",
         "qualifiedName": "Forma.Exports.RegisterVersioned",
@@ -5339,8 +5342,8 @@
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
         "returnArity": 1,
         "failureMode": "result",
-        "summary": "Register a SemVer-versioned synchronous cross-resource export.",
-        "behaviour": "Register a SemVer-versioned synchronous cross-resource export."
+        "summary": "Register a SemVer-versioned synchronous cross-resource export",
+        "behaviour": "Register a SemVer-versioned synchronous cross-resource export. Check duplicate name before shared registration quota."
       },
       "deprecated": null,
       "migration": "handoffs/migration.md",
@@ -5491,7 +5494,7 @@
         "milestone": "1.0.0",
         "status": "public",
         "nativeStatus": "pending",
-        "description": "Check whether a direct dependency's versioned export satisfies a SemVer range.",
+        "description": "Check whether a direct dependency's versioned export satisfies a SemVer range. A stopped direct provider has no visible registration (missing_export). A range mismatch succeeds with false.",
         "example": "local r = Forma.Exports.CheckCompatibility(\"demo.catalog\", \"quote\", \"^1.0.0\")",
         "namespace": "Exports",
         "qualifiedName": "Forma.Exports.CheckCompatibility",
@@ -5528,8 +5531,8 @@
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
         "returnArity": 1,
         "failureMode": "result",
-        "summary": "Check whether a direct dependency's versioned export satisfies a SemVer range.",
-        "behaviour": "Check whether a direct dependency's versioned export satisfies a SemVer range."
+        "summary": "Check whether a direct dependency's versioned export satisfies a SemVer range",
+        "behaviour": "Check whether a direct dependency's versioned export satisfies a SemVer range. A stopped direct provider has no visible registration (missing_export). A range mismatch succeeds with false."
       },
       "deprecated": null,
       "migration": "handoffs/migration.md",
@@ -6202,7 +6205,7 @@
         "milestone": "1.0.0",
         "status": "public",
         "nativeStatus": "pending",
-        "description": "Observe dynamic operator configuration reloads affecting visible resource keys.",
+        "description": "Notify the new running generation once after commit of changed visible settings. Never notify on initial start, unchanged restart or rollback.",
         "example": "local r = Forma.Config.OnReload(onCfgReload)",
         "namespace": "Config",
         "qualifiedName": "Forma.Config.OnReload",
@@ -6239,8 +6242,8 @@
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
         "returnArity": 1,
         "failureMode": "result",
-        "summary": "Observe dynamic operator configuration reloads affecting visible resource keys.",
-        "behaviour": "Observe dynamic operator configuration reloads affecting visible resource keys."
+        "summary": "Notify the new running generation once after commit of changed visible settings",
+        "behaviour": "Notify the new running generation once after commit of changed visible settings. Never notify on initial start, unchanged restart or rollback."
       },
       "deprecated": null,
       "migration": "handoffs/migration.md",
@@ -7392,8 +7395,8 @@
         "milestone": "1.0.0",
         "status": "public",
         "nativeStatus": "pending",
-        "description": "Compare phase revision and advance one allowed edge of the selected game profile. Reject stale writes.",
-        "example": "local result = Forma.Game.SetPhase(\"playing\",snapshot.revision)",
+        "description": "Advance lobby to running, running to finished or finished to lobby. Reject unknown names with invalid_arguments and skipped edges or stale revisions with conflict.",
+        "example": "local result = Forma.Game.SetPhase(\"running\",snapshot.revision)",
         "namespace": "Game",
         "qualifiedName": "Forma.Game.SetPhase",
         "related": [
@@ -7422,8 +7425,8 @@
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
         "returnArity": 1,
         "failureMode": "result",
-        "summary": "Compare phase revision and advance one allowed edge of the selected game profile",
-        "behaviour": "Compare phase revision and advance one allowed edge of the selected game profile. Reject stale writes."
+        "summary": "Advance lobby to running, running to finished or finished to lobby",
+        "behaviour": "Advance lobby to running, running to finished or finished to lobby. Reject unknown names with invalid_arguments and skipped edges or stale revisions with conflict."
       },
       "deprecated": null,
       "migration": "handoffs/migration.md",
@@ -7463,7 +7466,7 @@
         "milestone": "1.0.0",
         "status": "public",
         "nativeStatus": "pending",
-        "description": "Read immutable launch identity and visible direct root IDs without filesystem paths.",
+        "description": "Read immutable launch identity and visible direct root IDs without filesystem paths. Manifest v1 version is 0.0.0+ followed by the first 12 lowercase hex digits of SHA-256 of committed forma.lock bytes for this epoch.",
         "example": "local result = Forma.Experience.GetInfo()",
         "namespace": "Experience",
         "qualifiedName": "Forma.Experience.GetInfo",
@@ -7496,8 +7499,8 @@
         "cleanup": "discard detached snapshot, expire any borrowed token with its owner generation",
         "returnArity": 1,
         "failureMode": "result",
-        "summary": "Read immutable launch identity and visible direct root IDs without filesystem paths.",
-        "behaviour": "Read immutable launch identity and visible direct root IDs without filesystem paths."
+        "summary": "Read immutable launch identity and visible direct root IDs without filesystem paths",
+        "behaviour": "Read immutable launch identity and visible direct root IDs without filesystem paths. Manifest v1 version is 0.0.0+ followed by the first 12 lowercase hex digits of SHA-256 of committed forma.lock bytes for this epoch."
       },
       "deprecated": null,
       "migration": "handoffs/migration.md",
@@ -8482,7 +8485,7 @@
         "milestone": "1.0.0",
         "status": "public",
         "nativeStatus": "pending",
-        "description": "Install the single selected pure replacement planner. Return a replacement field patch for native validation. Fall back to native planning on pass.",
+        "description": "Install the single selected pure replacement planner. Return a replacement field patch for native validation. Fall back to native planning on pass. Require exact operator selection, otherwise conflict. Remove after three consecutive callback failures. Resume native planning on the next action.",
         "example": "local result = Forma.Hooks.Replace(\"character.respawn\",{},function(ctx) return {action=\"patch\",patch={spawn=\"clinic.entry\"}} end)",
         "cleanup": "Remove by owner token. Tombstone on revocation before the next dispatch.",
         "namespace": "Hooks",
@@ -8520,7 +8523,7 @@
         "returnArity": 1,
         "failureMode": "result",
         "summary": "Install the single selected pure replacement planner",
-        "behaviour": "Install the single selected pure replacement planner. Return a replacement field patch for native validation. Fall back to native planning on pass.",
+        "behaviour": "Install the single selected pure replacement planner. Return a replacement field patch for native validation. Fall back to native planning on pass. Require exact operator selection, otherwise conflict. Remove after three consecutive callback failures. Resume native planning on the next action.",
         "variants": [
           "fun(target: \"character.spawn\", filter: FormaHookFilter, callback: FormaCharacterSpawnPlanner): FormaHooksReplaceResult",
           "fun(target: \"character.respawn\", filter: FormaHookFilter, callback: FormaCharacterRespawnPlanner): FormaHooksReplaceResult",
@@ -91657,9 +91660,11 @@
         "function/Forma.Assets.Preload",
         "function/Forma.Events.On",
         "function/Forma.Events.Once",
+        "function/Forma.Events.Publish",
         "function/Forma.Events.Subscribe",
         "function/Forma.Exports.Register",
         "function/Forma.Exports.Request",
+        "function/Forma.Exports.RegisterVersioned",
         "function/Forma.Timers.SetTimeout",
         "function/Forma.Timers.SetInterval",
         "function/Forma.Config.OnReload",
@@ -91905,6 +91910,7 @@
       "functions": [
         "function/Forma.Commands.Execute",
         "function/Forma.Events.Emit",
+        "function/Forma.Events.Publish",
         "function/Forma.Exports.Call",
         "function/Forma.Attributes.Set",
         "function/Forma.Vehicles.Create",

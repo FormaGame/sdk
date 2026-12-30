@@ -48,8 +48,8 @@
         "milestone": "1.0.0",
         "status": "public",
         "nativeStatus": "pending",
-        "description": "Compare phase revision and advance one allowed edge of the selected game profile. Reject stale writes.",
-        "example": "local result = Forma.Game.SetPhase(\"playing\",snapshot.revision)"
+        "description": "Advance lobby to running, running to finished or finished to lobby. Reject unknown names with invalid_arguments and skipped edges or stale revisions with conflict.",
+        "example": "local result = Forma.Game.SetPhase(\"running\",snapshot.revision)"
       }
     ],
     "Experience": [
@@ -69,7 +69,7 @@
         "milestone": "1.0.0",
         "status": "public",
         "nativeStatus": "pending",
-        "description": "Read immutable launch identity and visible direct root IDs without filesystem paths.",
+        "description": "Read immutable launch identity and visible direct root IDs without filesystem paths. Manifest v1 version is 0.0.0+ followed by the first 12 lowercase hex digits of SHA-256 of committed forma.lock bytes for this epoch.",
         "example": "local result = Forma.Experience.GetInfo()"
       }
     ],
@@ -374,7 +374,8 @@
         "errors": [
           "conflict",
           "incompatible",
-          "invalid_definition"
+          "invalid_definition",
+          "quota_exceeded"
         ],
         "capability": "hooks.replace",
         "authority": "local",
@@ -387,7 +388,7 @@
         "milestone": "1.0.0",
         "status": "public",
         "nativeStatus": "pending",
-        "description": "Install the single selected pure replacement planner. Return a replacement field patch for native validation. Fall back to native planning on pass.",
+        "description": "Install the single selected pure replacement planner. Return a replacement field patch for native validation. Fall back to native planning on pass. Require exact operator selection, otherwise conflict. Remove after three consecutive callback failures. Resume native planning on the next action.",
         "example": "local result = Forma.Hooks.Replace(\"character.respawn\",{},function(ctx) return {action=\"patch\",patch={spawn=\"clinic.entry\"}} end)",
         "cleanup": "Remove by owner token. Tombstone on revocation before the next dispatch."
       },
