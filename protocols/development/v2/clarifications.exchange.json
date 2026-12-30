@@ -1,0 +1,1122 @@
+[
+  {
+    "id": "disabled_after_pending",
+    "mode": "base",
+    "result": "closed",
+    "records": [
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.hello",
+          "body": {
+            "versions": [
+              2,
+              1
+            ],
+            "contract": "1.0.0",
+            "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.pending",
+          "body": {
+            "deadlineMs": 120000,
+            "packages": [
+              {
+                "resource": "demo.hello",
+                "capabilities": [
+                  "commands",
+                  "log",
+                  "resources"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 2,
+          "method": "session.denied",
+          "body": {
+            "reason": "disabled"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "disabled_immediate",
+    "mode": "base",
+    "result": "closed",
+    "records": [
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.hello",
+          "body": {
+            "versions": [
+              2,
+              1
+            ],
+            "contract": "1.0.0",
+            "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.denied",
+          "body": {
+            "reason": "disabled"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "disabled_enabled_then_approved",
+    "mode": "base",
+    "result": "closed",
+    "records": [
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.hello",
+          "body": {
+            "versions": [
+              2,
+              1
+            ],
+            "contract": "1.0.0",
+            "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.pending",
+          "body": {
+            "deadlineMs": 120000,
+            "packages": [
+              {
+                "resource": "demo.hello",
+                "capabilities": [
+                  "commands",
+                  "log",
+                  "resources"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 2,
+          "method": "session.ready",
+          "body": {
+            "selected": 2,
+            "contract": "1.0.0",
+            "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 2,
+          "method": "session.stop",
+          "body": {}
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 3,
+          "method": "session.stopped",
+          "body": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "pending_lock_changed",
+    "mode": "base",
+    "result": "closed",
+    "records": [
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.hello",
+          "body": {
+            "versions": [
+              2,
+              1
+            ],
+            "contract": "1.0.0",
+            "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.pending",
+          "body": {
+            "deadlineMs": 120000,
+            "packages": [
+              {
+                "resource": "demo.hello",
+                "capabilities": [
+                  "commands",
+                  "log",
+                  "resources"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 2,
+          "method": "session.failure",
+          "body": {
+            "code": "wrong_experience",
+            "message": "Lock changed during approval"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "pending_operator_invalid",
+    "mode": "base",
+    "result": "closed",
+    "records": [
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.hello",
+          "body": {
+            "versions": [
+              2,
+              1
+            ],
+            "contract": "1.0.0",
+            "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.denied",
+          "body": {
+            "reason": "operator"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "inspect_never_started",
+    "mode": "base",
+    "result": "closed",
+    "records": [
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.hello",
+          "body": {
+            "versions": [
+              2,
+              1
+            ],
+            "contract": "1.0.0",
+            "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.ready",
+          "body": {
+            "selected": 2,
+            "contract": "1.0.0",
+            "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 2,
+          "method": "resource.inspect",
+          "body": {
+            "resource": "demo.broken"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 2,
+          "method": "resource.failed",
+          "body": {
+            "code": "reload_failed",
+            "message": "Startup failed"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 3,
+          "method": "resource.inspect",
+          "body": {
+            "resource": "demo.hello"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 3,
+          "method": "resource.inspected",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 1,
+            "checksum": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 4,
+          "method": "session.stop",
+          "body": {}
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 4,
+          "method": "session.stopped",
+          "body": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "rollback_prestop_recover",
+    "mode": "base",
+    "result": "closed",
+    "records": [
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.hello",
+          "body": {
+            "versions": [
+              2,
+              1
+            ],
+            "contract": "1.0.0",
+            "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.ready",
+          "body": {
+            "selected": 2,
+            "contract": "1.0.0",
+            "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 2,
+          "method": "resource.inspect",
+          "body": {
+            "resource": "demo.hello"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 2,
+          "method": "resource.inspected",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 1,
+            "checksum": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 3,
+          "method": "resource.reload",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 1,
+            "checksum": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "lock": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 3,
+          "method": "resource.failed",
+          "body": {
+            "code": "integrity",
+            "message": "Lock checksum mismatch"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 4,
+          "method": "resource.inspect",
+          "body": {
+            "resource": "demo.hello"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 4,
+          "method": "resource.inspected",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 1,
+            "checksum": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 5,
+          "method": "resource.reload",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 1,
+            "checksum": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "lock": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 5,
+          "method": "resource.reloaded",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 2,
+            "checksum": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 6,
+          "method": "session.stop",
+          "body": {}
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 6,
+          "method": "session.stopped",
+          "body": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "rollback_restart_recover",
+    "mode": "base",
+    "result": "closed",
+    "records": [
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.hello",
+          "body": {
+            "versions": [
+              2,
+              1
+            ],
+            "contract": "1.0.0",
+            "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.ready",
+          "body": {
+            "selected": 2,
+            "contract": "1.0.0",
+            "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 2,
+          "method": "resource.inspect",
+          "body": {
+            "resource": "demo.hello"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 2,
+          "method": "resource.inspected",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 1,
+            "checksum": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 3,
+          "method": "resource.reload",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 1,
+            "checksum": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "lock": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 3,
+          "method": "resource.failed",
+          "body": {
+            "code": "reload_failed",
+            "message": "Startup error rolled back"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 4,
+          "method": "resource.inspect",
+          "body": {
+            "resource": "demo.hello"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 4,
+          "method": "resource.inspected",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 2,
+            "checksum": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 5,
+          "method": "resource.reload",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 2,
+            "checksum": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "lock": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 5,
+          "method": "resource.reloaded",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 3,
+            "checksum": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 6,
+          "method": "session.stop",
+          "body": {}
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 6,
+          "method": "session.stopped",
+          "body": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "diagnostics_unnegotiated_base",
+    "mode": "base",
+    "result": "closed",
+    "records": [
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.hello",
+          "body": {
+            "versions": [
+              2,
+              1
+            ],
+            "contract": "1.0.0",
+            "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.ready",
+          "body": {
+            "selected": 2,
+            "contract": "1.0.0",
+            "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 2,
+          "method": "resource.inspect",
+          "body": {
+            "resource": "demo.hello"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 2,
+          "method": "resource.inspected",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 1,
+            "checksum": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 3,
+          "method": "session.stop",
+          "body": {}
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 3,
+          "method": "session.stopped",
+          "body": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "diagnostics_rollback_restart",
+    "mode": "diagnostics",
+    "result": "closed",
+    "records": [
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.hello",
+          "body": {
+            "versions": [
+              2,
+              1
+            ],
+            "contract": "1.0.0",
+            "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 1,
+          "method": "session.pending",
+          "body": {
+            "deadlineMs": 120000,
+            "packages": [
+              {
+                "resource": "demo.hello",
+                "capabilities": [
+                  "commands",
+                  "log",
+                  "resources"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 2,
+          "method": "session.ready",
+          "body": {
+            "selected": 2,
+            "contract": "1.0.0",
+            "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 2,
+          "method": "logs.subscribe",
+          "body": {
+            "minimum": "info",
+            "resources": [
+              "demo.hello"
+            ]
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 3,
+          "method": "logs.subscribe",
+          "body": {
+            "accepted": true
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 4,
+          "method": "runtime.compatibility",
+          "body": {
+            "runtime": "1.0.0",
+            "contract": "1.0.0",
+            "fingerprint": "ad046f15d70cdcfa1028c1be59e0c8ca17897354c8ab6a79292c47a3414921cc",
+            "engine": "fixture",
+            "role": "standalone",
+            "features": [
+              "core"
+            ]
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 5,
+          "method": "resource.started",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 1,
+            "checksum": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 3,
+          "method": "resource.inspect",
+          "body": {
+            "resource": "demo.hello"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 6,
+          "method": "resource.inspected",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 1,
+            "checksum": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 4,
+          "method": "resource.reload",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 1,
+            "checksum": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "lock": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 7,
+          "method": "resource.stopped",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 1,
+            "state": "stopped"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 8,
+          "method": "resource.error",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 2,
+            "code": "error",
+            "message": "Lua error",
+            "dependency": "none",
+            "stack": [
+              {
+                "file": "client/main.lua",
+                "line": 4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 9,
+          "method": "resource.started",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 2,
+            "checksum": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 10,
+          "method": "resource.failed",
+          "body": {
+            "code": "reload_failed",
+            "message": "Lua error"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 5,
+          "method": "resource.inspect",
+          "body": {
+            "resource": "demo.hello"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 11,
+          "method": "resource.inspected",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 2,
+            "checksum": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 6,
+          "method": "resource.reload",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 2,
+            "checksum": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "lock": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 12,
+          "method": "resource.reloaded",
+          "body": {
+            "resource": "demo.hello",
+            "generation": 3,
+            "checksum": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 7,
+          "method": "logs.subscribe",
+          "body": {
+            "minimum": "info",
+            "resources": []
+          }
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 13,
+          "method": "logs.subscribe",
+          "body": {
+            "accepted": true
+          }
+        }
+      },
+      {
+        "sender": "cli",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 8,
+          "method": "session.stop",
+          "body": {}
+        }
+      },
+      {
+        "sender": "runtime",
+        "frame": {
+          "v": 2,
+          "session": "22222222222222222222222222222222",
+          "seq": 14,
+          "method": "session.stopped",
+          "body": {}
+        }
+      }
+    ]
+  }
+]

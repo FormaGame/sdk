@@ -78,9 +78,10 @@ def baseline():
                     extensionSha256=file_hash(feedback.OUT/'diagnostics.schema.json')),
                 trust='internal-fixture',releaseEligible=False,builds=builds,
                 suiteSha256=package.digest(encode({name:file_hash(ROOT/name) for name in [
-                    'integration/gates.json','scripts/probes.py','scripts/development.py','scripts/scenarios.py',
-                    'scripts/creator.py','scripts/property_values.py','protocols/development/v2/diagnostics.md','scripts/integration.py',
-                    'scripts/integration_lock.py','scripts/feedback.py','scripts/consent.py',
+                    'integration/gates.json','integration/policies.json','scripts/probes.py','scripts/development.py','scripts/scenarios.py',
+                    'scripts/creator.py','scripts/property_values.py','protocols/development/v2/diagnostics.md',
+                    'protocols/development/v2/clarifications.md','protocols/development/v2/clarifications.exchange.json',
+                    'scripts/integration.py','scripts/integration_lock.py','scripts/feedback.py','scripts/consent.py',
                     'scripts/runtime_contract.py','contract/v1/conformance/cases.json',
                     'contract/v1/conformance/scenarios.json','contract/v1/conformance/property-values.json',
                     'contract/v1/generated/role-scenarios.json','fixtures/consent.json']})))
@@ -131,6 +132,7 @@ def artifact(destination,source=None):
     (destination/'fingerprint.sha256').write_bytes((FP+'\n').encode())
     (destination/'source.json').write_bytes(encode(dict(repository='FormaGame/sdk',sdkRevision=SDK,
         toolingRevision=package.git('rev-parse','HEAD'),internalOnly=True,checksums=PINS)))
-    for path in [feedback.OUT/('diagnostics.'+ext) for ext in ('md','schema.json','exchange.json')]:
+    for path in [feedback.OUT/('diagnostics.'+ext) for ext in ('md','schema.json','exchange.json')]+[
+        feedback.OUT/'clarifications.md',feedback.OUT/'clarifications.exchange.json']:
         shutil.copyfile(path,destination/path.name)
     print('Verified pinned engineering SDK',file_hash(destination/'integration.lock.json'))

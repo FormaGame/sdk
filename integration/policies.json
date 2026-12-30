@@ -1,0 +1,40 @@
+{
+  "06": {
+    "title": "Initial standalone developer workflow and WP-01",
+    "scope": "milestone",
+    "releaseAcceptance": false,
+    "adapters": ["cli", "native", "shipping"],
+    "roles": ["standalone"],
+    "workPackages": ["WP-01"],
+    "features": ["core"],
+    "diagnostics": false
+  },
+  "10": {
+    "title": "Standalone lifecycle, interception bus, feature slots, native events and negotiated diagnostics",
+    "scope": "milestone",
+    "releaseAcceptance": false,
+    "adapters": ["native", "shipping"],
+    "roles": ["standalone"],
+    "workPackages": ["WP-01", "WP-02", "WP-03", "WP-04"],
+    "features": ["core"],
+    "diagnostics": true
+  },
+  "22": {
+    "title": "Pre-release multi-role, domain tuning and paired network integration",
+    "scope": "pre-release",
+    "releaseAcceptance": false,
+    "adapters": ["native", "network", "shipping"],
+    "roles": ["standalone", "client", "server"],
+    "workPackages": [
+      "WP-01", "WP-02", "WP-03", "WP-04", "WP-05", "WP-06",
+      "WP-07", "WP-08", "WP-09", "WP-10", "WP-11", "WP-12",
+      "WP-13", "WP-14", "WP-15", "WP-16", "WP-17", "WP-18"
+    ],
+    "features": [
+      "admission", "ai", "cinematics", "composition", "core", "database",
+      "http", "identity", "instances", "media", "network", "ragdoll",
+      "streaming", "travel", "vault", "vehicles", "voice", "weapons", "webui"
+    ],
+    "diagnostics": true
+  }
+}

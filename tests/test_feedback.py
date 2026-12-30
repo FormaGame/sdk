@@ -77,3 +77,29 @@ class FeedbackTests(unittest.TestCase):
             q.append(dict(first,message='🦊'*512,dropped=0))
         self.assertLessEqual(q.size,65536)
         self.assertGreater(q.pop()['dropped'],0)
+
+    def test_clarification_fixtures(self):
+        cases=f.verify_clarifications()
+        self.assertEqual(cases,read(f.OUT/'clarifications.exchange.json'))
+        by_id={c['id']:c for c in cases}
+        self.assertTrue({'disabled_after_pending','disabled_immediate','disabled_enabled_then_approved',
+                         'pending_lock_changed','pending_operator_invalid','inspect_never_started',
+                         'rollback_prestop_recover','rollback_restart_recover',
+                         'diagnostics_unnegotiated_base','diagnostics_rollback_restart'}<=set(by_id))
+        # Generation 0 is forbidden in IPC 2 resource.inspected (never-started resources must return resource.failed).
+        zero_gen=copy.deepcopy(by_id['inspect_never_started']['records'])
+        zero_gen[5]['frame']['body']['generation']=0
+        with self.assertRaises(SystemExit):
+            f.exchange(zero_gen,[],[])
+        # Reloading after resource.failed without a fresh resource.inspect must be rejected.
+        skip_inspect=copy.deepcopy(by_id['rollback_restart_recover']['records'])
+        del skip_inspect[6:8]
+        seq={'cli':0,'runtime':0}
+        for r in skip_inspect:
+            seq[r['sender']]+=1
+            r['frame']['seq']=seq[r['sender']]
+        with self.assertRaises(SystemExit):
+            f.exchange(skip_inspect,[],[])
+        # Diagnostics frames are forbidden when diagnostics.v2.1 was not mutually negotiated.
+        with self.assertRaises(SystemExit):
+            f.exchange(by_id['diagnostics_rollback_restart']['records'],[],[])

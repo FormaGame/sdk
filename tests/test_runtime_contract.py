@@ -124,3 +124,24 @@ class RuntimeContract(unittest.TestCase):
                        dict(observations=[dict(obs,evidence='')])):
             with self.assertRaises(SystemExit):
                 runtime.verify(dict(report,**update),expected,'example')
+
+    def test_role_scoped_verification(self):
+        props=contract.read(BASE/'generated/properties.json')['properties']
+        all_rows=list(runtime.matrix(self.catalog,self.registry,self.cases,props))
+        standalone=runtime.filter_role(all_rows,'standalone')
+        client=runtime.filter_role(all_rows,'client')
+        server=runtime.filter_role(all_rows,'server')
+        self.assertEqual(len(standalone)+len(client)+len(server),len(all_rows))
+        self.assertEqual(len(all_rows),18266)
+        expected={'case/core-01/standalone':'ok'}
+        obs=dict(id='case/core-01/standalone',orphans=0,passed=True,code='ok',test='t',evidence='e')
+        report=dict(revision='a'*40,platform='Win64',contract='example',role='standalone',observations=[obs])
+        runtime.verify(report,expected,'example',role='standalone')
+        with self.assertRaises(SystemExit):
+            runtime.verify(report,expected,'example',role='all')
+        with self.assertRaises(SystemExit):
+            runtime.verify(dict(report,role='server'),expected,'example',role='standalone')
+        no_role=dict(report)
+        no_role.pop('role')
+        with self.assertRaises(SystemExit):
+            runtime.verify(no_role,expected,'example',role='standalone')

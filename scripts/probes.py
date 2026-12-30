@@ -8,6 +8,7 @@ import creator
 import feedback
 
 GATES=read(ROOT/'integration/gates.json')
+POLICIES=read(ROOT/'integration/policies.json')
 ROLES=('standalone','client','server')
 PHASES=['stop','error','travel','reload','revocation']
 TARGETS={
@@ -31,6 +32,78 @@ def sources():
     values=read(BASE/'conformance/property-values.json')
     owners={k:w['id'] for w in read(BASE/'handoffs/backlog.json')['workPackages'] for k in w['apis']}
     return api,bindings,props,cases,registry,scenarios,values,owners
+
+
+@lru_cache(None)
+def wp_deps():
+    return {w['id']:tuple(w['dependencies']) for w in read(BASE/'handoffs/backlog.json')['workPackages']}
+
+
+def probe_dependencies(row):
+    """Return direct and transitive work-package dependencies required to execute a probe."""
+    _,_,_,_,registry,_,_,owners=sources()
+    deps=wp_deps()
+    direct=set()
+    if row['owner'] in deps:
+        direct.add(row['owner'])
+    setup=row.get('setup')
+    if isinstance(setup,dict) and setup.get('selector') in registry:
+        gate_api=registry[setup['selector']]['gate']
+        if gate_api in owners:
+            direct.add(owners[gate_api])
+    stimulus=row.get('stimulus')
+    if isinstance(stimulus,dict) and stimulus.get('transition') in owners:
+        direct.add(owners[stimulus['transition']])
+    closure=set()
+    stack=list(direct)
+    while stack:
+        wp=stack.pop()
+        if wp in closure:
+            continue
+        closure.add(wp)
+        stack.extend(deps.get(wp,()))
+    return sorted(closure)
+
+
+def validate_gates(rows,gates=None,policies=None):
+    """Enforce monotonic work-package, role, feature and diagnostics boundaries per gate."""
+    gates=GATES if gates is None else gates
+    policies=POLICIES if policies is None else policies
+    known_wps=set(wp_deps())
+    known_features=set(read(BASE/'compatibility/features.json'))
+    require(gates and set(gates)==set(policies),'Gate and policy key mismatch')
+    order=sorted(gates,key=lambda g:(require(g.isdigit(),'Numeric gate ID '+str(g)),int(g))[1])
+    seen_wps=set()
+    for gate in order:
+        policy=policies[gate]
+        suite=gates[gate]
+        require(policy.get('scope') in ('milestone','pre-release') and policy.get('releaseAcceptance') is False,
+                gate+' must not claim release acceptance')
+        allowed_roles=set(policy.get('roles',[]))
+        allowed_wps=set(policy.get('workPackages',[]))
+        allowed_features=set(policy.get('features',[]))
+        allowed_adapters=set(policy.get('adapters',[]))
+        require(allowed_roles and allowed_roles<=set(ROLES),gate+' invalid roles')
+        require(allowed_wps and allowed_wps<=known_wps,gate+' invalid work packages')
+        require(seen_wps<=allowed_wps,gate+' non-monotonic work package sequence')
+        require(allowed_features and allowed_features<=known_features,gate+' invalid features')
+        require(type(policy.get('diagnostics')) is bool,gate+' missing diagnostics flag')
+        seen_wps=allowed_wps
+        require(suite and set(suite)<=allowed_adapters,gate+' disallowed adapter')
+        for adapter,ids in suite.items():
+            distinct(ids)
+            for key in ids:
+                require(key in rows,gate+' unknown probe '+key)
+                row=rows[key]
+                require(row['adapter']==('native' if adapter=='network' else adapter),gate+' adapter '+key)
+                require(row['role'] in allowed_roles,gate+' role violation '+key)
+                missing_wps=set(probe_dependencies(row))-allowed_wps
+                require(not missing_wps,gate+' dependency violation '+key+': '+','.join(sorted(missing_wps)))
+                if isinstance(row.get('setup'),dict):
+                    missing_features=set(row['setup'].get('features',[]))-allowed_features
+                    require(not missing_features,gate+' feature violation '+key+': '+','.join(sorted(missing_features)))
+                if key=='shipping/diagnostics':
+                    require(policy['diagnostics'],gate+' diagnostics not enabled')
 
 
 @lru_cache(None)
@@ -125,11 +198,7 @@ def catalog():
     for op in GATES['06']['cli']:
         add(op,None,'standalone','isolated FORMA_DATA_DIR and first-project',op,
             dict(exitCode=0),'discard temporary data','cli')
-    for suite in GATES.values():
-        for adapter,ids in suite.items():
-            distinct(ids)
-            for key in ids:
-                require(rows[key]['adapter']==('native' if adapter=='network' else adapter),key)
+    validate_gates(rows)
     return rows
 
 

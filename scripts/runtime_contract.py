@@ -306,14 +306,30 @@ def matrix(bindings, registry, cases, properties=None):
                 yield 'property/'+prop['id']+'/'+role+'/reject', neg.get('error', 'lua_error')
 
 
+def row_role(key):
+    parts=key.split('/')
+    return parts[3] if parts[0]=='target' else parts[2]
+
+
+def filter_role(rows,role='all'):
+    if role=='all':
+        return list(rows)
+    require(role in ROLES['local'],'Unknown role '+str(role))
+    return [(k,v) for k,v in rows if row_role(k)==role]
+
+
 def digest(base):
     from framework import fingerprint, public
     return fingerprint(public(base))
 
 
-def verify(report, expected, fingerprint, platform='Win64'):
+def verify(report, expected, fingerprint, platform='Win64', role='all'):
     require(report.get('contract')==fingerprint and platform in ('Win64','Mac') and report.get('platform')==platform,'Wrong contract or platform')
     require(re.fullmatch('[0-9a-f]{40}',report.get('revision','')), 'Missing engine revision')
+    if role!='all':
+        require(role in ROLES['local'] and report.get('role')==role,'Wrong or missing role scope')
+    else:
+        require(report.get('role','all')=='all','Partial role report cannot satisfy full verification')
     rows=report['observations']
     distinct([row['id'] for row in rows])
     require(set(expected)=={row['id'] for row in rows},'Missing or unexpected native observation')
@@ -328,17 +344,26 @@ if __name__=='__main__':
     parser.add_argument('--verify',type=Path)
     parser.add_argument('--plan',action='store_true')
     parser.add_argument('--platform',choices=['Win64','Mac'],default='Win64')
+    parser.add_argument('--role',choices=['all',*ROLES['local']],default='all')
     args=parser.parse_args()
     bindings=read(BASE/'generated/bindings.json')['bindings']
     props_path=BASE/'generated/properties.json'
     props=read(props_path)['properties'] if props_path.exists() else None
-    rows=list(matrix(bindings,read(BASE/'generated/registry.json'),read(BASE/'conformance/cases.json'),props))
-    distinct([name for name,_ in rows])
+    all_rows=list(matrix(bindings,read(BASE/'generated/registry.json'),read(BASE/'conformance/cases.json'),props))
+    distinct([name for name,_ in all_rows])
+    rows=filter_role(all_rows,args.role)
     fingerprint=digest(BASE)
+    blocked=[r for r in ROLES['local'] if args.role!='all' and r!=args.role]
     if args.verify:
-        verify(read(args.verify),dict(rows),fingerprint,args.platform)
-        print('Native report structure and expectations match. Review evidence separately.')
+        verify(read(args.verify),dict(rows),fingerprint,args.platform,args.role)
+        if args.role=='all':
+            print('Native report structure and expectations match. Review evidence separately.')
+        else:
+            print(f'Role {args.role} verified ({len(rows)} observations). Blocked roles: {blocked}. releaseEligible=false.')
     elif args.plan:
-        print(dump(dict(contract=fingerprint,platform=args.platform,expected=dict(rows))),end='')
+        plan=dict(contract=fingerprint,platform=args.platform,expected=dict(rows))
+        if args.role!='all':
+            plan.update(role=args.role,blockedRoles=blocked,releaseEligible=False)
+        print(dump(plan),end='')
     else:
         print(len(rows),'required observations, contract',fingerprint)

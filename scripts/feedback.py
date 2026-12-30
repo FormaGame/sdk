@@ -188,6 +188,114 @@ def fixture():
     return records
 
 
+def clarifications():
+    """Executable IPC 2 clarification transcripts validated against closed base and sidecar rules."""
+    session='2'*32
+    lock1,lock2,lock3='a'*64,'b'*64,'c'*64
+    old_sum,bad_sum,good_sum='d'*64,'e'*64,'f'*64
+    pkg=dict(resource='demo.hello',capabilities=['commands','log','resources'])
+    def build(case_id,mode,expected,steps):
+        seq={'cli':0,'runtime':0}
+        records=[]
+        for sender,name,body in steps:
+            seq[sender]+=1
+            records.append(dict(sender=sender,frame=dict(v=2,session=session,seq=seq[sender],method=name,body=body)))
+        return dict(id=case_id,mode=mode,result=expected,records=records)
+    hello=('cli','session.hello',dict(versions=[2,1],contract='1.0.0',lock=lock1))
+    pending=('runtime','session.pending',dict(deadlineMs=120000,packages=[pkg]))
+    ready=('runtime','session.ready',dict(selected=2,contract='1.0.0',lock=lock1))
+    stop_req=('cli','session.stop',{})
+    stop_ack=('runtime','session.stopped',{})
+    return [
+        build('disabled_after_pending','base','closed',[
+            hello,pending,('runtime','session.denied',dict(reason='disabled')),
+        ]),
+        build('disabled_immediate','base','closed',[
+            hello,('runtime','session.denied',dict(reason='disabled')),
+        ]),
+        build('disabled_enabled_then_approved','base','closed',[
+            hello,pending,ready,stop_req,stop_ack,
+        ]),
+        build('pending_lock_changed','base','closed',[
+            hello,pending,('runtime','session.failure',dict(code='wrong_experience',message='Lock changed during approval')),
+        ]),
+        build('pending_operator_invalid','base','closed',[
+            hello,('runtime','session.denied',dict(reason='operator')),
+        ]),
+        build('inspect_never_started','base','closed',[
+            hello,ready,
+            ('cli','resource.inspect',dict(resource='demo.broken')),
+            ('runtime','resource.failed',dict(code='reload_failed',message='Startup failed')),
+            ('cli','resource.inspect',dict(resource='demo.hello')),
+            ('runtime','resource.inspected',dict(resource='demo.hello',generation=1,checksum=old_sum)),
+            stop_req,stop_ack,
+        ]),
+        build('rollback_prestop_recover','base','closed',[
+            hello,ready,
+            ('cli','resource.inspect',dict(resource='demo.hello')),
+            ('runtime','resource.inspected',dict(resource='demo.hello',generation=1,checksum=old_sum)),
+            ('cli','resource.reload',dict(resource='demo.hello',generation=1,checksum=bad_sum,lock=lock2)),
+            ('runtime','resource.failed',dict(code='integrity',message='Lock checksum mismatch')),
+            ('cli','resource.inspect',dict(resource='demo.hello')),
+            ('runtime','resource.inspected',dict(resource='demo.hello',generation=1,checksum=old_sum)),
+            ('cli','resource.reload',dict(resource='demo.hello',generation=1,checksum=good_sum,lock=lock3)),
+            ('runtime','resource.reloaded',dict(resource='demo.hello',generation=2,checksum=good_sum)),
+            stop_req,stop_ack,
+        ]),
+        build('rollback_restart_recover','base','closed',[
+            hello,ready,
+            ('cli','resource.inspect',dict(resource='demo.hello')),
+            ('runtime','resource.inspected',dict(resource='demo.hello',generation=1,checksum=old_sum)),
+            ('cli','resource.reload',dict(resource='demo.hello',generation=1,checksum=bad_sum,lock=lock2)),
+            ('runtime','resource.failed',dict(code='reload_failed',message='Startup error rolled back')),
+            ('cli','resource.inspect',dict(resource='demo.hello')),
+            ('runtime','resource.inspected',dict(resource='demo.hello',generation=2,checksum=old_sum)),
+            ('cli','resource.reload',dict(resource='demo.hello',generation=2,checksum=good_sum,lock=lock3)),
+            ('runtime','resource.reloaded',dict(resource='demo.hello',generation=3,checksum=good_sum)),
+            stop_req,stop_ack,
+        ]),
+        build('diagnostics_unnegotiated_base','base','closed',[
+            hello,ready,
+            ('cli','resource.inspect',dict(resource='demo.hello')),
+            ('runtime','resource.inspected',dict(resource='demo.hello',generation=1,checksum=old_sum)),
+            stop_req,stop_ack,
+        ]),
+        build('diagnostics_rollback_restart','diagnostics','closed',[
+            hello,pending,ready,
+            ('cli','logs.subscribe',dict(minimum='info',resources=['demo.hello'])),
+            ('runtime','logs.subscribe',dict(accepted=True)),
+            ('runtime','runtime.compatibility',dict(runtime='1.0.0',contract='1.0.0',fingerprint=FP,
+                engine='fixture',role='standalone',features=['core'])),
+            ('runtime','resource.started',dict(resource='demo.hello',generation=1,checksum=old_sum)),
+            ('cli','resource.inspect',dict(resource='demo.hello')),
+            ('runtime','resource.inspected',dict(resource='demo.hello',generation=1,checksum=old_sum)),
+            ('cli','resource.reload',dict(resource='demo.hello',generation=1,checksum=bad_sum,lock=lock2)),
+            ('runtime','resource.stopped',dict(resource='demo.hello',generation=1,state='stopped')),
+            ('runtime','resource.error',dict(resource='demo.hello',generation=2,code='error',
+                message='Lua error',dependency='none',stack=[dict(file='client/main.lua',line=4)])),
+            ('runtime','resource.started',dict(resource='demo.hello',generation=2,checksum=old_sum)),
+            ('runtime','resource.failed',dict(code='reload_failed',message='Lua error')),
+            ('cli','resource.inspect',dict(resource='demo.hello')),
+            ('runtime','resource.inspected',dict(resource='demo.hello',generation=2,checksum=old_sum)),
+            ('cli','resource.reload',dict(resource='demo.hello',generation=2,checksum=good_sum,lock=lock3)),
+            ('runtime','resource.reloaded',dict(resource='demo.hello',generation=3,checksum=good_sum)),
+            ('cli','logs.subscribe',dict(minimum='info',resources=[])),
+            ('runtime','logs.subscribe',dict(accepted=True)),
+            stop_req,stop_ack,
+        ]),
+    ]
+
+
+def verify_clarifications(cases=None):
+    cases=clarifications() if cases is None else cases
+    for case in cases:
+        profiles=[PROFILE] if case['mode']=='diagnostics' else []
+        require(exchange(case['records'],profiles,profiles)==case['result'],case['id'])
+        if case['mode']=='base':
+            require(consent.exchange([r['frame'] for r in case['records']])==case['result'],case['id']+' base')
+    return cases
+
+
 if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser()
@@ -195,7 +303,9 @@ if __name__=='__main__':
     args=parser.parse_args()
     records=fixture()
     require(exchange(records,[PROFILE],[PROFILE])=='closed','diagnostics transcript')
-    for name,data in [('diagnostics.schema.json',wire.schema(RULES)),('diagnostics.exchange.json',records)]:
+    cases=verify_clarifications()
+    for name,data in [('diagnostics.schema.json',wire.schema(RULES)),('diagnostics.exchange.json',records),
+                      ('clarifications.exchange.json',cases)]:
         path=OUT/name
         expected=dump(data).encode()
         if args.check:

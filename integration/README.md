@@ -15,6 +15,7 @@ A=dist/reproduction/internal/1.0.0
 python3 scripts/integration.py lock --assets "$A" --out dist/unresolved.json
 python3 scripts/integration.py plan --gate 06 --out dist/gate06.json
 python3 scripts/integration.py plan --gate 10 --out dist/gate10.json
+python3 scripts/integration.py plan --gate 22 --out dist/gate22.json
 python3 scripts/integration.py plan --out dist/all.json
 python3 scripts/integration.py pure --out dist/oracles.json
 ```
@@ -31,14 +32,14 @@ python3 scripts/integration.py run --lock dist/run.lock --lock-sha "$LOCK_SHA" -
 python3 scripts/integration.py validate --lock dist/run.lock --lock-sha "$LOCK_SHA" --result dist/cli.json "$CLI_RESULT_SHA" --out dist/status.json --gaps dist/gaps.json
 ```
 
-Each producer uses a private checkout of the same tooling and writes its result locally. Return the result with the digest via a separate trusted review channel. Repeat --result FILE TRUSTED_SHA for disjoint submissions. Omit --gate to run all observations on that build. Use a full result instead of merging it with overlapping gate IDs. Validation always writes the full matrix for well-formed submissions. Select --gate 06 or --gate 10 to assess that subset. A nonzero exit means the selected scope has failed or blocked observations, or a submission was rejected. Malformed, missing, stale and mixed submissions cannot yield a green report. With no results, validation prints the next missing builds. The next list prioritizes runnable mandatory items.
+Each producer uses a private checkout of the same tooling and writes its result locally. Return the result with the digest via a separate trusted review channel. Repeat --result FILE TRUSTED_SHA for disjoint submissions. Omit --gate to run all observations on that build. Use a full result instead of merging it with overlapping gate IDs. Validation always writes the full matrix for well-formed submissions. Select --gate 06, --gate 10 or --gate 22 to assess that engineering gate, optionally with --platform Mac or --platform Win64 for single-platform milestone review (disallowed for --gate all). A nonzero exit means the selected scope has failed or blocked observations, or a submission was rejected. Malformed, missing, stale and mixed submissions cannot yield a green report. With no results, validation prints the next missing builds. The next list prioritizes runnable mandatory items.
 
 Windows examples use PowerShell environment variables from the trusted review. Only run after providing the locked executable and the producer-owned test harness.
 
 ```powershell
 py -3 scripts/integration.py run --lock $env:LOCK --lock-sha $env:LOCK_SHA --assets $env:ASSETS --build Win64-native --gate 06 --binary $env:GAME --runner $env:NATIVE_TEST --out dist/native06.json
 py -3 scripts/integration.py run --lock $env:LOCK --lock-sha $env:LOCK_SHA --assets $env:ASSETS --build Win64-shipping --gate 10 --binary $env:SHIPPING --runner $env:EXTERNAL_SMOKE --out dist/smoke10.json
-py -3 scripts/integration.py run --lock $env:LOCK --lock-sha $env:LOCK_SHA --assets $env:ASSETS --build Win64-network --gate 10 --binary $env:SERVER --peer $env:GAME --runner $env:NETWORK_TEST --out dist/network10.json
+py -3 scripts/integration.py run --lock $env:LOCK --lock-sha $env:LOCK_SHA --assets $env:ASSETS --build Win64-network --gate 22 --binary $env:SERVER --peer $env:GAME --runner $env:NETWORK_TEST --out dist/network22.json
 ```
 
 ## Harness contract
@@ -57,6 +58,11 @@ Every observation has exactly id, actual and evidence. The generated plan lists 
 
 ## Scope and gaps
 
-[Mandatory suites](gates.json) are SDK-selected minimums pending upstream gate receipts. Gate 06 covers local validation, grants, events, ownership, provider registration and external reload. Gate 10 adds tuning, hooks, payloads, denied replacement, client cancellation, paired authority, consent failures and negotiated diagnostics. The gate number is independent of the WP number.
+[Mandatory suites](gates.json) and [gate dependency policies](policies.json) separate local engineering milestones from complete framework release acceptance:
 
-The report separates role declarations, observed binding, executions, passes, failures, blocks and justified exclusions. A successful negative role check proves refusal only. CLI and external smoke have separate IDs and cannot claim API execution. The gap list includes exact build, role, probe, reason and WP or adapter owner. Pure checks exercise value and policy oracles only. Missing binary or test services remain explicit blockers until producers supply independently reviewed evidence. Repeat full validation on the final lock before gate 22.
+- **Gate 06 (local standalone milestone, WP-01 only):** Evaluates CLI validation/install/SDK installation, native WP-01 execution, permissions, runtime capability reporting, resource dependencies, reload, generation isolation, cleanup, and base IPC 2 Shipping consent/reload/rollback/revocation/stop flows. `client` and `server` roles remain explicitly blocked.
+- **Gate 10 (local standalone milestone, WP-01 through WP-04):** Adds WP-02 standalone interception (`Hooks.Before`), feature slots (`Features.Register` on `forma.slots.controller`), native events (`NativeEvents.Subscribe`), and mutually negotiated Shipping `diagnostics.v2.1`. `client` and `server` roles remain explicitly blocked.
+- **Gate 22 (pre-release multi-role & domain integration):** Adds late-WP domain probes (`forma.slots.hud` WP-15, `VehicleHandling.engineTorque` WP-12, `character.spawn` WP-05, `zone.entered` WP-09) and paired `client`/`server` network authority (`Network.Request` WP-18).
+- **Full conformance (`--gate all`):** Complete framework release acceptance across all 679 APIs, 500 properties, 3 roles, 52 standalone scenarios, CLI checks and Shipping flows. No partial gate authorizes release (`releaseEligible` stays `false` on internal fixture locks). For single-role native contract verification outside the integration runner, `scripts/runtime_contract.py --plan|--verify --role standalone` validates all standalone rows while explicitly reporting `client` and `server` as blocked. See [IPC 2 clarifications](../protocols/development/v2/clarifications.md) for cross-repository handshake, rollback and capability semantics.
+
+The report separates role declarations, per-role summaries, per-gate milestone status, observed binding, executions, passes, failures, blocks and justified exclusions. A successful negative role check proves refusal only. CLI and external smoke have separate IDs and cannot claim API execution. The gap list includes exact build, role, probe, reason and WP or adapter owner. Pure checks exercise value and policy oracles only. Missing binary or test services remain explicit blockers until producers supply independently reviewed evidence. Repeat full validation on the final lock before gate 22.

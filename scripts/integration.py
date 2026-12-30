@@ -190,15 +190,20 @@ def report(lock,results):
     catalog=probes.catalog()
     _,definitions,_,_,_,_,_,owners=probes.sources()
     totals=Counter()
+    role_totals={r:Counter() for r in probes.ROLES}
     gates={gate:Counter() for gate in probes.GATES}
+    gate_platforms={gate:{p:Counter() for p in ('Mac','Win64')} for gate in probes.GATES}
+    gate_roles={gate:{r:Counter() for r in probes.ROLES} for gate in probes.GATES}
     for name,b in lock['builds'].items():
         adapter=b['adapter']
+        platform=b['platform']
         pending_full=[]
         groups=defaultdict(list)
         for key in probes.selected(adapter,'all'):
             row=catalog[key]
             state=statuses.get((name,key),'blocked')
             totals[state]+=1
+            role_totals[row['role']][state]+=1
             groups[row['api'],row['role']].append((key,state))
             if state!='passed':
                 if b['buildId'] and len(pending_full)<5:
@@ -208,8 +213,11 @@ def report(lock,results):
                                  else 'unavailable' if (name,key) in statuses else 'missing evidence'))
         for gate,suite in probes.GATES.items():
             for key in suite.get(adapter,[]):
-                gates[gate][statuses.get((name,key),'blocked')]+=1
-                if statuses.get((name,key))!='passed':
+                state=statuses.get((name,key),'blocked')
+                gates[gate][state]+=1
+                gate_platforms[gate][platform][state]+=1
+                gate_roles[gate][catalog[key]['role']][state]+=1
+                if state!='passed':
                     next_items.append(dict(build=name,gate=gate,id=key,owner=catalog[key]['owner'],
                                            action='run' if b['buildId'] else 'supply pinned build'))
         if not any(i['build']==name for i in next_items):
@@ -227,10 +235,36 @@ def report(lock,results):
                     justification='Outside paired network scope' if not items and adapter=='network' else
                         'External adapter has no API probe for this role' if not items else
                         'Role refusal only' if role not in d['environments'] else ''))
+    def summarize_counts(c):
+        p,f,bl=c.get('passed',0),c.get('failed',0),c.get('blocked',0)
+        status='passed' if p>0 and not f and not bl else 'failed' if f else 'blocked'
+        return dict(passed=p,failed=f,blocked=bl,verified=(status=='passed'),status=status)
+    roles={r:summarize_counts(role_totals[r]) for r in probes.ROLES}
+    milestones={}
+    for gate in sorted(probes.GATES,key=int):
+        policy=probes.POLICIES[gate]
+        allowed_roles=policy['roles']
+        blocked_roles=[r for r in probes.ROLES if r not in allowed_roles]
+        summary=summarize_counts(gates[gate])
+        by_platform={p:summarize_counts(gate_platforms[gate][p]) for p in ('Mac','Win64')}
+        by_role={}
+        for r in probes.ROLES:
+            if r in allowed_roles:
+                by_role[r]=summarize_counts(gate_roles[gate][r])
+            else:
+                by_role[r]=dict(passed=0,failed=0,blocked=roles[r]['blocked'],verified=False,
+                                status='blocked',reason='Deferred beyond gate '+gate)
+        milestones[gate]=dict(title=policy['title'],scope=policy['scope'],
+                              releaseAcceptance=policy['releaseAcceptance'],
+                              allowedRoles=allowed_roles,blockedRoles=blocked_roles,
+                              allowedWorkPackages=policy['workPackages'],
+                              counts=dict(gates[gate]),byPlatform=by_platform,
+                              byRole=by_role,passed=summary['verified'])
     submitted=[dict(build=b,id=k,state=v,role=catalog[k]['role'],owner=catalog[k]['owner'])
                for (b,k),v in sorted(statuses.items())]
-    return dict(contract=pins.FP,lock=digest(encode(lock)),releaseEligible=False,counts=dict(totals),submitted=submitted,
-                cells=grid,gaps=gaps,next=next_items,gates=gates)
+    return dict(contract=pins.FP,lock=digest(encode(lock)),releaseEligible=False,counts=dict(totals),
+                roles=roles,milestones=milestones,submitted=submitted,
+                cells=grid,gaps=gaps,next=next_items,gates={k:dict(v) for k,v in gates.items()})
 
 
 def save(path,value):
@@ -250,7 +284,8 @@ def main():
     parser.add_argument('--lock-sha')
     parser.add_argument('--build')
     parser.add_argument('--profiles',type=Path)
-    parser.add_argument('--gate',choices=['06','10','all'],default='all')
+    parser.add_argument('--gate',choices=[*sorted(probes.GATES,key=int),'all'],default='all')
+    parser.add_argument('--platform',choices=['Mac','Win64'])
     for k in ['binary','runner','peer']:
         parser.add_argument('--'+k,type=Path)
     parser.add_argument('--result',nargs=2,action='append',default=[],metavar=('FILE','TRUSTED_SHA256'))
@@ -266,7 +301,12 @@ def main():
     if a.mode=='plan':
         catalog=probes.catalog()
         rows=catalog if a.gate=='all' else {k:catalog[k] for suite in probes.GATES[a.gate].values() for k in suite}
-        return save(a.out,dict(contract=pins.FP,gate=a.gate,profiles=probes.GATES,cleanup=probes.PHASES,rows=rows))
+        policy=(dict(title='Complete framework conformance suite',scope='release',releaseAcceptance=True,
+                     roles=list(probes.ROLES),blockedRoles=[],workPackages=sorted(probes.wp_deps()))
+                if a.gate=='all' else dict(probes.POLICIES[a.gate],
+                    blockedRoles=[r for r in probes.ROLES if r not in probes.POLICIES[a.gate]['roles']]))
+        return save(a.out,dict(contract=pins.FP,gate=a.gate,policy=policy,profiles=probes.GATES,
+                               cleanup=probes.PHASES,rows=rows))
     if a.mode=='pure':
         return save(a.out,dict(contract=pins.FP,scope='local oracles only',passed=probes.pure()))
     require(a.lock and a.lock_sha,'Use an independently pinned lock')
@@ -285,12 +325,19 @@ def main():
         save(a.out,data)
         if a.gaps:
             save(a.gaps,dict(lock=data['lock'],gaps=data['gaps']))
-        counts=data['counts'] if a.gate=='all' else data['gates'][a.gate]
-        print(a.gate,counts,'releaseEligible=false')
+        if a.platform:
+            require(a.gate!='all','--platform applies to milestone gates only, not full release acceptance')
+            counts=data['milestones'][a.gate]['byPlatform'][a.platform]
+        else:
+            counts=data['counts'] if a.gate=='all' else data['gates'][a.gate]
+        blocked_roles=[] if a.gate=='all' else data['milestones'][a.gate]['blockedRoles']
+        scope='release' if a.gate=='all' else data['milestones'][a.gate]['scope']
+        print(a.gate,scope,a.platform or 'all-platforms',counts,'blockedRoles='+','.join(blocked_roles),'releaseEligible=false')
         for action in ('run','supply pinned build'):
-            for item in [i for i in data['next'] if i['action']==action and (a.gate=='all' or i['gate']==a.gate)][:5]:
+            for item in [i for i in data['next'] if i['action']==action and (a.gate=='all' or i['gate']==a.gate)
+                         and (not a.platform or i['build'].startswith(a.platform+'-'))][:5]:
                 print(item)
-        require(counts,'No observations selected')
+        require(counts and counts.get('passed',0)+counts.get('failed',0)+counts.get('blocked',0),'No observations selected')
         require(not counts.get('failed'),'Failed assertions')
         require(not counts.get('blocked'),'Missing or blocked evidence')
 

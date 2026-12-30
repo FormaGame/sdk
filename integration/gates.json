@@ -1,12 +1,52 @@
 {
   "06": {
     "cli": ["cli/validate", "cli/offline", "cli/frozen", "cli/sdk-install"],
-    "native": ["standalone.001", "case/core-01/standalone", "binding/Events.On/standalone/deny/events.subscribe", "binding/Resources.OnStop/standalone/generation", "target/forma.slots.hud/Features.Register/standalone"],
-    "shipping": ["shipping/reload", "shipping/revocation", "shipping/rollback"]
+    "native": [
+      "standalone.001",
+      "case/core-01/standalone",
+      "binding/Events.On/standalone/deny/events.subscribe",
+      "case/core-24/standalone",
+      "case/core-25/standalone",
+      "case/core-26/standalone",
+      "case/core-36/standalone",
+      "binding/Resources.OnStop/standalone/generation",
+      "case/core-41/standalone",
+      "scenario/Events.On/standalone/reload"
+    ],
+    "shipping": [
+      "shipping/reload",
+      "shipping/revocation",
+      "shipping/rollback",
+      "shipping/denied",
+      "shipping/timeout",
+      "shipping/failure",
+      "shipping/stop"
+    ]
   },
   "10": {
-    "native": ["property/VehicleHandling.engineTorque/server/accept", "property/VehicleHandling.engineTorque/server/reject", "target/forma.hooks.character.spawn/Hooks.Before/server", "target/forma.events.zone.entered/NativeEvents.Subscribe/server", "target/forma.slots.hud/Features.Register/standalone/deny/hud.control"],
-    "network": ["binding/Network.Request/client/completion", "binding/Network.Request/client/cancel", "binding/Network.Request/client/deny/network.client", "target/forma.events.zone.entered/NativeEvents.Subscribe/server"],
-    "shipping": ["shipping/denied", "shipping/timeout", "shipping/failure", "shipping/stop", "shipping/diagnostics"]
+    "native": [
+      "target/forma.events.resource.reloaded/NativeEvents.Subscribe/standalone",
+      "target/forma.events.feature.changed/NativeEvents.Subscribe/standalone",
+      "target/forma.slots.controller/Features.Register/standalone",
+      "target/forma.slots.controller/Features.Register/standalone/deny/player.possess",
+      "target/forma.hooks.player.possess/Hooks.Before/standalone"
+    ],
+    "shipping": ["shipping/diagnostics"]
+  },
+  "22": {
+    "native": [
+      "target/forma.slots.hud/Features.Register/standalone",
+      "target/forma.slots.hud/Features.Register/standalone/deny/hud.control",
+      "property/VehicleHandling.engineTorque/server/accept",
+      "property/VehicleHandling.engineTorque/server/reject",
+      "target/forma.hooks.character.spawn/Hooks.Before/server",
+      "target/forma.events.zone.entered/NativeEvents.Subscribe/server"
+    ],
+    "network": [
+      "binding/Network.Request/client/completion",
+      "binding/Network.Request/client/cancel",
+      "binding/Network.Request/client/deny/network.client",
+      "target/forma.events.zone.entered/NativeEvents.Subscribe/server"
+    ]
   }
 }
