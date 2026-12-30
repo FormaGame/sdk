@@ -3,3 +3,7 @@
 Start with the [integration handoff](contract/v1/handoffs/framework.md), [migration](contract/v1/handoffs/migration.md), [API](specs/api.md) and [first project](examples/first-project/experience.toml). The SDK defines one target for Lua 5.4, native bindings, CLI and WebUI. Native availability requires separate evidence for each role, build and platform.
 
 The [contract](contract/v1/README.md) owns generator inputs. Run the [validation commands](CONTRIBUTING.md) before sharing. Never run LuaLS declarations as application code. See the [Windows runner](contract/v1/handoffs/claude-code.md), [CLI handoff](contract/v1/handoffs/cli-integration.md), [developer protocol](protocols/development/v2/README.md) and [archived inputs](history/README.md).
+
+## Cross-repository engineering checks
+
+The [integration runner](integration/README.md) pins the reviewed 01 distribution and accepts independent producer results. The [negotiated diagnostics extension](protocols/development/v2/diagnostics.md) is a separately versioned test and integration artifact. Neither changes the public contract fingerprint.

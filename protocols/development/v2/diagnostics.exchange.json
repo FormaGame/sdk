@@ -1,0 +1,306 @@
+[
+  {
+    "sender": "cli",
+    "frame": {
+      "v": 2,
+      "method": "session.hello",
+      "session": "11111111111111111111111111111111",
+      "seq": 1,
+      "body": {
+        "versions": [
+          2,
+          1
+        ],
+        "contract": "1.0.0",
+        "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  {
+    "sender": "runtime",
+    "frame": {
+      "v": 2,
+      "method": "session.pending",
+      "session": "11111111111111111111111111111111",
+      "seq": 1,
+      "body": {
+        "deadlineMs": 120000,
+        "packages": [
+          {
+            "resource": "demo.hello",
+            "capabilities": [
+              "commands",
+              "log",
+              "resources"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "sender": "runtime",
+    "frame": {
+      "v": 2,
+      "method": "session.ready",
+      "session": "11111111111111111111111111111111",
+      "seq": 2,
+      "body": {
+        "selected": 2,
+        "contract": "1.0.0",
+        "lock": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  {
+    "sender": "cli",
+    "frame": {
+      "v": 2,
+      "method": "logs.subscribe",
+      "session": "11111111111111111111111111111111",
+      "seq": 2,
+      "body": {
+        "minimum": "info",
+        "resources": [
+          "demo.hello"
+        ]
+      }
+    }
+  },
+  {
+    "sender": "runtime",
+    "frame": {
+      "v": 2,
+      "method": "logs.subscribe",
+      "session": "11111111111111111111111111111111",
+      "seq": 3,
+      "body": {
+        "accepted": true
+      }
+    }
+  },
+  {
+    "sender": "runtime",
+    "frame": {
+      "v": 2,
+      "method": "runtime.compatibility",
+      "session": "11111111111111111111111111111111",
+      "seq": 4,
+      "body": {
+        "runtime": "1.0.0",
+        "contract": "1.0.0",
+        "fingerprint": "ad046f15d70cdcfa1028c1be59e0c8ca17897354c8ab6a79292c47a3414921cc",
+        "engine": "fixture",
+        "role": "standalone",
+        "features": [
+          "core"
+        ]
+      }
+    }
+  },
+  {
+    "sender": "runtime",
+    "frame": {
+      "v": 2,
+      "method": "resource.started",
+      "session": "11111111111111111111111111111111",
+      "seq": 5,
+      "body": {
+        "resource": "demo.hello",
+        "generation": 1,
+        "checksum": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      }
+    }
+  },
+  {
+    "sender": "runtime",
+    "frame": {
+      "v": 2,
+      "method": "resource.log",
+      "session": "11111111111111111111111111111111",
+      "seq": 6,
+      "body": {
+        "resource": "demo.hello",
+        "generation": 1,
+        "level": "info",
+        "message": "Ready",
+        "dropped": 0
+      }
+    }
+  },
+  {
+    "sender": "runtime",
+    "frame": {
+      "v": 2,
+      "method": "resource.error",
+      "session": "11111111111111111111111111111111",
+      "seq": 7,
+      "body": {
+        "resource": "demo.hello",
+        "generation": 1,
+        "code": "callback_error",
+        "message": "Lua error",
+        "dependency": "none",
+        "stack": [
+          {
+            "file": "client/main.lua",
+            "line": 7
+          }
+        ]
+      }
+    }
+  },
+  {
+    "sender": "runtime",
+    "frame": {
+      "v": 2,
+      "method": "resource.error",
+      "session": "11111111111111111111111111111111",
+      "seq": 8,
+      "body": {
+        "resource": "demo.hello",
+        "generation": 1,
+        "code": "error",
+        "message": "Lua error",
+        "dependency": "none",
+        "stack": [
+          {
+            "file": "client/main.lua",
+            "line": 7
+          }
+        ]
+      }
+    }
+  },
+  {
+    "sender": "runtime",
+    "frame": {
+      "v": 2,
+      "method": "resource.error",
+      "session": "11111111111111111111111111111111",
+      "seq": 9,
+      "body": {
+        "resource": "demo.hello",
+        "generation": 1,
+        "code": "dependency_failed",
+        "message": "Dependency failed",
+        "dependency": "demo.provider",
+        "stack": []
+      }
+    }
+  },
+  {
+    "sender": "cli",
+    "frame": {
+      "v": 2,
+      "method": "resource.inspect",
+      "session": "11111111111111111111111111111111",
+      "seq": 3,
+      "body": {
+        "resource": "demo.hello"
+      }
+    }
+  },
+  {
+    "sender": "runtime",
+    "frame": {
+      "v": 2,
+      "method": "resource.inspected",
+      "session": "11111111111111111111111111111111",
+      "seq": 10,
+      "body": {
+        "resource": "demo.hello",
+        "generation": 1,
+        "checksum": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      }
+    }
+  },
+  {
+    "sender": "cli",
+    "frame": {
+      "v": 2,
+      "method": "resource.reload",
+      "session": "11111111111111111111111111111111",
+      "seq": 4,
+      "body": {
+        "resource": "demo.hello",
+        "generation": 1,
+        "checksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "lock": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    }
+  },
+  {
+    "sender": "runtime",
+    "frame": {
+      "v": 2,
+      "method": "resource.reloaded",
+      "session": "11111111111111111111111111111111",
+      "seq": 11,
+      "body": {
+        "resource": "demo.hello",
+        "generation": 2,
+        "checksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    }
+  },
+  {
+    "sender": "runtime",
+    "frame": {
+      "v": 2,
+      "method": "resource.stopped",
+      "session": "11111111111111111111111111111111",
+      "seq": 12,
+      "body": {
+        "resource": "demo.hello",
+        "generation": 2,
+        "state": "stopped"
+      }
+    }
+  },
+  {
+    "sender": "cli",
+    "frame": {
+      "v": 2,
+      "method": "logs.subscribe",
+      "session": "11111111111111111111111111111111",
+      "seq": 5,
+      "body": {
+        "minimum": "info",
+        "resources": []
+      }
+    }
+  },
+  {
+    "sender": "runtime",
+    "frame": {
+      "v": 2,
+      "method": "logs.subscribe",
+      "session": "11111111111111111111111111111111",
+      "seq": 13,
+      "body": {
+        "accepted": true
+      }
+    }
+  },
+  {
+    "sender": "cli",
+    "frame": {
+      "v": 2,
+      "method": "session.stop",
+      "session": "11111111111111111111111111111111",
+      "seq": 6,
+      "body": {}
+    }
+  },
+  {
+    "sender": "runtime",
+    "frame": {
+      "v": 2,
+      "method": "session.stopped",
+      "session": "11111111111111111111111111111111",
+      "seq": 14,
+      "body": {}
+    }
+  }
+]

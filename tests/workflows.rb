@@ -18,3 +18,10 @@ end
   ["generate.py --check","package.py --check","unittest discover"].each { |gate| abort gate unless text.include?(gate) }
 end
 puts "Workflow gates passed"
+
+steps = YAML.load_file(".github/workflows/check.yml").fetch("jobs").fetch("validate").fetch("steps")
+upload = steps.fetch(-1)
+abort unless upload.fetch("uses").start_with?("actions/upload-artifact@")
+abort unless upload.fetch("with").fetch("path") == "dist/engineering/"
+abort unless upload.fetch("with").fetch("if-no-files-found") == "error"
+abort unless steps.fetch(-2).fetch("run").end_with?("integration.py artifact --out dist/engineering")

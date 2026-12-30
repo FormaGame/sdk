@@ -1,0 +1,477 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "value0": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "value1": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "value2": {
+      "type": "string",
+      "enum": [
+        "info",
+        "warn",
+        "error"
+      ]
+    },
+    "value3": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[a-z0-9]+(-+[a-z0-9]+)*([.][a-z0-9]+(-+[a-z0-9]+)*)+$"
+      },
+      "maxItems": 32,
+      "uniqueItems": true
+    },
+    "value4": {
+      "type": "boolean"
+    },
+    "value5": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)$"
+    },
+    "value6": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "value7": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "value8": {
+      "type": "string",
+      "enum": [
+        "standalone",
+        "server",
+        "client"
+      ]
+    },
+    "value9": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "maxItems": 64
+    },
+    "value10": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(-+[a-z0-9]+)*([.][a-z0-9]+(-+[a-z0-9]+)*)+$"
+    },
+    "value11": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "value12": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "value13": {
+      "type": "string",
+      "enum": [
+        "discovered",
+        "validating",
+        "ready",
+        "starting",
+        "running",
+        "stopping",
+        "stopped",
+        "disabled",
+        "failed"
+      ]
+    },
+    "value14": {
+      "type": "string",
+      "enum": [
+        "callback_error",
+        "error",
+        "dependency_failed"
+      ]
+    },
+    "value15": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "value16": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192,
+            "pattern": "^(shared|client|server)/([A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+[.]lua$"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "line"
+        ]
+      },
+      "maxItems": 16
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 2
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "logs.subscribe"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "minimum": {
+              "$ref": "#/$defs/value2"
+            },
+            "resources": {
+              "$ref": "#/$defs/value3"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "minimum",
+            "resources"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 2
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "logs.subscribe"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "accepted": {
+              "$ref": "#/$defs/value4"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "accepted"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 2
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "runtime.compatibility"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "runtime": {
+              "$ref": "#/$defs/value5"
+            },
+            "contract": {
+              "$ref": "#/$defs/value5"
+            },
+            "engine": {
+              "$ref": "#/$defs/value6"
+            },
+            "fingerprint": {
+              "$ref": "#/$defs/value7"
+            },
+            "role": {
+              "$ref": "#/$defs/value8"
+            },
+            "features": {
+              "$ref": "#/$defs/value9"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "runtime",
+            "contract",
+            "engine",
+            "fingerprint",
+            "role",
+            "features"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 2
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.log"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value10"
+            },
+            "generation": {
+              "$ref": "#/$defs/value1"
+            },
+            "level": {
+              "$ref": "#/$defs/value2"
+            },
+            "message": {
+              "$ref": "#/$defs/value11"
+            },
+            "dropped": {
+              "$ref": "#/$defs/value12"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "generation",
+            "level",
+            "message",
+            "dropped"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 2
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.started"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value10"
+            },
+            "generation": {
+              "$ref": "#/$defs/value1"
+            },
+            "checksum": {
+              "$ref": "#/$defs/value7"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "generation",
+            "checksum"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 2
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.stopped"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value10"
+            },
+            "generation": {
+              "$ref": "#/$defs/value12"
+            },
+            "state": {
+              "$ref": "#/$defs/value13"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "generation",
+            "state"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "seq",
+        "method",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 2
+        },
+        "session": {
+          "$ref": "#/$defs/value0"
+        },
+        "seq": {
+          "$ref": "#/$defs/value1"
+        },
+        "method": {
+          "const": "resource.error"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/value10"
+            },
+            "generation": {
+              "$ref": "#/$defs/value1"
+            },
+            "code": {
+              "$ref": "#/$defs/value14"
+            },
+            "message": {
+              "$ref": "#/$defs/value11"
+            },
+            "dependency": {
+              "$ref": "#/$defs/value15"
+            },
+            "stack": {
+              "$ref": "#/$defs/value16"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource",
+            "generation",
+            "code",
+            "message",
+            "dependency",
+            "stack"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "session",
+        "seq",
+        "method",
+        "body"
+      ]
+    }
+  ]
+}
