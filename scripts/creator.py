@@ -4,7 +4,7 @@ from contract import ROLES, distinct, read, require, dump
 from development import PKG, validate
 
 
-def selection(config, registry):
+def selection(config, registry, locked=None):
     require(config.keys() == {'slots', 'replacements'}, 'Provider selection')
     for group, table in [('slots', 'slots'), ('replacements', 'hooks')]:
         require(type(config[group]) is dict, group)
@@ -14,8 +14,9 @@ def selection(config, registry):
             if group == 'slots' and choice in ('off', 'native'):
                 continue
             require(type(choice) is dict and choice.keys() == {'provider', 'version'} and
-                    choice['version'] == entry.get('version', '1.0.0') and
-                    isinstance(choice['provider'], str), name)
+                    isinstance(choice['provider'], str) and isinstance(choice['version'], str), name)
+            expected = locked.get(choice['provider']) if locked is not None else entry.get('version', '1.0.0')
+            require(choice['version'] == expected, 'Unapproved provider or version: ' + name)
             validate(PKG, choice['provider'])
 
 

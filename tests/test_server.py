@@ -39,7 +39,7 @@ class Server(unittest.TestCase):
                         dict(storage=dict(mode='persistent',quotaMiB=0))]:
             self.rejects('.',sdk.check_config,dict(reference,**changes))
         with tempfile.TemporaryDirectory() as d:
-            folder=Path(d).resolve()/'profile'
+            folder=Path(d).resolve()/'two-player'
             shutil.copytree(EXAMPLES/'two-player',folder)
             for name in ['experience/packages/echo/server/main.lua','experience/forma.lock','operator/network.json','operator/access.json','operator/security.json']:
                 path=folder/name
@@ -234,6 +234,10 @@ class Server(unittest.TestCase):
         session.request(health['request'],2)
         self.rejects('timeout',session.response,health['response'],5002)
         self.rejects('invalid_request',session.response,health['response'],5003)
+        self.assertTrue(session.closed)
+        session=Control(d,True,['health'])
+        session.request(hello['request'],0)
+        session.response(hello['response'],1)
         self.rejects('unauthorized',session.request,vectors['exchanges'][5]['request'],5004)
         session=Control(d,True,schema.OPS)
         self.rejects('unsupported_version',session.request,dict(hello['request'],body=dict(

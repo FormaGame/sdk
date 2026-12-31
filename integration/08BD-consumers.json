@@ -1,0 +1,28 @@
+{
+  "reviewed": {
+    "sdkBase":"25794fed5d8f0d19b86421f163a8640191254c3d",
+    "cli":"1b6f466112fae374f6ff43711a85532a94059094",
+    "forma":"aa63c3d533bd96d999b87b95739d4464f92ea1ec"
+  },
+  "identitySource":"08BD-lock.json",
+  "breaking":["Reject prior fingerprints and artifacts without provenance. Rebuild and re-sign after regenerating all consumers.", "Server profiles without operator.files remain valid only when no extra files are present."],
+  "consumerChecklist":{
+    "FormaGame/cli":[
+      "Refresh src/developer/sdk manifest, archiveEntries and normalized descriptors from the verified lock. Refresh src/server/contract, Greybox and Test-Server.ps1 identity.",
+      "profile.rs: verify operator.files, strict access lists and installed resources by ID. Check retained sources independently. Exercise installed-only and tampered installs.",
+      "runtime.rs: replace legacy argv with the signed Cmd executable and two arguments in serverRules.supervision. Move both lease probes to supervisor.lock. Release control.guard before waiting for restart.",
+      "control.rs: verify direct child and pipe PID, reconcile interrupted mutations on fresh hello. Keep one outstanding request.",
+      "install.rs: verify provenance, exact trusted channel, key ID and manifest digest independently. Use canonical Windows OS family and the exact three-file bundle."
+    ],
+    "FormaGame/forma":[
+      "Regenerate Tools/contract.py inputs, server fixtures, native descriptors and fingerprint. Rebuild the server and client together.",
+      "FormaProfile.cpp and Set-ServerProfile.ps1: accept operator.files only after exact inventory, digest and graph checks. Pass verified snapshots into configuration and provider readers. Keep strict access lists.",
+      "Validate installed resources without mixing roots. Detect conflicting source copies. Reject staged policy changes on live reload.",
+      "FormaControl.cpp and FormaServerHost.cpp: serialize commits, correlate busy when readable, close unreadable overlaps and measure actual monotonic queue delay.",
+      "Keep exclusive native runtime/lease. Confirm direct Shipping Cmd entrypoint, ownership, readiness and restart with the updated CLI.",
+      "Complete-ServerPackage.ps1: supply signed provenance, pinned engine and source identifiers, canonical names and independent signing. Reissue control transcripts and Windows receipts."
+    ]
+  },
+  "ownership":{"08B":"CLI","08C":"Unreal packaging","08D":"Unreal runtime","08E":"Manager backend"},
+  "evidenceRequired":["Windows supervised launch and restart","OS peer ACLs and locking","repackaged signed server","fresh native transcript"]
+}

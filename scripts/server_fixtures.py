@@ -58,6 +58,7 @@ def manifests():
     common=dict(schema=1,framework='1.0.0',fingerprint=FP)
     artifact=dict(**common,kind='forma-server',buildId='fixture.server',revision='1'*40,platform='Win64',
         architecture='x86_64',configuration='Development',
+        provenance=dict(channel='engineering',state='clean',patchSha256=None),
         engine=dict(distribution='source',version='5.8.4',changelist=58902052,revision='2'*40,metadata='fixture'),
         bytes=len(blob),sha256=package.digest(blob),entrypoint=path,
         requiredFiles=[dict(path=path,sha256=package.digest(binary),bytes=len(binary))],
@@ -71,6 +72,26 @@ def manifests():
     return artifact,blob,content,client
 
 
+def maintenance(control,artifact):
+    hello,health,status=[control['exchanges'][i] for i in (0,1,3)]
+    manage=control['exchanges'][-1]['request']
+    def error(request,code):
+        return dict({k:request[k] for k in ('v','instance','id','method')},kind='error',code=code)
+    return dict(serial=[hello,health,status],overlap=dict(first=health,second=status['request'],
+                parsed=error(status['request'],'busy'),unreadable='close'),
+                stale=dict(request=manage,currentGeneration=2,response=error(manage,'conflict')),
+                expired=dict(request=health['request'],response=error(health['request'],'timeout')),
+                access=dict(valid=dict(version=1,everyone=dict(allow=[],deny=[],roles=[]),players={}),
+                    invalid=[dict(version=1,everyone=dict(allow=[]),players={}),
+                             dict(version=1,everyone=dict(allow=[],deny=[],roles=[]),players={'invalid':{}})]),
+                invalidPins=[{'permissions.json':'1'*64},{'../selection.json':'2'*64},{'selection.json':'bad'}],
+                modified=dict(artifact,provenance=dict(state='modified',channel='engineering',
+                    patchSha256=package.digest(b'illustrative patch bytes'))),
+                invalidProvenance=[dict(state='modified',channel='production',patchSha256='1'*64),
+                    dict(state='modified',channel='engineering',patchSha256=None),
+                    dict(state='clean',channel='engineering',patchSha256='2'*64)])
+
+
 def generate():
     artifact,blob,content,_=manifests()
     control=vectors()
@@ -81,7 +102,7 @@ def generate():
     invalid['access']=dict(version=1,everyone=dict(allow=['*'],deny=[],roles=[]),players={})
     invalid['discovery']=dict(control['discovery'],endpoint='https://invalid.example')
     invalid['server']=dict(schema=1,profile='invalid',secret='forbidden')
-    outputs={'control.json':package.encode(control),'invalid.json':package.encode(invalid),
+    outputs={'maintenance.json':package.encode(maintenance(control,artifact)),'control.json':package.encode(control),'invalid.json':package.encode(invalid),
              'server.zip.b64':base64.b64encode(blob)+b'\n'}
     for name,doc in [('artifact',artifact),('content',content)]:
         raw=package.encode(doc)
@@ -135,7 +156,7 @@ def lock(folder):
     result=dict(publicDescriptors=PUBLIC,archiveEntries=inputs,
         contractSources={k:p.relative_to(ROOT).as_posix() for k,p in source_paths().items()},
         normalization='scripts/framework.py public() and normalized(). Rewrite bindings.types to ../schemas/api.json before hashing.',
-        schema=1,assignment='08A',framework='1.0.0',source=source,fingerprint=FP,
+        schema=1,assignment='08BD-SDK',framework='1.0.0',source=source,fingerprint=FP,
         sdkArchiveSha256=build['buildId'],artifacts=build['artifacts'],directory=folder.resolve().relative_to(ROOT).as_posix(),
         fixtureTrustOnly=True,releaseEligible=False,management=1,developer=[1,2],manifest=1,resourceLock=1,
         schemas=['schemas/server/'+k+'.schema.json' for k in schema.SCHEMAS],
@@ -145,7 +166,7 @@ def lock(folder):
                   'python3 scripts/server.py fixtures fixtures/server','python3 -m unittest discover -s tests',
                   'python3 scripts/package.py --check',
                   'python3 scripts/package.py --verify dist/framework/1.0.0 --fixture --public-key "$(cat distribution/fixtures/public.key)" --extract dist/inspect08A'],
-        **read(ROOT/'integration/08A-consumers.json'))
+        **read(ROOT/'integration/08BD-consumers.json'))
     return result
 
 

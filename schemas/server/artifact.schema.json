@@ -2,6 +2,57 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
+    "provenance": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "channel": {
+              "type": "string",
+              "enum": [
+                "engineering",
+                "production"
+              ]
+            },
+            "state": {
+              "const": "clean"
+            },
+            "patchSha256": {
+              "const": null
+            }
+          },
+          "required": [
+            "channel",
+            "state",
+            "patchSha256"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "channel": {
+              "const": "engineering"
+            },
+            "state": {
+              "const": "modified"
+            },
+            "patchSha256": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "channel",
+            "state",
+            "patchSha256"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
     "schema": {
       "const": 1
     },
@@ -181,6 +232,7 @@
     }
   },
   "required": [
+    "provenance",
     "schema",
     "kind",
     "framework",

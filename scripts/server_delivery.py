@@ -4,9 +4,11 @@ from pathlib import PurePosixPath
 import stat
 import zipfile
 
-from server import CAPS, FP, ROOT, package, require, schema, toml
+from server import safe, RULES, CAPS, FP, ROOT, package, require, schema, toml
 from contract import distinct
 
+# Public SDK distribution verifier pinned in cli/src/developer/sdk/manifest.rs.
+SDK_RELEASE='pTspD6+ANfMi4ZS5Y9Q/xZe79dk1/eL+k2gyeeEHkmY='
 FIXTURE=(ROOT/'distribution/fixtures/public.key').read_text().strip()
 ASSETS=set('png jpg jpeg webp ogg wav css html js woff2 uasset uexp ubulk'.split())
 PRIVATE={'server','private','operator','admin','credentials','secrets','config','saved'}
@@ -14,7 +16,7 @@ MARKERS=(b'PRIVATE KEY-----',b'ghp_',b'github_pat_',b'gho_',b'forma_mock_',b'for
 
 
 def signed(raw,sidecar,key,kind,*,fixture=False):
-    require((key==FIXTURE)==fixture,'Wrong trust root')
+    require(key!=SDK_RELEASE and (key==FIXTURE)==fixture,'Wrong trust root')
     require(len(raw)<=4*package.MIB and len(sidecar)<=1024,'Oversize manifest')
     proof=package.parse(sidecar)
     require(set(proof)=={'schema','algorithm','key_id','signature'} and type(proof['schema']) is int
@@ -25,15 +27,6 @@ def signed(raw,sidecar,key,kind,*,fixture=False):
     schema.validate(schema.SCHEMAS[kind],doc)
     require(doc['fingerprint']==FP,'version_mismatch')
     return doc
-
-
-def safe(path):
-    schema.validate(schema.FILE,path)
-    parts=path.lower().split('/')
-    require(all(not n.endswith('.') and n.split('.')[0] not in
-                {'con','nul','prn','aux',*('com'+str(i) for i in range(1,10)),
-                 *('lpt'+str(i) for i in range(1,10))} for n in parts),'Unsafe path')
-    return parts
 
 
 def files(blob,maximum,count):
@@ -54,10 +47,20 @@ def files(blob,maximum,count):
         return result
 
 
-def artifact(doc,blob,host):
+def provenance(doc):
     schema.validate(schema.ARTIFACT,doc)
+    proof=doc['provenance']
+    require(proof['channel']!='production' or doc['configuration']=='Shipping','Production requires Shipping')
+    require(proof['patchSha256'] not in ('0'*64,package.digest(b'')) and
+            '0'*40 not in (doc['revision'],doc['engine']['revision']),'Invalid source identity')
+    if doc['platform']=='Win64' and doc['configuration']=='Shipping':
+        require(doc['entrypoint']==RULES['supervision']['shippingWin64'],'Wrong Shipping executable')
+
+
+def artifact(doc,blob,host):
+    provenance(doc)
     require(doc['fingerprint']==FP,'version_mismatch')
-    require(all(doc[k]==host[k] for k in ('platform','architecture','buildId','configuration','engine','revision')),
+    require(all(doc[k]==host[k] for k in ('platform','architecture','buildId','configuration','engine','revision','provenance')),
             'incompatible')
     req=doc['requirements']
     require(req['os']==host['os'] and set(req['dependencies'])<=set(host['dependencies'])
@@ -72,6 +75,17 @@ def artifact(doc,blob,host):
     for row in rows:
         data=entries[row['path']]
         require(len(data)==row['bytes'] and package.digest(data)==row['sha256'],'File integrity')
+    if 'version.json' in entries:
+        version=package.parse(entries['version.json'])
+        expected={k:doc[k] for k in ('framework','buildId','revision','platform','architecture','configuration')}
+        expected.update(sdkFingerprint=doc['fingerprint'],engineRevision=doc['engine']['revision'],
+                        engine=doc['engine']['version'],engineChangelist=doc['engine']['changelist'],
+                        program=doc['entrypoint'],programSha256=package.digest(entries[doc['entrypoint']]),
+                        uncommittedChanges=doc['provenance']['state']=='modified')
+        require(type(version) is dict and all(type(version.get(k)) is type(v) and version[k]==v
+                for k,v in expected.items()),'Embedded version conflict')
+        if 'provenance' in version:
+            require(version['provenance']==doc['provenance'],'Embedded provenance conflict')
     return doc['entrypoint']
 
 
@@ -148,6 +162,16 @@ def verify_files(kind,manifest,signature,key,context,source):
     raw=package.bounded(manifest,4*package.MIB)
     doc=signed(raw,package.bounded(signature,1024),key,kind)
     if kind=='artifact':
+        directory=manifest.parent
+        require(signature==directory/'artifact.sig' and source==directory/'server.zip' and
+                manifest.name=='artifact.json' and directory.resolve()==directory.absolute() and
+                {p.name for p in directory.iterdir()}==set(RULES['distribution']['files']) and
+                all(p.stat().st_nlink==1 for p in (signature,source,manifest)),'Wrong distribution layout')
+        require(package.digest(raw)==context['manifestSha256'],'Unapproved manifest')
+        roots=context['serverKeyIds']
+        channel=doc['provenance']['channel']
+        require(set(roots)=={'engineering','production'} and roots[channel]==package.key_id(key)
+                and roots['engineering']!=roots['production'],'Wrong server trust root')
         require(doc['bytes']<=context['maxArchiveBytes'],'Archive size')
         return artifact(doc,package.bounded(source,doc['bytes']),context)
     content(doc,context)

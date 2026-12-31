@@ -49,8 +49,18 @@ def order(graph,roots):
     return result
 
 
+def safe(path):
+    schema.validate(schema.FILE,path)
+    parts=path.lower().split('/')
+    require(all(not n.endswith('.') and n.split('.')[0] not in
+                {'con','nul','prn','aux',*('com'+str(i) for i in range(1,10)),
+                 *('lpt'+str(i) for i in range(1,10))} for n in parts),'Unsafe path')
+    return parts
+
+
 def check_config(doc):
     schema.validate(schema.SERVER,doc)
+    safe(doc['profile'])
     try:
         ipaddress.ip_address(doc['bind'])
     except ValueError:
@@ -90,42 +100,140 @@ def route_table(raw,owners):
 
 def file(root,relative):
     path=root/relative
-    require(path.resolve()==path.absolute() and path.is_file() and path.stat().st_nlink==1,'Unsafe or missing '+relative)
+    require(path.resolve()==path.absolute() and path.is_file() and path.stat().st_nlink==1
+            and not getattr(path.lstat(),'st_file_attributes',0)&1024,'Unsafe or missing '+relative)
     return package.bounded(path,2**20)
 
 
-def check_local_source(root,pin):
+def check_local_source(root,pin,installed=False):
     # A portable path fixture has an explicit script/asset selection. Use CLI frozen
     # validation for arbitrary globs and registry pins, never approximate a checksum.
     require(pin['source']=='path','Use CLI frozen verification for non-path packages')
     origin=pin['origin']
     schema.validate(schema.FILE,origin)
+    safe(origin)
     require(origin.startswith('packages/'),'Expected a profile-local package')
-    folder=root/'experience'/origin
+    folder=root/'experience'/('resources/'+pin['id'] if installed else origin)
+    directory(folder)
     data=file(folder,'package.toml')
     manifest=toml(data)
     header=manifest['package']
-    require(manifest['schema']==1 and 'artifact_role' not in manifest and
+    require(type(manifest['schema']) is int and manifest['schema']==1 and 'artifact_role' not in manifest and
             (header['id'],header['version'],header['type'])==(pin['id'],pin['version'],pin['kind']) and
             set(header.get('capabilities',[]))<=CAPS and
             sorted(manifest.get('dependencies',{}))==sorted(pin['dependencies']),'Package pin mismatch')
+    require(not set(manifest).union(header).intersection({'operator','authorization','selection','permissions'}),'Package authorization')
     require('files' not in manifest,'Use CLI frozen verification for manifest file globs')
     entries={'package.toml':data}
     for key in ('scripts','distribution'):
         for role,paths in manifest.get(key,{}).items():
             require(role in ('server','client','shared'),'Unknown role')
             for name in paths:
-                schema.validate(schema.FILE,name)
+                safe(name)
                 require(name not in entries,'Duplicate source')
                 entries[name]=file(folder,name)
+    if installed:
+        exact_tree(folder,entries)
     require(package.digest(package.archive(entries,resource=True))==pin['checksum'],'Source integrity')
     return header
 
 
+def directory(path):
+    require(path.is_dir() and path.resolve()==path.absolute() and
+            not getattr(path.lstat(),'st_file_attributes',0)&1024,'Unsafe directory '+str(path))
+
+
+def exact_tree(root,expected):
+    """Enumerate only declared directories, never recurse into an untrusted link."""
+    def walk(folder,names):
+        directory(folder)
+        parts={}
+        for name in names:
+            first,_,rest=name.partition('/')
+            parts.setdefault(first,[]).append(rest)
+        require({p.name for p in folder.iterdir()}==parts.keys(),'Unexpected or missing file in '+str(folder))
+        for first,tails in parts.items():
+            if tails!=['']:
+                require('' not in tails,'Path conflict')
+                walk(folder/first,tails)
+    walk(root,expected)
+
+
+def operator_files(root,pins,resources,providers):
+    import creator
+    optional=pins.get('files',{})
+    base=root/'operator'
+    expected={name+'.json':sha for name,sha in pins.items() if name!='files' and sha!=package.digest(b'')}
+    expected.update(optional)
+    if expected or base.exists() or base.is_symlink():
+        exact_tree(base,expected)
+    docs={}
+    total=0
+    for path,digest in sorted(expected.items()):
+        raw=file(base,path)
+        if path=='network.json':
+            require(len(raw)<=RULES['network']['limits']['routeBytes'],'Route size')
+        if path=='selection.json' or '/locales/' in path:
+            require(len(raw)<=65536,'Selection or locale size')
+        total+=len(raw)
+        require(total<=RULES['operatorPins']['maxTotalBytes'] and package.digest(raw)==digest,path+' integrity')
+        docs[path]=package.parse(raw)
+        require(type(docs[path]) is dict,path+' object')
+    configs={}
+    for path in sorted(optional):
+        value=docs[path]
+        if path=='selection.json':
+            registry=read(BASE/'generated/registry.json')
+            creator.selection(value,registry,{k:h['version'] for k,h in providers.items()})
+            for group,table,op in [('slots','slots','Features.Register'),('replacements','hooks','Hooks.Replace')]:
+                for name,choice in value[group].items():
+                    if isinstance(choice,str):
+                        continue
+                    owner=choice['provider']
+                    entry=registry[table][name]
+                    required=set(entry['operations'][op]['grants'])
+                    roles=set(entry['environments']) & {'server','client'}
+                    require(roles and 'security.json' in docs,'Missing provider authority')
+                    for role in roles:
+                        allowed=policy.effective(docs['security.json'],owner,role,
+                                                 providers[owner].get('capabilities',[]),CAPS,CAPS)
+                        require(required<=allowed,'Missing provider grant')
+            continue
+        _,owner,name=path.split('/',2)
+        require(owner in resources,'Inactive configuration owner')
+        if name.startswith('locales/'):
+            import re
+            require(all(re.fullmatch(policy.KEY,k) and
+                    type(v) is str and len(v.encode())<=4096 for k,v in value.items()),'Invalid locale')
+        else:
+            configs.setdefault(owner,{})[name[:-5]]=value
+    for layers in configs.values():
+        require('rules' in layers,'Missing configuration rules')
+        policy.snapshot(layers.pop('rules'),layers,'server')
+    return docs
+
+
 def profile(root):
     root=root.absolute()
+    directory(root)
+    require(not any((p/n).exists() for p in root.parents for n in
+                ('server.toml','package.toml','experience.toml','forma.toml')),'Nested profile')
     doc=toml(file(root,'server.toml'))
     check_config(doc)
+    require(not any((root/n).exists() for n in ('package.toml','experience.toml','forma.toml')),'Embedded profile')
+    for name in ('operator','runtime','staged','experience','data','logs','cache','backups'):
+        if (root/name).is_symlink() or (root/name).exists():
+            directory(root/name)
+    require(root.name==doc['profile'],'Wrong profile directory')
+    require(not any((root/n).exists() or (root/n).is_symlink() for n in ('server.json','selection.json','permissions.json','config','access.json','network.json','security.json')),'Conflicting operator configuration')
+    installed=root/'experience/resources'
+    source=root/'experience/packages'
+    live=installed.exists() or installed.is_symlink()
+    if live:
+        directory(installed)
+    if doc['experience']=='none':
+        if (root/'experience').exists() or (root/'experience').is_symlink():
+            exact_tree(root/'experience',[])
     graph={}
     headers={}
     if doc['experience']!='none':
@@ -133,7 +241,7 @@ def profile(root):
         require(package.digest(raw)==doc['resources']['lockSha256'],'Lock integrity')
         lock=toml(raw)
         project=toml(file(root,'experience/experience.toml'))
-        require(lock['schema']==project['schema']==1 and lock['roots']==project['dependencies'],'Wrong roots')
+        require(type(lock['schema']) is type(project['schema']) is int and lock['schema']==project['schema']==1 and lock['roots']==project['dependencies'],'Wrong roots')
         for pin in lock['package']:
             name=pin['id']
             schema.validate(schema.ID,name)
@@ -142,27 +250,36 @@ def profile(root):
             require(name not in graph and pin['kind'] in ('resource','bundle'),'Duplicate or invalid package')
             distinct(pin['dependencies'])
             require(project['sources'][name]==pin['origin'],'Source mismatch')
-            headers[name]=check_local_source(root,pin)
+            headers[name]=check_local_source(root,pin,live)
+            if live and (source.exists() or source.is_symlink()):
+                directory(source)
+                check_local_source(root,pin)
             graph[name]=pin['dependencies']
+        require(set(project['sources'])==graph.keys(),'Unexpected source')
+        if live:
+            require({p.name for p in installed.iterdir()}==graph.keys(),'Installed graph mismatch')
         require(set(order(graph,lock['roots']))==graph.keys(),'Unreachable package')
         require(set(doc['resources']['start'])<=lock['roots'].keys(),'Unknown root')
     sequence=order(graph,doc['resources']['start'])
-    for name,expected in doc['operator'].items():
-        relative='operator/'+name+'.json'
-        path=root/relative
-        raw=file(root,relative) if path.exists() or path.is_symlink() else b''
-        require(package.digest(raw)==expected,name+' integrity')
-        if not raw:
+    resources={k for k in sequence if headers[k]['type']=='resource'}
+    roots=doc['resources']['start']
+    eligible=set(roots).union(*(graph[k] for k in roots))
+    docs=operator_files(root,doc['operator'],resources,{k:headers[k] for k in resources & eligible})
+    for name in ('network','security','access'):
+        value=docs.get(name+'.json')
+        if value is None:
             continue
         if name=='network':
-            routes=route_table(raw,[k for k in sequence if headers[k]['type']=='resource'])
+            routes=value
+            schema.validate(schema.NETWORK,routes)
+            require(routes['routes'].keys()<=resources,'Unknown route owner')
             for owner,ways in routes['routes'].items():
                 for direction in ways:
                     require(set(RULES['network'][direction])<=set(headers[owner]['capabilities']),'Route grant missing')
         elif name=='security':
-            policy.validate(package.parse(raw))
+            policy.validate(value)
         else:
-            schema.validate(schema.ACCESS,package.parse(raw))
+            schema.validate(schema.ACCESS,value)
     return sequence
 
 
@@ -180,9 +297,10 @@ def grants(role,resource,requested,available,ceiling,operator,local=None,approve
 
 
 def permitted(access,player,permission):
-    if not access:
+    if access is None:
         return False
     schema.validate(schema.ACCESS,access)
+    schema.validate(schema.PLAYER,player)
     entries=[access['everyone'],access['players'].get(player,{'allow':[],'deny':[]})]
     return any(permission in e['allow'] for e in entries) and all(permission not in e['deny'] for e in entries)
 
@@ -228,6 +346,9 @@ def main():
             schema.validate(schema.SCHEMAS[args.kind],doc)
             if args.kind in ('artifact','content','discovery'):
                 require(doc['fingerprint']==FP,'Wrong SDK')
+            if args.kind=='artifact':
+                from server_delivery import provenance
+                provenance(doc)
             if args.kind=='network':
                 route_table(raw,doc['routes'])
         print('Shape valid. No signature or execution credit.')

@@ -10,4 +10,4 @@ The [integration runner](integration/README.md) pins the current distribution. S
 
 ## Dedicated servers
 
-Read the [server contract](contract/v1/server/README.md), [consumer checklist](integration/08A-consumers.json) and [Greybox](fixtures/server/greybox/server.toml) or [two-player](fixtures/server/two-player/server.toml) profiles. Run `python3 scripts/server.py fixtures fixtures/server` with Python 3.11+ for offline validation. The included server archive is inert test data.
+Read the [server contract](contract/v1/server/README.md), [consumer checklist](integration/08BD-consumers.json) and [Greybox](fixtures/server/greybox/server.toml) or [two-player](fixtures/server/two-player/server.toml) profiles. Run `python3 scripts/server.py fixtures fixtures/server` with Python 3.11+ for offline validation. The included server archive is inert test data.

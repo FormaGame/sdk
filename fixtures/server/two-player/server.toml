@@ -27,6 +27,11 @@ network = "eab8d746c0e851165448782cb25e8793c3c4718089df8379eb7bb4c7b747072f"
 security = "ff9109bcd4d361227137a65efefa9d112777bad9e99cdc27114575b17ed47bb0"
 access = "736982861a8253e5fe89cd207d6a5517216e2a2fff5795b3d85d252a060af48a"
 
+[operator.files]
+"config/demo.echo/rules.json" = "df2df2257c4b593951d084f1e93c73fa73c7c296af98f527cc599c37d13b9516"
+"config/demo.echo/server.json" = "6ae27a231437a39f591c4b94b0eb9a625a0b12bcc495f37c6f32af68d8d886dd"
+"selection.json" = "8c3c019c18909296bcc66d85320594a9ab829b60818135bec574c6ed4ed5a425"
+
 [logging]
 level = "info"
 retentionDays = 7

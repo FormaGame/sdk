@@ -51,9 +51,17 @@ INCLUDED = {
 for path in ('experience.toml','packages/hello/package.toml','packages/hello/client/main.lua'):
     INCLUDED['examples/first-project/'+path]='examples/first-project/'+path
 INCLUDED['specs/server.md']='contract/v1/server/README.md'
-INCLUDED['handoffs/server-consumers.json']='integration/08A-consumers.json'
+INCLUDED['handoffs/server-consumers.json']='integration/08BD-consumers.json'
 for path in ('artifact.json','artifact.sig','client.forma.b64','content.json','content.sig',
-             'control.json','invalid.json','server.zip.b64','greybox/server.toml','two-player/server.toml',
+             'control.json','invalid.json','maintenance.json',
+             'two-player/operator/config/demo.echo/rules.json',
+             'two-player/operator/config/demo.echo/server.json',
+             'two-player/operator/selection.json',
+             'two-player/experience/resources/demo.echo/package.toml',
+             'two-player/experience/resources/demo.echo/client/main.lua',
+             'two-player/experience/resources/demo.echo/shared/topic.lua',
+             'two-player/experience/resources/demo.echo/server/main.lua',
+             'server.zip.b64','greybox/server.toml','two-player/server.toml',
              'two-player/operator/access.json','two-player/operator/security.json','two-player/operator/network.json',
              'two-player/experience/experience.toml','two-player/experience/forma.lock',
              'two-player/experience/packages/echo/package.toml','two-player/experience/packages/echo/client/main.lua',

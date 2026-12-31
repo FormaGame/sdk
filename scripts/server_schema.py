@@ -47,7 +47,8 @@ FILE=text(240,r'[a-zA-Z0-9_][a-zA-Z0-9_.-]*(?:/[a-zA-Z0-9_][a-zA-Z0-9_.-]*)*')
 ONE=literal(1)
 FRAMEWORK=literal('1.0.0')
 CAP=text(96,r'[a-z]+(?:\.[a-z]+)*')
-RIGHTS=obj(allow=arr(KEY),deny=arr(KEY),roles=arr(KEY))
+ACCESS_KEY={**KEY,'not':{'pattern':r'[\r\n]'}}
+RIGHTS=obj(allow=arr(ACCESS_KEY),deny=arr(ACCESS_KEY),roles=arr(ACCESS_KEY))
 ACCESS=obj(version=ONE,everyone=RIGHTS,players=mapping(PLAYER,RIGHTS,4096))
 FIELDS=mapping(text(64,r'(?!(?:sender|requestId)$)[a-zA-Z_][a-zA-Z0-9_]*'),
                enum('string','integer','number','boolean'),64)
@@ -56,6 +57,9 @@ ROUTE={'oneOf':[obj(kind=literal('post'),fields=FIELDS),
 DIRECTIONS=dict(obj(toServer=mapping(KEY,ROUTE,256),toClient=mapping(KEY,ROUTE,256)),
                 required=[],minProperties=1)
 NETWORK=obj(schema=ONE,routes=mapping(ID,DIRECTIONS,256))
+OPERATOR_PATH=text(240,r'(?:selection\.json|config/[a-z0-9][a-z0-9._-]*/(?:(?:rules|defaults|overrides|environment|server)|locales/[a-z]{2,3}(?:-[A-Z]{2})?)\.json)')
+OPERATOR=obj(network=SHA,security=SHA,access=SHA)
+OPERATOR['properties']['files']=mapping(OPERATOR_PATH,SHA,1024)
 SERVER=obj(schema=ONE,profile=PROFILE,name=text(80),description=text(256,minimum=0),
     map=text(160,r'/Game/(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+'),experience=enum('none','experience'),
     bind=text(45,r'[a-fA-F0-9:.]+'),port=integer(1,65535),maxPlayers=integer(1,128),
@@ -63,12 +67,15 @@ SERVER=obj(schema=ONE,profile=PROFILE,name=text(80),description=text(256,minimum
     admission=obj(mode=enum('anyone','script','nobody','whitelist'),whitelist=arr(PLAYER,4096),
                   queue=integer(0,1024),reserved=integer(0,128),priority=arr(PLAYER),maintenance=BOOL),
     resources=obj(start=arr(ID,256),lockSha256={'oneOf':[literal('none'),SHA]}),
-    operator=obj(network=SHA,security=SHA,access=SHA),
+    operator=OPERATOR,
     logging=obj(level=enum('info','warn','error'),retentionDays=integer(1,90)),
     shutdown=obj(graceSeconds=integer(1,300),restartUTC=arr(text(5,r'(?:[01][0-9]|2[0-3]):[0-5][0-9]'),24)),
     storage=obj(mode=enum('memory','persistent'),quotaMiB=integer(1,1048576)))
 FILE_INFO=obj(path=FILE,sha256=SHA,bytes=integer(1,2**40))
-ARTIFACT=obj(schema=ONE,kind=literal('forma-server'),framework=FRAMEWORK,fingerprint=SHA,
+PROVENANCE={'oneOf':[
+    obj(channel=enum('engineering','production'),state=literal('clean'),patchSha256=literal(None)),
+    obj(channel=literal('engineering'),state=literal('modified'),patchSha256=SHA)]}
+ARTIFACT=obj(provenance=PROVENANCE,schema=ONE,kind=literal('forma-server'),framework=FRAMEWORK,fingerprint=SHA,
     buildId=KEY,revision=text(40,'[0-9a-f]{40}'),platform=enum('Win64','Linux','Mac'),
     architecture=enum('x86_64','arm64'),configuration=enum('Development','Shipping'),
     engine=obj(distribution=literal('source'),version=VERSION,changelist=integer(),
@@ -164,6 +171,8 @@ def validate(rule,value,path='$'):
         require(rule.get('minLength',0)<=len(value)<=rule.get('maxLength',256)
                 and ('enum' not in rule or value in rule['enum'])
                 and re.fullmatch(rule.get('pattern','.*'),value),path)
+        if 'not' in rule:
+            require(not re.search(rule['not']['pattern'],value),path)
         if rule==ID:
             require(all(len(part)<=63 and not re.fullmatch('con|prn|aux|nul|com[1-9]|lpt[1-9]',part)
                         for part in value.split('.')),path+' resource ID')

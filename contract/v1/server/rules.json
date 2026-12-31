@@ -1,7 +1,11 @@
 {
   "schema": 1,
   "framework": "1.0.0",
-  "operatorFiles": ["server.toml", "security.json", "access.json", "network.json"],
+  "operatorFiles": ["server.toml", "operator/security.json", "operator/access.json", "operator/network.json"],
+  "operatorPins": {"table":"operator.files","base":"operator","digest":"SHA-256 exact file bytes","missing":"omit key","update":"drained restart","maxFileBytes":1048576,"maxTotalBytes":16777216},
+  "layout":{"source":"experience/packages/","installed":"experience/resources/<id>/","mode":"installed if present, verify retained sources, never mix"},
+  "supervision":{"lease":"native","supervisor.lock":"supervisor","control.guard":"operator transaction","directory":"runtime","discovery":"<profile>.json","shippingWin64":"Forma/Binaries/Win64/FormaServer-Win64-Shipping-Cmd.exe","arguments":["-FormaProfile=<absolute profile directory>","-unattended"]},
+  "distribution":{"files":["artifact.json","artifact.sig","server.zip"],"production":"clean Shipping only","signature":"Ed25519"},
   "network": {
     "owner": "same locked resource on both sides",
     "toServer": ["network.client", "network.receive"],
@@ -34,6 +38,6 @@
     "restart": {"effect":"stop then start same pins","order":"reverse then forward"},
     "reload": {"effect":"validate, stage, swap or restore closure","order":"reverse then forward"}
   },
-  "control": {"version":1,"maxFrameBytes":65536,"maxOutstanding":1,"requestId":"strictly increasing per authenticated connection","transport":"local OS peer credentials and owner ACL","restartOwner":"supervisor"},
+  "control": {"version":1,"maxFrameBytes":65536,"maxOutstanding":1,"maxConnections":4,"helloMs":10000,"overlap":"busy if parsed, otherwise close","onError":"close and reconcile","requestId":"strictly increasing per authenticated connection","transport":"local OS peer credentials and owner ACL","restartOwner":"supervisor"},
   "join": ["admission","manifest","cache","download","verification","localApproval","activation","worldEntry"]
 }

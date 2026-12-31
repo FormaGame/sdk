@@ -180,6 +180,22 @@
           "minLength": 1,
           "maxLength": 64,
           "pattern": "^[a-f0-9]{64}$"
+        },
+        "files": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "pattern": "^(?:selection\\.json|config/[a-z0-9][a-z0-9._-]*/(?:(?:rules|defaults|overrides|environment|server)|locales/[a-z]{2,3}(?:-[A-Z]{2})?)\\.json)$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "maxProperties": 1024
         }
       },
       "required": [

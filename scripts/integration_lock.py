@@ -188,5 +188,5 @@ def artifact(destination,source=None):
         shutil.copyfile(ROOT/name,destination/Path(name).name)
     if not package.git('status','--porcelain'):
         import server_fixtures
-        (destination/'08A-lock.json').write_bytes(package.encode(server_fixtures.lock(folder)))
+        (destination/'08BD-lock.json').write_bytes(package.encode(server_fixtures.lock(folder)))
     print('Verified pinned engineering SDK',file_hash(destination/'integration.lock.json'))

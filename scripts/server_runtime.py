@@ -184,6 +184,18 @@ def decode(frame):
     return value
 
 
+def supervised_peer(discovery,profile,build,child_pid,peer_pid,*,same_process,owner_verified,previous=None):
+    """OS observations come from the supervisor, never from a wire message."""
+    schema.validate(schema.DISCOVERY,discovery)
+    require(same_process is True and owner_verified is True and
+            discovery['pid']==child_pid==peer_pid,'unauthorized')
+    require(discovery['profile']==profile and discovery['buildId']==build and
+            discovery['fingerprint']==FP and 1 in discovery['protocols'],'incompatible')
+    if previous is not None:
+        require(all(discovery[k]!=previous[k] for k in ('instance','endpoint')),'conflict')
+    return discovery['instance']
+
+
 class Control:
     """An authenticated transport provides peer identity. A JSON field never authenticates."""
     def __init__(self,discovery,authenticated,allowed):
@@ -196,8 +208,27 @@ class Control:
         self.pending=None
         self.methods=None
         self.draining=False
+        self.closed=False
+        self.close_after_reply=False
+
+    def close(self):
+        self.pending=None
+        self.closed=True
+
+    def overlap(self,msg=None):
+        # No response is possible when the transport cannot read the second header.
+        require(self.pending is not None,'invalid_request')
+        first=self.pending[0]
+        if msg is None:
+            self.close()
+            return None
+        self.close_after_reply=True
+        schema.validate(schema.SCHEMAS['control'],msg)
+        require(msg['instance']==self.instance and msg['kind']=='request' and msg['id']>first['id'],'invalid_request')
+        return dict(v=1,instance=self.instance,method=msg['method'],id=msg['id'],kind='error',code='busy')
 
     def request(self,msg,now):
+        require(not self.closed,'invalid_request')
         require(self.pending is None,'busy')
         require(msg.get('method') in schema.OPS,'unsupported')
         schema.validate(schema.SCHEMAS['control'],msg)
@@ -218,11 +249,21 @@ class Control:
 
     def expire(self,now):
         if self.pending and now>=self.pending[1]:
-            self.pending=None
+            self.close()
             return 'timeout'
         return None
 
     def response(self,msg,now):
+        try:
+            result=self._receive(msg,now)
+            if self.close_after_reply:
+                self.close()
+            return result
+        except (SystemExit,ValueError,TypeError):
+            self.close()
+            raise
+
+    def _receive(self,msg,now):
         require(self.pending is not None,'invalid_request')
         request,deadline=self.pending
         self.pending=None
@@ -231,6 +272,7 @@ class Control:
         require(size(msg)<=65536 and msg['kind']!='request' and all(
             msg[k]==request[k] for k in ('v','instance','method','id')),'invalid_request')
         if msg['kind']=='error':
+            self.close()
             return msg['code']
         method=msg['method']
         body=msg['body']
