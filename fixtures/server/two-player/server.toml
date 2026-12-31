@@ -1,0 +1,40 @@
+schema = 1
+profile = "two-player"
+name = "Forma Greybox"
+description = "Local engineering session"
+map = "/Game/Maps/Greybox"
+experience = "experience"
+bind = "127.0.0.1"
+port = 7777
+maxPlayers = 2
+tickHz = 30
+visibility = "private"
+
+[admission]
+mode = "anyone"
+whitelist = []
+queue = 0
+reserved = 0
+priority = []
+maintenance = false
+
+[resources]
+start = ["demo.echo"]
+lockSha256 = "5dd32f51d317ff6425568650f340251b364af62225139a142e94e62ea84a80d8"
+
+[operator]
+network = "eab8d746c0e851165448782cb25e8793c3c4718089df8379eb7bb4c7b747072f"
+security = "ff9109bcd4d361227137a65efefa9d112777bad9e99cdc27114575b17ed47bb0"
+access = "736982861a8253e5fe89cd207d6a5517216e2a2fff5795b3d85d252a060af48a"
+
+[logging]
+level = "info"
+retentionDays = 7
+
+[shutdown]
+graceSeconds = 30
+restartUTC = []
+
+[storage]
+mode = "memory"
+quotaMiB = 256

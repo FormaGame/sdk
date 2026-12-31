@@ -17,6 +17,13 @@ def main():
     require((ROOT/'VERSION').read_text().strip()==VERSION,'Version drift')
     files=build(BASE,read(BASE/'foundation.json'))
     outputs(BASE,files,args.check)
+    from server_schema import SCHEMAS
+    for name,schema in SCHEMAS.items():
+        path=ROOT/'schemas/server'/(name+'.schema.json')
+        if args.check:
+            require(path.read_bytes()==dump(schema).encode(),'Regenerate '+name)
+        else:
+            path.write_bytes(dump(schema).encode())
     schemas=public()
     identity=fingerprint(schemas)
     api=schemas['api']
@@ -27,12 +34,16 @@ def main():
     scenarios.validate_cases(cases,{k:calls[k] for k in core},api['capabilities'])
     syntax(BASE,args.luac)
     syntax(ROOT/'examples',args.luac)
+    syntax(ROOT/'fixtures/server',args.luac)
     syntax(ROOT/'lua',args.luac)
     if args.luac:
         scenarios.syntax(BASE,args.luac)
         for f in [*calls.values(),*schemas['properties']['properties']]:
             subprocess.run([args.luac,'-p','-'],input=f['example'].encode(),check=True)
-    mirrors={'schemas/api.json':files['api.json'],'lua/library/forma.lua':files['lua/forma.lua'],
+    mirrors={'compatibility/server.json':dump(dict(framework=VERSION,fingerprint=identity,
+                 management=1,profile=1,network=1,artifact=1,content=1,manifest=1,lock=1,
+                 schemas=sorted(SCHEMAS),runtimeEvidenceRequired=True)),
+             'schemas/api.json':files['api.json'],'lua/library/forma.lua':files['lua/forma.lua'],
              'specs/api.md':files['reference.md'].replace('../specs/runtime.md','runtime.md').replace('../handoffs/','../contract/v1/handoffs/'),
              'compatibility/runtime.json':dump(dict(version=VERSION,runtime='^1.0.0',lua='5.4',
                  environments=api['environments'],fingerprint=identity)),

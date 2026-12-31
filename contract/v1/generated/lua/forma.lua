@@ -10596,7 +10596,7 @@ function Forma.State.Subscribe(key, callback) end
 ---@return FormaStateGetResult
 function Forma.State.Get(key) end
 
----Compare revision and publish a tombstone at the next revision. Retain the revision fence until the instance ends.
+---Compare the live revision and delete the resource key. Reclaim tombstones behind an ordered replication barrier. Never reuse revisions in this owner generation.
 ---Public · public · native pending · core · 1.0.0 · standalone, server · authority · state.write
 ---Runtime floors — standalone 1.0.0, server 1.0.0
 ---Failures — budget_exceeded, conflict, invalid_arguments, invalid_payload, missing_key, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
@@ -10614,7 +10614,7 @@ function Forma.State.Delete(key, revision) end
 ---@return FormaStateSetScopedResult
 function Forma.State.SetScoped(address, value) end
 
----Read a replicated state value and revision from a typed scope address.
+---Read a value and revision within this resource. Server scope is private to authority. Player scope is visible only to authority and the current authenticated owner.
 ---Public · public · native pending · core · 1.0.0 · standalone, client, server · local · state.read
 ---Runtime floors — standalone 1.0.0, client 1.0.0, server 1.0.0
 ---Failures — budget_exceeded, invalid_arguments, invalid_payload, not_found, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment
@@ -10622,7 +10622,7 @@ function Forma.State.SetScoped(address, value) end
 ---@return FormaStateGetScopedResult
 function Forma.State.GetScoped(address) end
 
----Conditionally update a scoped replicated state entry only if its revision matches expectedRevision.
+---Update only at the current live revision. Zero tests absence. Use the returned revision for subsequent writes.
 ---Public · public · native pending · core · 1.0.0 · standalone, server · authority · state.write
 ---Runtime floors — standalone 1.0.0, server 1.0.0
 ---Failures — budget_exceeded, conflict, invalid_arguments, invalid_payload, permission_denied, quota_exceeded, resource_stopping, unavailable, unsupported_environment

@@ -1,0 +1,122 @@
+{
+  "access": {
+    "everyone": {
+      "allow": [
+        "*"
+      ],
+      "deny": [],
+      "roles": []
+    },
+    "players": {},
+    "version": 1
+  },
+  "artifact": {
+    "architecture": "x86_64",
+    "buildId": "fixture.server",
+    "bytes": 199,
+    "configuration": "Development",
+    "engine": {
+      "changelist": 58902052,
+      "distribution": "source",
+      "metadata": "fixture",
+      "revision": "2222222222222222222222222222222222222222",
+      "version": "5.8.4"
+    },
+    "entrypoint": "Forma/Binaries/Win64/FormaServer.exe",
+    "fingerprint": "564489a17cad90f1f59978e1a40e1c1a15e5aead4dee22193f558353aa549565",
+    "framework": "1.0.0",
+    "kind": "resource",
+    "platform": "Win64",
+    "requiredFiles": [
+      {
+        "bytes": 29,
+        "path": "Forma/Binaries/Win64/FormaServer.exe",
+        "sha256": "cadd0ab4b35a3dc20c78936503f492817cb2886849b59106f4e40f53f387a282"
+      }
+    ],
+    "requirements": {
+      "dependencies": [],
+      "freeBytes": 1048576,
+      "management": 1,
+      "os": "Windows 11"
+    },
+    "revision": "1111111111111111111111111111111111111111",
+    "schema": 1,
+    "sha256": "d8b1e3fb925ea492473d7cebe556eb664d786ef2f9612b0718974ea60f2e0e7e"
+  },
+  "content": {
+    "epoch": 1,
+    "fingerprint": "564489a17cad90f1f59978e1a40e1c1a15e5aead4dee22193f558353aa549565",
+    "framework": "1.0.0",
+    "kind": "forma-client-content",
+    "map": "/Game/Maps/Greybox",
+    "mapSha256": "582668f0975cd1684f02d84a6d9d64488b2e58208d6dea5ed95b4166bc250357",
+    "networkSha256": "eab8d746c0e851165448782cb25e8793c3c4718089df8379eb7bb4c7b747072f",
+    "packages": [
+      {
+        "bytes": 986,
+        "dependencies": [],
+        "grants": [
+          "network.client",
+          "log"
+        ],
+        "id": "demo.echo",
+        "origin": "https://content.example.invalid",
+        "role": "server",
+        "sha256": "9ae8412fb066c2d630de5533f27f6461ebb1d9e9846248078de777a992bf8264",
+        "version": "1.0.0"
+      }
+    ],
+    "schema": 1,
+    "session": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "control": {
+    "body": {
+      "fingerprint": "564489a17cad90f1f59978e1a40e1c1a15e5aead4dee22193f558353aa549565",
+      "framework": "1.0.0",
+      "versions": [
+        1
+      ]
+    },
+    "id": 1,
+    "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "kind": "request",
+    "method": "hello",
+    "timeoutMs": 5000,
+    "token": "forbidden",
+    "v": 1
+  },
+  "discovery": {
+    "buildId": "fixture.server",
+    "endpoint": "https://invalid.example",
+    "fingerprint": "564489a17cad90f1f59978e1a40e1c1a15e5aead4dee22193f558353aa549565",
+    "framework": "1.0.0",
+    "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "pid": 100,
+    "profile": "two-player",
+    "protocols": [
+      1
+    ],
+    "schema": 1
+  },
+  "network": {
+    "routes": {
+      "demo.echo": {
+        "toServer": {
+          "echo": {
+            "fields": {
+              "sender": "string"
+            },
+            "kind": "post"
+          }
+        }
+      }
+    },
+    "schema": 1
+  },
+  "server": {
+    "profile": "invalid",
+    "schema": 1,
+    "secret": "forbidden"
+  }
+}

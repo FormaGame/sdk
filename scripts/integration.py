@@ -46,7 +46,7 @@ def cli_run(binary,ids,assets,folder,artifacts):
     manifest=pins.package.bounded(assets/'manifest.json',16384)
     require(digest(blob)==artifacts[archive] and digest(manifest)==artifacts['manifest.json'],
             'Changed SDK input')
-    verified=pins.package.unpack(blob,pins.package.parse(manifest))
+    verified=pins.package.unpack(blob,pins.package.parse(manifest),replay06=artifacts==pins.PINS)
     for relative,data in verified.items():
         path=sdk/relative
         path.parent.mkdir(parents=True,exist_ok=True)

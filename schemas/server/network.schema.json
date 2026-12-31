@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "routes": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[a-z0-9]+(-+[a-z0-9]+)*([.][a-z0-9]+(-+[a-z0-9]+)*)+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "toServer": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_.-]*$"
+            },
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "post"
+                    },
+                    "fields": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": "^(?!(?:sender|requestId)$)[a-zA-Z_][a-zA-Z0-9_]*$"
+                      },
+                      "additionalProperties": {
+                        "type": "string",
+                        "enum": [
+                          "string",
+                          "integer",
+                          "number",
+                          "boolean"
+                        ]
+                      },
+                      "maxProperties": 64
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "fields"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "request"
+                    },
+                    "fields": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": "^(?!(?:sender|requestId)$)[a-zA-Z_][a-zA-Z0-9_]*$"
+                      },
+                      "additionalProperties": {
+                        "type": "string",
+                        "enum": [
+                          "string",
+                          "integer",
+                          "number",
+                          "boolean"
+                        ]
+                      },
+                      "maxProperties": 64
+                    },
+                    "reply": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": "^(?!(?:sender|requestId)$)[a-zA-Z_][a-zA-Z0-9_]*$"
+                      },
+                      "additionalProperties": {
+                        "type": "string",
+                        "enum": [
+                          "string",
+                          "integer",
+                          "number",
+                          "boolean"
+                        ]
+                      },
+                      "maxProperties": 64
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "fields",
+                    "reply"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "maxProperties": 256
+          },
+          "toClient": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_.-]*$"
+            },
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "post"
+                    },
+                    "fields": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": "^(?!(?:sender|requestId)$)[a-zA-Z_][a-zA-Z0-9_]*$"
+                      },
+                      "additionalProperties": {
+                        "type": "string",
+                        "enum": [
+                          "string",
+                          "integer",
+                          "number",
+                          "boolean"
+                        ]
+                      },
+                      "maxProperties": 64
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "fields"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "request"
+                    },
+                    "fields": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": "^(?!(?:sender|requestId)$)[a-zA-Z_][a-zA-Z0-9_]*$"
+                      },
+                      "additionalProperties": {
+                        "type": "string",
+                        "enum": [
+                          "string",
+                          "integer",
+                          "number",
+                          "boolean"
+                        ]
+                      },
+                      "maxProperties": 64
+                    },
+                    "reply": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": "^(?!(?:sender|requestId)$)[a-zA-Z_][a-zA-Z0-9_]*$"
+                      },
+                      "additionalProperties": {
+                        "type": "string",
+                        "enum": [
+                          "string",
+                          "integer",
+                          "number",
+                          "boolean"
+                        ]
+                      },
+                      "maxProperties": 64
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "fields",
+                    "reply"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "maxProperties": 256
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "maxProperties": 256
+    }
+  },
+  "required": [
+    "schema",
+    "routes"
+  ],
+  "additionalProperties": false
+}

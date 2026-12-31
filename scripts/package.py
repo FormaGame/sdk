@@ -23,6 +23,7 @@ from framework import PUBLIC, VERSION, BASE, fingerprint, public
 INCLUDED = {
     'VERSION':'VERSION', 'README.md':'distribution/README.md',
     'compatibility/runtime.json':'compatibility/runtime.json',
+    'compatibility/server.json':'compatibility/server.json',
     'compatibility/fingerprint.sha256':'compatibility/fingerprint.sha256',
     'lua/library/forma.lua':'lua/library/forma.lua',
     'lua/forma_math.lua':'contract/v1/lua/forma_math.lua',
@@ -49,6 +50,15 @@ INCLUDED = {
 }
 for path in ('experience.toml','packages/hello/package.toml','packages/hello/client/main.lua'):
     INCLUDED['examples/first-project/'+path]='examples/first-project/'+path
+INCLUDED['specs/server.md']='contract/v1/server/README.md'
+INCLUDED['handoffs/server-consumers.json']='integration/08A-consumers.json'
+for path in ('artifact.json','artifact.sig','client.forma.b64','content.json','content.sig',
+             'control.json','invalid.json','server.zip.b64','greybox/server.toml','two-player/server.toml',
+             'two-player/operator/access.json','two-player/operator/security.json','two-player/operator/network.json',
+             'two-player/experience/experience.toml','two-player/experience/forma.lock',
+             'two-player/experience/packages/echo/package.toml','two-player/experience/packages/echo/client/main.lua',
+             'two-player/experience/packages/echo/shared/topic.lua','two-player/experience/packages/echo/server/main.lua'):
+    INCLUDED['fixtures/server/'+path]='fixtures/server/'+path
 ALLOWED = set(INCLUDED) | set(PUBLIC.values())
 REPO = 'FormaGame/sdk'
 
@@ -101,20 +111,27 @@ def files():
     return entries
 
 
-def archive(entries):
+def archive(entries, *, resource=False):
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, 'w', allowZip64=False) as z:
         for name, data in sorted(entries.items()):
             info = zipfile.ZipInfo(name, (1980,1,1,0,0,0))
+            if resource:
+                info.create_version = info.extract_version = 10  # CLI stored .forma entries
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             z.writestr(info, data)
     return buf.getvalue()
 
 
-def unpack(data, m):
+def unpack(data, m, *, replay06=False):
     a = m['archive']
     require(len(data) == a['size'] <= 8*MIB and digest(data) == a['sha256'], 'Archive size or digest')
+    if replay06:
+        from integration_lock import PINS
+        require(digest(data)==PINS['forma-sdk-1.0.0.zip'],'Expected immutable SDK 01 bytes')
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            return {k:z.read(k) for k in z.namelist()}
     allowed = ALLOWED
     result = {}
     with zipfile.ZipFile(io.BytesIO(data)) as z:
@@ -138,6 +155,10 @@ def unpack(data, m):
     require(result['compatibility/fingerprint.sha256']==(identity+'\n').encode(), 'Schema fingerprint mismatch')
     require(parse(result['compatibility/runtime.json'])==dict(version=VERSION, lua='5.4',
             environments=api['environments'],runtime='^'+VERSION,fingerprint=identity),'Runtime mismatch')
+    require(parse(result['compatibility/server.json'])==dict(framework=VERSION,fingerprint=identity,
+            management=1,profile=1,network=1,artifact=1,content=1,manifest=1,lock=1,
+            schemas=sorted(name[7:] for name in PUBLIC if name.startswith('server.')),
+            runtimeEvidenceRequired=True),'Server compatibility mismatch')
     return result
 
 
@@ -188,7 +209,8 @@ def checksums(entries):
                    if n!='checksums.sha256').encode()
 
 
-def verify(directory, public, fixture=False, extract=None):
+def verify(directory, public, fixture=False, extract=None, *, replay06=False):
+    require(not replay06 or (fixture and extract is None),'Replay verification only')
     require((public==(ROOT/'distribution/fixtures/public.key').read_text().strip()) == fixture,
             'Wrong trust root')
     body = bounded(directory/'manifest.json', 16384)
@@ -205,7 +227,7 @@ def verify(directory, public, fixture=False, extract=None):
                'manifest.sig':bounded(directory/'manifest.sig',1024)}
     require({p.name for p in directory.iterdir()} == set(entries)|{'checksums.sha256'}, 'Unexpected assets')
     require(checksums(entries)==bounded(directory/'checksums.sha256',1024), 'Checksums mismatch')
-    verified=unpack(entries[name],m)
+    verified=unpack(entries[name],m,replay06=replay06)
     if extract is not None:
         require(extract.absolute()==extract.resolve() and (ROOT/'dist') in extract.resolve().parents
                 and not extract.exists(),'Extract only to a fresh local dist directory')

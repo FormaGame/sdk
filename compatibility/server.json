@@ -1,0 +1,21 @@
+{
+  "framework": "1.0.0",
+  "fingerprint": "564489a17cad90f1f59978e1a40e1c1a15e5aead4dee22193f558353aa549565",
+  "management": 1,
+  "profile": 1,
+  "network": 1,
+  "artifact": 1,
+  "content": 1,
+  "manifest": 1,
+  "lock": 1,
+  "schemas": [
+    "access",
+    "artifact",
+    "content",
+    "control",
+    "discovery",
+    "network",
+    "server"
+  ],
+  "runtimeEvidenceRequired": true
+}

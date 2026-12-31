@@ -1,4 +1,6 @@
-# SDK maintenance receipt and migration ledger
+# Historical 06/07 SDK maintenance receipt and migration ledger
+
+The 08A server contract supersedes the pins below. Use compatibility/fingerprint.sha256 for current work.
 
 SDK base c1c645a0a222b8869d3fb54f2cb83b801f85707e. Reviewed Forma a48c91958ef0bc8a97aee77f6165d226830229cd, CLI 6788403f0a14a318185e6a9fd52a57173c48fc45 and packs 7ee110885e7068f84d76c2f3d4bf222eda8c25f7 read-only. The Windows adapter and executable sources are different. See windows06.json for the 06 build revision and its patch.
 
@@ -35,4 +37,4 @@ All rows below have SDK implementation and regression coverage. External executi
 
 ## Evidence boundary
 
-Run `python3 scripts/reconcile.py PATH/RuntimeInventory.json` against the exact Forma Git blob with original line endings. reported07.json records the input hash, builds, names and observed counts. All 679 names, argument lists, results, roles, authority, capabilities and WP owners matched. The two error additions are enumerated. Compared 115 event, 40 hook and 14 slot registries. Client-reported counts are 96 Development, 94 Shipping, 25 event sources (24 seen in Shipping), three hook targets and two slots. Localization.Get and Tasks.Cancel lack Shipping success. Debug.InspectEntity needs the entity registry. Independent native and Shipping credit remains zero. The Windows 08 handoff in contract/v1/handoffs/networking.md distinguishes foundational transport from WP-18. Source UE, a native peer, a dedicated binary and a paired runner remain required for network acceptance.
+Run `python3 scripts/reconcile.py --assignment 07 PATH/RuntimeInventory.json` against the exact Forma Git blob with original line endings. reported07.json records the input hash, builds, names and observed counts. All 679 names, argument lists, results, roles, authority, capabilities and WP owners matched. The two error additions are enumerated. Compared 115 event, 40 hook and 14 slot registries. Client-reported counts are 96 Development, 94 Shipping, 25 event sources (24 seen in Shipping), three hook targets and two slots. Localization.Get and Tasks.Cancel lack Shipping success. Debug.InspectEntity needs the entity registry. Independent native and Shipping credit remains zero. The Windows 08 handoff in contract/v1/handoffs/networking.md distinguishes foundational transport from WP-18. Source UE, a native peer, a dedicated binary and a paired runner remain required for network acceptance.

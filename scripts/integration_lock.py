@@ -13,7 +13,7 @@ from contract import require, unique
 from framework import ROOT, fingerprint, public
 
 SDK='0b2f3c309419ea5ead47d8eec51a27ebf7aeb620'
-FP="41bf9a1dd0a9424f669d42f0c7afc13c68d00b10171e66a6bfa96663b52375eb"
+FP=feedback.FP
 ARCHIVED_FP='ad046f15d70cdcfa1028c1be59e0c8ca17897354c8ab6a79292c47a3414921cc'
 RECEIPT='fe0727a06fcf035ddf7ff4f9c8b9b39574650fc35971b07433b6a90d779ede7b'
 PINS={
@@ -66,7 +66,7 @@ def validate_assets(folder,replay=False):
     sdk=distribution(replay)
     key=(ROOT/'distribution/fixtures/public.key').read_text().strip()
     require(not folder.is_symlink(),'Artifact directory')
-    m=package.verify(folder,key,fixture=True)
+    m=package.verify(folder,key,fixture=True,replay06=replay)
     require(m['source']['commit']==sdk['revision'] and all(file_hash(folder/n)==v for n,v in sdk['artifacts'].items()),
             'Wrong SDK revision or artifact')
     require(fingerprint(public())==FP and (ROOT/'compatibility/fingerprint.sha256').read_text().strip()==FP,
@@ -93,11 +93,13 @@ def baseline(replay=False):
                 producer='cli' if profile=='cli' else 'forma',revision=None,buildId=None,
                 binarySha256=None,runnerSha256=None,unrealRevision=None,peerBuild=None,engine=None,patchSha256=None,receiptSha256=None)
     return dict(schema=2,replay06=replay,sdk=distribution(replay),
-                protocol=dict(manifest=1,lock=1,developer=[1,2],extension=feedback.PROFILE,
+                protocol=dict(manifest=1,lock=1,developer=[1,2],serverManagement=None if replay else 1,extension=feedback.PROFILE,
                     extensionSha256=file_hash(feedback.OUT/'diagnostics.schema.json')),
                 trust='internal-fixture',releaseEligible=False,builds=builds,
                 suiteSha256=package.digest(encode({name:file_hash(ROOT/name) for name in [
-                    'integration/windows06.json','integration/reported07.json','scripts/shipping.py',
+                    'integration/windows06.json','integration/reported07.json','integration/reported08.json','scripts/shipping.py',
+                    'scripts/server.py','scripts/server_schema.py','scripts/server_runtime.py',
+                    'scripts/server_fixtures.py','scripts/server_delivery.py',
                     'fixtures/rollback/shop/client/main.lua','fixtures/rollback/shop/package.toml','tests/test_runtime_decisions.py','tests/test_network08.py','integration/network08.json',
                     'scripts/package.py','scripts/preflight.py','scripts/framework.py','scripts/contract.py',
                     'integration/gates.json','integration/policies.json','scripts/probes.py','scripts/development.py','scripts/scenarios.py',
@@ -115,6 +117,7 @@ def validate_lock(lock):
     reviewed=package.parse((ROOT/'integration/windows06.json').read_bytes())
     historical={b['binarySha256'] for b in reviewed.values()}
     historical.update(b['sha256'] for b in package.parse((ROOT/'integration/reported07.json').read_bytes())['builds'])
+    historical.update(b['sha256'] for b in package.parse((ROOT/'integration/reported08.json').read_bytes())['builds'])
     if lock['replay06']:
         for name,values in reviewed.items():
             ref['builds'][name].update(values)
@@ -180,7 +183,10 @@ def artifact(destination,source=None):
     for path in [feedback.OUT/('diagnostics.'+ext) for ext in ('md','schema.json','exchange.json')]+[
         feedback.OUT/'clarifications.md',feedback.OUT/'clarifications.exchange.json']:
         shutil.copyfile(path,destination/path.name)
-    for name in ['integration/windows06.json','integration/network08.json','integration/reported07.json',
+    for name in ['integration/windows06.json','integration/network08.json','integration/reported07.json','integration/reported08.json',
                  'integration/windows06.md','integration/maintenance.md','contract/v1/handoffs/networking.md']:
         shutil.copyfile(ROOT/name,destination/Path(name).name)
+    if not package.git('status','--porcelain'):
+        import server_fixtures
+        (destination/'08A-lock.json').write_bytes(package.encode(server_fixtures.lock(folder)))
     print('Verified pinned engineering SDK',file_hash(destination/'integration.lock.json'))

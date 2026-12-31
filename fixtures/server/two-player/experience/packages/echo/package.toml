@@ -1,0 +1,12 @@
+schema = 1
+[package]
+id = "demo.echo"
+name = "Two player echo"
+version = "1.0.0"
+runtime = "^1.0.0"
+type = "resource"
+capabilities = ["network.receive", "network.client", "log"]
+[scripts]
+client = ["client/main.lua"]
+shared = ["shared/topic.lua"]
+server = ["server/main.lua"]

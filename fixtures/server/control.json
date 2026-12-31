@@ -1,0 +1,588 @@
+{
+  "discovery": {
+    "buildId": "fixture.server",
+    "endpoint": "dddddddddddddddddddddddddddddddd",
+    "fingerprint": "564489a17cad90f1f59978e1a40e1c1a15e5aead4dee22193f558353aa549565",
+    "framework": "1.0.0",
+    "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "pid": 100,
+    "profile": "two-player",
+    "protocols": [
+      1
+    ],
+    "schema": 1
+  },
+  "errors": [
+    {
+      "code": "unauthorized",
+      "id": 22,
+      "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "error",
+      "method": "resources.manage",
+      "v": 1
+    },
+    {
+      "code": "unsupported_version",
+      "id": 22,
+      "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "error",
+      "method": "resources.manage",
+      "v": 1
+    },
+    {
+      "code": "incompatible",
+      "id": 22,
+      "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "error",
+      "method": "resources.manage",
+      "v": 1
+    },
+    {
+      "code": "unsupported",
+      "id": 22,
+      "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "error",
+      "method": "resources.manage",
+      "v": 1
+    },
+    {
+      "code": "invalid_request",
+      "id": 22,
+      "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "error",
+      "method": "resources.manage",
+      "v": 1
+    },
+    {
+      "code": "not_found",
+      "id": 22,
+      "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "error",
+      "method": "resources.manage",
+      "v": 1
+    },
+    {
+      "code": "timeout",
+      "id": 22,
+      "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "error",
+      "method": "resources.manage",
+      "v": 1
+    },
+    {
+      "code": "busy",
+      "id": 22,
+      "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "error",
+      "method": "resources.manage",
+      "v": 1
+    },
+    {
+      "code": "conflict",
+      "id": 22,
+      "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "error",
+      "method": "resources.manage",
+      "v": 1
+    },
+    {
+      "code": "dependency_failed",
+      "id": 22,
+      "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "error",
+      "method": "resources.manage",
+      "v": 1
+    },
+    {
+      "code": "reload_failed",
+      "id": 22,
+      "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "error",
+      "method": "resources.manage",
+      "v": 1
+    },
+    {
+      "code": "restart_required",
+      "id": 22,
+      "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "error",
+      "method": "resources.manage",
+      "v": 1
+    },
+    {
+      "code": "internal",
+      "id": 22,
+      "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "error",
+      "method": "resources.manage",
+      "v": 1
+    }
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "body": {
+          "fingerprint": "564489a17cad90f1f59978e1a40e1c1a15e5aead4dee22193f558353aa549565",
+          "framework": "1.0.0",
+          "versions": [
+            1
+          ]
+        },
+        "id": 1,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "hello",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "methods": [
+            "hello",
+            "health",
+            "readiness",
+            "status",
+            "players.list",
+            "players.kick",
+            "logs.read",
+            "resources.list",
+            "resources.manage",
+            "config.validate",
+            "shutdown",
+            "restart",
+            "stats"
+          ],
+          "selected": 1
+        },
+        "id": 1,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "hello",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {},
+        "id": 2,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "health",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "alive": true,
+          "uptimeMs": 1000
+        },
+        "id": 2,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "health",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {},
+        "id": 3,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "readiness",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "ready": true,
+          "state": "ready"
+        },
+        "id": 3,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "readiness",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {},
+        "id": 4,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "status",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "capacity": 2,
+          "maintenance": false,
+          "players": 1,
+          "state": "ready"
+        },
+        "id": 4,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "status",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {},
+        "id": 5,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "players.list",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "players": [
+            {
+              "connection": "cccccccccccccccccccccccccccccccc",
+              "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae"
+            }
+          ]
+        },
+        "id": 5,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "players.list",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "connection": "cccccccccccccccccccccccccccccccc",
+          "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae"
+        },
+        "id": 6,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "players.kick",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "accepted": true
+        },
+        "id": 6,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "players.kick",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "after": 2
+        },
+        "id": 7,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "logs.read",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "dropped": 0,
+          "records": [
+            {
+              "code": "ready",
+              "level": "info",
+              "sequence": 3,
+              "source": "host",
+              "timeMs": 500
+            }
+          ]
+        },
+        "id": 7,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "logs.read",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "offset": 0
+        },
+        "id": 8,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "resources.list",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "resources": [
+            {
+              "generation": 1,
+              "resource": "demo.echo",
+              "state": "running"
+            }
+          ]
+        },
+        "id": 8,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "resources.list",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "sha256": "5eeaf8707ed1b5d440d6b388367e7684e0ba4bdd623623275dd6a02f02206220"
+        },
+        "id": 9,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "config.validate",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "issues": [],
+          "valid": true
+        },
+        "id": 9,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "config.validate",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {},
+        "id": 10,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "stats",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "memoryBytes": 1024,
+          "rxBytes": 50,
+          "tickUs": 4200,
+          "txBytes": 40
+        },
+        "id": 10,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "stats",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {},
+        "id": 11,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "shutdown",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "state": "draining"
+        },
+        "id": 11,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "shutdown",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {},
+        "id": 12,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "restart",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "state": "draining"
+        },
+        "id": 12,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "restart",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "action": "refresh"
+        },
+        "id": 13,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "resources.manage",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "changed": false,
+          "generation": 0
+        },
+        "id": 13,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "resources.manage",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "action": "ensure",
+          "generation": 1,
+          "resource": "demo.echo"
+        },
+        "id": 14,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "resources.manage",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "changed": false,
+          "generation": 1
+        },
+        "id": 14,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "resources.manage",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "action": "start",
+          "generation": 1,
+          "resource": "demo.echo"
+        },
+        "id": 15,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "resources.manage",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "changed": false,
+          "generation": 1
+        },
+        "id": 15,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "resources.manage",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "action": "stop",
+          "generation": 1,
+          "resource": "demo.echo"
+        },
+        "id": 16,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "resources.manage",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "changed": true,
+          "generation": 1
+        },
+        "id": 16,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "resources.manage",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "action": "restart",
+          "generation": 1,
+          "resource": "demo.echo"
+        },
+        "id": 17,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "resources.manage",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "changed": true,
+          "generation": 2
+        },
+        "id": 17,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "resources.manage",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "action": "reload",
+          "generation": 1,
+          "resource": "demo.echo"
+        },
+        "id": 18,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "resources.manage",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "changed": true,
+          "generation": 2
+        },
+        "id": 18,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "resources.manage",
+        "v": 1
+      }
+    }
+  ]
+}

@@ -18,6 +18,6 @@ Convert world points, displacement and velocity from SDK metres to Unreal centim
 
 Use the security, foundation and IPC handoffs for exact authorization, timing and teardown rules. Standalone, presentation client and authoritative server each require separate validation. Use existing Unreal C++ services and protected Lua states. Never expose a fixture adapter to game scripts.
 
-## 06 and 07 coordinated migration
+## Coordinated server migration
 
-The normalized 1.0.0 contract now has fingerprint 41bf9a1dd0a9424f669d42f0c7afc13c68d00b10171e66a6bfa96663b52375eb. Regenerate from this checkout and verify compatibility/fingerprint.sha256. The archived 01 build remains evidence only. Rebuild both native descriptors and CLI pins together. See specs/runtime.md in the SDK archive for the binding, lifecycle and error rules, including the authorized failure listener. The wire versions remain unchanged.
+Use compatibility/fingerprint.sha256 and compatibility/server.json from the same verified build. Include serverRules and every server.* schema from scripts/framework.py in normalization. Rebuild CLI pins, Unreal descriptors and receipts together. Historical 01 and multiplayer 08 results are evidence only. Read specs/runtime.md and specs/server.md in the SDK distribution for 06–08A lifecycle, security and interoperability. Developer IPC and gameplay manifests retain independent versions.

@@ -1,0 +1,34 @@
+{
+  "reviewed": {
+    "sdkBase": "b68a7f8086128b8f0ec120c99561a8ff4d235c07",
+    "forma": "6538b25d3d0518f7638fa508cf55ed2636b23ead",
+    "cli": "f4403dd85009b8f63e23039b97b6a1bb71c39d3d",
+    "packs": "7ee110885e7068f84d76c2f3d4bf222eda8c25f7",
+    "manager": null
+  },
+  "breaking": [
+    "Replace the exact normalized fingerprint and verified archive allowlist as a coordinated change. Reject historical binaries.",
+    "Canonical server.toml replaces implicit server.json. Pin the operator policy, routes, experience lock and approved client projection.",
+    "State server scope is authority-private. Revisions now advance across the whole resource generation. Retire tombstones behind a peer barrier.",
+    "Enforce exact network context, 5000 ms Request and 30000 ms RequestClient. Approve local grants independently.",
+    "Separate admission, verified client activation and authoritative entry. Never accept unsigned welcome data as publisher trust."
+  ],
+  "consumerChecklist": {
+    "CLI": ["Update src/developer/sdk/manifest.rs and archive.rs paths and schema map", "Verify normalized descriptors and the entire SDK fixture archive before changing the pin", "Validate profiles and frozen locks, generate client splits, implement OS-authenticated control and verify installs"],
+    "Unreal": ["Regenerate Tools/contract.py inputs and receipts", "Implement source-built server, protected sessions, authority, lifecycle barriers and control responder", "Verify join projections locally, reconnect, repeat real listen, paired dedicated and two-machine tests"],
+    "Manager": ["Implement private profile lease, atomic config writer, independent trust and supervisor process ownership in Rust", "Consume discovery and control vectors, expose only sanitized authorized views to Vue", "Test restart, timeouts, crash recovery and permission loss"],
+    "Packs": ["Refresh expected SDK identity and shop fixture pins", "Declare minimal per-side requests, exact route schemas and explicit distributable files", "Exercise empty Greybox and echo without an optional gameplay package"]
+  },
+  "handoff": {
+    "08B": "Server runtime and verified build producer",
+    "08C": "CLI install, profile and protocol consumer",
+    "08D": "Manager supervisor and local operator UX",
+    "08E": "Client distribution, packs and cross-repository execution evidence"
+  },
+  "broughtForward": {
+    "18": "Route, policy, scoped state, admission, ownership and replication contracts frozen here. Implement transports and remaining WP-18 services downstream.",
+    "19b": "Profile, installation manifest and local discovery schemas frozen here. Implement actual server packaging and installer downstream.",
+    "19c": "Operator protocol, lifecycle and restart ownership frozen here. Implement Rust supervision and dashboard downstream.",
+    "19d": "Client manifest, projection, cache and activation rules frozen here. Implement authenticated distribution and live integration downstream."
+  }
+}

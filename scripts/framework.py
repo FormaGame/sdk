@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from server_schema import SCHEMAS
 from contract import dump, read, require
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,7 +15,8 @@ PUBLIC = {
     'bridge':'webui/methods.json','security':'schemas/security.schema.json',
     'permissions':'schemas/permissions.schema.json','consent':'schemas/consent.schema.json',
     'development':'protocols/message.schema.json','diagnostics':'protocols/diagnostics.schema.json',
-    'semantics':'descriptors/semantics.json'
+    'semantics':'descriptors/semantics.json','serverRules':'descriptors/server.json',
+    **{'server.'+name:'schemas/server/'+name+'.schema.json' for name in SCHEMAS}
 }
 
 
@@ -76,7 +78,7 @@ def fingerprint(schemas):
     return hashlib.sha256(canonical).hexdigest()
 
 
-def public(base=BASE):
+def source_paths(base=BASE):
     result={}
     for name in PUBLIC:
         if name in ('bindings','properties','api','runtime','registry'):
@@ -87,12 +89,17 @@ def public(base=BASE):
             path=base/'bridge/methods.json'
         elif name in ('development','diagnostics'):
             path=ROOT/'protocols/development/v1'/Path(PUBLIC[name]).name
+        elif name=='serverRules':
+            path=base/'server/rules.json'
         elif name=='semantics':
             path=base/'semantics.json'
         else:
             path=ROOT/PUBLIC[name]
-        result[name]=read(path)
-        if name=='bindings':
-            result[name]['types']='../schemas/api.json'
+        result[name]=path
+    return result
 
+
+def public(base=BASE):
+    result={name:read(path) for name,path in source_paths(base).items()}
+    result['bindings']['types']='../schemas/api.json'
     return result

@@ -1,0 +1,13 @@
+schema = 1
+
+[roots]
+"demo.echo" = "=1.0.0"
+
+[[package]]
+id = "demo.echo"
+version = "1.0.0"
+source = "path"
+origin = "packages/echo"
+checksum = "60064a60a08af7deb614e1a59c1e5f4c7ee8b822f01d255ef307301db53dd552"
+dependencies = []
+kind = "resource"

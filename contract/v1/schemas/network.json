@@ -1067,7 +1067,7 @@
           }
         ],
         "returns": "-",
-        "description": "Compare revision and publish a tombstone at the next revision. Retain the revision fence until the instance ends.",
+        "description": "Compare the live revision and delete the resource key. Reclaim tombstones behind an ordered replication barrier. Never reuse revisions in this owner generation.",
         "errors": [
           "missing_key",
           "conflict"
@@ -1137,7 +1137,7 @@
         "milestone": "1.0.0",
         "status": "public",
         "nativeStatus": "pending",
-        "description": "Read a replicated state value and revision from a typed scope address.",
+        "description": "Read a value and revision within this resource. Server scope is private to authority. Player scope is visible only to authority and the current authenticated owner.",
         "example": "local r = Forma.State.GetScoped({scope=\"vehicle\",subject=vehId,key=\"fuel\"})"
       },
       {
@@ -1173,7 +1173,7 @@
         "milestone": "1.0.0",
         "status": "public",
         "nativeStatus": "pending",
-        "description": "Conditionally update a scoped replicated state entry only if its revision matches expectedRevision.",
+        "description": "Update only at the current live revision. Zero tests absence. Use the returned revision for subsequent writes.",
         "example": "local r = Forma.State.CompareAndSet({scope=\"global\",key=\"phase\"}, 1, \"active\")"
       },
       {

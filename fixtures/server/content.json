@@ -1,0 +1,26 @@
+{
+  "epoch": 1,
+  "fingerprint": "564489a17cad90f1f59978e1a40e1c1a15e5aead4dee22193f558353aa549565",
+  "framework": "1.0.0",
+  "kind": "forma-client-content",
+  "map": "/Game/Maps/Greybox",
+  "mapSha256": "582668f0975cd1684f02d84a6d9d64488b2e58208d6dea5ed95b4166bc250357",
+  "networkSha256": "eab8d746c0e851165448782cb25e8793c3c4718089df8379eb7bb4c7b747072f",
+  "packages": [
+    {
+      "bytes": 986,
+      "dependencies": [],
+      "grants": [
+        "network.client",
+        "log"
+      ],
+      "id": "demo.echo",
+      "origin": "https://content.example.invalid",
+      "role": "client",
+      "sha256": "9ae8412fb066c2d630de5533f27f6461ebb1d9e9846248078de777a992bf8264",
+      "version": "1.0.0"
+    }
+  ],
+  "schema": 1,
+  "session": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

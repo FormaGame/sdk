@@ -837,16 +837,16 @@ Each grant permits the following operations subject to role, ownership, module a
 
 - `Forma.State.Subscribe` — Receive the current value next tick if present then newer snapshots
 - `Forma.State.Get` — Read the latest visible replicated value with its revision
-- `Forma.State.GetScoped` — Read a replicated state value and revision from a typed scope address.
+- `Forma.State.GetScoped` — Read a value and revision within this resource
 - `Forma.State.SubscribeScoped` — Observe changes and late-join snapshots for a specific scoped state key.
 - `Forma.State.ListKeys` — List visible replicated state keys stored under a scope and subject identifier.
 
 ## state.write
 
 - `Forma.State.Set` — Publish a resource key to its instance replicas with increasing server revision
-- `Forma.State.Delete` — Compare revision and publish a tombstone at the next revision
+- `Forma.State.Delete` — Compare the live revision and delete the resource key
 - `Forma.State.SetScoped` — Set a replicated state value in any of the 9 supported scopes (global, experience, server, instance, player, character, entity, vehicle, resource).
-- `Forma.State.CompareAndSet` — Conditionally update a scoped replicated state entry only if its revision matches expectedRevision.
+- `Forma.State.CompareAndSet` — Update only at the current live revision
 - `Forma.State.BatchSet` — Atomically commit up to 64 revision-checked scoped replicated state entries in one delta.
 
 ## status.control

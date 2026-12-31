@@ -36605,7 +36605,7 @@
       "hookPoints": [],
       "deadline": "none",
       "lifetime": "resource generation",
-      "behaviour": "Compare revision and publish a tombstone at the next revision. Retain the revision fence until the instance ends.",
+      "behaviour": "Compare the live revision and delete the resource key. Reclaim tombstones behind an ordered replication barrier. Never reuse revisions in this owner generation.",
       "constraints": {
         "inclusive": {},
         "counts": {}
@@ -36799,7 +36799,7 @@
       "hookPoints": [],
       "deadline": "none",
       "lifetime": "resource generation",
-      "behaviour": "Read a replicated state value and revision from a typed scope address.",
+      "behaviour": "Read a value and revision within this resource. Server scope is private to authority. Player scope is visible only to authority and the current authenticated owner.",
       "constraints": {
         "inclusive": {},
         "counts": {}
@@ -36903,7 +36903,7 @@
       "hookPoints": [],
       "deadline": "none",
       "lifetime": "resource generation",
-      "behaviour": "Conditionally update a scoped replicated state entry only if its revision matches expectedRevision.",
+      "behaviour": "Update only at the current live revision. Zero tests absence. Use the returned revision for subsequent writes.",
       "constraints": {
         "inclusive": {},
         "counts": {}

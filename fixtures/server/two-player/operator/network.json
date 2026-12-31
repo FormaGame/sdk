@@ -1,0 +1,1 @@
+{"schema":1,"routes":{"demo.echo":{"toServer":{"echo":{"kind":"request","fields":{"text":"string"},"reply":{"text":"string"}}}}}}

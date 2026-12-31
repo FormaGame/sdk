@@ -36,10 +36,13 @@ jobs:
       - run: lua5.4 tests/creator.lua
       - run: lua5.4 tests/hud.lua
       - run: lua5.4 tests/rollback.lua
+      - run: lua5.4 tests/server.lua
+      - run: python3 scripts/server.py fixtures fixtures/server
       - run: python3 scripts/runtime_contract.py
       - run: python3 scripts/acceptance.py
       - run: python3 scripts/feedback.py --check
       - run: python3 scripts/integration.py pure --out dist/oracles.json
+      - run: python3 scripts/server.py lock dist/framework/1.0.0 > dist/08A-lock.json
       - run: python3 scripts/integration.py artifact --out dist/engineering
       - name: Retain verified internal SDK and diagnostics
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

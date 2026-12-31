@@ -15200,7 +15200,7 @@ local result = Forma.State.Get("round.score")
 
 Public · public · native pending · core · 1.0.0 · standalone, server · authority · state.write
 
-Compare revision and publish a tombstone at the next revision. Retain the revision fence until the instance ends.
+Compare the live revision and delete the resource key. Reclaim tombstones behind an ordered replication barrier. Never reuse revisions in this owner generation.
 
 Minimum runtime by role — standalone 1.0.0, server 1.0.0
 
@@ -15238,7 +15238,7 @@ local r = Forma.State.SetScoped({scope="vehicle",subject=vehId,key="fuel"}, 0.75
 
 Public · public · native pending · core · 1.0.0 · standalone, client, server · local · state.read
 
-Read a replicated state value and revision from a typed scope address.
+Read a value and revision within this resource. Server scope is private to authority. Player scope is visible only to authority and the current authenticated owner.
 
 Minimum runtime by role — standalone 1.0.0, client 1.0.0, server 1.0.0
 
@@ -15256,7 +15256,7 @@ local r = Forma.State.GetScoped({scope="vehicle",subject=vehId,key="fuel"})
 
 Public · public · native pending · core · 1.0.0 · standalone, server · authority · state.write
 
-Conditionally update a scoped replicated state entry only if its revision matches expectedRevision.
+Update only at the current live revision. Zero tests absence. Use the returned revision for subsequent writes.
 
 Minimum runtime by role — standalone 1.0.0, server 1.0.0
 

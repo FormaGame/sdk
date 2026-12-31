@@ -1,0 +1,34 @@
+{
+  "architecture": "x86_64",
+  "buildId": "fixture.server",
+  "bytes": 199,
+  "configuration": "Development",
+  "engine": {
+    "changelist": 58902052,
+    "distribution": "source",
+    "metadata": "fixture",
+    "revision": "2222222222222222222222222222222222222222",
+    "version": "5.8.4"
+  },
+  "entrypoint": "Forma/Binaries/Win64/FormaServer.exe",
+  "fingerprint": "564489a17cad90f1f59978e1a40e1c1a15e5aead4dee22193f558353aa549565",
+  "framework": "1.0.0",
+  "kind": "forma-server",
+  "platform": "Win64",
+  "requiredFiles": [
+    {
+      "bytes": 29,
+      "path": "Forma/Binaries/Win64/FormaServer.exe",
+      "sha256": "cadd0ab4b35a3dc20c78936503f492817cb2886849b59106f4e40f53f387a282"
+    }
+  ],
+  "requirements": {
+    "dependencies": [],
+    "freeBytes": 1048576,
+    "management": 1,
+    "os": "Windows 11"
+  },
+  "revision": "1111111111111111111111111111111111111111",
+  "schema": 1,
+  "sha256": "d8b1e3fb925ea492473d7cebe556eb664d786ef2f9612b0718974ea60f2e0e7e"
+}

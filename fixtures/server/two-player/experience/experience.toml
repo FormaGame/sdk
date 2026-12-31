@@ -1,0 +1,5 @@
+schema = 1
+[dependencies]
+"demo.echo" = "=1.0.0"
+[sources]
+"demo.echo" = "packages/echo"

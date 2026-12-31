@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "framework": "1.0.0",
+  "operatorFiles": ["server.toml", "security.json", "access.json", "network.json"],
+  "network": {
+    "owner": "same locked resource on both sides",
+    "toServer": ["network.client", "network.receive"],
+    "toClient": ["network.server", "network.receive"],
+    "limits": {"routeBytes":49152,"payloadBytes":16384,"messagesPerSecond":20,"bytesPerSecond":65536,"queued":64,"pending":8,"cache":1024,"cacheMs":30000},
+    "requestMs": {"toServer":5000,"toClient":30000},
+    "undeclared": "permission_denied",
+    "schemaMismatch": "invalid_payload",
+    "admission": "atomic per broadcast"
+  },
+  "permissions": {
+    "server": ["requested","operator.server","available","ceiling"],
+    "client": ["requested","operator.client","local.client","available","ceiling","localApproval"],
+    "precedence": "deny overrides allow",
+    "revocation": "close ingress and retire generation before next dispatch"
+  },
+  "state": {
+    "owner": ["session","resource","generation"],
+    "visibility": {"server":"authority","global":"session","experience":"experience","instance":"instance","resource":"instance","player":"current owner","vehicle":"unavailable","character":"unavailable","entity":"unavailable"},
+    "defaultScope": "resource",
+    "revision": "strictly increasing per owner, absent CAS 0, never reuse a live version",
+    "deletion": "retire at deletion barrier, fresh snapshot for lagging peers",
+    "keys":1024,"bytes":4194304,"valueBytes":15872,"batch":64,"pendingDeletes":1024
+  },
+  "lifecycle": {
+    "refresh": {"effect":"validate catalog only","order":"none"},
+    "ensure": {"effect":"start missing closure","order":"dependencies first"},
+    "start": {"effect":"start stopped closure","order":"dependencies first"},
+    "stop": {"effect":"stop reverse closure","order":"consumers first"},
+    "restart": {"effect":"stop then start same pins","order":"reverse then forward"},
+    "reload": {"effect":"validate, stage, swap or restore closure","order":"reverse then forward"}
+  },
+  "control": {"version":1,"maxFrameBytes":65536,"maxOutstanding":1,"requestId":"strictly increasing per authenticated connection","transport":"local OS peer credentials and owner ACL","restartOwner":"supervisor"},
+  "join": ["admission","manifest","cache","download","verification","localApproval","activation","worldEntry"]
+}

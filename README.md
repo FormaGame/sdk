@@ -7,3 +7,7 @@ The [contract](contract/v1/README.md) owns generator inputs. Run the [validation
 ## Cross-repository engineering checks
 
 The [integration runner](integration/README.md) pins the current distribution. See [06/07 migration](integration/maintenance.md), [Windows replay](integration/windows06.md) and [08 multiplayer](contract/v1/handoffs/networking.md). The [negotiated diagnostics extension](protocols/development/v2/diagnostics.md) is a separately versioned test and integration artifact. Neither changes the public contract fingerprint.
+
+## Dedicated servers
+
+Read the [server contract](contract/v1/server/README.md), [consumer checklist](integration/08A-consumers.json) and [Greybox](fixtures/server/greybox/server.toml) or [two-player](fixtures/server/two-player/server.toml) profiles. Run `python3 scripts/server.py fixtures fixtures/server` with Python 3.11+ for offline validation. The included server archive is inert test data.

@@ -1,0 +1,1 @@
+{"schema":1,"profile":"strict","deny":[],"session":{"frameUs":6000},"resources":{"demo.echo":{"server":{"allow":["network.receive"]},"client":{"allow":["network.client","log"]}}}}
