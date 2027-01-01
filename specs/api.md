@@ -14899,7 +14899,7 @@ local r = Forma.Server.GetModerationRecords(playerId)
 
 Public · public · native pending · network · 1.0.0 · server · server · server.admin
 
-Toggle server maintenance mode, blocking new non-staff admissions.
+Toggle maintenance within operator policy. Block all new admissions while enabled.
 
 Minimum runtime by role — server 1.0.0
 
@@ -18305,7 +18305,7 @@ local account = Forma.Identity.Resolve(id)
 
 Public · public · native pending · admission · 1.0.0 · server · server · connections.admit
 
-Ask destination policy for a whitelist decision. Return boolean and fail closed when unavailable.
+Ask an authorized remote destination for a policy decision. Return unavailable without cross-server service.
 
 Minimum runtime by role — server 1.0.0
 
@@ -18326,7 +18326,7 @@ Forma.Connections.IsAllowed(id,"north",function(r) if r.data then Forma.Log.Info
 
 Public · public · native pending · admission · 1.0.0 · server · server · connections.admit
 
-Poll or create an admission ticket for this session and destination. Queued tickets include a positive position, approvals a single-use token and denials neither.
+Poll or create a cross-server ticket. Return unavailable without a destination service. Queued tickets include a positive position, approvals a single-use token and denials neither.
 
 Minimum runtime by role — server 1.0.0
 
@@ -18343,7 +18343,7 @@ Minimum runtime by role — server 1.0.0
 Forma.Connections.Request(id,"north",function(r) if r.success then Forma.Log.Info(r.data.status) end end)
 ```
 
-## `Forma.Connections.Decide(request, allow)`
+## `Forma.Connections.Decide(request, allow, priority)`
 
 Public · public · native pending · admission · 1.0.0 · server · server · connections.admit
 
@@ -18353,6 +18353,7 @@ Minimum runtime by role — server 1.0.0
 
 - `request` → `string` request
 - `allow` → `boolean` allow
+- `priority?` → `integer` Optional queue score from -100 through 100 for an allowed request. Requires operator priorityResource designation. (default nil)
 - Returns `FormaResult`
 - Failures budget_exceeded, conflict, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
@@ -18380,7 +18381,7 @@ Minimum runtime by role — server 1.0.0
 local sub = Forma.Connections.OnRequest(function(ctx,p) return Forma.Connections.Decide(ctx.requestId,false) end)
 ```
 
-## `Forma.Connections.Defer(request, message)`
+## `Forma.Connections.Defer(request, message, seconds)`
 
 Public · public · native pending · admission · 1.0.0 · server · server · connections.admit
 
@@ -18390,6 +18391,7 @@ Minimum runtime by role — server 1.0.0
 
 - `request` → `string` request
 - `message` → `string` message
+- `seconds?` → `integer` Optional total deadline from initial dispatch, 5 through operator decisionSeconds. Never extends on repetition. (default nil)
 - Returns `FormaResult`
 - Failures budget_exceeded, conflict, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
 - Owner calling resource, release owned registrations and handles on stop, discard snapshots
@@ -18441,7 +18443,7 @@ local r = Forma.Connections.GetQueue(playerId)
 
 Public · public · native pending · admission · 1.0.0 · server · server · connections.admit
 
-Enable or disable strict operator whitelist enforcement during admission.
+Request a legacy whitelist toggle. Managed profiles return permission_denied. Only operators may change policy.
 
 Minimum runtime by role — server 1.0.0
 

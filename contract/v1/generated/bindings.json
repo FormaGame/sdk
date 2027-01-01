@@ -35056,7 +35056,7 @@
       "hookPoints": [],
       "deadline": "none",
       "lifetime": "resource generation",
-      "behaviour": "Toggle server maintenance mode, blocking new non-staff admissions.",
+      "behaviour": "Toggle maintenance within operator policy. Block all new admissions while enabled.",
       "constraints": {
         "inclusive": {},
         "counts": {}
@@ -52904,7 +52904,7 @@
       "hookPoints": [],
       "deadline": "30000 ms",
       "lifetime": "resource generation",
-      "behaviour": "Ask destination policy for a whitelist decision. Return boolean and fail closed when unavailable.",
+      "behaviour": "Ask an authorized remote destination for a policy decision. Return unavailable without cross-server service.",
       "constraints": {
         "inclusive": {},
         "counts": {}
@@ -53011,7 +53011,7 @@
       "hookPoints": [],
       "deadline": "30000 ms",
       "lifetime": "resource generation",
-      "behaviour": "Poll or create an admission ticket for this session and destination. Queued tickets include a positive position, approvals a single-use token and denials neither.",
+      "behaviour": "Poll or create a cross-server ticket. Return unavailable without a destination service. Queued tickets include a positive position, approvals a single-use token and denials neither.",
       "constraints": {
         "inclusive": {},
         "counts": {}
@@ -53035,6 +53035,13 @@
           "type": "boolean",
           "optional": false,
           "description": "allow"
+        },
+        {
+          "name": "priority",
+          "type": "integer",
+          "optional": true,
+          "description": "Optional queue score from -100 through 100 for an allowed request. Requires operator priorityResource designation.",
+          "default": null
         }
       ],
       "returns": "FormaResult",
@@ -53103,7 +53110,9 @@
         "connections.admit"
       ],
       "selectors": [],
-      "onOmission": {},
+      "onOmission": {
+        "priority": "neutral score zero, native FIFO"
+      },
       "hookPoints": [
         "connection.decide"
       ],
@@ -53222,6 +53231,13 @@
           "type": "string",
           "optional": false,
           "description": "message"
+        },
+        {
+          "name": "seconds",
+          "type": "integer",
+          "optional": true,
+          "description": "Optional total deadline from initial dispatch, 5 through operator decisionSeconds. Never extends on repetition.",
+          "default": null
         }
       ],
       "returns": "FormaResult",
@@ -53288,7 +53304,9 @@
         "connections.admit"
       ],
       "selectors": [],
-      "onOmission": {},
+      "onOmission": {
+        "seconds": "five seconds total from native dispatch"
+      },
       "hookPoints": [],
       "deadline": "none",
       "lifetime": "resource generation",
@@ -53564,7 +53582,7 @@
       "hookPoints": [],
       "deadline": "none",
       "lifetime": "resource generation",
-      "behaviour": "Enable or disable strict operator whitelist enforcement during admission.",
+      "behaviour": "Request a legacy whitelist toggle. Managed profiles return permission_denied. Only operators may change policy.",
       "constraints": {
         "inclusive": {},
         "counts": {}

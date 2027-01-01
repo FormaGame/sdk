@@ -125,6 +125,32 @@ def projection(row,blob):
     return entries
 
 
+def publisher(raw,proof,key,row,owners,channel,*,fixture=False):
+    """Verify an independent package signature and exact ID assignment, never a prefix."""
+    doc=signed(raw,proof,key,'publisher',fixture=fixture)
+    signer=package.key_id(key)
+    require(channel in ('engineering','production') and (not fixture or channel=='engineering')
+            and doc['channel']==channel and doc['publisher']==signer,'Untrusted publisher')
+    require(doc['package']==row['id'] and all(doc[k]==row[k] for k in ('version','role','sha256')),
+            'Package binding mismatch')
+    require(owners.get(row['id'])==dict(channel=channel,publisher=signer),'Package ownership conflict')
+    return signer if channel=='production' else None
+
+
+def resolve_identity(player,verified,signer,granted):
+    """signer must be the native verifier result for the current VM generation."""
+    import hashlib
+    import uuid
+    require(granted is True,'permission_denied')
+    require(verified is True and signer is not None,'unavailable')
+    schema.validate(schema.PLAYER,player)
+    schema.validate(schema.SHA,signer)
+    data=bytearray(hashlib.sha256(('forma-publisher|'+signer+'|'+player).encode()).digest()[:16])
+    data[6]=(data[6]&15)|128
+    data[8]=(data[8]&63)|128
+    return str(uuid.UUID(bytes=bytes(data)))
+
+
 def content(doc,context):
     schema.validate(schema.CONTENT,doc)
     require(doc['fingerprint']==FP,'version_mismatch')
@@ -178,6 +204,15 @@ def verify_files(kind,manifest,signature,key,context,source):
     require(source.is_dir() and source.resolve()==source.absolute(),'Unsafe cache')
     cache={row['sha256']:package.bounded(source/(row['sha256']+'.forma'),row['bytes'])
            for row in doc['packages']}
+    owners=context['publisherOwners']
+    for row in doc['packages']:
+        stem=source/row['sha256']
+        forbidden={package.key_id(key),*context['serverKeyIds'].values(),*context['engineeringPublisherIds']}
+        require(package.key_id(context['publisherKeys'][row['id']]) not in forbidden,
+                'Separate publisher and session keys')
+        publisher(package.bounded(stem.with_suffix('.publisher.json'),65536),
+                  package.bounded(stem.with_suffix('.publisher.sig'),1024),
+                  context['publisherKeys'][row['id']],row,owners,'production')
     return join(doc,context,cache,{}, {k:set(v) for k,v in context['effective'].items()},context['activeEpoch'])
 
 

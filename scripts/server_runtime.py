@@ -245,6 +245,8 @@ class Control:
             require(method in self.methods,'unsupported')
             require(method in self.allowed,'unauthorized')
         require(not self.draining or method in ('health','readiness','status','logs.read','stats'),'busy')
+        if method in schema.ADMISSION_OPS and 'reason' in msg['body']:
+            require(msg['body']['reason'].strip(),'invalid_request')
         self.pending=(deepcopy(msg),now+msg['timeoutMs'])
 
     def expire(self,now):
@@ -278,7 +280,14 @@ class Control:
         body=msg['body']
         if method=='hello':
             require(set(body['methods'])<=schema.OPS.keys(),'unsupported')
-            self.methods=set(body['methods'])
+            methods=set(body['methods'])
+            extra=methods.intersection(schema.ADMISSION_OPS)
+            require(not extra or ('admission.1' in request['body'].get('extensions',[]) and
+                                  'admission.capabilities' in extra),'unsupported')
+            self.methods=methods
+        elif method in schema.ADMISSION_OPS:
+            from admission import check_reply
+            check_reply(method,request['body'],body,self.methods)
         elif method in ('restart','shutdown'):
             self.draining=True
         elif method=='readiness':

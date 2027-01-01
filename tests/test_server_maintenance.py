@@ -229,7 +229,7 @@ class Maintenance(unittest.TestCase):
             if req['method']=='hello':
                 with self.assertRaisesRegex(SystemExit,'incompatible'):
                     Control(dict(fixtures.vectors()['discovery'],instance=req['instance']),True,schema.OPS).request(req,0)
-        self.assertEqual(methods,set(schema.OPS))
+        self.assertEqual(methods,set(schema.BASE_METHODS))
 
     def test_s27_provenance(self):
         a,blob,*_=fixtures.manifests()

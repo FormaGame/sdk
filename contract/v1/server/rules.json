@@ -39,5 +39,13 @@
     "reload": {"effect":"validate, stage, swap or restore closure","order":"reverse then forward"}
   },
   "control": {"version":1,"maxFrameBytes":65536,"maxOutstanding":1,"maxConnections":4,"helloMs":10000,"overlap":"busy if parsed, otherwise close","onError":"close and reconcile","requestId":"strictly increasing per authenticated connection","transport":"local OS peer credentials and owner ACL","restartOwner":"supervisor"},
+  "admission": {
+    "extension":"admission.1","pageSize":32,"decisionSeconds":5,"maximumDecisionSeconds":120,
+    "graceSeconds":0,"maximumGraceSeconds":300,"priorityRange":[-100,100],
+    "queueOrder":["eligible seat class","descending score","ascending native time","ascending ticket"],
+    "ticketIdleSeconds":10,"moderation":"data/moderation.json","authority":"native",
+    "publisherScope":"verified production signer key ID and verified player only",
+    "providerSource":"approved build registry","offline":"standalone only"
+  },
   "join": ["admission","manifest","cache","download","verification","localApproval","activation","worldEntry"]
 }

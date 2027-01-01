@@ -32390,7 +32390,7 @@
         "milestone": "1.0.0",
         "status": "public",
         "nativeStatus": "pending",
-        "description": "Toggle server maintenance mode, blocking new non-staff admissions.",
+        "description": "Toggle maintenance within operator policy. Block all new admissions while enabled.",
         "example": "local r = Forma.Server.SetMaintenance(true, \"Scheduled upgrade\")",
         "namespace": "Server",
         "qualifiedName": "Forma.Server.SetMaintenance",
@@ -32417,8 +32417,8 @@
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
         "returnArity": 1,
         "failureMode": "result",
-        "summary": "Toggle server maintenance mode, blocking new non-staff admissions.",
-        "behaviour": "Toggle server maintenance mode, blocking new non-staff admissions."
+        "summary": "Toggle maintenance within operator policy",
+        "behaviour": "Toggle maintenance within operator policy. Block all new admissions while enabled."
       },
       {
         "name": "Shutdown",
@@ -45323,7 +45323,7 @@
           "unavailable",
           "unsupported_environment"
         ],
-        "description": "Ask destination policy for a whitelist decision. Return boolean and fail closed when unavailable.",
+        "description": "Ask an authorized remote destination for a policy decision. Return unavailable without cross-server service.",
         "example": "Forma.Connections.IsAllowed(id,\"north\",function(r) if r.data then Forma.Log.Info(\"Allowed\") end end)",
         "milestone": "1.0.0",
         "feature": "admission",
@@ -45356,8 +45356,8 @@
         "cleanup": "cancel outstanding task on stop and discard late completion",
         "returnArity": 1,
         "failureMode": "result",
-        "summary": "Ask destination policy for a whitelist decision",
-        "behaviour": "Ask destination policy for a whitelist decision. Return boolean and fail closed when unavailable."
+        "summary": "Ask an authorized remote destination for a policy decision",
+        "behaviour": "Ask an authorized remote destination for a policy decision. Return unavailable without cross-server service."
       },
       {
         "name": "Request",
@@ -45398,7 +45398,7 @@
           "unavailable",
           "unsupported_environment"
         ],
-        "description": "Poll or create an admission ticket for this session and destination. Queued tickets include a positive position, approvals a single-use token and denials neither.",
+        "description": "Poll or create a cross-server ticket. Return unavailable without a destination service. Queued tickets include a positive position, approvals a single-use token and denials neither.",
         "example": "Forma.Connections.Request(id,\"north\",function(r) if r.success then Forma.Log.Info(r.data.status) end end)",
         "milestone": "1.0.0",
         "feature": "admission",
@@ -45431,8 +45431,8 @@
         "cleanup": "cancel outstanding task on stop and discard late completion",
         "returnArity": 1,
         "failureMode": "result",
-        "summary": "Poll or create an admission ticket for this session and destination",
-        "behaviour": "Poll or create an admission ticket for this session and destination. Queued tickets include a positive position, approvals a single-use token and denials neither."
+        "summary": "Poll or create a cross-server ticket",
+        "behaviour": "Poll or create a cross-server ticket. Return unavailable without a destination service. Queued tickets include a positive position, approvals a single-use token and denials neither."
       },
       {
         "name": "Decide",
@@ -45453,6 +45453,13 @@
             "type": "boolean",
             "optional": false,
             "description": "allow"
+          },
+          {
+            "name": "priority",
+            "type": "integer",
+            "optional": true,
+            "description": "Optional queue score from -100 through 100 for an allowed request. Requires operator priorityResource designation.",
+            "default": null
           }
         ],
         "returns": "FormaResult",
@@ -45577,6 +45584,13 @@
             "type": "string",
             "optional": false,
             "description": "message"
+          },
+          {
+            "name": "seconds",
+            "type": "integer",
+            "optional": true,
+            "description": "Optional total deadline from initial dispatch, 5 through operator decisionSeconds. Never extends on repetition.",
+            "default": null
           }
         ],
         "returns": "FormaResult",
@@ -45790,7 +45804,7 @@
         "milestone": "1.0.0",
         "status": "public",
         "nativeStatus": "pending",
-        "description": "Enable or disable strict operator whitelist enforcement during admission.",
+        "description": "Request a legacy whitelist toggle. Managed profiles return permission_denied. Only operators may change policy.",
         "example": "local r = Forma.Connections.SetWhitelist(true)",
         "namespace": "Connections",
         "qualifiedName": "Forma.Connections.SetWhitelist",
@@ -45818,8 +45832,8 @@
         "cleanup": "release owned registrations and handles on stop, discard snapshots",
         "returnArity": 1,
         "failureMode": "result",
-        "summary": "Enable or disable strict operator whitelist enforcement during admission.",
-        "behaviour": "Enable or disable strict operator whitelist enforcement during admission."
+        "summary": "Request a legacy whitelist toggle",
+        "behaviour": "Request a legacy whitelist toggle. Managed profiles return permission_denied. Only operators may change policy."
       }
     ],
     "Travel": [

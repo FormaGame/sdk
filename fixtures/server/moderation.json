@@ -1,0 +1,16 @@
+{
+  "generation": 1,
+  "profile": "verified",
+  "records": [
+    {
+      "action": "ban",
+      "atMs": 1000,
+      "by": "operator:local",
+      "id": "99999999999999999999999999999999",
+      "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+      "reason": "conduct",
+      "untilMs": 0
+    }
+  ],
+  "version": 1
+}

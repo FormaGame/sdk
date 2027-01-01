@@ -1,0 +1,12 @@
+{
+  "channel": "engineering",
+  "fingerprint": "ee30f0787fd32fdddc9c70efd1b9ef684b9ac1914a7e15cf08d2007b71b699dd",
+  "framework": "1.0.0",
+  "kind": "forma-publisher",
+  "package": "demo.echo",
+  "publisher": "b600306cfa76723fdec395e53a9b3d9fdb78b1e2d7a23c32fcbcd2dc6d0c4092",
+  "role": "client",
+  "schema": 1,
+  "sha256": "9ae8412fb066c2d630de5533f27f6461ebb1d9e9846248078de777a992bf8264",
+  "version": "1.0.0"
+}

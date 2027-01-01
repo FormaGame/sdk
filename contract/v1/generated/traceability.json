@@ -54709,6 +54709,7 @@
       ],
       "types": [
         "FormaResult",
+        "integer",
         "string"
       ],
       "callbacks": [],
@@ -54752,6 +54753,7 @@
       "types": [
         "FormaResult",
         "boolean",
+        "integer",
         "string"
       ],
       "callbacks": [],
@@ -54795,6 +54797,7 @@
       "types": [
         "FormaResult",
         "boolean",
+        "integer",
         "string"
       ],
       "callbacks": [],
@@ -66146,6 +66149,7 @@
       "types": [
         "FormaResult",
         "boolean",
+        "integer",
         "string"
       ],
       "callbacks": [],

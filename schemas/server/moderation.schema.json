@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "profile": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "pattern": "^[a-z][a-z0-9_-]*$"
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "player": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "ban",
+              "unban",
+              "kick"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+          },
+          "by": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192,
+            "pattern": "^(operator|resource|manager):[A-Za-z0-9_.-]+$"
+          },
+          "atMs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "untilMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "id",
+          "player",
+          "action",
+          "reason",
+          "by",
+          "atMs",
+          "untilMs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 20000,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "version",
+    "profile",
+    "generation",
+    "records"
+  ],
+  "additionalProperties": false
+}

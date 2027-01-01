@@ -51,8 +51,10 @@ INCLUDED = {
 for path in ('experience.toml','packages/hello/package.toml','packages/hello/client/main.lua'):
     INCLUDED['examples/first-project/'+path]='examples/first-project/'+path
 INCLUDED['specs/server.md']='contract/v1/server/README.md'
-INCLUDED['handoffs/server-consumers.json']='integration/08BD-consumers.json'
-for path in ('artifact.json','artifact.sig','client.forma.b64','content.json','content.sig',
+INCLUDED['handoffs/server-consumers.json']='integration/S28-S35-consumers.json'
+INCLUDED['specs/admission.md']='contract/v1/server/admission.md'
+for path in ('admission.json','moderation.json','providers.json','publisher.json','publisher.sig',
+             'verified/server.toml','invalid-identity.toml','artifact.json','artifact.sig','client.forma.b64','content.json','content.sig',
              'control.json','invalid.json','maintenance.json',
              'two-player/operator/config/demo.echo/rules.json',
              'two-player/operator/config/demo.echo/server.json',

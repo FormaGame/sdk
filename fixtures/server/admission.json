@@ -1,0 +1,1061 @@
+{
+  "hello": {
+    "request": {
+      "body": {
+        "extensions": [
+          "admission.1"
+        ],
+        "fingerprint": "ee30f0787fd32fdddc9c70efd1b9ef684b9ac1914a7e15cf08d2007b71b699dd",
+        "framework": "1.0.0",
+        "versions": [
+          1
+        ]
+      },
+      "id": 1,
+      "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "request",
+      "method": "hello",
+      "timeoutMs": 5000,
+      "v": 1
+    },
+    "response": {
+      "body": {
+        "methods": [
+          "hello",
+          "health",
+          "readiness",
+          "status",
+          "players.list",
+          "players.kick",
+          "logs.read",
+          "resources.list",
+          "resources.manage",
+          "config.validate",
+          "shutdown",
+          "restart",
+          "stats",
+          "admission.capabilities",
+          "admission.status",
+          "admission.players",
+          "admission.queue",
+          "admission.remove",
+          "admission.maintenance",
+          "admission.reserved",
+          "bans.list",
+          "bans.add",
+          "bans.remove",
+          "whitelist.list",
+          "whitelist.add",
+          "whitelist.remove",
+          "priority.list",
+          "priority.add",
+          "priority.remove"
+        ],
+        "selected": 1
+      },
+      "id": 1,
+      "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "result",
+      "method": "hello",
+      "v": 1
+    }
+  },
+  "independent": [
+    {
+      "request": {
+        "body": {},
+        "id": 2,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "admission.capabilities",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "generation": 7,
+          "methods": [
+            "admission.capabilities",
+            "admission.status",
+            "admission.players",
+            "admission.queue",
+            "admission.remove",
+            "admission.maintenance",
+            "admission.reserved",
+            "bans.list",
+            "bans.add",
+            "bans.remove",
+            "whitelist.list",
+            "whitelist.add",
+            "whitelist.remove",
+            "priority.list",
+            "priority.add",
+            "priority.remove"
+          ]
+        },
+        "id": 2,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "admission.capabilities",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {},
+        "id": 3,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "admission.status",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "address": "127.0.0.1:7777#6666666666666666666666666666666666666666666666666666666666666666",
+          "capacity": 2,
+          "connected": 1,
+          "entering": 0,
+          "free": 0,
+          "generation": 7,
+          "held": 1,
+          "identity": "verified",
+          "maintenance": false,
+          "mode": "whitelist",
+          "reserved": 1,
+          "verificationAvailable": true,
+          "visibility": "private",
+          "waiting": 1
+        },
+        "id": 3,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "admission.status",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "offset": 0
+        },
+        "id": 4,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "admission.players",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "generation": 7,
+          "players": [
+            {
+              "connection": "33333333333333333333333333333333",
+              "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+              "sinceMs": 1234,
+              "stage": "connected",
+              "verified": true
+            }
+          ],
+          "total": 1
+        },
+        "id": 4,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "admission.players",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "offset": 0
+        },
+        "id": 5,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "admission.queue",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "generation": 7,
+          "tickets": [
+            {
+              "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+              "position": 1,
+              "sinceMs": 1000,
+              "ticket": "44444444444444444444444444444444"
+            }
+          ],
+          "total": 1
+        },
+        "id": 5,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "admission.queue",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+          "reason": "operator review",
+          "ticket": "44444444444444444444444444444444"
+        },
+        "id": 6,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "admission.remove",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "auditId": "55555555555555555555555555555555",
+          "changed": true,
+          "generation": 8
+        },
+        "id": 6,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "admission.remove",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "enabled": true,
+          "generation": 7,
+          "reason": "upgrade"
+        },
+        "id": 7,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "admission.maintenance",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "auditId": "55555555555555555555555555555555",
+          "changed": true,
+          "generation": 8
+        },
+        "id": 7,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "admission.maintenance",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "reason": "capacity",
+          "slots": 2
+        },
+        "id": 8,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "admission.reserved",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "auditId": "55555555555555555555555555555555",
+          "changed": true,
+          "generation": 8
+        },
+        "id": 8,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "admission.reserved",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "offset": 0
+        },
+        "id": 9,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "bans.list",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "generation": 7,
+          "records": [
+            {
+              "action": "ban",
+              "atMs": 1000,
+              "by": "operator:local",
+              "id": "99999999999999999999999999999999",
+              "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+              "reason": "conduct",
+              "untilMs": 0
+            }
+          ],
+          "total": 1
+        },
+        "id": 9,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "bans.list",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "durationSeconds": 600,
+          "generation": 7,
+          "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+          "reason": "operator review"
+        },
+        "id": 10,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "bans.add",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "auditId": "55555555555555555555555555555555",
+          "changed": true,
+          "generation": 8
+        },
+        "id": 10,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "bans.add",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+          "reason": "operator review"
+        },
+        "id": 11,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "bans.remove",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "auditId": "55555555555555555555555555555555",
+          "changed": true,
+          "generation": 8
+        },
+        "id": 11,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "bans.remove",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "offset": 0
+        },
+        "id": 12,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "whitelist.list",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "generation": 7,
+          "players": [
+            "8f83940f-458b-fc4e-9349-44a0fbe2c2ae"
+          ],
+          "total": 1
+        },
+        "id": 12,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "whitelist.list",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+          "reason": "operator review"
+        },
+        "id": 13,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "whitelist.add",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "auditId": "55555555555555555555555555555555",
+          "changed": true,
+          "generation": 8
+        },
+        "id": 13,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "whitelist.add",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+          "reason": "operator review"
+        },
+        "id": 14,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "whitelist.remove",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "auditId": "55555555555555555555555555555555",
+          "changed": true,
+          "generation": 8
+        },
+        "id": 14,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "whitelist.remove",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "offset": 0
+        },
+        "id": 15,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "priority.list",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "generation": 7,
+          "players": [
+            "8f83940f-458b-fc4e-9349-44a0fbe2c2ae"
+          ],
+          "total": 1
+        },
+        "id": 15,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "priority.list",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+          "reason": "operator review"
+        },
+        "id": 16,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "priority.add",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "auditId": "55555555555555555555555555555555",
+          "changed": true,
+          "generation": 8
+        },
+        "id": 16,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "priority.add",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+          "reason": "operator review"
+        },
+        "id": 17,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "priority.remove",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "auditId": "55555555555555555555555555555555",
+          "changed": true,
+          "generation": 8
+        },
+        "id": 17,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "priority.remove",
+        "v": 1
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "request": {
+        "body": {},
+        "id": 2,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "admission.capabilities",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "assertion": "forbidden",
+          "generation": 7,
+          "methods": [
+            "admission.capabilities",
+            "admission.status",
+            "admission.players",
+            "admission.queue",
+            "admission.remove",
+            "admission.maintenance",
+            "admission.reserved",
+            "bans.list",
+            "bans.add",
+            "bans.remove",
+            "whitelist.list",
+            "whitelist.add",
+            "whitelist.remove",
+            "priority.list",
+            "priority.add",
+            "priority.remove"
+          ]
+        },
+        "id": 2,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "admission.capabilities",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {},
+        "id": 3,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "admission.status",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "address": "127.0.0.1:7777#6666666666666666666666666666666666666666666666666666666666666666",
+          "assertion": "forbidden",
+          "capacity": 2,
+          "connected": 1,
+          "entering": 0,
+          "free": 0,
+          "generation": 7,
+          "held": 1,
+          "identity": "verified",
+          "maintenance": false,
+          "mode": "whitelist",
+          "reserved": 1,
+          "verificationAvailable": true,
+          "visibility": "private",
+          "waiting": 1
+        },
+        "id": 3,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "admission.status",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "offset": 0
+        },
+        "id": 4,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "admission.players",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "assertion": "forbidden",
+          "generation": 7,
+          "players": [
+            {
+              "connection": "33333333333333333333333333333333",
+              "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+              "sinceMs": 1234,
+              "stage": "connected",
+              "verified": true
+            }
+          ],
+          "total": 1
+        },
+        "id": 4,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "admission.players",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "offset": 0
+        },
+        "id": 5,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "admission.queue",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "assertion": "forbidden",
+          "generation": 7,
+          "tickets": [
+            {
+              "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+              "position": 1,
+              "sinceMs": 1000,
+              "ticket": "44444444444444444444444444444444"
+            }
+          ],
+          "total": 1
+        },
+        "id": 5,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "admission.queue",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+          "reason": "operator review",
+          "ticket": "44444444444444444444444444444444"
+        },
+        "id": 6,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "admission.remove",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "assertion": "forbidden",
+          "auditId": "55555555555555555555555555555555",
+          "changed": true,
+          "generation": 8
+        },
+        "id": 6,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "admission.remove",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "enabled": true,
+          "generation": 7,
+          "reason": "upgrade"
+        },
+        "id": 7,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "admission.maintenance",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "assertion": "forbidden",
+          "auditId": "55555555555555555555555555555555",
+          "changed": true,
+          "generation": 8
+        },
+        "id": 7,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "admission.maintenance",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "reason": "capacity",
+          "slots": 2
+        },
+        "id": 8,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "admission.reserved",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "assertion": "forbidden",
+          "auditId": "55555555555555555555555555555555",
+          "changed": true,
+          "generation": 8
+        },
+        "id": 8,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "admission.reserved",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "offset": 0
+        },
+        "id": 9,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "bans.list",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "assertion": "forbidden",
+          "generation": 7,
+          "records": [
+            {
+              "action": "ban",
+              "atMs": 1000,
+              "by": "operator:local",
+              "id": "99999999999999999999999999999999",
+              "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+              "reason": "conduct",
+              "untilMs": 0
+            }
+          ],
+          "total": 1
+        },
+        "id": 9,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "bans.list",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "durationSeconds": 600,
+          "generation": 7,
+          "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+          "reason": "operator review"
+        },
+        "id": 10,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "bans.add",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "assertion": "forbidden",
+          "auditId": "55555555555555555555555555555555",
+          "changed": true,
+          "generation": 8
+        },
+        "id": 10,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "bans.add",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+          "reason": "operator review"
+        },
+        "id": 11,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "bans.remove",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "assertion": "forbidden",
+          "auditId": "55555555555555555555555555555555",
+          "changed": true,
+          "generation": 8
+        },
+        "id": 11,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "bans.remove",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "offset": 0
+        },
+        "id": 12,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "whitelist.list",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "assertion": "forbidden",
+          "generation": 7,
+          "players": [
+            "8f83940f-458b-fc4e-9349-44a0fbe2c2ae"
+          ],
+          "total": 1
+        },
+        "id": 12,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "whitelist.list",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+          "reason": "operator review"
+        },
+        "id": 13,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "whitelist.add",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "assertion": "forbidden",
+          "auditId": "55555555555555555555555555555555",
+          "changed": true,
+          "generation": 8
+        },
+        "id": 13,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "whitelist.add",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+          "reason": "operator review"
+        },
+        "id": 14,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "whitelist.remove",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "assertion": "forbidden",
+          "auditId": "55555555555555555555555555555555",
+          "changed": true,
+          "generation": 8
+        },
+        "id": 14,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "whitelist.remove",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "offset": 0
+        },
+        "id": 15,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "priority.list",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "assertion": "forbidden",
+          "generation": 7,
+          "players": [
+            "8f83940f-458b-fc4e-9349-44a0fbe2c2ae"
+          ],
+          "total": 1
+        },
+        "id": 15,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "priority.list",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+          "reason": "operator review"
+        },
+        "id": 16,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "priority.add",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "assertion": "forbidden",
+          "auditId": "55555555555555555555555555555555",
+          "changed": true,
+          "generation": 8
+        },
+        "id": 16,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "priority.add",
+        "v": 1
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "generation": 7,
+          "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+          "reason": "operator review"
+        },
+        "id": 17,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "request",
+        "method": "priority.remove",
+        "timeoutMs": 5000,
+        "v": 1
+      },
+      "response": {
+        "body": {
+          "assertion": "forbidden",
+          "auditId": "55555555555555555555555555555555",
+          "changed": true,
+          "generation": 8
+        },
+        "id": 17,
+        "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "result",
+        "method": "priority.remove",
+        "v": 1
+      }
+    }
+  ],
+  "stale": {
+    "request": {
+      "body": {
+        "durationSeconds": 600,
+        "generation": 7,
+        "player": "8f83940f-458b-fc4e-9349-44a0fbe2c2ae",
+        "reason": "operator review"
+      },
+      "id": 10,
+      "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "request",
+      "method": "bans.add",
+      "timeoutMs": 5000,
+      "v": 1
+    },
+    "response": {
+      "code": "conflict",
+      "id": 10,
+      "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "error",
+      "method": "bans.add",
+      "v": 1
+    }
+  }
+}

@@ -118,6 +118,57 @@ OPS={
 }
 
 
+
+# Admission v1 is negotiated on control 1. A baseline hello never advertises these methods.
+BASE_METHODS=tuple(OPS)
+OPS['hello'][0]['properties']['extensions']=arr(literal('admission.1'),1,1)
+MODE=enum('development','verified')
+ISSUER=text(256,r'https://[a-zA-Z0-9.-]+(?:/[a-zA-Z0-9._~-]+)*')
+IDENTITY={'oneOf':[obj(mode=literal('development')),obj(mode=literal('verified'),provider=KEY)]}
+PROVIDERS=obj(schema=ONE,providers=mapping(KEY,obj(issuer=ISSUER,audience=text(128),
+              adapter=KEY,keys=ISSUER),32))
+SERVER['properties']['identity']=IDENTITY
+ADMISSION=SERVER['properties']['admission']
+ADMISSION['properties'].update(decisionSeconds=integer(5,120),graceSeconds=integer(0,300),priorityResource=ID)
+REASON=text(128)
+RECORD=obj(id=TOKEN,player=PLAYER,action=enum('ban','unban','kick'),reason=REASON,
+           by=text(192,r'(operator|resource|manager):[A-Za-z0-9_.-]+'),atMs=integer(1),untilMs=integer())
+MODERATION=obj(version=ONE,profile=PROFILE,generation=integer(),records=arr(RECORD,20000))
+PUBLISHER=obj(schema=ONE,kind=literal('forma-publisher'),framework=FRAMEWORK,fingerprint=SHA,
+              publisher=SHA,channel=enum('engineering','production'),package=ID,version=VERSION,
+              role=enum('full','client','server'),sha256=SHA)
+GEN=integer()
+PAGE=obj(generation=GEN,offset=integer(0,65536))
+ACK=obj(generation=GEN,changed=BOOL,auditId=TOKEN)
+MEMBER=obj(generation=GEN,reason=REASON,player=PLAYER)
+PLAYER_PAGE=obj(generation=GEN,total=integer(0,4096),players=arr(PLAYER,32))
+ADMISSION_OPS={
+    'admission.capabilities':(EMPTY,None),
+    'admission.status':(EMPTY,obj(generation=GEN,mode=ADMISSION['properties']['mode'],identity=MODE,
+        verificationAvailable=BOOL,visibility=SERVER['properties']['visibility'],maintenance=BOOL,
+        address=text(330,r'[A-Za-z0-9.\[\]:-]+:[0-9]{1,5}#[a-f0-9]{64}'),
+        connected=integer(0,128),entering=integer(0,128),held=integer(0,128),waiting=integer(0,1024),
+        free=integer(0,128),reserved=integer(0,128),capacity=integer(1,128))),
+    'admission.players':(PAGE,obj(generation=GEN,total=integer(0,1168),players=arr(
+        obj(player=PLAYER,connection=TOKEN,stage=enum('deciding','queued','entering','connected'),
+            sinceMs=integer(),verified=BOOL),32))),
+    'admission.queue':(PAGE,obj(generation=GEN,total=integer(0,1024),tickets=arr(
+        obj(ticket=TOKEN,player=PLAYER,position=integer(1,1024),sinceMs=integer()),32))),
+    'admission.remove':(obj(generation=GEN,ticket=TOKEN,player=PLAYER,reason=REASON),ACK),
+    'admission.maintenance':(obj(generation=GEN,enabled=BOOL,reason=REASON),ACK),
+    'admission.reserved':(obj(generation=GEN,slots=integer(0,128),reason=REASON),ACK),
+    'bans.list':(PAGE,obj(generation=GEN,total=integer(0,20000),records=arr(RECORD,32))),
+    'bans.add':(obj(generation=GEN,player=PLAYER,reason=REASON,durationSeconds=integer(0,3155760000)),ACK),
+    'bans.remove':(MEMBER,ACK)
+}
+for group in ('whitelist','priority'):
+    ADMISSION_OPS[group+'.list']=(PAGE,PLAYER_PAGE)
+    for action in ('add','remove'):
+        ADMISSION_OPS[group+'.'+action]=(MEMBER,ACK)
+ADMISSION_OPS['admission.capabilities']=(EMPTY,obj(generation=GEN,methods=arr(enum(*ADMISSION_OPS),len(ADMISSION_OPS),1)))
+OPS.update(ADMISSION_OPS)
+
+
 def envelopes():
     forms=[]
     for method,(request,result) in OPS.items():
@@ -130,7 +181,7 @@ def envelopes():
 
 SCHEMAS={name:{'$schema':'https://json-schema.org/draft/2020-12/schema',**value} for name,value in
          dict(server=SERVER,network=NETWORK,access=ACCESS,artifact=ARTIFACT,content=CONTENT,
-              discovery=DISCOVERY,control=envelopes()).items()}
+              discovery=DISCOVERY,control=envelopes(),moderation=MODERATION,providers=PROVIDERS,publisher=PUBLISHER).items()}
 
 
 def validate(rule,value,path='$'):

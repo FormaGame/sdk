@@ -621,7 +621,7 @@
         "milestone": "1.0.0",
         "status": "public",
         "nativeStatus": "pending",
-        "description": "Toggle server maintenance mode, blocking new non-staff admissions.",
+        "description": "Toggle maintenance within operator policy. Block all new admissions while enabled.",
         "example": "local r = Forma.Server.SetMaintenance(true, \"Scheduled upgrade\")"
       },
       {

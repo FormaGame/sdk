@@ -21,7 +21,7 @@ def vectors():
     discovery=dict(schema=1,instance=INSTANCE,profile='two-player',pid=100,endpoint='d'*32,
                    buildId='fixture.server',framework='1.0.0',fingerprint=FP,protocols=[1])
     cases={
-        'hello':(dict(versions=[1],framework='1.0.0',fingerprint=FP),dict(selected=1,methods=list(schema.OPS))),
+        'hello':(dict(versions=[1],framework='1.0.0',fingerprint=FP),dict(selected=1,methods=list(schema.BASE_METHODS))),
         'health':({},dict(alive=True,uptimeMs=1000)),
         'readiness':({},dict(ready=True,state='ready')),
         'status':({},dict(state='ready',players=1,capacity=2,maintenance=False)),
@@ -92,10 +92,67 @@ def maintenance(control,artifact):
                     dict(state='clean',channel='engineering',patchSha256='2'*64)])
 
 
+def admission_vectors(control):
+    import admission
+    record=dict(id='9'*32,player=PLAYER,action='ban',reason='conduct',by='operator:local',atMs=1000,untilMs=0)
+    ledger=dict(version=1,profile='verified',generation=1,records=[record])
+    providers=dict(schema=1,providers={'example':dict(issuer='https://accounts.example.org',
+        audience='forma',adapter='oidc',keys='https://accounts.example.org/keys')})
+    hello=deepcopy(control['exchanges'][0])
+    hello['request']['body']['extensions']=['admission.1']
+    hello['response']['body']['methods']=list(schema.OPS)
+    methods=list(schema.ADMISSION_OPS)
+    page=dict(generation=7,offset=0)
+    member=dict(generation=7,reason='operator review',player=PLAYER)
+    actor=dict(player=PLAYER,connection='3'*32,stage='connected',sinceMs=1234,verified=True)
+    ticket=dict(ticket='4'*32,player=PLAYER,position=1,sinceMs=1000)
+    values={
+        'admission.capabilities':({},dict(generation=7,methods=methods)),
+        'admission.status':({},dict(generation=7,mode='whitelist',identity='verified',verificationAvailable=True,
+            visibility='private',maintenance=False,address='127.0.0.1:7777#'+'6'*64,connected=1,entering=0,
+            held=1,waiting=1,free=0,reserved=1,capacity=2)),
+        'admission.players':(page,dict(generation=7,total=1,players=[actor])),
+        'admission.queue':(page,dict(generation=7,total=1,tickets=[ticket])),
+        'bans.list':(page,dict(generation=7,total=1,records=[record]))
+    }
+    changes={'admission.remove':dict(member,ticket=ticket['ticket']),
+             'admission.maintenance':dict(generation=7,reason='upgrade',enabled=True),
+             'admission.reserved':dict(generation=7,reason='capacity',slots=2),
+             'bans.add':dict(member,durationSeconds=600),'bans.remove':member}
+    for group in ('priority','whitelist'):
+        values[group+'.list']=(page,dict(generation=7,total=1,players=[PLAYER]))
+        for op in ('add','remove'):
+            changes[group+'.'+op]=member
+    for name,body in changes.items():
+        values[name]=(body,dict(generation=8,changed=True,auditId='5'*32))
+    pairs=[]
+    for i,method in enumerate(methods,2):
+        req,res=values[method]
+        base=dict(v=1,instance=INSTANCE,id=i,method=method)
+        pairs.append(dict(request=dict(**base,kind='request',timeoutMs=5000,body=req),
+                          response=dict(**base,kind='result',body=res)))
+    bad=[]
+    for pair in pairs:
+        broken=deepcopy(pair)
+        broken['response']['body']['assertion']='forbidden'
+        bad.append(broken)
+    stale=deepcopy(next(p for p in pairs if p['request']['method']=='bans.add'))
+    stale['response'].pop('body')
+    stale['response'].update(kind='error',code='conflict')
+    admission.active(ledger,'verified',1001)
+    return dict(hello=hello,independent=pairs,invalid=bad,stale=stale),ledger,providers
+
+
 def generate():
     artifact,blob,content,_=manifests()
     control=vectors()
-    invalid=dict(artifact=dict(artifact,kind='resource'),content=deepcopy(content),
+    exchanges,ledger,providers=admission_vectors(control)
+    row=content['packages'][0]
+    publisher=dict(schema=1,framework='1.0.0',fingerprint=FP,kind='forma-publisher',
+        channel='engineering',publisher=package.key_id(delivery.FIXTURE),package=row['id'],
+        version=row['version'],role=row['role'],sha256=row['sha256'])
+    invalid=dict(moderation=dict(ledger,profile='../bad'),publisher=dict(publisher,package='*'),
+                 providers=dict(providers,secret='forbidden'),artifact=dict(artifact,kind='resource'),content=deepcopy(content),
                  control=dict(control['exchanges'][0]['request'],token='forbidden'),
                  network=dict(schema=1,routes={'demo.echo':dict(toServer=dict(echo=dict(kind='post',fields={'sender':'string'})))}))
     invalid['content']['packages'][0]['role']='server'
@@ -104,7 +161,12 @@ def generate():
     invalid['server']=dict(schema=1,profile='invalid',secret='forbidden')
     outputs={'maintenance.json':package.encode(maintenance(control,artifact)),'control.json':package.encode(control),'invalid.json':package.encode(invalid),
              'server.zip.b64':base64.b64encode(blob)+b'\n'}
-    for name,doc in [('artifact',artifact),('content',content)]:
+    config=(EXAMPLES/'greybox/server.toml').read_text().replace('profile = "greybox"','profile = "verified"')
+    config=config.replace('[admission]','[identity]\nmode = "verified"\nprovider = "example"\n\n[admission]\ndecisionSeconds = 30\ngraceSeconds = 45')
+    outputs.update({'admission.json':package.encode(exchanges),'moderation.json':package.encode(ledger),
+                    'providers.json':package.encode(providers),'verified/server.toml':config.encode(),
+                    'invalid-identity.toml':config.replace('provider = "example"','fallback = "development"').encode()})
+    for name,doc in [('artifact',artifact),('content',content),('publisher',publisher)]:
         raw=package.encode(doc)
         key,sig=package.crypto('fixture',raw).split()
         require(key==delivery.FIXTURE,'Wrong engineering key')
@@ -116,9 +178,32 @@ def generate():
 def verify(folder):
     for name,data in generate().items():
         require((folder/name).read_bytes()==data,'Regenerate '+name)
-    for example in ('greybox','two-player'):
+    for example in ('greybox','two-player','verified'):
         profile(folder/example)
     control=read(folder/'control.json')
+    import admission
+    from server import toml, check_config
+    require(admission.identity(toml((folder/'verified/server.toml').read_bytes()),
+                               read(folder/'providers.json'),'example')=='verified','Identity configuration')
+    try:
+        check_config(toml((folder/'invalid-identity.toml').read_bytes()))
+    except SystemExit:
+        pass
+    else:
+        raise SystemExit('Accepted identity fallback')
+    extra=read(folder/'admission.json')
+    for pair in extra['independent']+[extra['stale']]:
+        session=Control(control['discovery'],True,schema.OPS)
+        for item in [extra['hello'],pair]:
+            session.request(item['request'],0)
+            expected=item['response'].get('code','ok')
+            require(session.response(item['response'],1)==expected,'Admission control')
+    for pair in extra['invalid']:
+        try:
+            schema.validate(schema.SCHEMAS['control'],pair['response'])
+        except SystemExit:
+            continue
+        raise SystemExit('Invalid admission frame accepted')
     for pair in control['exchanges']:
         session=Control(control['discovery'],True,schema.OPS)
         for item in ([control['exchanges'][0]] if pair['request']['id']!=1 else [])+[pair]:
@@ -135,6 +220,7 @@ def verify(folder):
     def verified(name):
         return delivery.signed((folder/(name+'.json')).read_bytes(),(folder/(name+'.sig')).read_bytes(),
                                delivery.FIXTURE,name,fixture=True)
+    verified('publisher')
     artifact=verified('artifact')
     host=dict(artifact,**artifact['requirements'])
     delivery.artifact(artifact,base64.b64decode((folder/'server.zip.b64').read_bytes()),host)
@@ -156,22 +242,23 @@ def lock(folder):
     result=dict(publicDescriptors=PUBLIC,archiveEntries=inputs,
         contractSources={k:p.relative_to(ROOT).as_posix() for k,p in source_paths().items()},
         normalization='scripts/framework.py public() and normalized(). Rewrite bindings.types to ../schemas/api.json before hashing.',
-        schema=1,assignment='08BD-SDK',framework='1.0.0',source=source,fingerprint=FP,
+        schema=1,assignment='S28-S35',framework='1.0.0',source=source,fingerprint=FP,
         sdkArchiveSha256=build['buildId'],artifacts=build['artifacts'],directory=folder.resolve().relative_to(ROOT).as_posix(),
         fixtureTrustOnly=True,releaseEligible=False,management=1,developer=[1,2],manifest=1,resourceLock=1,
         schemas=['schemas/server/'+k+'.schema.json' for k in schema.SCHEMAS],
         rules='contract/v1/server/rules.json',fixtures='fixtures/server',
-        examples=['fixtures/server/'+k+'/server.toml' for k in ('greybox','two-player')],
+        examples=['fixtures/server/'+k+'/server.toml' for k in ('greybox','two-player','verified')],
         commands=['python3 scripts/generate.py --check','python3 scripts/feedback.py --check',
                   'python3 scripts/server.py fixtures fixtures/server','python3 -m unittest discover -s tests',
                   'python3 scripts/package.py --check',
-                  'python3 scripts/package.py --verify dist/framework/1.0.0 --fixture --public-key "$(cat distribution/fixtures/public.key)" --extract dist/inspect08A'],
-        **read(ROOT/'integration/08BD-consumers.json'))
+                  'python3 scripts/package.py --verify dist/framework/1.0.0 --fixture --public-key "$(cat distribution/fixtures/public.key)" --extract dist/inspectAdmission'],
+        **read(ROOT/'integration/S28-S35-consumers.json'))
     return result
 
 
 if __name__=='__main__':
     for name,data in generate().items():
+        (EXAMPLES/name).parent.mkdir(exist_ok=True)
         (EXAMPLES/name).write_bytes(data)
     digest=package.digest(package.archive(package.files()))
     (ROOT/'integration/archive.sha256').write_bytes((digest+'  forma-sdk-1.0.0.zip\n').encode())

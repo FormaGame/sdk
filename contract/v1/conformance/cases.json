@@ -11409,7 +11409,7 @@
   {
     "id": "accept-Connections.SetWhitelist",
     "api": "Connections.SetWhitelist",
-    "setup": "Valid server state with required grants and seeded fixture for Forma.Connections.SetWhitelist",
+    "setup": "Unmanaged test host with an explicitly delegated whitelist switch, no managed profile and required grants for Forma.Connections.SetWhitelist",
     "input": "local r = Forma.Connections.SetWhitelist(true)",
     "expected": "Returns success ok matching Forma.Connections.SetWhitelist contract without orphan handles",
     "environment": "server",

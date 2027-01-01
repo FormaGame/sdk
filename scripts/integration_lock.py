@@ -97,9 +97,9 @@ def baseline(replay=False):
                     extensionSha256=file_hash(feedback.OUT/'diagnostics.schema.json')),
                 trust='internal-fixture',releaseEligible=False,builds=builds,
                 suiteSha256=package.digest(encode({name:file_hash(ROOT/name) for name in [
-                    'integration/windows06.json','integration/reported07.json','integration/reported08.json','scripts/shipping.py',
+                    'integration/windows06.json','integration/reported07.json','integration/reported08.json','integration/reported08G.json','scripts/shipping.py',
                     'scripts/server.py','scripts/server_schema.py','scripts/server_runtime.py',
-                    'scripts/server_fixtures.py','scripts/server_delivery.py',
+                    'scripts/server_fixtures.py','scripts/server_delivery.py','scripts/admission.py','tests/test_admission.py',
                     'fixtures/rollback/shop/client/main.lua','fixtures/rollback/shop/package.toml','tests/test_runtime_decisions.py','tests/test_network08.py','integration/network08.json',
                     'scripts/package.py','scripts/preflight.py','scripts/framework.py','scripts/contract.py',
                     'integration/gates.json','integration/policies.json','scripts/probes.py','scripts/development.py','scripts/scenarios.py',
@@ -183,10 +183,10 @@ def artifact(destination,source=None):
     for path in [feedback.OUT/('diagnostics.'+ext) for ext in ('md','schema.json','exchange.json')]+[
         feedback.OUT/'clarifications.md',feedback.OUT/'clarifications.exchange.json']:
         shutil.copyfile(path,destination/path.name)
-    for name in ['integration/windows06.json','integration/network08.json','integration/reported07.json','integration/reported08.json',
+    for name in ['integration/windows06.json','integration/network08.json','integration/reported07.json','integration/reported08.json','integration/reported08G.json',
                  'integration/windows06.md','integration/maintenance.md','contract/v1/handoffs/networking.md']:
         shutil.copyfile(ROOT/name,destination/Path(name).name)
     if not package.git('status','--porcelain'):
         import server_fixtures
-        (destination/'08BD-lock.json').write_bytes(package.encode(server_fixtures.lock(folder)))
+        (destination/'S28-S35-lock.json').write_bytes(package.encode(server_fixtures.lock(folder)))
     print('Verified pinned engineering SDK',file_hash(destination/'integration.lock.json'))

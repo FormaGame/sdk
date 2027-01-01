@@ -207,14 +207,14 @@ Each grant permits the following operations subject to role, ownership, module a
 
 ## connections.admit
 
-- `Forma.Connections.IsAllowed` — Ask destination policy for a whitelist decision
-- `Forma.Connections.Request` — Poll or create an admission ticket for this session and destination
+- `Forma.Connections.IsAllowed` — Ask an authorized remote destination for a policy decision
+- `Forma.Connections.Request` — Poll or create a cross-server ticket
 - `Forma.Connections.Decide` — Resolve a pending inbound admission once subject to mandatory host policy and capacity.
 - `Forma.Connections.OnRequest` — Deliver an authenticated inbound admission request with requestId, candidate sender and destination payload
 - `Forma.Connections.Defer` — Defer an incoming connection request while performing asynchronous whitelist or queue checks.
 - `Forma.Connections.SetProgress` — Update the user-visible connection progress message and normalized fraction for a deferred request.
 - `Forma.Connections.GetQueue` — Inspect a queued player's position, total queue length, and estimated wait time.
-- `Forma.Connections.SetWhitelist` — Enable or disable strict operator whitelist enforcement during admission.
+- `Forma.Connections.SetWhitelist` — Request a legacy whitelist toggle
 
 ## controls.limit
 
@@ -799,7 +799,7 @@ Each grant permits the following operations subject to role, ownership, module a
 - `Forma.Server.Ban` — Record an authorized timed or permanent server ban and disconnect the player.
 - `Forma.Server.Unban` — Lift an active server ban and append an audit entry.
 - `Forma.Server.GetModerationRecords` — Inspect server-side moderation records for a player ID.
-- `Forma.Server.SetMaintenance` — Toggle server maintenance mode, blocking new non-staff admissions.
+- `Forma.Server.SetMaintenance` — Toggle maintenance within operator policy
 - `Forma.Server.Shutdown` — Schedule an audited graceful server shutdown with countdown notice and durable flush.
 - `Forma.Server.Audit` — Append a structured entry to the server's immutable operator audit log.
 

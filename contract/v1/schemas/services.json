@@ -325,7 +325,7 @@
         "errors": [
           "timeout"
         ],
-        "description": "Ask destination policy for a whitelist decision. Return boolean and fail closed when unavailable.",
+        "description": "Ask an authorized remote destination for a policy decision. Return unavailable without cross-server service.",
         "example": "Forma.Connections.IsAllowed(id,\"north\",function(r) if r.data then Forma.Log.Info(\"Allowed\") end end)",
         "milestone": "1.0.0",
         "feature": "admission",
@@ -361,7 +361,7 @@
         "errors": [
           "timeout"
         ],
-        "description": "Poll or create an admission ticket for this session and destination. Queued tickets include a positive position, approvals a single-use token and denials neither.",
+        "description": "Poll or create a cross-server ticket. Return unavailable without a destination service. Queued tickets include a positive position, approvals a single-use token and denials neither.",
         "example": "Forma.Connections.Request(id,\"north\",function(r) if r.success then Forma.Log.Info(r.data.status) end end)",
         "milestone": "1.0.0",
         "feature": "admission",
@@ -386,6 +386,12 @@
             "name": "allow",
             "type": "boolean",
             "optional": false
+          },
+          {
+            "name": "priority",
+            "type": "integer",
+            "optional": true,
+            "description": "Optional queue score from -100 through 100 for an allowed request. Requires operator priorityResource designation."
           }
         ],
         "returns": "-",
@@ -434,6 +440,12 @@
             "name": "message",
             "type": "string",
             "optional": false
+          },
+          {
+            "name": "seconds",
+            "type": "integer",
+            "optional": true,
+            "description": "Optional total deadline from initial dispatch, 5 through operator decisionSeconds. Never extends on repetition."
           }
         ],
         "returns": "-",
@@ -533,7 +545,7 @@
         "milestone": "1.0.0",
         "status": "public",
         "nativeStatus": "pending",
-        "description": "Enable or disable strict operator whitelist enforcement during admission.",
+        "description": "Request a legacy whitelist toggle. Managed profiles return permission_denied. Only operators may change policy.",
         "example": "local r = Forma.Connections.SetWhitelist(true)"
       }
     ],

@@ -113,6 +113,22 @@
         },
         "maintenance": {
           "type": "boolean"
+        },
+        "decisionSeconds": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 120
+        },
+        "graceSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 300
+        },
+        "priorityResource": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9]+(-+[a-z0-9]+)*([.][a-z0-9]+(-+[a-z0-9]+)*)+$"
         }
       },
       "required": [
@@ -276,6 +292,41 @@
         "quotaMiB"
       ],
       "additionalProperties": false
+    },
+    "identity": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "development"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "verified"
+            },
+            "provider": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_.-]*$"
+            }
+          },
+          "required": [
+            "mode",
+            "provider"
+          ],
+          "additionalProperties": false
+        }
+      ]
     }
   },
   "required": [

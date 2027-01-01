@@ -70,6 +70,11 @@ def check_config(doc):
     require(a['reserved']<=doc['maxPlayers'] and (not a['reserved'] or a['priority']),'Invalid reserves')
     require(bool(a['whitelist'])==(a['mode']=='whitelist'),'Whitelist mode requires an explicit list')
     require(not a['whitelist'] or set(a['priority'])<=set(a['whitelist']),'Invalid priority')
+    if doc.get('identity',{}).get('mode')=='development':
+        from admission import identity
+        identity(doc,dict(schema=1,providers={}))
+    if 'priorityResource' in a:
+        require(a['queue'] and doc['experience']=='experience','Priority requires a queue and a resource')
     empty=doc['experience']=='none'
     require(empty==(not doc['resources']['start'])==(doc['resources']['lockSha256']=='none'),'Lock/profile mismatch')
 
@@ -280,6 +285,11 @@ def profile(root):
             policy.validate(value)
         else:
             schema.validate(schema.ACCESS,value)
+    scorer=doc['admission'].get('priorityResource')
+    if scorer:
+        require(scorer in resources and 'security.json' in docs and 'connections.admit' in
+                policy.effective(docs['security.json'],scorer,'server',headers[scorer].get('capabilities',[]),
+                                 CAPS,CAPS),'Missing queue priority authorization')
     return sequence
 
 
@@ -328,9 +338,19 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('kind',choices=['profile','fixtures','lock',*schema.SCHEMAS])
     parser.add_argument('path',type=Path)
+    parser.add_argument('--providers',type=Path,help='Trusted build provider registry for profile checks')
+    parser.add_argument('--required-provider',help='Provider pinned by the trusted host build')
     args=parser.parse_args()
+    require(not (args.providers or args.required_provider) or
+            (args.kind=='profile' and args.providers),'Provider registry requires profile validation')
     if args.kind=='profile':
-        print('Startup order',profile(args.path))
+        result=profile(args.path)
+        if args.providers:
+            from admission import identity
+            mode=identity(toml(file(args.path,'server.toml')),package.parse(package.bounded(args.providers,1048576)),
+                          args.required_provider)
+            print('Configured identity',mode,'(offline validation only)')
+        print('Startup order',result)
     elif args.kind in ('fixtures','lock'):
         import server_fixtures
         if args.kind=='fixtures':
@@ -338,13 +358,18 @@ def main():
         else:
             sys.stdout.buffer.write(package.encode(server_fixtures.lock(args.path)))
     else:
-        raw=package.bounded(args.path,4*package.MIB)
+        raw=package.bounded(args.path,(32 if args.kind=='moderation' else 4)*package.MIB)
         if args.kind=='server':
             check_config(toml(raw))
         else:
             doc=package.parse(raw)
             schema.validate(schema.SCHEMAS[args.kind],doc)
             if args.kind in ('artifact','content','discovery'):
+                require(doc['fingerprint']==FP,'Wrong SDK')
+            if args.kind=='moderation':
+                import admission as door
+                door.active(doc,doc['profile'],9007199254740991)
+            if args.kind=='publisher':
                 require(doc['fingerprint']==FP,'Wrong SDK')
             if args.kind=='artifact':
                 from server_delivery import provenance

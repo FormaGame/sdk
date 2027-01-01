@@ -10449,7 +10449,7 @@ function Forma.Server.Unban(player, reason) end
 ---@return FormaServerGetModerationRecordsResult
 function Forma.Server.GetModerationRecords(player) end
 
----Toggle server maintenance mode, blocking new non-staff admissions.
+---Toggle maintenance within operator policy. Block all new admissions while enabled.
 ---Public · public · native pending · network · 1.0.0 · server · server · server.admin
 ---Runtime floors — server 1.0.0
 ---Failures — budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
@@ -12083,7 +12083,7 @@ function Forma.Identity.Resolve(player) end
 ---@class FormaNSConnections
 Forma.Connections = {}
 
----Ask destination policy for a whitelist decision. Return boolean and fail closed when unavailable.
+---Ask an authorized remote destination for a policy decision. Return unavailable without cross-server service.
 ---Public · public · native pending · admission · 1.0.0 · server · server · connections.admit
 ---Runtime floors — server 1.0.0
 ---Failures — budget_exceeded, cancelled, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
@@ -12093,7 +12093,7 @@ Forma.Connections = {}
 ---@return FormaConnectionsIsAllowedResult
 function Forma.Connections.IsAllowed(player, destination, done) end
 
----Poll or create an admission ticket for this session and destination. Queued tickets include a positive position, approvals a single-use token and denials neither.
+---Poll or create a cross-server ticket. Return unavailable without a destination service. Queued tickets include a positive position, approvals a single-use token and denials neither.
 ---Public · public · native pending · admission · 1.0.0 · server · server · connections.admit
 ---Runtime floors — server 1.0.0
 ---Failures — budget_exceeded, cancelled, invalid_arguments, permission_denied, quota_exceeded, resource_stopping, timeout, unavailable, unsupported_environment
@@ -12109,8 +12109,9 @@ function Forma.Connections.Request(player, destination, done) end
 ---Failures — budget_exceeded, conflict, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment
 ---@param request string request
 ---@param allow boolean allow
+---@param priority? integer Optional queue score from -100 through 100 for an allowed request. Requires operator priorityResource designation. (default nil)
 ---@return FormaResult
-function Forma.Connections.Decide(request, allow) end
+function Forma.Connections.Decide(request, allow, priority) end
 
 ---Deliver an authenticated inbound admission request with requestId, candidate sender and destination payload. Use Decide before deadline.
 ---Public · public · native pending · admission · 1.0.0 · server · server · connections.admit
@@ -12126,8 +12127,9 @@ function Forma.Connections.OnRequest(callback) end
 ---Failures — budget_exceeded, conflict, invalid_arguments, not_found, permission_denied, resource_stopping, unavailable, unsupported_environment
 ---@param request string request
 ---@param message string message
+---@param seconds? integer Optional total deadline from initial dispatch, 5 through operator decisionSeconds. Never extends on repetition. (default nil)
 ---@return FormaResult
-function Forma.Connections.Defer(request, message) end
+function Forma.Connections.Defer(request, message, seconds) end
 
 ---Update the user-visible connection progress message and normalized fraction for a deferred request.
 ---Public · public · native pending · admission · 1.0.0 · server · server · connections.admit
@@ -12147,7 +12149,7 @@ function Forma.Connections.SetProgress(request, message, fraction) end
 ---@return FormaConnectionsGetQueueResult
 function Forma.Connections.GetQueue(player) end
 
----Enable or disable strict operator whitelist enforcement during admission.
+---Request a legacy whitelist toggle. Managed profiles return permission_denied. Only operators may change policy.
 ---Public · public · native pending · admission · 1.0.0 · server · server · connections.admit
 ---Runtime floors — server 1.0.0
 ---Failures — budget_exceeded, invalid_arguments, permission_denied, resource_stopping, unavailable, unsupported_environment

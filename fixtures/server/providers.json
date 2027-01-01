@@ -1,0 +1,11 @@
+{
+  "providers": {
+    "example": {
+      "adapter": "oidc",
+      "audience": "forma",
+      "issuer": "https://accounts.example.org",
+      "keys": "https://accounts.example.org/keys"
+    }
+  },
+  "schema": 1
+}

@@ -10,6 +10,8 @@ from contract import ROLES, distinct, dump, read, require, version
 BASE = Path(__file__).resolve().parents[1] / 'contract/v1'
 EXTRA = {'Damage.Resolve': ['health.control']}
 OMISSION = {
+    'Connections.Defer.seconds':'five seconds total from native dispatch',
+    'Connections.Decide.priority':'neutral score zero, native FIFO',
     'Commands.Execute.arguments':'empty argument list',
     'Events.Subscribe.once':'false, remain until explicitly removed',
     'Config.Get.fallback':'missing_key when absent',
