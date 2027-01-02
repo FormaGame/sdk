@@ -364,7 +364,15 @@ def main():
         else:
             doc=package.parse(raw)
             schema.validate(schema.SCHEMAS[args.kind],doc)
-            if args.kind in ('artifact','content','discovery'):
+            if args.kind in schema.DEPLOYMENT:
+                import deployment
+                if args.kind=='settings':
+                    deployment.settings(doc,complete=False)
+                elif args.kind=='recipe':
+                    deployment.resolve(doc)
+                elif args.kind in ('inventory','plan'):
+                    deployment.components(doc['components'])
+            if args.kind in ('artifact','content','discovery','localDevelopment'):
                 require(doc['fingerprint']==FP,'Wrong SDK')
             if args.kind=='moderation':
                 import admission as door

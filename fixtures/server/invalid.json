@@ -23,7 +23,7 @@
       "version": "5.8.4"
     },
     "entrypoint": "Forma/Binaries/Win64/FormaServer.exe",
-    "fingerprint": "ee30f0787fd32fdddc9c70efd1b9ef684b9ac1914a7e15cf08d2007b71b699dd",
+    "fingerprint": "9e61eba9e25d79c743fd0e36f8ee3e64a504a254502be7f50c47404893e93bb5",
     "framework": "1.0.0",
     "kind": "resource",
     "platform": "Win64",
@@ -51,7 +51,7 @@
   },
   "content": {
     "epoch": 1,
-    "fingerprint": "ee30f0787fd32fdddc9c70efd1b9ef684b9ac1914a7e15cf08d2007b71b699dd",
+    "fingerprint": "9e61eba9e25d79c743fd0e36f8ee3e64a504a254502be7f50c47404893e93bb5",
     "framework": "1.0.0",
     "kind": "forma-client-content",
     "map": "/Game/Maps/Greybox",
@@ -77,7 +77,7 @@
   },
   "control": {
     "body": {
-      "fingerprint": "ee30f0787fd32fdddc9c70efd1b9ef684b9ac1914a7e15cf08d2007b71b699dd",
+      "fingerprint": "9e61eba9e25d79c743fd0e36f8ee3e64a504a254502be7f50c47404893e93bb5",
       "framework": "1.0.0",
       "versions": [
         1
@@ -94,7 +94,7 @@
   "discovery": {
     "buildId": "fixture.server",
     "endpoint": "https://invalid.example",
-    "fingerprint": "ee30f0787fd32fdddc9c70efd1b9ef684b9ac1914a7e15cf08d2007b71b699dd",
+    "fingerprint": "9e61eba9e25d79c743fd0e36f8ee3e64a504a254502be7f50c47404893e93bb5",
     "framework": "1.0.0",
     "instance": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "pid": 100,
@@ -149,7 +149,7 @@
   },
   "publisher": {
     "channel": "engineering",
-    "fingerprint": "ee30f0787fd32fdddc9c70efd1b9ef684b9ac1914a7e15cf08d2007b71b699dd",
+    "fingerprint": "9e61eba9e25d79c743fd0e36f8ee3e64a504a254502be7f50c47404893e93bb5",
     "framework": "1.0.0",
     "kind": "forma-publisher",
     "package": "*",

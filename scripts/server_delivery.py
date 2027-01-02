@@ -158,19 +158,57 @@ def content(doc,context):
     require(all(doc[k]==context[k] for k in ('session','epoch','map','mapSha256','networkSha256')),
             'stale content')
     seen=set()
+    optional={r['id'] for r in doc['packages'] if r.get('optional')}
     for row in doc['packages']:
+        require(row.get('optional') or not optional.intersection(row['dependencies']),'required_optional')
         require(row['id'] not in seen and set(row['dependencies'])<=seen,'dependency_failed')
         require(row['origin'] in context['origins'],'untrusted origin')
         require(set(row['grants'])<=CAPS,'Unknown grant')
         seen.add(row['id'])
-    require(sum(r['bytes'] for r in doc['packages'])<=context['quota'],'quota_exceeded')
+    require(sum(r['bytes'] for r in selected(doc,context))<=context['quota'],'quota_exceeded')
+
+
+def selected(doc,context):
+    rows=doc['packages']
+    choices=context.get('selected',[])
+    schema.validate(schema.arr(schema.ID,256),choices)
+    require(set(choices)<={r['id'] for r in rows if r.get('optional')},'unknown_optional')
+    wanted=set(choices)|{r['id'] for r in rows if not r.get('optional')}
+    for row in reversed(rows):
+        if row['id'] in wanted:
+            wanted.update(row['dependencies'])
+    return [row for row in rows if row['id'] in wanted]
+
+
+def consent(row,session_key,publisher_id):
+    # A locally stored approval must match even when the archive is cached.
+    return package.digest(package.encode(dict(fingerprint=FP,sessionKey=session_key,
+                                              publisher=publisher_id,package=row)))
+
+
+def acquire(doc,context,cache,partial):
+    content(doc,context)
+    result=[]
+    for row in selected(doc,context):
+        key=row['sha256']
+        if key in cache and package.digest(cache[key])==key:
+            projection(row,cache[key])
+            continue
+        require(not context['offline'],'missing_package')
+        previous=partial.get(key,{})
+        offset=previous.get('bytes',0)
+        if (previous.get('origin')!=row['origin'] or previous.get('epoch')!=doc['epoch']
+                or previous.get('session')!=doc['session'] or type(offset)!=int or not 0<offset<row['bytes']):
+            offset=0
+        result.append(dict(sha256=key,origin=row['origin'],offset=offset,bytes=row['bytes']))
+    return result
 
 
 def join(doc,context,cache,downloads,effective,active_epoch):
     """Return activation order only after verifying the entire closure. No filesystem effects."""
     content(doc,context)
     staged=[]
-    for row in doc['packages']:
+    for row in selected(doc,context):
         key=row['sha256']
         blob=cache.get(key)
         if blob is None or package.digest(blob)!=key:
@@ -202,17 +240,21 @@ def verify_files(kind,manifest,signature,key,context,source):
         return artifact(doc,package.bounded(source,doc['bytes']),context)
     content(doc,context)
     require(source.is_dir() and source.resolve()==source.absolute(),'Unsafe cache')
+    require(package.key_id(key) not in context['serverKeyIds'].values()
+            and package.key_id(key) not in context['engineeringPublisherIds'],'Separate session key')
     cache={row['sha256']:package.bounded(source/(row['sha256']+'.forma'),row['bytes'])
-           for row in doc['packages']}
+           for row in selected(doc,context)}
     owners=context['publisherOwners']
-    for row in doc['packages']:
+    for row in selected(doc,context):
         stem=source/row['sha256']
         forbidden={package.key_id(key),*context['serverKeyIds'].values(),*context['engineeringPublisherIds']}
         require(package.key_id(context['publisherKeys'][row['id']]) not in forbidden,
                 'Separate publisher and session keys')
-        publisher(package.bounded(stem.with_suffix('.publisher.json'),65536),
+        signer=publisher(package.bounded(stem.with_suffix('.publisher.json'),65536),
                   package.bounded(stem.with_suffix('.publisher.sig'),1024),
                   context['publisherKeys'][row['id']],row,owners,'production')
+        require(context.get('approvals',{}).get(row['id'])==consent(row,package.key_id(key),signer),
+                'consent_required')
     return join(doc,context,cache,{}, {k:set(v) for k,v in context['effective'].items()},context['activeEpoch'])
 
 

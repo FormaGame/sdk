@@ -1,0 +1,66 @@
+{
+  "reviewed": {
+    "sdk": "de066db603fbfe3a9a097a3e1b3176c5526a5ae7",
+    "manager": "afd0e247a2bf7e1aa0f94364e3723fa8f3ae04a2",
+    "packs": "67742393b0667109573ee61a1b79bfce3b2cad2a",
+    "forma": "0e25df4cab87d5205506eb9292004e5dfbb5f747",
+    "cli": "8075caae4b563fe430faa8125e1c69f4ba30e1fa"
+  },
+  "identitySource": "09D-lock.json",
+  "protocol": {
+    "version": 1,
+    "optIn": {
+      "extensions": [
+        "admission.1"
+      ]
+    },
+    "discover": "admission.capabilities",
+    "baselineMethods": 13
+  },
+  "admissionFixtures": [
+    "fixtures/server/admission.json",
+    "fixtures/server/verified/server.toml",
+    "fixtures/server/invalid-identity.toml",
+    "fixtures/server/providers.json",
+    "fixtures/server/moderation.json",
+    "fixtures/server/publisher.json",
+    "fixtures/server/publisher.sig"
+  ],
+  "breaking": [
+    "Pin exactly the new descriptor map, archive entries and fingerprint together. No old producer credit.",
+    "Migrate legacy moderation history under exclusive lease. Review old prefix-based account mappings. Never merge publishers by prefix.",
+    "Two optional trailing arguments on Connections.Defer and Decide. Refresh generated descriptors, runtime arity and omission policies.",
+    "Exact 09D schema set and signed artifacts required. Optional client projections are opt-in. Require local approval tied to the signed package and trust roots."
+  ],
+  "consumerChecklist": {
+    "FormaGame/forma": [
+      "Regenerate game and server contracts and bind the two optional Lua arguments. Implement per-generation deferral, priority owner cleanup, reconnect holds and authoritative capacity checks.",
+      "Update profile reader, packaging, signed provider registry, ready address and fail-closed identity selection. Migrate and persist moderation atomically. Implement admission.1 and append audit before acknowledging changes.",
+      "Verify publisher proofs independently on every VM role. Replace prefix IDs. Rebuild and sign server and client and repeat native, control, transport, account and restart tests.",
+      "Verify selected client closure, consent and cache before entry. Keep developer mode local."
+    ],
+    "FormaGame/cli": [
+      "Refresh SDK archive allowlist, verifier source map and server schemas. Preserve C6-C8 FIFO guard, publication recovery and process ownership.",
+      "Validate identity, grace, deferral and scorer. Negotiate admission.1 explicitly, bind 16 operations and check generation, method set and paging. Keep unsupported typed. Verify package signer and trusted exact ID mapping at install.",
+      "Resolve exact recipes and settings, verify transactions and imports, use verified SDK and local discovery."
+    ],
+    "FormaGame/manager": [
+      "Update pinned CLI library and OpenAPI. Discover per-instance admission support and intersect with profile-scoped roles. Replace 501 only for supported actions.",
+      "Bind actor in authenticated backend audit, require generation and fresh target handles, map conflicts to 409 and unsupported to 501. Redact credentials, assertions and native metadata. Never parse native data files.",
+      "Use CLI provisioning and settings validation, show rollback and recovery, keep secrets in the backend."
+    ],
+    "FormaGame/packs": [
+      "Refresh pins and examples. Keep two-argument calls unless extra time or scoring is authorized. No raw assertions, credentials, issuer subjects or package-prefix trust.",
+      "Supply exact ID ownership and independently signed role splits. Scope saved external identity by verified publisher. Retest unsigned development and permission loss.",
+      "Provide signed pinned recipes and settings and re-lock Voting with approved operator files."
+    ]
+  },
+  "blocked": [
+    "live account registration and client adapter",
+    "real production package signing and publisher approvals",
+    "cross-server destination authority",
+    "rebuilt matching Windows and network consumers"
+  ],
+  "deploymentFixtures": "fixtures/server/deployment",
+  "deploymentSpec": "specs/deployment.md"
+}

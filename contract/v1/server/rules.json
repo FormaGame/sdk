@@ -47,5 +47,14 @@
     "publisherScope":"verified production signer key ID and verified player only",
     "providerSource":"approved build registry","offline":"standalone only"
   },
+  "deployment": {
+    "recipe":"recipe.json","settings":"settings.json","lock":"forma.lock","maxDocumentBytes":4194304,
+    "resolution":"exact one per ID, sorted package IDs and edges, stable dependency waves",
+    "settingsLayers":["author","recipe","operator","environment","server"],
+    "transaction":["validate","acquire","verify","stage","activate","health","commit"],
+    "optionalContent":"explicit selection with transitive dependencies",
+    "approval":["fingerprint","sessionKey","publisher","package"],
+    "developerLaunch":"explicit authorized local session only"
+  },
   "join": ["admission","manifest","cache","download","verification","localApproval","activation","worldEntry"]
 }

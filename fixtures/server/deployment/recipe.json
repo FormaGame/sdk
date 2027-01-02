@@ -1,0 +1,74 @@
+{
+  "defaults": {
+    "demo.voting": {
+      "voting.option1": "Street racing"
+    }
+  },
+  "description": "Reference deployment",
+  "experience": "demo.voting",
+  "fingerprint": "9e61eba9e25d79c743fd0e36f8ee3e64a504a254502be7f50c47404893e93bb5",
+  "framework": "1.0.0",
+  "id": "demo.voting",
+  "map": "/Game/Maps/Greybox",
+  "name": "Voting",
+  "optional": [],
+  "packages": [
+    {
+      "capabilities": [
+        "commands",
+        "config.read",
+        "log",
+        "native.observe",
+        "network.client",
+        "network.receive",
+        "permissions.check",
+        "resources",
+        "runtime.read",
+        "server.read",
+        "session.read",
+        "state.read",
+        "state.write",
+        "subscriptions.remove",
+        "tasks"
+      ],
+      "checksum": "a5e96560e596d15fadbbd5e93e826aebf49b53285ea22cce947ae442882e5297",
+      "dependencies": {},
+      "id": "demo.voting",
+      "kind": "resource",
+      "settingsSha256": "829e9b374707154a4f8a81de9cc96e68b5a3cc4b2886cd9575822c37dd7ae070",
+      "version": "1.0.0"
+    }
+  ],
+  "publisher": "demo.local",
+  "required": [
+    "demo.voting"
+  ],
+  "requirements": {
+    "capabilities": [
+      "commands",
+      "config.read",
+      "log",
+      "native.observe",
+      "network.client",
+      "network.receive",
+      "permissions.check",
+      "resources",
+      "runtime.read",
+      "server.read",
+      "session.read",
+      "state.read",
+      "state.write",
+      "subscriptions.remove",
+      "tasks"
+    ],
+    "freeBytes": 65536
+  },
+  "schema": 1,
+  "server": {
+    "maxPlayers": 2,
+    "tickHz": 30,
+    "visibility": "private"
+  },
+  "source": "local",
+  "version": "1.0.0"
+}

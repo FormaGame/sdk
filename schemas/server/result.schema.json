@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "transaction": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "installed",
+        "failed"
+      ]
+    },
+    "code": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "incompatible",
+        "denied",
+        "conflict",
+        "integrity",
+        "interrupted",
+        "storage",
+        "unhealthy"
+      ]
+    },
+    "recoverable": {
+      "type": "boolean"
+    },
+    "rollback": {
+      "type": "string",
+      "enum": [
+        "unneeded",
+        "restored",
+        "failed"
+      ]
+    },
+    "inventorySha256": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "schema",
+    "transaction",
+    "status",
+    "code",
+    "recoverable",
+    "rollback",
+    "inventorySha256"
+  ],
+  "additionalProperties": false
+}

@@ -179,9 +179,57 @@ def envelopes():
     return {'oneOf':forms}
 
 
+# Deployment inputs are inert data. No generic URL, path, hook or command fields.
+SETTING=text(96,r'[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*')
+NUMBER=dict(type='number',minimum=-9007199254740991,maximum=9007199254740991)
+SCALAR={'oneOf':[BOOL,NUMBER,text(1024,minimum=0)]}
+VALUE={'oneOf':[SCALAR,arr(SCALAR,128)]}
+FIELD=obj(key=SETTING,label=text(),description=text(512),group=SETTING,order=integer(0,999),
+          kind=enum('boolean','integer','number','string','array','secret'),
+          visibility=enum('public','server'),required=BOOL,apply=enum('reload','restart'))
+FIELD['properties'].update(default=VALUE,min=NUMBER,max=NUMBER,minLength=integer(0,1024),
+                           maxLength=integer(0,1024),enum=arr(text(),128,1),
+                           items=enum('boolean','integer','number','string'),
+                           visibleIf=obj(key=SETTING,equals=SCALAR))
+SETTINGS=obj(schema=ONE,id=ID,version=integer(1),groups=mapping(SETTING,obj(label=text(),order=integer(0,999)),64),
+             fields=arr(FIELD,256,1))
+PIN=obj(id=ID,version=VERSION,checksum=SHA,kind=enum('resource','bundle'),
+        dependencies=mapping(ID,VERSION,256),capabilities=arr(CAP,141))
+PIN['properties']['settingsSha256']=SHA
+RECIPE=obj(schema=ONE,framework=FRAMEWORK,fingerprint=SHA,id=ID,version=VERSION,name=text(),
+           description=text(512),publisher=ID,source=enum('local','import','community','official'),
+           experience=ID,map=SERVER['properties']['map'],required=arr(ID,256),optional=arr(ID,256),
+           packages=arr(PIN,256),defaults=mapping(ID,mapping(SETTING,VALUE,256),256),
+           server=obj(**{k:SERVER['properties'][k] for k in ('maxPlayers','tickHz','visibility')}),
+           requirements=obj(freeBytes=integer(),capabilities=arr(CAP,141)))
+RECIPE['properties'].update(origin=PACKAGE['properties']['origin'],upgrade=obj(previousSha256=SHA,
+                            migration=enum('review','reset')),importSha256=SHA)
+PACKAGE['properties']['optional']=BOOL
+COMPONENT=obj(kind=enum('server','manager','cli','client','sdk'),buildId=KEY,sha256=SHA,
+              manifestSha256=SHA,channel=enum('engineering','production'),
+              platform=ARTIFACT['properties']['platform'],architecture=ARTIFACT['properties']['architecture'],
+              framework=FRAMEWORK,fingerprint=SHA,management=ONE)
+INVENTORY=obj(schema=ONE,generation=integer(),components=arr(COMPONENT,5),
+              profiles=mapping(PROFILE,SHA,1024))
+PLAN=obj(schema=ONE,transaction=TOKEN,profile=PROFILE,action=enum('create','import','update'),
+         inventorySha256=SHA,recipeSha256=SHA,lockSha256=SHA,profileSha256=SHA,
+         components=arr(COMPONENT,3,3),selected=arr(ID,256),freeBytes=integer())
+PHASES=('validate','acquire','verify','stage','activate','health','commit')
+PROGRESS=obj(schema=ONE,transaction=TOKEN,sequence=integer(1),phase=enum(*PHASES))
+RESULT=obj(schema=ONE,transaction=TOKEN,status=enum('installed','failed'),
+           code=enum('ok','incompatible','denied','conflict','integrity','interrupted','storage','unhealthy'),
+           recoverable=BOOL,rollback=enum('unneeded','restored','failed'),inventorySha256=SHA)
+LOCAL=obj(schema=ONE,framework=FRAMEWORK,fingerprint=SHA,sdkSha256=SHA,lockSha256=SHA,
+          project=enum('experience.toml','forma.toml'),buildId=KEY,configuration=enum('Shipping','Development'),
+          versions=arr(integer(1,2),2,1),developerSupported=BOOL,developerMode=BOOL,
+          trustedInstall=BOOL,authorizedLocalLaunch=BOOL,remoteSession=BOOL)
+DEPLOYMENT=dict(recipe=RECIPE,settings=SETTINGS,inventory=INVENTORY,plan=PLAN,
+                progress=PROGRESS,result=RESULT,localDevelopment=LOCAL)
+
+
 SCHEMAS={name:{'$schema':'https://json-schema.org/draft/2020-12/schema',**value} for name,value in
          dict(server=SERVER,network=NETWORK,access=ACCESS,artifact=ARTIFACT,content=CONTENT,
-              discovery=DISCOVERY,control=envelopes(),moderation=MODERATION,providers=PROVIDERS,publisher=PUBLISHER).items()}
+              discovery=DISCOVERY,control=envelopes(),moderation=MODERATION,providers=PROVIDERS,publisher=PUBLISHER,**DEPLOYMENT).items()}
 
 
 def validate(rule,value,path='$'):
@@ -200,6 +248,9 @@ def validate(rule,value,path='$'):
         require(type(value) is type(rule['const']) and value==rule['const'],path)
         return
     kind=rule['type']
+    if kind=='number':
+        require(type(value) in (int,float) and rule['minimum']<=value<=rule['maximum'],path)
+        return
     require(type(value) is dict(object=dict,array=list,string=str,boolean=bool,integer=int)[kind],path)
     if kind=='object':
         require(rule.get('minProperties',0)<=len(value)<=rule.get('maxProperties',65536),path)

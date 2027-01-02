@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "framework": {
+      "const": "1.0.0"
+    },
+    "fingerprint": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sdkSha256": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "lockSha256": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "project": {
+      "type": "string",
+      "enum": [
+        "experience.toml",
+        "forma.toml"
+      ]
+    },
+    "buildId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z_][a-zA-Z0-9_.-]*$"
+    },
+    "configuration": {
+      "type": "string",
+      "enum": [
+        "Shipping",
+        "Development"
+      ]
+    },
+    "versions": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 2
+      },
+      "minItems": 1,
+      "maxItems": 2,
+      "uniqueItems": true
+    },
+    "developerSupported": {
+      "type": "boolean"
+    },
+    "developerMode": {
+      "type": "boolean"
+    },
+    "trustedInstall": {
+      "type": "boolean"
+    },
+    "authorizedLocalLaunch": {
+      "type": "boolean"
+    },
+    "remoteSession": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema",
+    "framework",
+    "fingerprint",
+    "sdkSha256",
+    "lockSha256",
+    "project",
+    "buildId",
+    "configuration",
+    "versions",
+    "developerSupported",
+    "developerMode",
+    "trustedInstall",
+    "authorizedLocalLaunch",
+    "remoteSession"
+  ],
+  "additionalProperties": false
+}

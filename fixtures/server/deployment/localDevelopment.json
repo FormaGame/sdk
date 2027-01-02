@@ -1,0 +1,19 @@
+{
+  "authorizedLocalLaunch": true,
+  "buildId": "fixture.client",
+  "configuration": "Shipping",
+  "developerMode": true,
+  "developerSupported": true,
+  "fingerprint": "9e61eba9e25d79c743fd0e36f8ee3e64a504a254502be7f50c47404893e93bb5",
+  "framework": "1.0.0",
+  "lockSha256": "aa8456092eaa3686ffe63cc9490c651eddb0f1405b905d7565ea7d30635e4a47",
+  "project": "experience.toml",
+  "remoteSession": false,
+  "schema": 1,
+  "sdkSha256": "3cc5aa2f46e770df689344e1b65611a96931f79cf9e1da199f3801d6ae9c4a2c",
+  "trustedInstall": true,
+  "versions": [
+    2,
+    1
+  ]
+}

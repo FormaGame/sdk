@@ -1,0 +1,27 @@
+{
+  "fields": [
+    {
+      "apply": "restart",
+      "default": 0.5,
+      "description": "Example sky.intensity",
+      "group": "sky",
+      "key": "sky.intensity",
+      "kind": "number",
+      "label": "Intensity",
+      "max": 2,
+      "min": 0,
+      "order": 10,
+      "required": false,
+      "visibility": "public"
+    }
+  ],
+  "groups": {
+    "sky": {
+      "label": "Sky",
+      "order": 10
+    }
+  },
+  "id": "demo.environment",
+  "schema": 1,
+  "version": 1
+}

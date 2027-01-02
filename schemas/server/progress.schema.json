@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "transaction": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "validate",
+        "acquire",
+        "verify",
+        "stage",
+        "activate",
+        "health",
+        "commit"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "transaction",
+    "sequence",
+    "phase"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,9 @@
+{
+  "code": "ok",
+  "inventorySha256": "700d0bccb0d39fd99c39b40cfcde2bab05a8baaa69fcb49a388eb30d18d9ec0f",
+  "recoverable": false,
+  "rollback": "unneeded",
+  "schema": 1,
+  "status": "installed",
+  "transaction": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

@@ -1,0 +1,31 @@
+{
+  "fields": [
+    {
+      "apply": "reload",
+      "default": [
+        "blue",
+        "green"
+      ],
+      "description": "Example designer.colors",
+      "group": "designer",
+      "items": "string",
+      "key": "designer.colors",
+      "kind": "array",
+      "label": "Colors",
+      "maxLength": 8,
+      "minLength": 1,
+      "order": 10,
+      "required": false,
+      "visibility": "public"
+    }
+  ],
+  "groups": {
+    "designer": {
+      "label": "Designer",
+      "order": 10
+    }
+  },
+  "id": "demo.clothing",
+  "schema": 1,
+  "version": 1
+}

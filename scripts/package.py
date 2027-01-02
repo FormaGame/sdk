@@ -51,7 +51,7 @@ INCLUDED = {
 for path in ('experience.toml','packages/hello/package.toml','packages/hello/client/main.lua'):
     INCLUDED['examples/first-project/'+path]='examples/first-project/'+path
 INCLUDED['specs/server.md']='contract/v1/server/README.md'
-INCLUDED['handoffs/server-consumers.json']='integration/S28-S35-consumers.json'
+INCLUDED['handoffs/server-consumers.json']='integration/09D-consumers.json'
 INCLUDED['specs/admission.md']='contract/v1/server/admission.md'
 for path in ('admission.json','moderation.json','providers.json','publisher.json','publisher.sig',
              'verified/server.toml','invalid-identity.toml','artifact.json','artifact.sig','client.forma.b64','content.json','content.sig',
@@ -69,6 +69,11 @@ for path in ('admission.json','moderation.json','providers.json','publisher.json
              'two-player/experience/packages/echo/package.toml','two-player/experience/packages/echo/client/main.lua',
              'two-player/experience/packages/echo/shared/topic.lua','two-player/experience/packages/echo/server/main.lua'):
     INCLUDED['fixtures/server/'+path]='fixtures/server/'+path
+INCLUDED['specs/deployment.md']='contract/v1/server/deployment.md'
+for name in ('recipe greybox multiple remote existing settings chat clothing environment inventory plan '
+             'progress result localDevelopment transaction rejected').split()+['remote.sig','voting.lock']:
+    path='fixtures/server/deployment/'+(name if '.' in name else name+'.json')
+    INCLUDED[path]=path
 ALLOWED = set(INCLUDED) | set(PUBLIC.values())
 REPO = 'FormaGame/sdk'
 

@@ -1,0 +1,50 @@
+{
+  "action": "create",
+  "components": [
+    {
+      "architecture": "x86_64",
+      "buildId": "fixture.cli",
+      "channel": "engineering",
+      "fingerprint": "9e61eba9e25d79c743fd0e36f8ee3e64a504a254502be7f50c47404893e93bb5",
+      "framework": "1.0.0",
+      "kind": "cli",
+      "management": 1,
+      "manifestSha256": "0ef9abfbcd8920e4c4cb955fd372f6fa2c801eb49ec287bd9be78f5a2dc5b27a",
+      "platform": "Win64",
+      "sha256": "3e32720a84f76aa3c6d43c98afe5b44c70938bfb1eac76f371d1a60838da8b4a"
+    },
+    {
+      "architecture": "x86_64",
+      "buildId": "fixture.manager",
+      "channel": "engineering",
+      "fingerprint": "9e61eba9e25d79c743fd0e36f8ee3e64a504a254502be7f50c47404893e93bb5",
+      "framework": "1.0.0",
+      "kind": "manager",
+      "management": 1,
+      "manifestSha256": "312563635b05d2071a35777bb3afd2c73e7d62236958234bdcc4bb732ece1fad",
+      "platform": "Win64",
+      "sha256": "0046d56731d9afaa160b552d803c726c3e94b16d8f0dfa87e9ff77a7c6ce350d"
+    },
+    {
+      "architecture": "x86_64",
+      "buildId": "fixture.server",
+      "channel": "engineering",
+      "fingerprint": "9e61eba9e25d79c743fd0e36f8ee3e64a504a254502be7f50c47404893e93bb5",
+      "framework": "1.0.0",
+      "kind": "server",
+      "management": 1,
+      "manifestSha256": "2c064e3fde0b4bc21ada6377ee7ac37810d8615c4a28193463b950523501e425",
+      "platform": "Win64",
+      "sha256": "070d4315af5da8c704f8f6b3a989c9da6cef6ad05d2cbb503bcaeb16c77501fe"
+    }
+  ],
+  "freeBytes": 65536,
+  "inventorySha256": "873c39a695f5036239499f74a4077d8e138fd3782190c4a7f5a9a6665a7728f1",
+  "lockSha256": "aa8456092eaa3686ffe63cc9490c651eddb0f1405b905d7565ea7d30635e4a47",
+  "profile": "voting",
+  "profileSha256": "074b93ddfd59fef7a7ba933e38d45b7b6ca770b01c77e761087ee8a988e8b38d",
+  "recipeSha256": "19110b84fe574d79505dbb11260be22ee0f1325fb6334a7419c9156e3e65dfd9",
+  "schema": 1,
+  "selected": [],
+  "transaction": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

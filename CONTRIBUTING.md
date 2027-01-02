@@ -36,7 +36,15 @@ python3 scripts/server.py fixtures fixtures/server
 python3 scripts/server.py network fixtures/server/two-player/operator/network.json
 python3 scripts/reconcile.py --assignment 08 /path/to/forma/Docs/RuntimeInventory.json
 python3 scripts/package.py --check
-python3 scripts/server.py lock dist/framework/1.0.0 > dist/S28-S35-lock.json
+python3 scripts/server.py lock dist/framework/1.0.0 > dist/09D-lock.json
 ```
 
 Issue a lock only from a clean checkout. Individual document checks are structural. To verify signed production delivery offline run scripts/server_delivery.py with artifact or content and --manifest, --signature, --public-key, --context and --source. The key is independently pinned base64 Ed25519. The artifact context supplies expected platform, architecture, configuration, engine, revision, buildId, os, dependencies, freeBytes, maxArchiveBytes, provenance, manifestSha256 and serverKeyIds (engineering and production key IDs, null for an unavailable root). Source is server.zip in the exact three-file distribution directory. For S35 supply serverKeyIds, engineeringPublisherIds (denied key IDs for the production path), independent publisherKeys (base64 public keys by exact package ID) and publisherOwners (channel and publisher key ID by package), plus the signed publisher sidecars described in contract/v1/server/admission.md. The content context supplies authenticated session, epoch, activeEpoch, map, mapSha256, networkSha256, admitted, origins, quota, offline and effective grants by package. Source is a directory of verified digest-named .forma files. Never accept context or key from the payload. Use the separate fixtures command for engineering examples.
+
+For deployment checks use Python 3.11+ or install tomli on older Python. Read contract/v1/server/deployment.md for trust inputs. The signed content audit additionally requires local approvals by exact package ID and optional selected IDs. Individual shape checks do not authorize installation.
+
+```sh
+python3 scripts/server.py settings fixtures/server/deployment/settings.json
+python3 scripts/deployment.py fixtures/server/deployment/recipe.json --settings fixtures/server/deployment/settings.json | cmp - fixtures/server/deployment/voting.lock
+python3 -m unittest discover -s tests -p test_deployment.py
+```

@@ -1,0 +1,70 @@
+{
+  "fields": [
+    {
+      "apply": "reload",
+      "default": true,
+      "description": "Example chat.enabled",
+      "group": "chat",
+      "key": "chat.enabled",
+      "kind": "boolean",
+      "label": "Enabled",
+      "order": 10,
+      "required": false,
+      "visibility": "public"
+    },
+    {
+      "apply": "reload",
+      "default": 20,
+      "description": "Example chat.history",
+      "group": "chat",
+      "key": "chat.history",
+      "kind": "integer",
+      "label": "History",
+      "max": 100,
+      "min": 1,
+      "order": 10,
+      "required": false,
+      "visibility": "public",
+      "visibleIf": {
+        "equals": true,
+        "key": "chat.enabled"
+      }
+    },
+    {
+      "apply": "reload",
+      "default": "strict",
+      "description": "Example chat.filter",
+      "enum": [
+        "strict",
+        "standard"
+      ],
+      "group": "chat",
+      "key": "chat.filter",
+      "kind": "string",
+      "label": "Filter",
+      "order": 10,
+      "required": true,
+      "visibility": "public"
+    },
+    {
+      "apply": "restart",
+      "description": "Example chat.webhook",
+      "group": "chat",
+      "key": "chat.webhook",
+      "kind": "secret",
+      "label": "Webhook",
+      "order": 10,
+      "required": false,
+      "visibility": "server"
+    }
+  ],
+  "groups": {
+    "chat": {
+      "label": "Chat",
+      "order": 10
+    }
+  },
+  "id": "demo.chat",
+  "schema": 1,
+  "version": 1
+}

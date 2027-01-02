@@ -1013,7 +1013,7 @@
           "body": {
             "runtime": "1.0.0",
             "contract": "1.0.0",
-            "fingerprint": "ee30f0787fd32fdddc9c70efd1b9ef684b9ac1914a7e15cf08d2007b71b699dd",
+            "fingerprint": "9e61eba9e25d79c743fd0e36f8ee3e64a504a254502be7f50c47404893e93bb5",
             "engine": "fixture",
             "role": "standalone",
             "features": [

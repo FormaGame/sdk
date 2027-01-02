@@ -1,0 +1,13 @@
+schema = 1
+
+[roots]
+"demo.voting" = "=1.0.0"
+
+[[package]]
+id = "demo.voting"
+version = "1.0.0"
+source = "path"
+origin = "packages/demo.voting"
+checksum = "a5e96560e596d15fadbbd5e93e826aebf49b53285ea22cce947ae442882e5297"
+dependencies = []
+kind = "resource"

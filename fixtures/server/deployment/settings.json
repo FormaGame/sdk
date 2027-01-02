@@ -1,0 +1,81 @@
+{
+  "fields": [
+    {
+      "apply": "reload",
+      "default": "What should the next activity be?",
+      "description": "Example voting.question",
+      "group": "voting",
+      "key": "voting.question",
+      "kind": "string",
+      "label": "Question",
+      "maxLength": 128,
+      "minLength": 1,
+      "order": 10,
+      "required": false,
+      "visibility": "public"
+    },
+    {
+      "apply": "reload",
+      "default": "Street racing",
+      "description": "Example voting.option1",
+      "group": "voting",
+      "key": "voting.option1",
+      "kind": "string",
+      "label": "Option1",
+      "maxLength": 128,
+      "minLength": 1,
+      "order": 10,
+      "required": false,
+      "visibility": "public"
+    },
+    {
+      "apply": "reload",
+      "default": "Exploration",
+      "description": "Example voting.option2",
+      "group": "voting",
+      "key": "voting.option2",
+      "kind": "string",
+      "label": "Option2",
+      "maxLength": 128,
+      "minLength": 1,
+      "order": 10,
+      "required": false,
+      "visibility": "public"
+    },
+    {
+      "apply": "reload",
+      "default": "Free roam",
+      "description": "Example voting.option3",
+      "group": "voting",
+      "key": "voting.option3",
+      "kind": "string",
+      "label": "Option3",
+      "maxLength": 128,
+      "minLength": 1,
+      "order": 10,
+      "required": false,
+      "visibility": "public"
+    },
+    {
+      "apply": "reload",
+      "description": "Example voting.audit_tag",
+      "group": "voting",
+      "key": "voting.audit_tag",
+      "kind": "string",
+      "label": "Audit_tag",
+      "maxLength": 64,
+      "order": 10,
+      "required": false,
+      "visibility": "server"
+    }
+  ],
+  "groups": {
+    "voting": {
+      "label": "Voting",
+      "order": 10
+    }
+  },
+  "id": "demo.voting",
+  "schema": 1,
+  "version": 1
+}

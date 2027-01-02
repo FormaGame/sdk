@@ -10,4 +10,8 @@ The [integration runner](integration/README.md) pins the current distribution. S
 
 ## Dedicated servers
 
-Read [admission and identity](contract/v1/server/admission.md), the [server contract](contract/v1/server/README.md), [consumer checklist](integration/S28-S35-consumers.json) and [Greybox](fixtures/server/greybox/server.toml) or [two-player](fixtures/server/two-player/server.toml) profiles. Run `python3 scripts/server.py fixtures fixtures/server` with Python 3.11+ for offline validation. The included server archive is inert test data.
+Read [admission and identity](contract/v1/server/admission.md), the [server contract](contract/v1/server/README.md), [consumer checklist](integration/09D-consumers.md) and [Greybox](fixtures/server/greybox/server.toml) or [two-player](fixtures/server/two-player/server.toml) profiles. Run `python3 scripts/server.py fixtures fixtures/server` with Python 3.11+ for offline validation. The included server archive is inert test data.
+
+## Deployment
+
+Use the [deployment specification](contract/v1/server/deployment.md), [portable fixtures](fixtures/server/deployment) and [migration inventory](integration/09D-migration.json). Framework 1.0.0 has one active fingerprint. Consumer adoption is outstanding.

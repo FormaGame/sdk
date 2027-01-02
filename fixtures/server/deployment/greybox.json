@@ -1,0 +1,26 @@
+{
+  "defaults": {},
+  "description": "Blank local deployment",
+  "experience": "demo.greybox",
+  "fingerprint": "9e61eba9e25d79c743fd0e36f8ee3e64a504a254502be7f50c47404893e93bb5",
+  "framework": "1.0.0",
+  "id": "demo.greybox",
+  "map": "/Game/Maps/Greybox",
+  "name": "Greybox",
+  "optional": [],
+  "packages": [],
+  "publisher": "demo.local",
+  "required": [],
+  "requirements": {
+    "capabilities": [],
+    "freeBytes": 1024
+  },
+  "schema": 1,
+  "server": {
+    "maxPlayers": 2,
+    "tickHz": 30,
+    "visibility": "private"
+  },
+  "source": "local",
+  "version": "1.0.0"
+}

@@ -106,6 +106,9 @@
             "minLength": 1,
             "maxLength": 253,
             "pattern": "^https://[a-z0-9.-]+$"
+          },
+          "optional": {
+            "type": "boolean"
           }
         },
         "required": [

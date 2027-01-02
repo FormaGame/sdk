@@ -172,6 +172,8 @@ def generate():
         require(key==delivery.FIXTURE,'Wrong engineering key')
         outputs[name+'.json']=raw
         outputs[name+'.sig']=package.encode(dict(schema=1,algorithm='Ed25519',key_id=package.key_id(key),signature=sig))
+    from deployment_fixtures import examples
+    outputs.update({'deployment/'+name:data for name,data in examples().items()})
     return outputs
 
 
@@ -220,6 +222,22 @@ def verify(folder):
     def verified(name):
         return delivery.signed((folder/(name+'.json')).read_bytes(),(folder/(name+'.sig')).read_bytes(),
                                delivery.FIXTURE,name,fixture=True)
+    from deployment import approve, digest, outcome, plan, resolve
+    base=folder/'deployment'
+    recipe=read(base/'recipe.json')
+    definitions={'demo.voting':read(base/'settings.json')}
+    remote=approve((base/'remote.json').read_bytes(),(base/'remote.sig').read_bytes(),delivery.FIXTURE,
+                   {'demo.voting':('community','demo.local',package.key_id(delivery.FIXTURE))},
+                   ['https://recipes.example.invalid'],fixture=True)
+    require(resolve(remote,definitions=definitions)==resolve(recipe,definitions=definitions),'Recipe pins')
+    proposed=read(base/'plan.json')
+    before=read(base/'inventory.json')
+    tx=read(base/'transaction.json')
+    after=plan(proposed,before,recipe,definitions,(base/'voting.lock').read_bytes(),
+               proposed['components'],65536,profile_digest=digest('staged profile'))
+    require(after==tx['installed'],'Installation inventory')
+    outcome(proposed,before,after,tx['events'],read(base/'result.json'))
+    outcome(proposed,before,after,tx['events'][:-1],tx['rollback'])
     verified('publisher')
     artifact=verified('artifact')
     host=dict(artifact,**artifact['requirements'])
@@ -242,7 +260,7 @@ def lock(folder):
     result=dict(publicDescriptors=PUBLIC,archiveEntries=inputs,
         contractSources={k:p.relative_to(ROOT).as_posix() for k,p in source_paths().items()},
         normalization='scripts/framework.py public() and normalized(). Rewrite bindings.types to ../schemas/api.json before hashing.',
-        schema=1,assignment='S28-S35',framework='1.0.0',source=source,fingerprint=FP,
+        schema=1,assignment='09D',framework='1.0.0',source=source,fingerprint=FP,
         sdkArchiveSha256=build['buildId'],artifacts=build['artifacts'],directory=folder.resolve().relative_to(ROOT).as_posix(),
         fixtureTrustOnly=True,releaseEligible=False,management=1,developer=[1,2],manifest=1,resourceLock=1,
         schemas=['schemas/server/'+k+'.schema.json' for k in schema.SCHEMAS],
@@ -252,7 +270,7 @@ def lock(folder):
                   'python3 scripts/server.py fixtures fixtures/server','python3 -m unittest discover -s tests',
                   'python3 scripts/package.py --check',
                   'python3 scripts/package.py --verify dist/framework/1.0.0 --fixture --public-key "$(cat distribution/fixtures/public.key)" --extract dist/inspectAdmission'],
-        **read(ROOT/'integration/S28-S35-consumers.json'))
+        **read(ROOT/'integration/09D-consumers.json'))
     return result
 
 

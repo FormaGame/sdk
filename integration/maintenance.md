@@ -1,6 +1,6 @@
 # Historical 06/07 SDK maintenance receipt and migration ledger
 
-The S28–S35 maintenance contract supersedes the pins below. Read integration/S28-S35-consumers.json for the current migration. Use compatibility/fingerprint.sha256 for current work.
+09D supersedes the historical pins below. Read integration/09D-consumers.md for the current migration. Use compatibility/fingerprint.sha256 for current work.
 
 SDK base c1c645a0a222b8869d3fb54f2cb83b801f85707e. Reviewed Forma a48c91958ef0bc8a97aee77f6165d226830229cd, CLI 6788403f0a14a318185e6a9fd52a57173c48fc45 and packs 7ee110885e7068f84d76c2f3d4bf222eda8c25f7 read-only. The Windows adapter and executable sources are different. See windows06.json for the 06 build revision and its patch.
 

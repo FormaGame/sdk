@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "server",
+              "manager",
+              "cli",
+              "client",
+              "sdk"
+            ]
+          },
+          "buildId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_.-]*$"
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "manifestSha256": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "engineering",
+              "production"
+            ]
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "Win64",
+              "Linux",
+              "Mac"
+            ]
+          },
+          "architecture": {
+            "type": "string",
+            "enum": [
+              "x86_64",
+              "arm64"
+            ]
+          },
+          "framework": {
+            "const": "1.0.0"
+          },
+          "fingerprint": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "management": {
+            "const": 1
+          }
+        },
+        "required": [
+          "kind",
+          "buildId",
+          "sha256",
+          "manifestSha256",
+          "channel",
+          "platform",
+          "architecture",
+          "framework",
+          "fingerprint",
+          "management"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 5,
+      "uniqueItems": true
+    },
+    "profiles": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 48,
+        "pattern": "^[a-z][a-z0-9_-]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "maxProperties": 1024
+    }
+  },
+  "required": [
+    "schema",
+    "generation",
+    "components",
+    "profiles"
+  ],
+  "additionalProperties": false
+}
